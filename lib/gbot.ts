@@ -115,8 +115,27 @@ function gbotRefusal(step: any, pc: number, why?: string): Error {
   );
 }
 
-function gbotLabels(steps: any[]): Record<string, number> {
-  const labels: Record<string, number> = {};
+/**
+ * Text of a file that carries no action at all — labels, blanks and jumps
+ * only. Authors publish these as placeholders ("moved to another community"),
+ * and running one looks exactly like a broken bot, so the file says its mind
+ * instead.
+ */
+function gbotNotice(steps: any[]): string | null {
+  const acts = steps.some((step) => {
+    const name = gbotType(step);
+    return name.indexOf("CmdBlank") !== 0 && name !== "CmdLabel" && name !== "CmdGotoLabel";
+  });
+  if (acts) return null;
+  for (const step of steps) {
+    if (gbotType(step).indexOf("CmdBlank") !== 0) continue;
+    const text = String(step.Text || "").replace(/\[\d+,\d+,\d+\]/g, "").trim();
+    if (text && text !== "(Write Text Here)") return text;
+  }
+  return "the file has no commands";
+}
+
+function gbotLabels(steps: any[]): Record<string, number> {  const labels: Record<string, number> = {};
   for (let i = 0; i < steps.length; i++) {
     if (gbotType(steps[i]) !== "CmdLabel") continue;
     const name = gbotValue(steps[i].Name, "").toLowerCase();
@@ -463,6 +482,8 @@ function gbotRun(doc: any): string {
   gbotInts = {};
   gbotShop = 0;
   gbotDocs = (doc && doc.bots) || {};
+  const notice = gbotNotice(gbotList(doc && doc.Commands));
+  if (notice !== null) throw new Error("gbot: the file has no commands — " + notice);
   return gbotBot(doc);
 }
 
@@ -476,7 +497,12 @@ function gbotBot(doc: any): string {
   const skipDelay = doc.SkipDelayIndexIf === true;
   let pc = 0;
   while (true) {
-    if (pc < 0 || pc >= steps.length) pc = 0;
+    if (pc < 0 || pc >= steps.length) {
+      // A cycle whose steps all park nothing would hold the runtime with no
+      // way to stop it. One short park per wrap keeps STOP reachable.
+      gbotPause(1);
+      pc = 0;
+    }
     const step = steps[pc];
     const name = gbotType(step);
     const handler = GBOT_STEPS[name] || GBOT_STATEMENTS[name];
