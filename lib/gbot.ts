@@ -28,6 +28,7 @@ let gbotVars: Record<string, string> = {};
 let gbotInts: Record<string, number> = {};
 let gbotDocs: Record<string, any> = {};
 let gbotDoc: any = null;
+let gbotCount = 0;
 let gbotShop = 0;
 
 /** `"Grimoire.Botting.Commands.Map.CmdJoin, Grimoire"` -> `"CmdJoin"`. */
@@ -56,6 +57,13 @@ function gbotMe(): any {
   return bot.me();
 }
 
+/** Newtonsoft writes every list as `{"$type": …, "$values": [...]}`. */
+function gbotList(raw: any): any[] {
+  if (Array.isArray(raw)) return raw;
+  const values = raw && raw["$values"];
+  return Array.isArray(values) ? values : [];
+}
+
 function gbotQuest(id: number): any {
   return bot.quest(id);
 }
@@ -73,9 +81,17 @@ function gbotQuestId(step: any): number {
   if (step.QuestID !== undefined && step.QuestID !== null) return gbotNumber(step.QuestID, 0);
   const quest = step.Quest;
   if (quest && typeof quest === "object") {
-    return gbotNumber(quest.Id !== undefined ? quest.Id : quest.ID, 0);
+    const id = quest.QuestID !== undefined ? quest.QuestID
+      : quest.Id !== undefined ? quest.Id
+      : quest.ID;
+    return gbotNumber(id, 0);
   }
   return quest === undefined || quest === null ? 0 : gbotNumber(quest, 0);
+}
+
+/** `safiria-1e99` is Grimoire's "any room": the base map is what joins. */
+function gbotMap(name: string): string {
+  return name.replace(/-1e99$/i, "").replace(/-100000$/, "");
 }
 
 function gbotInt(key: string): number {
@@ -134,16 +150,18 @@ const GBOT_STEPS: Record<string, GbotStep> = {
   // The class file owns the rotation, so the skill-set label has nothing to
   // select here.
   CmdSkillSet: () => {},
+  // A cosmetic label for Grimoire's own bot list; no game effect.
+  CmdChange: () => {},
 
   CmdJoin: (step) => {
     bot.travel(
-      gbotValue(step.Map, ""),
+      gbotMap(gbotValue(step.Map, "")),
       gbotValue(step.Cell, "Enter"),
       gbotValue(step.Pad, "Spawn"),
     );
   },
   CmdJoin2: (step) => {
-    const map = gbotValue(step.Map, "");
+    const map = gbotMap(gbotValue(step.Map, ""));
     const room = gbotValue(step.Room, "");
     // `1e99` is Grimoire's "any room"; a named room rides on the map name,
     // which the engine's own travel already understands.
@@ -270,7 +288,7 @@ const GBOT_STEPS: Record<string, GbotStep> = {
     const n = gbotNumber(step.Index, 0);
     if (kind === GBOT_INDEX.Up) return n + 1 > 0 && pc - n >= 0 ? pc - n : undefined;
     if (kind === GBOT_INDEX.Down) {
-      return n - 1 > 0 && pc + n < gbotDoc.Commands.length ? pc + n : undefined;
+      return n - 1 > 0 && pc + n < gbotCount ? pc + n : undefined;
     }
     return n - 1 > 0 ? n : undefined;
   },
@@ -351,7 +369,7 @@ const GBOT_STATEMENTS: Record<string, GbotStep> = {
     pc,
   ),
   CmdListInInv: (step, pc) => {
-    const items: string[] = gbotDoc.Items || [];
+    const items = gbotList(gbotDoc.Items);
     return gbotGuard(items.every((name) => gbotItem(name).presence === "present"), pc);
   },
   CmdInBank: (step, pc) => gbotGuard(
@@ -442,9 +460,10 @@ function gbotRun(doc: any): string {
 
 /** One configuration: its steps, its delay, and its cursor. */
 function gbotBot(doc: any): string {
-  const steps: any[] = (doc && doc.Commands) || [];
+  const steps = gbotList(doc && doc.Commands);
   if (steps.length === 0) return "done";
   gbotDoc = doc;
+  gbotCount = steps.length;
   const labels = gbotLabels(steps);
   const skipDelay = doc.SkipDelayIndexIf === true;
   let pc = 0;
