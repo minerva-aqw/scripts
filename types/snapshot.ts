@@ -155,6 +155,7 @@ export interface ItemState {
   presence: Presence;
   qty: number;
   banked: Presence;
+  equipped: boolean;
 }
 
 export interface ShopItemView {

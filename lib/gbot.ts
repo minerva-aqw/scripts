@@ -372,6 +372,14 @@ const GBOT_STATEMENTS: Record<string, GbotStep> = {
     const items = gbotList(gbotDoc.Items);
     return gbotGuard(items.every((name) => gbotItem(name).presence === "present"), pc);
   },
+  CmdEquipped: (step, pc) => gbotGuard(
+    gbotItem(gbotValue(step.Value1, "")).equipped === true,
+    pc,
+  ),
+  CmdNotEquipped: (step, pc) => gbotGuard(
+    gbotItem(gbotValue(step.Value1, "")).equipped !== true,
+    pc,
+  ),
   CmdInBank: (step, pc) => gbotGuard(
     gbotItem(gbotValue(step.Value1, "")).banked === "present",
     pc,
