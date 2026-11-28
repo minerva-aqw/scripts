@@ -127,12 +127,16 @@ function gbotNotice(steps: any[]): string | null {
     return name.indexOf("CmdBlank") !== 0 && name !== "CmdLabel" && name !== "CmdGotoLabel";
   });
   if (acts) return null;
+  // Decorative bars are common in these placeholders; the message is the
+  // longest line that actually carries letters.
+  let best = "";
   for (const step of steps) {
     if (gbotType(step).indexOf("CmdBlank") !== 0) continue;
     const text = String(step.Text || "").replace(/\[\d+,\d+,\d+\]/g, "").trim();
-    if (text && text !== "(Write Text Here)") return text;
+    if (!/[A-Za-z]/.test(text) || text === "(Write Text Here)") continue;
+    if (text.length > best.length) best = text;
   }
-  return "the file has no commands";
+  return best || "the file has no commands";
 }
 
 function gbotLabels(steps: any[]): Record<string, number> {  const labels: Record<string, number> = {};
