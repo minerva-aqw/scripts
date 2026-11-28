@@ -1,0 +1,465 @@
+// Grimoire .gbot interpreter: runs a serialized Grimoire command list on the
+// bots engine, so an imported bot stays a file instead of becoming code.
+//
+// A `.gbot` is a flat list of steps plus an index cursor. This walks it the
+// way `Bot.RunCommands` does: one step, the configured delay, `Index++`,
+// wrapping at the end. A statement is an inverted guard — when its test fails,
+// the step after it is skipped. A jump sets the cursor where Grimoire sets
+// `Index`, so the off-by-ones are reproduced rather than tidied.
+//
+// Every step becomes an ordinary `bot.*` call, which parks this frame until
+// the host answers. A step this build cannot map refuses at the index that
+// reached it; nothing is skipped silently.
+//
+//   gbotRun({ Commands: [...], BotDelay: 500, bots: { "sub.gbot": {...} } })
+//
+// `bots` carries nested files resolved at import, keyed by the name a loading
+// step names.
+
+declare function park(v: unknown): unknown;
+
+/** Step handlers return the next cursor, or nothing to advance by one. */
+type GbotStep = (step: any, pc: number) => number | "return" | "stop" | void;
+
+const GBOT_VAR = /\[(?!Class Item)[^)]*\]/;
+const GBOT_INDEX = { Up: 0, Down: 1, Goto: 2 };
+
+let gbotVars: Record<string, string> = {};
+let gbotInts: Record<string, number> = {};
+let gbotDocs: Record<string, any> = {};
+let gbotDoc: any = null;
+let gbotShop = 0;
+
+/** `"Grimoire.Botting.Commands.Map.CmdJoin, Grimoire"` -> `"CmdJoin"`. */
+function gbotType(step: any): string {
+  const raw = String((step && step["$type"]) || (step && step.type) || "");
+  const bare = raw.indexOf(",") >= 0 ? raw.substring(0, raw.indexOf(",")) : raw;
+  return bare.substring(bare.lastIndexOf(".") + 1).trim();
+}
+
+/** Grimoire's `Value()`: a string carrying `[name]` is replaced whole. */
+function gbotValue(raw: any, missing: string): string {
+  if (raw === null || raw === undefined) return missing;
+  const text = String(raw);
+  if (!GBOT_VAR.test(text)) return text;
+  const key = text.replace(/[\[\]']+/g, "");
+  const hit = gbotVars[key];
+  return hit === undefined ? missing : hit;
+}
+
+function gbotNumber(raw: any, missing: number): number {
+  const value = Number(gbotValue(raw, String(missing)));
+  return isFinite(value) ? value : missing;
+}
+
+function gbotMe(): any {
+  return bot.me();
+}
+
+function gbotQuest(id: number): any {
+  return bot.quest(id);
+}
+
+function gbotLocate(name: string): any {
+  return bot.locate(name);
+}
+
+function gbotItem(name: string): any {
+  return bot.itemState(name);
+}
+
+/** Quest id from either shape a step carries: `QuestID`, or the whole `Quest`. */
+function gbotQuestId(step: any): number {
+  if (step.QuestID !== undefined && step.QuestID !== null) return gbotNumber(step.QuestID, 0);
+  const quest = step.Quest;
+  if (quest && typeof quest === "object") {
+    return gbotNumber(quest.Id !== undefined ? quest.Id : quest.ID, 0);
+  }
+  return quest === undefined || quest === null ? 0 : gbotNumber(quest, 0);
+}
+
+function gbotInt(key: string): number {
+  const hit = gbotInts[key];
+  return hit === undefined ? gbotNumber(key, 0) : hit;
+}
+
+/** A failed guard skips one step: the cursor moves two. */
+function gbotGuard(pass: boolean, pc: number): number {
+  return pass ? pc + 1 : pc + 2;
+}
+
+function gbotPause(ms: number): void {
+  if (ms > 0) park({ op: "wait", ms });
+}
+
+function gbotRefusal(step: any, pc: number, why?: string): Error {
+  const name = gbotType(step) || "unknown";
+  return new Error(
+    "gbot step " + pc + " " + name + ": " + (why || "not supported by this build"),
+  );
+}
+
+function gbotLabels(steps: any[]): Record<string, number> {
+  const labels: Record<string, number> = {};
+  for (let i = 0; i < steps.length; i++) {
+    if (gbotType(steps[i]) !== "CmdLabel") continue;
+    const name = gbotValue(steps[i].Name, "").toLowerCase();
+    if (name && labels[name] === undefined) labels[name] = i;
+  }
+  return labels;
+}
+
+// -------------------------------------------------------------- steps
+
+const GBOT_STEPS: Record<string, GbotStep> = {
+  CmdBlank: () => {},
+  CmdBlank2: () => {},
+  CmdBlank3: () => {},
+
+  CmdKill: (step) => {
+    bot.kill({ monster: gbotValue(step.Monster, "*"), count: 1 });
+  },
+  CmdAttack: (step) => {
+    bot.attack({ monster: gbotValue(step.Monster, "*") });
+  },
+  CmdKillFor: (step) => {
+    const temp = step.ItemType === 1 || step.ItemType === "TempItems";
+    bot.farm({
+      monster: gbotValue(step.Monster, "*"),
+      itemName: gbotValue(step.ItemName, ""),
+      qty: gbotNumber(step.Quantity, 1),
+      source: temp ? "temp" : "inventory",
+    });
+  },
+  // The class file owns the rotation, so the skill-set label has nothing to
+  // select here.
+  CmdSkillSet: () => {},
+
+  CmdJoin: (step) => {
+    bot.travel(
+      gbotValue(step.Map, ""),
+      gbotValue(step.Cell, "Enter"),
+      gbotValue(step.Pad, "Spawn"),
+    );
+  },
+  CmdJoin2: (step) => {
+    const map = gbotValue(step.Map, "");
+    const room = gbotValue(step.Room, "");
+    // `1e99` is Grimoire's "any room"; a named room rides on the map name,
+    // which the engine's own travel already understands.
+    const target = room && room !== "1e99" ? map + "-" + room : map;
+    bot.travel(target, gbotValue(step.Cell, "Enter"), gbotValue(step.Pad, "Spawn"));
+  },
+  CmdMoveToCell: (step) => {
+    bot.cell(gbotValue(step.Cell, ""), gbotValue(step.Pad, "Spawn"));
+  },
+
+  CmdAcceptQuest: (step) => {
+    gbotQuest(gbotQuestId(step)).accept();
+  },
+  CmdAcceptQuest2: (step) => {
+    gbotQuest(gbotQuestId(step)).accept();
+  },
+  CmdCompleteQuest: (step) => {
+    gbotQuest(gbotQuestId(step)).turnIn();
+  },
+  CmdCompleteQuest2: (step) => {
+    const id = gbotQuestId(step);
+    const choice = step.ItemID === undefined || step.ItemID === null
+      ? -1
+      : gbotNumber(step.ItemID, -1);
+    gbotQuest(id).turnIn(choice);
+  },
+  CmdQuestlist: (step) => {
+    const id = gbotQuestId(step);
+    const mode = gbotNumber(step.state, 0);
+    if (mode === 2) {
+      // Clear: the list, not the game.
+      bot.quest.unregister();
+      return;
+    }
+    if (id <= 0) return;
+    if (mode === 0) bot.quest.register(id);
+    else bot.quest.unregister(id);
+  },
+
+  CmdBuy: (step) => {
+    gbotShop = gbotNumber(step.ShopId, 0);
+    bot.buyItemState(gbotShop, gbotValue(step.ItemName, ""), 1);
+  },
+  CmdBuy2: (step) => {
+    gbotShop = gbotNumber(step.ShopId, 0);
+    bot.buyItemState(gbotShop, gbotValue(step.ItemName, ""), 1);
+  },
+  // The fast forms act on the open shop; `CmdLoad` records which one.
+  CmdBuyFast: (step, pc) => {
+    if (gbotShop <= 0) throw gbotRefusal(step, pc, "no shop loaded before this step");
+    bot.buyItemState(gbotShop, gbotValue(step.ItemName, ""), 1);
+  },
+  CmdBuyByID: (step) => {
+    gbotShop = gbotNumber(step.ShopID, 0);
+    bot.buyItemState(gbotShop, gbotNumber(step.ItemID, 0), 1);
+  },
+  CmdBuyFastByID: (step) => {
+    const shop = gbotNumber(step.ShopID, gbotShop);
+    if (shop > 0) gbotShop = shop;
+    bot.buyItemState(shop, gbotNumber(step.ItemID, 0), 1);
+  },
+  CmdSell: (step) => {
+    bot.sellItemState(gbotValue(step.ItemName, ""), 1);
+  },
+  CmdEquip: (step) => {
+    bot.equip(gbotValue(step.ItemName, ""));
+  },
+  CmdGetDrop: (step) => {
+    bot.pickupNow(gbotValue(step.ItemName, "*"));
+  },
+  // A shop trade loads its own shop, so naming one is all that is left to do.
+  CmdLoad: (step) => {
+    gbotShop = gbotNumber(step.ShopId, 0);
+  },
+  CmdLoad2: (step) => {
+    gbotShop = gbotNumber(step.ShopId, 0);
+  },
+  // Mission pickups name their own ids, so the whitelist has no reader here.
+  CmdWhitelist: () => {},
+
+  CmdDelay: (step) => {
+    gbotPause(gbotNumber(step.Delay, 0));
+  },
+  // Grimoire's inter-command delay is mutable at run time; the cursor reads
+  // it after every step, so the write lands on the next one.
+  CmdBotDelay: (step) => {
+    gbotDoc.BotDelay = gbotNumber(step.Delay, 0);
+  },
+  CmdBotDelay2: (step) => {
+    gbotDoc.BotDelay = gbotNumber(step.Delay, 0);
+  },
+
+  CmdLog: (step) => {
+    const line = gbotValue(step.Text, "");
+    if (line) bot.notify(line.substring(0, 200));
+  },
+  CmdBeep: () => {},
+  CmdStop: () => "stop",
+  CmdStopBotWithMessage: (step) => {
+    const line = gbotValue(step.Message, "");
+    if (line) bot.notify(line.substring(0, 200));
+    return "stop";
+  },
+  CmdReturn: () => "return",
+  CmdLoadBot: (step, pc) => {
+    const rel = gbotValue(step.BotFileName, "") || gbotValue(step.BotFilePath, "");
+    const key = rel.substring(rel.lastIndexOf("\\") + 1).replace(/\.gbot$/i, "");
+    const nested = gbotDocs[rel] || gbotDocs[key];
+    if (!nested) throw gbotRefusal(step, pc, "nested bot " + rel + " was not bundled");
+    return gbotBot(nested) === "stopped" ? "stop" : undefined;
+  },
+
+  CmdLabel: () => {},
+  CmdGotoLabel: (step, pc, labels) => {
+    const at = labels[gbotValue(step.Label, "").toLowerCase()];
+    return at === undefined ? undefined : at + 1;
+  },
+  CmdIndex: (step, pc) => {
+    const kind = step.Type === undefined
+      ? 0
+      : typeof step.Type === "string"
+        ? GBOT_INDEX[step.Type] ?? 0
+        : gbotNumber(step.Type, 0);
+    const n = gbotNumber(step.Index, 0);
+    if (kind === GBOT_INDEX.Up) return n + 1 > 0 && pc - n >= 0 ? pc - n : undefined;
+    if (kind === GBOT_INDEX.Down) {
+      return n - 1 > 0 && pc + n < gbotDoc.Commands.length ? pc + n : undefined;
+    }
+    return n - 1 > 0 ? n : undefined;
+  },
+
+  CmdInt: (step) => {
+    const key = gbotValue(step.Int, "");
+    if (!key) return;
+    const kind = gbotNumber(step.type, 0);
+    if (kind === 1) gbotInts[key] = gbotInt(key) + 1;
+    else if (kind === 2) gbotInts[key] = gbotInt(key) - 1;
+    else gbotInts[key] = gbotNumber(step.Value, 0);
+  },
+  CmdClearTemp: () => {
+    gbotVars = {};
+    gbotInts = {};
+  },
+  CmdGotoPlayer: (step, pc) => {
+    const name = gbotValue(step.PlayerName, gbotValue(step.Player, ""));
+    const spot = gbotLocate(name);
+    if (!spot.found) throw gbotRefusal(step, pc, "player not in the room");
+    bot.travel(spot.map, spot.cell);
+  },
+};
+
+// --------------------------------------------------------- statements
+
+const GBOT_STATEMENTS: Record<string, GbotStep> = {
+  CmdMapIs: (step, pc) => {
+    const want = gbotValue(step.Value1, "").split("-")[0];
+    return gbotGuard(String(gbotMe().map).toLowerCase() === want.toLowerCase(), pc);
+  },
+  CmdMapIsNot: (step, pc) => {
+    const want = gbotValue(step.Value1, "").split("-")[0];
+    return gbotGuard(String(gbotMe().map).toLowerCase() !== want.toLowerCase(), pc);
+  },
+  CmdCellIs: (step, pc) => {
+    const want = gbotValue(step.Value1, "");
+    return gbotGuard(String(gbotMe().cell).toLowerCase() === want.toLowerCase(), pc);
+  },
+  CmdCellIsNot: (step, pc) => {
+    const want = gbotValue(step.Value1, "");
+    return gbotGuard(String(gbotMe().cell).toLowerCase() !== want.toLowerCase(), pc);
+  },
+  CmdHealthGreaterThan: (step, pc) => gbotGuard(gbotMe().hp > gbotNumber(step.Value1, 0), pc),
+  CmdHealthLessThan: (step, pc) => gbotGuard(gbotMe().hp < gbotNumber(step.Value1, 0), pc),
+  CmdHealthPercentageGreaterThan: (step, pc) => {
+    const me = gbotMe();
+    return gbotGuard(me.maxHp > 0 && (me.hp / me.maxHp) * 100 > gbotNumber(step.Value1, 0), pc);
+  },
+  CmdHealthPercentageLessThan: (step, pc) => {
+    const me = gbotMe();
+    return gbotGuard(me.maxHp > 0 && (me.hp / me.maxHp) * 100 < gbotNumber(step.Value1, 0), pc);
+  },
+  CmdManaGreaterThan: (step, pc) => gbotGuard(gbotMe().mp > gbotNumber(step.Value1, 0), pc),
+  CmdManaLessThan: (step, pc) => gbotGuard(gbotMe().mp < gbotNumber(step.Value1, 0), pc),
+  CmdGoldGreaterThan: (step, pc) => gbotGuard(gbotMe().gold > gbotNumber(step.Value1, 0), pc),
+  CmdGoldLessThan: (step, pc) => gbotGuard(gbotMe().gold < gbotNumber(step.Value1, 0), pc),
+  CmdLevelIs: (step, pc) => gbotGuard(gbotMe().level === gbotNumber(step.Value1, 0), pc),
+  CmdLevelGreaterThan: (step, pc) => gbotGuard(gbotMe().level > gbotNumber(step.Value1, 0), pc),
+  CmdLevelLessThan: (step, pc) => gbotGuard(gbotMe().level < gbotNumber(step.Value1, 0), pc),
+  CmdIsMember: (step, pc) => gbotGuard(gbotMe().upgraded === true, pc),
+  CmdIsNotMember: (step, pc) => gbotGuard(gbotMe().upgraded !== true, pc),
+  CmdFactionRankGreaterThan: (step, pc) => gbotGuard(
+    bot.rep(gbotValue(step.Value1, "")).rank > gbotNumber(step.Value2, 0),
+    pc,
+  ),
+  CmdFactionRankLessThan: (step, pc) => gbotGuard(
+    bot.rep(gbotValue(step.Value1, "")).rank < gbotNumber(step.Value2, 0),
+    pc,
+  ),
+  CmdInInventory: (step, pc) => {
+    const state = gbotItem(gbotValue(step.Value1, ""));
+    const need = gbotValue(step.Value2, "*") === "*" ? 1 : gbotNumber(step.Value2, 1);
+    return gbotGuard(state.presence === "present" && state.qty >= need, pc);
+  },
+  CmdNotInInventory: (step, pc) => gbotGuard(
+    gbotItem(gbotValue(step.Value1, "")).presence !== "present",
+    pc,
+  ),
+  CmdListInInv: (step, pc) => {
+    const items: string[] = gbotDoc.Items || [];
+    return gbotGuard(items.every((name) => gbotItem(name).presence === "present"), pc);
+  },
+  CmdInBank: (step, pc) => gbotGuard(
+    gbotItem(gbotValue(step.Value1, "")).banked === "present",
+    pc,
+  ),
+  CmdNotInBank: (step, pc) => gbotGuard(
+    gbotItem(gbotValue(step.Value1, "")).banked !== "present",
+    pc,
+  ),
+  CmdQuestInProgress: (step, pc) => gbotGuard(
+    gbotQuest(gbotQuestId(step)).active() === true,
+    pc,
+  ),
+  CmdQuestNotInProgress: (step, pc) => gbotGuard(
+    gbotQuest(gbotQuestId(step)).active() !== true,
+    pc,
+  ),
+  CmdQuestCompleted: (step, pc) => gbotGuard(
+    gbotQuest(gbotQuestId(step)).ready() === true,
+    pc,
+  ),
+  CmdQuestNotCompleted: (step, pc) => gbotGuard(
+    gbotQuest(gbotQuestId(step)).ready() !== true,
+    pc,
+  ),
+  CmdMonsterInRoom: (step, pc) => gbotGuard(
+    gbotLocate(gbotValue(step.Value1, "")).found === true,
+    pc,
+  ),
+  CmdMonsterNotInRoom: (step, pc) => gbotGuard(
+    gbotLocate(gbotValue(step.Value1, "")).found !== true,
+    pc,
+  ),
+  CmdIntIs: (step, pc) => gbotGuard(
+    gbotInt(gbotValue(step.Value1, "")) === gbotNumber(step.Value2, 0),
+    pc,
+  ),
+  CmdIntIsNot: (step, pc) => gbotGuard(
+    gbotInt(gbotValue(step.Value1, "")) !== gbotNumber(step.Value2, 0),
+    pc,
+  ),
+  CmdIntGreaterThan: (step, pc) => gbotGuard(
+    gbotInt(gbotValue(step.Value1, "")) > gbotNumber(step.Value2, 0),
+    pc,
+  ),
+  CmdIntLessThan: (step, pc) => gbotGuard(
+    gbotInt(gbotValue(step.Value1, "")) < gbotNumber(step.Value2, 0),
+    pc,
+  ),
+  CmdIntEqualInt: (step, pc) => gbotGuard(
+    gbotInt(gbotValue(step.Value1, "")) === gbotInt(gbotValue(step.Value2, "")),
+    pc,
+  ),
+  CmdIntNotEqualInt: (step, pc) => gbotGuard(
+    gbotInt(gbotValue(step.Value1, "")) !== gbotInt(gbotValue(step.Value2, "")),
+    pc,
+  ),
+  CmdSetVar: (step) => {
+    gbotVars[gbotValue(step.Value1, "")] = gbotValue(step.Value2, "");
+  },
+  // Grimoire skips the next step when the variable it updates is not set.
+  CmdUpdateVar: (step, pc) => {
+    const key = gbotValue(step.Value1, "");
+    if (gbotVars[key] === undefined) return pc + 2;
+    gbotVars[key] = gbotValue(step.Value2, "");
+  },
+};
+
+/** Steps Grimoire exempts from the inter-command delay (`RequiresDelay`). */
+function gbotRequiresDelay(name: string): boolean {
+  if (name === "CmdIndex" || name === "CmdLabel" || name === "CmdGotoLabel") return false;
+  if (name === "CmdSkillSet") return false;
+  if (name.indexOf("CmdBlank") === 0) return false;
+  return GBOT_STATEMENTS[name] === undefined;
+}
+
+// --------------------------------------------------------------- run
+
+/** Runs one document to its end. Nested documents come pre-resolved. */
+function gbotRun(doc: any): string {
+  gbotVars = {};
+  gbotInts = {};
+  gbotShop = 0;
+  gbotDocs = (doc && doc.bots) || {};
+  return gbotBot(doc);
+}
+
+/** One configuration: its steps, its delay, and its cursor. */
+function gbotBot(doc: any): string {
+  const steps: any[] = (doc && doc.Commands) || [];
+  if (steps.length === 0) return "done";
+  gbotDoc = doc;
+  const labels = gbotLabels(steps);
+  const skipDelay = doc.SkipDelayIndexIf === true;
+  let pc = 0;
+  while (true) {
+    if (pc < 0 || pc >= steps.length) pc = 0;
+    const step = steps[pc];
+    const name = gbotType(step);
+    const handler = GBOT_STEPS[name] || GBOT_STATEMENTS[name];
+    if (!handler) throw gbotRefusal(step, pc);
+    const out = handler(step, pc, labels);
+    if (out === "stop") return "stopped";
+    if (out === "return") return "returned";
+    const next = typeof out === "number" ? out : pc + 1;
+    const delay = Math.max(0, gbotNumber(doc.BotDelay, 0));
+    if (delay > 0 && (!skipDelay || gbotRequiresDelay(name))) gbotPause(delay);
+    pc = next;
+  }
+}
