@@ -1,6 +1,7 @@
 # bots
 
-Read `../GUIDELINES.md` before adding or changing anything here.
+Read `../GUIDELINES.md` before adding or changing anything here, and
+`../API-EXAMPLES.md` for a worked file per job.
 
 Bot tree for the overhauled scripting contract. Bots are grouped by domain:
 `rep/` for reputation loops and `story/` for story chapters.
@@ -24,8 +25,9 @@ surface, indexed, and checked.
   `bot.pickupNow`.
 - Plain drops belong on the mission's `pickup` list. Quest requirements are
   scoped to the handler round by `questPlan`; do not add a global want list.
-- Keep `hunt`, `kill`, and `farm` distinct. New code uses `kill`/`clear`/
-  `farm`; `bot.hunt` is legacy and must not appear here.
+- Keep `kill`, `clear`, `attack`, and `farm` distinct. `bot.hunt` no longer
+  exists: there is no roaming verb, so `bot.locate(name)` the room and
+  `bot.cell()` there before an exact-count `kill`.
 - Do not copy the old corpus. If a helper is needed by three bots, put it in
   `../lib/`.
 

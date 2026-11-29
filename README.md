@@ -3,21 +3,21 @@
 Shared AQW automation scripts. Anyone can PR; minerva reviews before merge.
 
 Read `GUIDELINES.md` before writing or editing any script. It is the authoring
-contract for `bots/`, `classes/`, and `lib/`; the other files describe the tree
-and the API.
+contract for `bots/`, `classes/`, and `lib/`; `API-EXAMPLES.md` is a worked
+file per job, and `lib/bot.ts` is the API itself.
 
 ## Layout
 
 Kind comes from the folder, never from metadata:
 
 ```
-bots/      durable workflows (missions, plans, quest plans) — being rewritten
+bots/      durable workflows (missions, plans, quest plans)
 classes/   combat rotations (one file per class/build)
 lib/       stdlib, evaluated before every entry — never run directly
 ```
 
-`bots/` is intentionally empty while the bots are rewritten from zero against
-the overhauled contract. See `bots/README.md` for the rules the first bots
+`bots/` holds the bots written against the overhauled contract, grouped by
+domain. See `bots/README.md` for the rules they follow
 must follow. The previous corpus was deleted after a short archive window.
 
 `classes/` scripts run in the combat runtime (tick loop). Every file directly
@@ -66,14 +66,17 @@ bot.questPlan(8248, {
 });
 ```
 
-Handler keys are live requirement `ItemID`s (numeric). The plan
+Handler keys are live requirement `ItemID`s written as strings. The plan
 validates that every unsatisfied requirement has a handler before it accepts
 or travels. `{ choice, qty, turnIn: false }` passes through to the turn-in.
 
 For a multi-step flow that is not a quest, use `bot.plan([...])`.
 
-The legacy `bot.hunt`/`bot.gather`/`bot.quest(id, handlers)` composites remain
-in the engine during the rewrite, but no new bot may use them.
+`API-EXAMPLES.md` has the same shapes filled in with real content: a chapter,
+a boss with a blocker, a shop round, and a map object that pays a floor drop.
+The pre-overhaul `bot.hunt`, `bot.gather`, and `bot.quest(id, handlers)`
+composites are gone from both the library and the decoder; a script that calls
+one fails as `unknown op`.
 
 ## index.json
 
@@ -96,4 +99,6 @@ bun tools/check.ts
 
 Enforces the headers, the classic-script shape (no `import`/`export`/
 `await`/`async`), `bot.*` method names and arity against `lib/bot.ts`,
-a `policy(s)` in every `classes/` file, and a fresh `index.json`.
+a `policy(s)` in every `classes/` file, and a fresh `index.json`. The same
+method/arity scan runs over every `ts` fence in `API-EXAMPLES.md`, so an
+example cannot describe a call the library no longer has.

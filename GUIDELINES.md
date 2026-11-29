@@ -13,6 +13,10 @@ of them restates another:
   about the `bot.*` surface, this file wins.
 - **`docs/automation.md`** (parent repo) — what each `bot.*` call does in the
   engine and what it resumes with. Read it when you need the exact result fields.
+- **`API-EXAMPLES.md`** — one worked file per job: a farm floor, a quest
+  plan, a chapter, a boss with a blocker, a shop round, a floor-drop object, a
+  short plan, a class rotation. Its code blocks are checked, so they cannot
+  drift from the API.
 - **`docs/OVERHAUL.md`** (parent repo) — the design record and the phase log. Its
   §4 sketches are what was planned, not what is callable: `hunt`, `waitFor`
   with a predicate, `fill`/`order` quest plans, `seq`/`choose`/`first`/`buy`,
@@ -26,7 +30,8 @@ The API is `lib/bot.ts`. If a call is not there, it does not exist.
 1. This file.
 2. `README.md` — layout, headers, entry shapes.
 3. `lib/bot.ts` — the API you may call; its signatures are the arity check.
-4. A nearby script in the same folder — shape only, never a contract.
+4. `API-EXAMPLES.md` — the shape of a whole file for the job in front of you.
+5. A nearby script in the same folder — shape only, never a contract.
 
 Re-read this file on every task. Do not work from memory of an older bot.
 
@@ -208,8 +213,10 @@ when the bot reads it back.
 - A map object can spawn a floor drop instead of granting a temp item (Crash
   Site 106 grants the Dwakel Decoder as item 4733). A `gather` handler only
   sees temp inventory and quest requirements, so it cannot complete for such
-  an object: accept the quest, click it with `gatherState`, claim the drop with
-  `pickupNow`, then let the plan turn in.
+  an object. Accept the quest by hand with `quest(id).accept()`, click the
+  object with `gatherState`, claim the drop with `pickupNow`, then let
+  `questPlan` turn it in — it finds the requirement held and skips the fill.
+  `API-EXAMPLES.md` §6 is that file end to end.
 - Do not hand-roll a drain or pickup loop around a mission or a plan.
 
 ## Re-runs and failure

@@ -7,6 +7,8 @@
 //   from a plain synchronous call stack)
 // - `bot.*` calls in bots/: known method, right arity, from a table parsed
 //   out of lib/bot.ts itself so the table cannot drift from the stdlib
+// - the same scan over every `ts` fence in API-EXAMPLES.md, so an example
+//   cannot outlive the API it demonstrates
 // - every classes/ file defines `function policy(s)`
 // - index.json matches the tree (same bytes gen-index would write)
 
@@ -17,7 +19,6 @@ import {
   buildIndexText,
   collectEntries,
   validateEntries,
-  type Entry,
 } from "./lib.ts";
 
 interface Failure {
@@ -253,13 +254,13 @@ function argCount(stripped: string, open: number): { count: number; close: numbe
 }
 
 function checkBotsCalls(
-  entry: Entry,
+  where: { path: string; src: string },
   stripped: string,
   table: Map<string, [number, number]>,
   failures: Failure[],
 ): void {
   const fail = (index: number, message: string): void => {
-    failures.push({ path: entry.path, line: lineAt(entry.src, index), message });
+    failures.push({ path: where.path, line: lineAt(where.src, index), message });
   };
   const checkArity = (
     name: string,
@@ -334,6 +335,36 @@ function declaredNames(src: string): Map<string, number> {
   return out;
 }
 
+/// Every ```ts block in a markdown doc, with the heading it sits under. The
+/// fence indent is stripped so an example nested in a list still parses.
+function docFences(src: string): { heading: string; src: string }[] {
+  const out: { heading: string; src: string }[] = [];
+  const lines = src.split("\n");
+  let heading = "";
+  let i = 0;
+  while (i < lines.length) {
+    const line = lines[i];
+    const head = line.match(/^##\s+(.+)$/);
+    if (head) heading = head[1].trim();
+    const open = line.match(/^(\s*)```(\w*)\s*$/);
+    if (open) {
+      const indent = open[1].length;
+      const body: string[] = [];
+      i++;
+      while (i < lines.length && !/^\s*```\s*$/.test(lines[i])) {
+        const text = lines[i];
+        let lead = 0;
+        while (lead < indent && text[lead] === " ") lead++;
+        body.push(text.slice(lead));
+        i++;
+      }
+      if (/^(ts|typescript|js)$/.test(open[2])) out.push({ heading, src: body.join("\n") });
+    }
+    i++;
+  }
+  return out;
+}
+
 function main(): void {
   const failures: Failure[] = [];
   const entries = collectEntries();
@@ -382,6 +413,21 @@ function main(): void {
   }
 
   const indexPath = path.join(ROOT, "index.json");
+  // The example doc is code, not prose: its `ts` fences get the same method and
+  // arity scan as a bot, so an example cannot describe a call that is gone.
+  const examplesPath = path.join(ROOT, "API-EXAMPLES.md");
+  if (fs.existsSync(examplesPath)) {
+    const doc = fs.readFileSync(examplesPath, "utf-8");
+    for (const block of docFences(doc)) {
+      checkBotsCalls(
+        { path: `API-EXAMPLES.md (${block.heading})`, src: block.src },
+        stripCode(block.src),
+        table,
+        failures,
+      );
+    }
+  }
+
   const expected = buildIndexText(entries);
   let actual: string | null = null;
   try {
