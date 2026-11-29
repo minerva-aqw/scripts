@@ -400,6 +400,14 @@
     "sha256": "5869c91ec4d8e30b26b7ea901da87d031a26ebb8a2b77c526f3cecaf603c23bf"
   },
   {
+    "path": "classes/chaos-avenger/solo.ts",
+    "kind": "classes",
+    "name": "Chaos Avenger solo",
+    "desc": "Keep Siphon and Bulwark up, Flux on cooldown, and spend Fury Unleashed on a Ravaged target.",
+    "autoload": "Chaos Avenger",
+    "sha256": "b81da91bc8c3dd0a9439232329110e6857cebe62b0947f1846de17e759aa7f37"
+  },
+  {
     "path": "classes/chaos-slayer/berserker.ts",
     "kind": "classes",
     "name": "Chaos Slayer Berserker",
