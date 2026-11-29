@@ -164,6 +164,22 @@ function gbotSkillAllowed(step: any, compareBoth: boolean): boolean {
 /** Longest a `Wait` press keeps retrying a skill the client is not ready for. */
 const GBOT_CAST_WAIT_MS = 15000;
 
+/** `MoveOutOfCombat`: ten tries half a second apart, like Grimoire's own. */
+const GBOT_LEAVE_COMBAT_TRIES = 10;
+const GBOT_LEAVE_COMBAT_WAIT = 500;
+
+/** Ceilings for the policy lists, so a document cannot turn one step into a
+ *  hundred reads. */
+const GBOT_PICKUP_NAMES = 12;
+const GBOT_NOTIFY_NAMES = 8;
+const GBOT_ITEM_NAMES = 24;
+
+/** The gap Grimoire leaves between two bank transfers. */
+const GBOT_BANK_GAP = 70;
+
+/** Its one item that is never banked on stop. */
+const GBOT_TREASURE_POTION = "Treasure Potion";
+
 /**
  * One press, by 1-based slot. With `Wait`, the cooldown is waited out the way
  * Grimoire does — it sleeps `SkillAvailable` — by retrying the press instead,
@@ -222,13 +238,188 @@ function gbotNotice(steps: any[]): string | null {
   return best || "the file has no commands";
 }
 
-function gbotLabels(steps: any[]): Record<string, number> {  const labels: Record<string, number> = {};
+function gbotLabels(steps: any[]): Record<string, number> {
+  const labels: Record<string, number> = {};
   for (let i = 0; i < steps.length; i++) {
     if (gbotType(steps[i]) !== "CmdLabel") continue;
     const name = gbotValue(steps[i].Name, "").toLowerCase();
     if (name && labels[name] === undefined) labels[name] = i;
   }
   return labels;
+}
+
+// ------------------------------------------------------------ policies
+
+/**
+ * What a document's `Configuration` asks of the runtime between its steps.
+ *
+ * Grimoire runs these on every loop iteration rather than as commands, so a bot
+ * authored with `RestIfHp` rests even though no step is a rest command. An
+ * interpreter that only ran steps would stand still and die there, which reads
+ * as a broken engine rather than as a missing setting.
+ *
+ * Only settings a document can carry and a run can honour are read. Client
+ * policy (`WalkSpeed`, `ProvokeMonsters`), login policy and anything that
+ * rewrites the client stay refused: they are not bot actions.
+ */
+interface GbotPolicy {
+  restIfHp: boolean;
+  restHp: number;
+  restIfMp: boolean;
+  restMp: number;
+  exitCombatBeforeRest: boolean;
+  exitCombatBeforeQuest: boolean;
+  pickupAll: boolean;
+  pickupNames: string[];
+  dropDelay: number;
+  notifyDrops: string[];
+  items: string[];
+}
+
+let gbotPolicyRef: GbotPolicy | null = null;
+
+/** A name list, from strings or from item objects: the writer is not consistent
+ *  between Grimoire versions, and both carry a name. */
+function gbotNames(raw: any): string[] {
+  const out: string[] = [];
+  for (const entry of gbotList(raw)) {
+    const name = typeof entry === "string" ? entry : entry && entry.Name;
+    const text = name === null || name === undefined ? "" : String(name).trim();
+    if (text !== "") out.push(text);
+  }
+  return out;
+}
+
+function gbotPolicy(doc: any): GbotPolicy {
+  return {
+    restIfHp: doc.RestIfHp === true,
+    restHp: gbotNumber(doc.RestHp, 0),
+    restIfMp: doc.RestIfMp === true,
+    restMp: gbotNumber(doc.RestMp, 0),
+    exitCombatBeforeRest: doc.ExitCombatBeforeRest === true,
+    exitCombatBeforeQuest: doc.ExitCombatBeforeQuest === true,
+    pickupAll: doc.EnablePickupAll === true,
+    pickupNames: gbotNames(doc.Drops),
+    dropDelay: Math.max(0, gbotNumber(doc.DropDelay, 0)),
+    notifyDrops: gbotNames(doc.NotifyUponDrop),
+    items: gbotNames(doc.Items),
+  };
+}
+
+/** Grimoire's pool check: at or below the configured percentage. An unreadable
+ *  pool is not a reason to rest — its own division reads NaN, which is false. */
+function gbotBelow(limit: number, health: boolean): boolean {
+  const me = gbotMe();
+  const value = health ? me.hp : me.mp;
+  const max = health ? me.maxHp : me.maxMp;
+  if (!(max > 0)) return false;
+  return gbotPoolPercent(value, max) <= limit;
+}
+
+/**
+ * Out of combat the way `BotUtilities.MoveOutOfCombat` does it: a move in the
+ * current cell, then waiting for the state to clear, capped at its own ten
+ * tries. There is no cancel-target op, so this is the nudge it also sends
+ * first rather than the cancel it only sends when the bot stops.
+ */
+function gbotLeaveCombat(): void {
+  for (let attempt = 0; attempt < GBOT_LEAVE_COMBAT_TRIES; attempt++) {
+    const me = gbotMe();
+    if (me.inCombat !== true) return;
+    bot.cell(String(me.cell));
+    gbotPause(GBOT_LEAVE_COMBAT_WAIT);
+  }
+}
+
+/** The two rest checks, run before every step, in Grimoire's order. */
+function gbotRestCheck(policy: GbotPolicy): void {
+  if (policy.restIfHp && gbotBelow(policy.restHp, true)) gbotRest(policy);
+  if (policy.restIfMp && gbotBelow(policy.restMp, false)) gbotRest(policy);
+}
+
+function gbotRest(policy: GbotPolicy): void {
+  if (policy.exitCombatBeforeRest) gbotLeaveCombat();
+  // The client's own loop fills both pools, so `until_full` is close to
+  // Grimoire's "wait for this pool to reach its maximum".
+  bot.rest(true);
+}
+
+/**
+ * Grimoire picks drops from its drop event, not from a command: everything
+ * when `EnablePickupAll`, otherwise only the names the document lists. Its
+ * `EnablePickupAcTagged` needs the client's AC tag, which is not a read here,
+ * so it stays inert rather than picking up the wrong things.
+ */
+function gbotPickup(policy: GbotPolicy): void {
+  if (policy.pickupAll) {
+    gbotPause(policy.dropDelay);
+    bot.pickupNow("*");
+    return;
+  }
+  let left = GBOT_PICKUP_NAMES;
+  for (const name of policy.pickupNames) {
+    if (left-- <= 0) break;
+    if (gbotDrop(name).presence !== "present") continue;
+    gbotPause(policy.dropDelay);
+    bot.pickupNow(name);
+  }
+}
+
+/** `NotifyUponDrop` is a desktop beep; here it is the banner `CmdBeep` maps to,
+ *  naming the drop it fired for. */
+function gbotNotifyDrops(policy: GbotPolicy): void {
+  let left = GBOT_NOTIFY_NAMES;
+  for (const name of policy.notifyDrops) {
+    if (left-- <= 0) break;
+    if (gbotDrop(name).presence !== "present") continue;
+    bot.notify("Dropped " + name);
+  }
+}
+
+/** The drop hook: notify, then pick up, exactly where Grimoire's event does. */
+function gbotDropsAfter(): void {
+  const policy = gbotPolicyRef;
+  if (policy === null) return;
+  gbotNotifyDrops(policy);
+  gbotPickup(policy);
+}
+
+/** `ExitCombatBeforeQuest`: both turn-in commands leave combat first. */
+function gbotBeforeTurnIn(): void {
+  const policy = gbotPolicyRef;
+  if (policy !== null && policy.exitCombatBeforeQuest) gbotLeaveCombat();
+}
+
+/** Back into the bank on an explicit stop, the way `OnCancel` does it. */
+function gbotOnStop(): void {
+  const policy = gbotPolicyRef;
+  if (policy !== null) gbotBankItems(policy);
+}
+
+/** `UnbankOnStart`: the bot's item list, out of the bank when the bag lacks it. */
+function gbotUnbankItems(policy: GbotPolicy): void {
+  for (const name of policy.items.slice(0, GBOT_ITEM_NAMES)) {
+    const state = gbotItem(name);
+    if (state.presence === "present" || state.banked !== "present") continue;
+    bot.bankWithdraw(name);
+    gbotPause(GBOT_BANK_GAP);
+  }
+}
+
+/**
+ * `BankOnStop`: the item list goes back into the bank. Grimoire walks the bag,
+ * skipping what is equipped, its `Class` category and the treasure potion; a
+ * category is not a read here, so the equipped check and that potion are the
+ * parts of it a step can honour.
+ */
+function gbotBankItems(policy: GbotPolicy): void {
+  for (const name of policy.items.slice(0, GBOT_ITEM_NAMES)) {
+    if (name === GBOT_TREASURE_POTION) continue;
+    const state = gbotItem(name);
+    if (state.presence !== "present" || state.equipped === true) continue;
+    bot.bankDeposit(name);
+    gbotPause(GBOT_BANK_GAP);
+  }
 }
 
 // -------------------------------------------------------------- steps
@@ -240,9 +431,11 @@ const GBOT_STEPS: Record<string, GbotStep> = {
 
   CmdKill: (step) => {
     bot.kill({ monster: gbotValue(step.Monster, "*"), count: 1 });
+    gbotDropsAfter();
   },
   CmdAttack: (step) => {
     bot.attack({ monster: gbotValue(step.Monster, "*") });
+    gbotDropsAfter();
   },
   CmdKillFor: (step) => {
     const temp = step.ItemType === 1 || step.ItemType === "TempItems";
@@ -252,6 +445,7 @@ const GBOT_STEPS: Record<string, GbotStep> = {
       qty: gbotNumber(step.Quantity, 1),
       source: temp ? "temp" : "inventory",
     });
+    gbotDropsAfter();
   },
   // The class file owns the rotation, so the skill-set label has nothing to
   // select here.
@@ -311,9 +505,11 @@ const GBOT_STEPS: Record<string, GbotStep> = {
     gbotQuest(gbotQuestId(step)).accept();
   },
   CmdCompleteQuest: (step) => {
+    gbotBeforeTurnIn();
     gbotQuest(gbotQuestId(step)).turnIn();
   },
   CmdCompleteQuest2: (step) => {
+    gbotBeforeTurnIn();
     const id = gbotQuestId(step);
     const choice = step.ItemID === undefined || step.ItemID === null
       ? -1
@@ -419,10 +615,14 @@ const GBOT_STEPS: Record<string, GbotStep> = {
     if (line) bot.notify(line.substring(0, 200));
   },
   CmdBeep: () => {},
-  CmdStop: () => "stop",
+  CmdStop: () => {
+    gbotOnStop();
+    return "stop";
+  },
   CmdStopBotWithMessage: (step) => {
     const line = gbotValue(step.Message, "");
     if (line) bot.notify(line.substring(0, 200));
+    gbotOnStop();
     return "stop";
   },
   CmdReturn: () => "return",
@@ -688,6 +888,11 @@ function gbotRun(doc: any): string {
   gbotDocs = (doc && doc.bots) || {};
   const notice = gbotNotice(gbotList(doc && doc.Commands));
   if (notice !== null) throw new Error("gbot: the file has no commands — " + notice);
+  // `UnbankOnStart` runs once, before the cursor starts, like the bot's own
+  // start path: a bot that fights in gear it never took out of the bank would
+  // otherwise begin already failed.
+  const policy = gbotPolicy(doc);
+  if (policy.items.length > 0) gbotUnbankItems(policy);
   return gbotBot(doc);
 }
 
@@ -710,6 +915,7 @@ function gbotBot(doc: any): string {
   const steps = gbotList(doc && doc.Commands);
   if (steps.length === 0) return "done";
   gbotDoc = doc;
+  gbotPolicyRef = gbotPolicy(doc);
   gbotCount = steps.length;
   const labels = gbotLabels(steps);
   const skipDelay = doc.SkipDelayIndexIf === true;
@@ -725,6 +931,7 @@ function gbotBot(doc: any): string {
     const name = gbotType(step);
     const handler = GBOT_STEPS[name] || GBOT_STATEMENTS[name];
     if (!handler) throw gbotRefusal(step, pc);
+    gbotRestCheck(gbotPolicyRef);
     const out = runStep(handler, step, pc, labels);
     if (out === "stop") return "stopped";
     if (out === "return") return "returned";
