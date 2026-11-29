@@ -90,6 +90,18 @@ function gbotDrop(name: string): any {
   return bot.dropState(name);
 }
 
+/**
+ * Monsters where the bot stands, counted the way Grimoire counts them:
+ * `World.MonstersInCell(Player.Cell)`, never the room at large. `alive` narrows
+ * it to the awake ones, which is what its "visible" variant asks.
+ */
+function gbotCellMonsters(alive: boolean): number {
+  const cell = bot.me().cell;
+  const here = (bot.locate("*").cells || []).find((entry: any) => entry.cell === cell);
+  if (!here) return 0;
+  return alive ? here.alive : here.count;
+}
+
 /** Quest id from any shape a step carries: `Value1` on a statement, or the
  *  `QuestID` / `Quest` a command carries. */
 function gbotQuestId(step: any): number {
@@ -574,6 +586,33 @@ const GBOT_STATEMENTS: Record<string, GbotStep> = {
   ),
   CmdMonsterNotInRoom: (step, pc) => gbotGuard(
     gbotLocate(gbotValue(step.Value1, "")).found !== true,
+    pc,
+  ),
+  // The count family reads where the bot stands, not the room: Grimoire
+  // counts `World.MonstersInCell(Player.Cell)`, and its "visible" variant
+  // counts only the awake ones. An empty cell is zero, not a miss.
+  CmdMonstersGreaterThan: (step, pc) => gbotGuard(
+    gbotCellMonsters(false) > gbotNumber(step.Value1, 0),
+    pc,
+  ),
+  CmdMonstersLessThan: (step, pc) => gbotGuard(
+    gbotCellMonsters(false) < gbotNumber(step.Value1, 0),
+    pc,
+  ),
+  CmdAvailableMonstersGreaterThan: (step, pc) => gbotGuard(
+    gbotCellMonsters(false) > gbotNumber(step.Value1, 0),
+    pc,
+  ),
+  CmdAvailableMonstersLessThan: (step, pc) => gbotGuard(
+    gbotCellMonsters(false) < gbotNumber(step.Value1, 0),
+    pc,
+  ),
+  CmdVisibleMonstersGreaterThan: (step, pc) => gbotGuard(
+    gbotCellMonsters(true) > gbotNumber(step.Value1, 0),
+    pc,
+  ),
+  CmdVisibleMonstersLessThan: (step, pc) => gbotGuard(
+    gbotCellMonsters(true) < gbotNumber(step.Value1, 0),
     pc,
   ),
   CmdIntIs: (step, pc) => gbotGuard(

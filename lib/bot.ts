@@ -350,9 +350,11 @@ const bot = {
   // `locate(name)`: read-only census of the live room — the cell holding
   // the most `name` matches (same substring rule as `kill`). No
   // travel, no packets, no bridge traffic. Resumes
-  // `{"found":true,"map","name","cell","count"}` (a miss resumes
-  // `found:false` with the cells seen, so `if` branches work). Travel
-  // first, then locate, then `cell()` + `kill()`.
+  // `{"found":true,"map","name","cell","count","cells":[{cell,count,alive}]}`
+  // (a miss resumes `found:false` with the same cell table, so `if` branches
+  // work). The table covers the whole room, so a bot can count its own cell:
+  // Grimoire counts monsters in `Player.Cell`, not in the room at large.
+  // Travel first, then locate, then `cell()` + `kill()`.
   locate(name: string): unknown {
     return parkOp({ op: "locate", name });
   },
