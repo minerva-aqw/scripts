@@ -530,15 +530,21 @@ const bot = {
   aggro(): unknown {
     return parkOp({ op: "aggro" });
   },
-  // `fish({ bait?, castMs? })`: one fishing cast at the fishing map. The cast
-  // frame goes out, the op reads the window the server handed the fishing clip
-  // (`castWait`, 5.6-7 s in practice), waits it out, and lets the clip claim —
-  // a claim of our own would race it. `castMs` is only the fallback for a cast
-  // whose reply never arrives. Resumes `{ok, bait, window_ms, server, caught}`
-  // — `caught` is the server's own `CatchResult`, the frame that carries the
-  // reputation, so false means the cast was spent and nothing came back.
-  fish(opts?: { bait?: string; castMs?: number }): unknown {
-    return parkOp({ op: "fish", bait: opts?.bait, cast_ms: opts?.castMs });
+  // `fish({ bait?, casts?, castMs? })`: one fishing cast at the fishing map.
+  // `bait` is the *tool* the cast names, `Dynamite` by default — the server
+  // spends the Fishing Dynamite item on it — and `casts` is how many fish the
+  // cast asks for (8 by default, the size whose window is 2.8 s). The op sends
+  // the cast, waits the window the server answers with (`castWait`), lets the
+  // clip claim, and reports `caught` from the server's own `CatchResult`.
+  // `castMs` is only the fallback for a cast whose reply never arrives.
+  // Resumes `{ok, bait, casts, window_ms, server, caught}`.
+  fish(opts?: { bait?: string; casts?: number; castMs?: number }): unknown {
+    return parkOp({
+      op: "fish",
+      bait: opts?.bait,
+      casts: opts?.casts,
+      cast_ms: opts?.castMs,
+    });
   },
   // `notify(message)`: explicit bot notification — posts a high-visibility
   // Android notification (default sound) and logs the line. No game touch,

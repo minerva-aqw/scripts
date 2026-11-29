@@ -5,6 +5,9 @@ const TARGET = 10;
 const MAP = "fishing";
 const BAIT = "Fishing Dynamite";
 const BAIT_ID = 9909;
+// The cast names the tool, not the item: `Dynamite` is what spends a Fishing
+// Dynamite, and the item's own name is a tool the server does not know.
+const TOOL = "Dynamite";
 // The reward is the bait: quest 1682 hands back 7 Fishing Bait and 2 Fishing
 // Dynamite per turn-in, so a cast stock is ten turn-ins, not a drop farm.
 const BAIT_QUEST = 1682;
@@ -95,7 +98,7 @@ while (rank < TARGET) {
   let lost = 0;
   while (casts > 0 && rank < TARGET) {
     const before = rank;
-    const cast = bot.fish({ bait: BAIT }) as { caught?: boolean };
+    const cast = bot.fish({ bait: TOOL }) as { caught?: boolean };
     casts--;
     rank = rankNow();
     // `caught` is the server's CatchResult, so a lost cast is named where it
