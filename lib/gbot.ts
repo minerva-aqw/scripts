@@ -168,11 +168,15 @@ const GBOT_CAST_WAIT_MS = 15000;
 const GBOT_LEAVE_COMBAT_TRIES = 10;
 const GBOT_LEAVE_COMBAT_WAIT = 500;
 
-/** Ceilings for the policy lists, so a document cannot turn one step into a
+/** Ceiling for the policy lists, so a document cannot turn one step into a
  *  hundred reads. */
 const GBOT_PICKUP_NAMES = 12;
 const GBOT_NOTIFY_NAMES = 8;
 const GBOT_ITEM_NAMES = 24;
+
+/** How often a provoked cell may be taunted again. Grimoire spams from a
+ *  background task; a step loop gets one pass per step, no more often. */
+const GBOT_AGGRO_GAP = 1500;
 
 /** The gap Grimoire leaves between two bank transfers. */
 const GBOT_BANK_GAP = 70;
@@ -396,6 +400,107 @@ function gbotOnStop(): void {
   if (policy !== null) gbotBankItems(policy);
 }
 
+// ------------------------------------------------------------- packets
+
+let gbotProvoke = false;
+let gbotAggroAt = 0;
+
+/**
+ * Grimoire's frame text with its own placeholders filled. Only the two that a
+ * step can answer are replaced: `{GETMAP}` and `PLAYERNAME` come from the
+ * avatar, where `{ROOM_ID}` and `{ROOM_NUMBER}` live on the client's socket and
+ * have no read here — a frame carrying them is refused rather than posted with
+ * a placeholder inside it, which the server would read as a room name.
+ */
+function gbotFrame(raw: string): string {
+  const text = String(raw || "").trim();
+  if (text === "") return "";
+  if (text.indexOf("{ROOM_ID}") >= 0 || text.indexOf("{ROOM_NUMBER}") >= 0) return "";
+  const me = gbotMe();
+  let frame = text
+    .replace(/\{GETMAP\}/g, String(me.map || ""))
+    .replace(/PLAYERNAME/g, String(me.name || ""));
+  // Grimoire's own two tidy-ups: runs of dashes collapse, and a `1e<N>` room
+  // becomes a random instance number.
+  while (frame.indexOf("--") >= 0) frame = frame.replace(/-{1,}/g, "-");
+  frame = frame.replace(/(1e)[0-9]+/gi, () => String(1001 + Math.floor(Math.random() * 98998)));
+  return frame;
+}
+
+/**
+ * The frame verbs whose effect an op already owns. Those are run as the op, so
+ * the client's own gating applies and no bytes are posted on its behalf; every
+ * other allowlisted verb is sent as written.
+ *
+ * Only the three whose argument slots are certain are here. `buyItem` carries
+ * `[item, shop, shopItem, qty?]` followed by the room number, so the frame
+ * cannot say whether its fourth slot is a quantity or a room — it goes out as
+ * written instead of being guessed at.
+ */
+function gbotFrameAsOp(frame: string): boolean {
+  const parts = frame.split("%");
+  const verb = parts[3] || "";
+  const num = (index: number): number => {
+    const value = Number(parts[index]);
+    return isFinite(value) && value > 0 ? value : 0;
+  };
+  if (verb === "getMapItem") {
+    const id = num(4);
+    if (id > 0) {
+      bot.mapItem(id);
+      return true;
+    }
+    return false;
+  }
+  if (verb === "moveToCell") {
+    const cell = parts[5] || "";
+    if (cell === "") return false;
+    bot.cell(cell, parts[6] || undefined);
+    return true;
+  }
+  if (verb === "equipItem") {
+    const id = num(4);
+    if (id > 0) {
+      bot.equip(id);
+      return true;
+    }
+    return false;
+  }
+  return false;
+}
+
+/**
+ * `CmdPacket` / `CmdPacket2`: one frame, translated when an op owns its effect
+ * and posted as written otherwise. The engine checks the verb and the run's
+ * consent, so a refused verb names itself in the refusal.
+ */
+function gbotPacket(step: any, pc: number, delay: number): void {
+  if (step.Client === true) {
+    throw gbotRefusal(step, pc, "client-side frames stay refused");
+  }
+  const frame = gbotFrame(gbotValue(step.Packet, ""));
+  if (frame === "") {
+    throw gbotRefusal(step, pc, "the step carries no usable frame");
+  }
+  if (!gbotFrameAsOp(frame)) {
+    bot.sendPacket(frame);
+  }
+  gbotPause(delay);
+}
+
+/**
+ * The provoke toggle, as a step loop can honour it: one aggro pass per step,
+ * no more often than `GBOT_AGGRO_GAP`, through the client's own
+ * `World.aggroAllMon`. The client builds and sends the frame; no packet here.
+ */
+function gbotProvokeCheck(): void {
+  if (!gbotProvoke) return;
+  const now = Date.now();
+  if (now - gbotAggroAt < GBOT_AGGRO_GAP) return;
+  gbotAggroAt = now;
+  bot.aggro();
+}
+
 /** `UnbankOnStart`: the bot's item list, out of the bank when the bag lacks it. */
 function gbotUnbankItems(policy: GbotPolicy): void {
   for (const name of policy.items.slice(0, GBOT_ITEM_NAMES)) {
@@ -614,6 +719,22 @@ const GBOT_STEPS: Record<string, GbotStep> = {
     const line = gbotValue(step.Text, "");
     if (line) bot.notify(line.substring(0, 200));
   },
+  // The frame the step carries, through the engine's allowlist. `CmdPacket`
+  // waits two seconds after its send, `CmdPacket2` its own `Delay`.
+  CmdPacket: (step, pc) => {
+    gbotPacket(step, pc, 2000);
+  },
+  CmdPacket2: (step, pc) => {
+    gbotPacket(step, pc, gbotNumber(step.Delay, 0));
+  },
+  // Provoke on/off. Grimoire's own version spams an aggro frame; this is one
+  // pass per step, and `ProvokePacket` is ignored because the client builds
+  // the frame. `CmdToggleProvokeInMap` does nothing in the reference at all.
+  CmdToggleProvoke: (step) => {
+    const kind = gbotNumber(step.Type, 2);
+    gbotProvoke = kind === 1 ? true : kind === 0 ? false : !gbotProvoke;
+  },
+  CmdToggleProvokeInMap: () => {},
   CmdBeep: () => {},
   CmdStop: () => {
     gbotOnStop();
@@ -886,6 +1007,8 @@ function gbotRun(doc: any): string {
   gbotInts = {};
   gbotShop = 0;
   gbotDocs = (doc && doc.bots) || {};
+  gbotProvoke = false;
+  gbotAggroAt = 0;
   const notice = gbotNotice(gbotList(doc && doc.Commands));
   if (notice !== null) throw new Error("gbot: the file has no commands — " + notice);
   // `UnbankOnStart` runs once, before the cursor starts, like the bot's own
@@ -932,6 +1055,7 @@ function gbotBot(doc: any): string {
     const handler = GBOT_STEPS[name] || GBOT_STATEMENTS[name];
     if (!handler) throw gbotRefusal(step, pc);
     gbotRestCheck(gbotPolicyRef);
+    gbotProvokeCheck();
     const out = runStep(handler, step, pc, labels);
     if (out === "stop") return "stopped";
     if (out === "return") return "returned";

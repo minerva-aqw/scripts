@@ -517,6 +517,19 @@ const bot = {
   mapItem(id: number): unknown {
     return parkOp({ op: "map_item", id });
   },
+  // `sendPacket(frame)`: one raw client frame, for the imported `.gbot` steps
+  // that have no client gesture. The verb is checked in the engine against a
+  // fixed list and the run must carry the player's consent, so a first-party
+  // script cannot post one at all. Resumes `{sent, verb}`.
+  sendPacket(frame: string): unknown {
+    return parkOp({ op: "send_packet", frame });
+  },
+  // `aggro()`: one taunt pass over the cell the avatar stands in, through the
+  // client's own `World.aggroAllMon`. Resumes `{ok, aggro}` with how many
+  // monsters the pass found.
+  aggro(): unknown {
+    return parkOp({ op: "aggro" });
+  },
   // `notify(message)`: explicit bot notification — posts a high-visibility
   // Android notification (default sound) and logs the line. No game touch,
   // no waiting: resumes bare `true` once queued. Reserve it for milestones
