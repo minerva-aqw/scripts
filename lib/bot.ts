@@ -412,6 +412,15 @@ const bot = {
       ? parkOp({ op: "sell_item_state", id: idOrName, qty: want })
       : parkOp({ op: "sell_item_state", name: idOrName, qty: want });
   },
+  // `tempState(idOrName)`: read-only temp-inventory query — the list a map
+  // click grants. Resumes `{id, name, presence, qty}`; `presence` is
+  // `unknown` only when the list could not be read, and an empty list is
+  // `absent`. The granted id need not equal the map item id.
+  tempState(idOrName: number | string): unknown {
+    return typeof idOrName === "number"
+      ? parkOp({ op: "temp_state", id: idOrName })
+      : parkOp({ op: "temp_state", name: idOrName });
+  },
   // `bankDeposit(name)`: move one stack from the backpack into the bank. The
   // movie resolves the name and calls the client's own send, so its gates —
   // a class, an equipped item, a full bank — decide. Resumes

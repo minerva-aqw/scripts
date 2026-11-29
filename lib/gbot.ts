@@ -80,6 +80,11 @@ function gbotItem(name: string): any {
   return bot.itemState(name);
 }
 
+/** Temp inventory is its own list: a click grants under its own id. */
+function gbotTemp(name: string): any {
+  return bot.tempState(name);
+}
+
 /** Quest id from any shape a step carries: `Value1` on a statement, or the
  *  `QuestID` / `Quest` a command carries. */
 function gbotQuestId(step: any): number {
@@ -108,6 +113,12 @@ function gbotInt(key: string): number {
 /** A failed guard skips one step: the cursor moves two. */
 function gbotGuard(pass: boolean, pc: number): number {
   return pass ? pc + 1 : pc + 2;
+}
+
+/** Grimoire's `*` means "any amount": one. A named count must be met. */
+function gbotHolds(state: any, raw: any): boolean {
+  const need = gbotValue(raw, "*") === "*" ? 1 : gbotNumber(raw, 1);
+  return state.presence === "present" && state.qty >= need;
 }
 
 /** Health or mana as a percentage of its pool; an unreadable pool reads 0. */
@@ -475,13 +486,22 @@ const GBOT_STATEMENTS: Record<string, GbotStep> = {
     bot.rep(gbotValue(step.Value1, "")).rank < gbotNumber(step.Value2, 0),
     pc,
   ),
-  CmdInInventory: (step, pc) => {
-    const state = gbotItem(gbotValue(step.Value1, ""));
-    const need = gbotValue(step.Value2, "*") === "*" ? 1 : gbotNumber(step.Value2, 1);
-    return gbotGuard(state.presence === "present" && state.qty >= need, pc);
-  },
+  CmdInInventory: (step, pc) => gbotGuard(
+    gbotHolds(gbotItem(gbotValue(step.Value1, "")), step.Value2),
+    pc,
+  ),
   CmdNotInInventory: (step, pc) => gbotGuard(
     gbotItem(gbotValue(step.Value1, "")).presence !== "present",
+    pc,
+  ),
+  // Temp items are their own list — a map click grants under a server id that
+  // need not be the map's — and Grimoire compares the count when it gives one.
+  CmdInTemp: (step, pc) => gbotGuard(
+    gbotHolds(gbotTemp(gbotValue(step.Value1, "")), step.Value2),
+    pc,
+  ),
+  CmdNotInTemp: (step, pc) => gbotGuard(
+    !gbotHolds(gbotTemp(gbotValue(step.Value1, "")), step.Value2),
     pc,
   ),
   CmdListInInv: (step, pc) => {
