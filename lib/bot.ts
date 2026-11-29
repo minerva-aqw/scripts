@@ -297,6 +297,21 @@ const bot = {
   cell(frame: string, pad?: string): unknown {
     return parkOp({ op: "cell", frame, pad: pad ?? "Spawn" });
   },
+  // `bot.castSkill("4")`: one press of a bar action, named by 1-based slot,
+  // ref (`"a2"`), or display name. The movie applies the client's own
+  // readiness, range, and mana gates and answers
+  // `{sent, slot, name, ref, reason}` — a skill on cooldown or with nothing
+  // in range is `sent: false`, not an error. One press; a rotation is a loop.
+  castSkill(skill: string): unknown {
+    return parkOp({ op: "cast_skill", skill });
+  },
+  // `bot.rest()`: start the client's rest loop, which repeats its own request
+  // until both pools fill. `bot.rest(true)` waits for that and answers
+  // `{resting, full}`; the wait is capped, so `full: false` means it did not
+  // get there (in combat, or the client refused every request).
+  rest(untilFull?: boolean): unknown {
+    return parkOp({ op: "rest", until_full: untilFull === true });
+  },
   // `kill({ monster, count?, blockers?, splash? })`: exact-count in the
   // current cell, typed result. Blockers are priority names that engage but
   // never count. Plain drops declare their own `pickup` ids.

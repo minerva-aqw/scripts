@@ -549,7 +549,7 @@
     "name": null,
     "desc": null,
     "autoload": null,
-    "sha256": "1a23917e5ecd187ac407da0533bf48c295e70b7c459aa7eee112027e56191797"
+    "sha256": "f0b6a1f31a83883446570df0be98d51ffef49c6440266dbcb08eab1f06115489"
   },
   {
     "path": "lib/gates.ts",
@@ -558,6 +558,14 @@
     "desc": null,
     "autoload": null,
     "sha256": "113333b667ac93eb51058b1b2094f25e8298185167ad61bf404e67e29f796b70"
+  },
+  {
+    "path": "lib/gbot.ts",
+    "kind": "lib",
+    "name": null,
+    "desc": null,
+    "autoload": null,
+    "sha256": "7f0812d3fa68ccce9deaa07f7d16aa15e8d26ed1b06b957a3d4657566c01c95d"
   },
   {
     "path": "lib/monsters.ts",

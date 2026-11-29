@@ -110,6 +110,55 @@ function gbotGuard(pass: boolean, pc: number): number {
   return pass ? pc + 1 : pc + 2;
 }
 
+/** Health or mana as a percentage of its pool; an unreadable pool reads 0. */
+function gbotPoolPercent(value: number, max: number): number {
+  return max > 0 ? (value / max) * 100 : 0;
+}
+
+/**
+ * Grimoire's HP/MP gate before a press. `CmdUseSkill` compares both values as
+ * written, so 100/100 always passes; `CmdUseSkill2` reads 100 as "no cap on
+ * this pool" and presses ungated when neither is set.
+ */
+function gbotSkillAllowed(step: any, compareBoth: boolean): boolean {
+  const hp = gbotNumber(step.SafeHp, 100);
+  const mp = gbotNumber(step.SafeMp, 100);
+  const me = gbotMe();
+  const hpPct = gbotPoolPercent(me.hp, me.maxHp);
+  const mpPct = gbotPoolPercent(me.mp, me.maxMp);
+  if (compareBoth) return hpPct <= hp && mpPct <= mp;
+  const onHp = hp !== 100;
+  const onMp = mp !== 100;
+  if (!onHp && !onMp) return true;
+  return onHp ? hpPct <= hp : mpPct <= mp;
+}
+
+/** Longest a `Wait` press keeps retrying a skill the client is not ready for. */
+const GBOT_CAST_WAIT_MS = 15000;
+
+/**
+ * One press, by 1-based slot. With `Wait`, the cooldown is waited out the way
+ * Grimoire does — it sleeps `SkillAvailable` — by retrying the press instead,
+ * so a gate that opens later is caught too. A slot the bar does not carry is
+ * no press at all, which is what the client does with Grimoire's own call.
+ */
+function gbotPressSkill(index: number, wait: boolean): void {
+  const slot = String(index + 1);
+  const deadline = Date.now() + GBOT_CAST_WAIT_MS;
+  while (true) {
+    let reply: any = null;
+    try {
+      reply = bot.castSkill(slot);
+    } catch (_) {
+      return;
+    }
+    if (!wait || (reply && reply.sent === true)) return;
+    if (!reply || reply.reason !== "not ready") return;
+    if (Date.now() >= deadline) return;
+    gbotPause(200);
+  }
+}
+
 function gbotPause(ms: number): void {
   if (ms > 0) park({ op: "wait", ms });
 }
@@ -205,6 +254,20 @@ const GBOT_STEPS: Record<string, GbotStep> = {
     const frame = cell === "Wait" || cell === "Blank" ? "Enter" : cell;
     if (frame === "") return;
     bot.cell(frame, gbotValue(step.Pad, "Spawn"));
+  },
+
+  // A bar press. Grimoire's `Index` is 0-based into the bar, the potion at 5;
+  // the movie takes 1-based slots.
+  CmdUseSkill: (step) => {
+    if (!gbotSkillAllowed(step, true)) return;
+    gbotPressSkill(gbotNumber(step.Index, 0), step.Wait === true);
+  },
+  CmdUseSkill2: (step) => {
+    if (!gbotSkillAllowed(step, false)) return;
+    gbotPressSkill(gbotNumber(step.Index, 0), step.Wait === true);
+  },
+  CmdRest: (step) => {
+    bot.rest(step.Full === true);
   },
 
   CmdAcceptQuest: (step) => {
