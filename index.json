@@ -85,7 +85,7 @@
     "name": "Fishing reputation",
     "desc": "Turn in Favor for Faith for dynamite, then cast at the fishing map until the Fishing faction reaches rank 10.",
     "autoload": null,
-    "sha256": "fb56776e5df20e1de04066460fc3db30f17e164d5e7108f086641dc628f734e8"
+    "sha256": "0600b06cb92dedd2815bf2506e0de468c5886c38ef0b675758945e2dc16f8ca5"
   },
   {
     "path": "bots/rep/loremaster.ts",

@@ -88,25 +88,41 @@ function stockBait(): void {
 let rank = rankNow();
 while (rank < TARGET) {
   stockBait();
-  let casts = Math.min(TRIP, baitHeld());
-  if (casts < 1) {
+  if (baitHeld() < 1) {
     fail("fishing: no " + BAIT + " after " + TURN_INS + " turn-ins at " + SOURCE_MAP);
   }
 
   bot.travel(MAP);
   let dry = 0;
   let lost = 0;
-  while (casts > 0 && rank < TARGET) {
-    const before = rank;
-    const cast = bot.fish({ bait: TOOL }) as { caught?: boolean };
-    casts--;
-    rank = rankNow();
-    // `caught` is the server's CatchResult, so a lost cast is named where it
-    // happened instead of showing up later as a rank that never moved.
-    lost = cast && cast.caught === false ? lost + 1 : 0;
-    if (lost >= LOST_CASTS) {
-      fail("fishing: " + lost + " casts back with no catch at " + MAP + ", rank " + rank);
+  while (rank < TARGET) {
+    // A cast spends an item, so the stock is read every time: a trip that
+    // believes it has twenty casts and has ten spends the rest on nothing, and
+    // the server answers those with no window at all.
+    if (baitHeld() < 1) {
+      break;
     }
+    const before = rank;
+    const cast = bot.fish({ bait: TOOL }) as { caught?: boolean; server?: boolean };
+    rank = rankNow();
+
+    if (cast && cast.caught === false) {
+      // No `castWait` means the server did not take the cast at all — the tool
+      // is gone — so that is a restock, not a lost catch.
+      if (cast.server === false) {
+        break;
+      }
+      lost += 1;
+      if (lost >= LOST_CASTS) {
+        fail(
+          "fishing: " + lost + " casts back with no catch at " + MAP + ", rank " + rank +
+            ", " + BAIT + " held " + baitHeld(),
+        );
+      }
+    } else {
+      lost = 0;
+    }
+
     dry = rank > before ? 0 : dry + 1;
     if (dry > DRY_LIMIT) {
       fail("fishing: " + dry + " casts without a rank at " + MAP + ", rank " + rank);
