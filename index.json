@@ -80,6 +80,14 @@
     "sha256": "17a1750397010661427755061b4fb7d0433a7e829b4d71c31e78168bbc0bf958"
   },
   {
+    "path": "bots/rep/fishing.ts",
+    "kind": "bots",
+    "name": "Fishing reputation",
+    "desc": "Cast and claim at the fishing map until the Fishing faction reaches rank 10, farming dynamite when it runs out.",
+    "autoload": null,
+    "sha256": "d45b178637901c58c8253ee40024552376dd9c6f8a67af9c68b73863dc10966a"
+  },
+  {
     "path": "bots/rep/loremaster.ts",
     "kind": "bots",
     "name": "Loremaster reputation",
@@ -549,7 +557,7 @@
     "name": null,
     "desc": null,
     "autoload": null,
-    "sha256": "1645b10dfe606ffee647643daaaec2850da4b7851d74bc99efbea683d39ea466"
+    "sha256": "c3a88cb2e54d19ce7fbab4846ea3d71c77aaf6a7afd6ed8df8f2a17f0ba0e0a4"
   },
   {
     "path": "lib/gates.ts",
