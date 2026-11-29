@@ -28,7 +28,7 @@ The API is `lib/bot.ts`. If a call is not there, it does not exist.
 ## Read in this order
 
 1. This file.
-2. `README.md` — layout, headers, entry shapes.
+2. `README.md` — layout, the header rule, the two commands.
 3. `lib/bot.ts` — the API you may call; its signatures are the arity check.
 4. `API-EXAMPLES.md` — the shape of a whole file for the job in front of you.
 5. A nearby script in the same folder — shape only, never a contract.
