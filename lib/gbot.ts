@@ -19,7 +19,11 @@
 declare function park(v: unknown): unknown;
 
 /** Step handlers return the next cursor, or nothing to advance by one. */
-type GbotStep = (step: any, pc: number) => number | "return" | "stop" | void;
+type GbotStep = (
+  step: any,
+  pc: number,
+  labels: Record<string, number>,
+) => number | "return" | "stop" | void;
 
 const GBOT_VAR = /\[(?!Class Item)[^)]*\]/;
 const GBOT_INDEX = { Up: 0, Down: 1, Goto: 2 };
@@ -76,9 +80,11 @@ function gbotItem(name: string): any {
   return bot.itemState(name);
 }
 
-/** Quest id from either shape a step carries: `QuestID`, or the whole `Quest`. */
+/** Quest id from any shape a step carries: `Value1` on a statement, or the
+ *  `QuestID` / `Quest` a command carries. */
 function gbotQuestId(step: any): number {
   if (step.QuestID !== undefined && step.QuestID !== null) return gbotNumber(step.QuestID, 0);
+  if (gbotValue(step.Value1, "") !== "") return gbotNumber(step.Value1, 0);
   const quest = step.Quest;
   if (quest && typeof quest === "object") {
     const id = quest.QuestID !== undefined ? quest.QuestID
@@ -491,6 +497,20 @@ function gbotRun(doc: any): string {
   return gbotBot(doc);
 }
 
+/**
+ * Runs one step, naming it if it throws. An op's own error is the useful
+ * part, but without the index it says nothing about where the run died.
+ */
+function runStep(handler: GbotStep, step: any, pc: number, labels: Record<string, number>): any {
+  try {
+    return handler(step, pc, labels);
+  } catch (error: any) {
+    const why = error && error.message ? error.message : String(error);
+    if (why.indexOf("gbot step ") === 0) throw error;
+    throw gbotRefusal(step, pc, why);
+  }
+}
+
 /** One configuration: its steps, its delay, and its cursor. */
 function gbotBot(doc: any): string {
   const steps = gbotList(doc && doc.Commands);
@@ -511,7 +531,7 @@ function gbotBot(doc: any): string {
     const name = gbotType(step);
     const handler = GBOT_STEPS[name] || GBOT_STATEMENTS[name];
     if (!handler) throw gbotRefusal(step, pc);
-    const out = handler(step, pc, labels);
+    const out = runStep(handler, step, pc, labels);
     if (out === "stop") return "stopped";
     if (out === "return") return "returned";
     const next = typeof out === "number" ? out : pc + 1;
