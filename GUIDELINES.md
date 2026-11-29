@@ -4,6 +4,23 @@ Read this before writing or editing anything in `bots/`, `classes/`, or `lib/`.
 It is the authoring contract: `README.md` describes the tree, `lib/bot.ts` is the
 API, and this file says how to use them.
 
+## Where this file stands
+
+Three documents describe this layer. They answer different questions and none
+of them restates another:
+
+- **this file** — what a script may write, and in what shape. On any disagreement
+  about the `bot.*` surface, this file wins.
+- **`docs/automation.md`** (parent repo) — what each `bot.*` call does in the
+  engine and what it resumes with. Read it when you need the exact result fields.
+- **`docs/OVERHAUL.md`** (parent repo) — the design record and the phase log. Its
+  §4 sketches are what was planned, not what is callable: `hunt`, `waitFor`
+  with a predicate, `fill`/`order` quest plans, `seq`/`choose`/`first`/`buy`,
+  `ensureAt`, and the `bot.pickup`/`bot.gather` verbs never shipped. Do not
+  write a script from that document.
+
+The API is `lib/bot.ts`. If a call is not there, it does not exist.
+
 ## Read in this order
 
 1. This file.
@@ -19,11 +36,22 @@ Re-read this file on every task. Do not work from memory of an older bot.
   parks the script until the server answers.
 - Do not hand-roll packets, polling around a call that already waits, or a
   second namespace over `bot`.
-- Use the typed reads for anything the script decides on: `itemState`,
-  `ensureItemState`, `shopState`, `buyItemState`, `sellItemState`,
-  `gatherState`, `pickupNow`, `me`, `rep`, `questValue`, `locate`.
+- Use the typed reads for anything the script decides on, and the typed writes
+  for anything it changes. The surface, by what it is about:
+  - position: `travel`, `cell`, `locate`, `mapItem`;
+  - combat: `kill`, `clear`, `attack`, `farm`, `castSkill`, `rest`, `aggro`;
+  - quests: `questPlan`, `plan`, the `quest(id)` handle, `quest.register`;
+  - items: `itemState`, `tempState`, `dropState`, `ensureItemState`,
+    `gatherState`, `pickupNow`, `equip`;
+  - shop and bank: `shopState`, `buyItemState`, `sellItemState`,
+    `bankDeposit`, `bankWithdraw`, `bankSwap`;
+  - player: `me`, `rep`, `questValue`, `setQuestValue`, `align`, `fish`,
+    `sendPacket`, `notify`.
+  A call that is not in `lib/bot.ts` does not exist, including every name that
+  only appears in `docs/OVERHAUL.md`.
 - `lib/` files load before the entry as plain globals. There are no imports, so
-  an entry calls the API directly.
+  an entry calls the API directly. `types/snapshot.ts` is generated from the
+  engine and is the only typed surface besides `lib/bot.ts`; do not edit it.
 - If the API lacks what the bot needs, fix the engine (`native/`) or ask. Do not
   fake engine behavior inside a script.
 
@@ -40,7 +68,7 @@ Take the first option that works, in this order:
 
 Do not reproduce engine behavior in the script: no travel-then-scan loop around
 `farm`, no pickup drain loop around a mission, no retry counter around a call
-that already waits and fails with a typed reason. The scheduler applies one
+that already waits instead of branching on its result. The scheduler applies one
 action per tick, pauses on death and cutscene, and cancels location steps on a
 map change; a script that loops over those events fights the engine.
 
@@ -89,9 +117,15 @@ when the bot reads it back.
 - `bot.questPlan(id, handlers, opts?)` is the default: accept, fill the first
   unmet requirement with its handler, then turn in. The plan validates every
   unsatisfied requirement before it travels.
-- Handler keys are live requirement `ItemID`s (numeric), one key per
-  requirement the bot must fill. The parser rejects anything that is not an
-  item id, so a turn-in name will not work.
+- `handlers` is an object keyed by the live requirement `ItemID`, written as a
+  string (`{ "77584": [{ farm: { ... } }] }`), one key per requirement the bot
+  must fill; each value is a `plan` step array. The parser rejects anything that
+  is not an item id, so a turn-in name will not work. `opts` is
+  `{ choice?, qty?, turnIn? }`.
+- There is no `fill` map and no per-requirement callback: a handler is a step
+  array, and it gets no `{ requirement, held, need }` argument. Read the
+  requirement's own state with `bot.quest(id).info()` when the shape needs to.
+  The `fill`/`order` examples in `docs/OVERHAUL.md` §4.7 are not this API.
 - Omit `qty` inside a handler; the plan targets the requirement's own need.
   Keep `qty` only for a step with no live requirement behind it. A `farm`
   handler still names `item` and `monster`: the step parser validates the
@@ -112,17 +146,35 @@ when the bot reads it back.
   A `notify` template (`{held}`/`{qty}`) reports each gain.
 - `bot.quest.register(ids, opts?)` is only for a tick-swept set with no plan
   around it. A plan owns its own quest; do not register the same id.
-- `bot.quest(id, handlers)`, `bot.hunt`, and `bot.gather` are legacy migration
-  shapes. No new bot uses them.
+- The pre-overhaul calls are **removed**, not deprecated: `bot.quest(id,
+  handlers)`, `bot.hunt`, positional `bot.kill`, `bot.gather`, `bot.inventory`,
+  `bot.ensureItem`, `bot.buyItem`, `bot.sellItem`, `bot.drops`, and `bot.pickup`
+  do not exist in `lib/bot.ts` and fail as `unknown op`. There is nothing to
+  migrate from; write the mission or plan form.
 
 ## Missions and farms
 
+- `kill` takes an exact count in the cell the avatar is in, `attack` kills one
+  instance, `clear` empties the cell, and `farm` repeats until the held item
+  floor is met. All four take one object; `monster` and `item` are never
+  interchangeable and a wrong target kind fails naming the expected kind.
+- `monster: "*"` is a legal name and means any monster in the cell. A farm on
+  `"*"` takes the richest cell in the map, which is often the wrong one when a
+  specific cell drops the item — name the monster and pin the cell instead.
 - Farm a type by name when several spawns exist. `id` pins one MonMapID: when
   that instance dies the farm waits for it to respawn, even if a sibling of the
   same monster is alive. Reserve `id` for a unique boss or a single fixed spawn,
   and still give the parser a non-empty `monster` name.
 - A farm with no `cell` picks its own source cell, including for an `id` farm.
   Pin `cell` only for a fixed spawn in a fixed room.
+- `splash` decides whether a bystander's death counts toward the mission; it
+  defaults to true. Set `splash: false` only when the count must be exactly the
+  engaged instance.
+- `blockers` are priority names that engage but never count. They are checked
+  in the current cell only; a guard in another cell is a prerequisite mission,
+  not a blocker.
+- `pickup` lists the drop ids the mission claims after each fight. That is the
+  whole drop scope of a plain farm.
 
 ## Story chapters
 
@@ -158,10 +210,20 @@ when the bot reads it back.
   sees temp inventory and quest requirements, so it cannot complete for such
   an object: accept the quest, click it with `gatherState`, claim the drop with
   `pickupNow`, then let the plan turn in.
-- Do not hand-roll a drain or pickup loop around a hunt or a plan.
+- Do not hand-roll a drain or pickup loop around a mission or a plan.
 
 ## Re-runs and failure
 
+- An engine call that fails **ends the run**. The script does not get the error
+  back and cannot catch it: a `farm` that finds no target, a mission that times
+  out, or a refused write stops the bot with that message in the run status.
+  Write the script so that stopping is a safe place to stop — every step
+  idempotent, every expensive farm guarded by the item count below.
+- The status carries a typed `code` (`no_target`, `not_in_map`, `timeout`,
+  `stale`, `refused`, `blocked`, …) next to the message. It is for the HUD and
+  for reading after a run; it is not a value a script can branch on.
+- A script's own `throw new Error(...)` is the only error it controls, and it
+  ends the run the same way.
 - Check `bot.itemState` before an expensive farm so a stopped bot resumes
   instead of farming from zero. `ensureItemState` is for a turn-in
   precondition, not for gating a plan (the plan already skips met
