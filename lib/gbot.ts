@@ -540,6 +540,17 @@ const GBOT_STATEMENTS: Record<string, GbotStep> = {
     gbotQuest(gbotQuestId(step)).ready() !== true,
     pc,
   ),
+  // The client's own gate: level, member, chain slot, class points, faction
+  // rank, and the guild gate. Not "the quest is missing from the tracker" —
+  // an unavailable quest can be perfectly well known.
+  CmdQuestAvailable: (step, pc) => gbotGuard(
+    gbotQuest(gbotQuestId(step)).available() === true,
+    pc,
+  ),
+  CmdQuestNotAvailable: (step, pc) => gbotGuard(
+    gbotQuest(gbotQuestId(step)).available() !== true,
+    pc,
+  ),
   CmdMonsterInRoom: (step, pc) => gbotGuard(
     gbotLocate(gbotValue(step.Value1, "")).found === true,
     pc,

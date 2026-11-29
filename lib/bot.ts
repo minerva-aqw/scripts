@@ -31,6 +31,7 @@ type QuestInfo = {
   active?: boolean;
   ready?: boolean;
   done?: boolean;
+  available?: boolean;
   once?: boolean;
   dailyComplete?: boolean;
   rewards?: number;
@@ -232,6 +233,13 @@ function questStep(id: number): unknown {
     },
     done(): boolean {
       return parkOp({ op: "quest_info", id })["done"] === true;
+    },
+    // Whether the client would let this quest be picked up: level,
+    // membership, chain slot, class points, faction rank, the daily's own
+    // achievement, and the guild gate. Its own check is a UI frame's private
+    // method, so the movie repeats the conditions; it is not "not active".
+    available(): boolean {
+      return parkOp({ op: "quest_info", id })["available"] === true;
     },
     // True when this daily quest's achievement is already claimed today.
     // Always false for a quest without a daily field, and resets with the
