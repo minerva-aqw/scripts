@@ -83,9 +83,9 @@
     "path": "bots/rep/fishing.ts",
     "kind": "bots",
     "name": "Fishing reputation",
-    "desc": "Cast and claim at the fishing map until the Fishing faction reaches rank 10, farming dynamite when it runs out.",
+    "desc": "Turn in Favor for Faith for dynamite, then cast at the fishing map until the Fishing faction reaches rank 10.",
     "autoload": null,
-    "sha256": "ad3f06560dc69eb4925ad2f178e1c5e8ebf1e3d41aa8cbdb303250d347b051e3"
+    "sha256": "96385a73f3b079a654307ab46fb0e55db174b442e008992108078aaa2ec462ed"
   },
   {
     "path": "bots/rep/loremaster.ts",

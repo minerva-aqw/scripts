@@ -1,64 +1,81 @@
 /// name: Fishing reputation
-/// desc: Cast and claim at the fishing map until the Fishing faction reaches rank 10, farming dynamite when it runs out.
+/// desc: Turn in Favor for Faith for dynamite, then cast at the fishing map until the Fishing faction reaches rank 10.
 
 const TARGET = 10;
 const MAP = "fishing";
 const BAIT = "Fishing Dynamite";
-const DYNAMITE_ID = 9909;
+const BAIT_ID = 9909;
+// The reward is the bait: quest 1682 hands back 7 Fishing Bait and 2 Fishing
+// Dynamite per turn-in, so a cast stock is ten turn-ins, not a drop farm.
 const BAIT_QUEST = 1682;
-// Dynamite drops from these monsters while quest 1682 is accepted; the cell is
-// the one Skua's own restock farms.
+const TICKET_ID = 9036; // Faith's Fi'shtick, the temp drop the quest wants
 const SOURCE_MAP = "greenguardwest";
-const DYNAMITE_CELL = "West4";
-// Casts per trip. A cast spends one item and the window is 3.5s, so a full
-// stack would keep the bot in one map for a long time with no way to stop.
+const TICKET_CELL = "West4";
+const TICKET_MONSTER = "Slime";
+// Casts per trip. A cast spends an item and the window is 3.5s, so a full bag
+// would keep the bot in one map for a long time with no way to stop.
 const TRIP = 20;
+// Turn-ins per stock. Two dynamite a turn-in, so a trip needs ten of them; a
+// few spare turn-ins cover a lost cast.
+const TURN_INS = 10;
 // A rank this long in coming means the casts are landing but not counting.
 const DRY_LIMIT = 400;
 
-const fishing = bot.rep("Fishing");
-if (!fishing.found) {
-  throw new Error("fishing: no faction named Fishing");
+function fail(message: string): never {
+  throw new Error(message);
 }
-let rank = fishing.rank;
 
-while (rank < TARGET) {
+function rankNow(): number {
+  const faction = bot.rep("Fishing") as { found: boolean; rank: number };
+  if (!faction.found) fail("no Fishing faction on this character");
+  return faction.rank;
+}
+
+function baitHeld(): number {
+  const stack = bot.itemState(BAIT_ID) as { qty?: number };
+  return stack.qty || 0;
+}
+
+// One turn-in: accept, take the fi'shtick off the slimes, hand it back for the
+// dynamite. `questPlan` fills the requirement by its own item id and turns the
+// repeatable quest in, so a stock is a loop over this, not a farm of the bait.
+function stockBait(): void {
   bot.travel(SOURCE_MAP);
-  // The drops only fall while the quest is accepted. Registering it is not an
-  // accept: that only queues it for a sweep between ops, and a sweep never runs
-  // inside the farm below.
-  const baitQuest = bot.quest(BAIT_QUEST);
-  if (!baitQuest.active()) {
-    baitQuest.accept();
-  }
-  const held = bot.itemState(BAIT).qty || 0;
-  if (held < TRIP) {
-    bot.farm({
-      item: DYNAMITE_ID,
-      qty: TRIP - held,
-      monster: "Slime",
-      map: SOURCE_MAP,
-      cell: DYNAMITE_CELL,
-      pickup: DYNAMITE_ID,
+  for (let turn = 0; turn < TURN_INS && baitHeld() < TRIP; turn++) {
+    bot.questPlan(BAIT_QUEST, {
+      [String(TICKET_ID)]: [
+        {
+          farm: {
+            item: TICKET_ID,
+            monster: TICKET_MONSTER,
+            map: SOURCE_MAP,
+            cell: TICKET_CELL,
+            source: "temp",
+          },
+        },
+      ],
     });
+  }
+}
+
+let rank = rankNow();
+while (rank < TARGET) {
+  stockBait();
+  let casts = Math.min(TRIP, baitHeld());
+  if (casts < 1) {
+    fail("fishing: no " + BAIT + " after " + TURN_INS + " turn-ins at " + SOURCE_MAP);
   }
 
   bot.travel(MAP);
-  let casts = Math.min(TRIP, bot.itemState(BAIT).qty || 0);
-  if (casts < 1) {
-    throw new Error("fishing: no " + BAIT + " after a restock trip");
-  }
   let dry = 0;
   while (casts > 0 && rank < TARGET) {
     const before = rank;
     bot.fish({ bait: BAIT });
     casts--;
-    rank = bot.rep("Fishing").rank;
+    rank = rankNow();
     dry = rank > before ? 0 : dry + 1;
     if (dry > DRY_LIMIT) {
-      throw new Error(
-        "fishing: " + dry + " casts without a rank at map " + MAP + ", rank " + rank,
-      );
+      fail("fishing: " + dry + " casts without a rank at " + MAP + ", rank " + rank);
     }
   }
 }
