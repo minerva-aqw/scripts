@@ -85,7 +85,7 @@
     "name": "Fishing reputation",
     "desc": "Cast and claim at the fishing map until the Fishing faction reaches rank 10, farming dynamite when it runs out.",
     "autoload": null,
-    "sha256": "d45b178637901c58c8253ee40024552376dd9c6f8a67af9c68b73863dc10966a"
+    "sha256": "ad3f06560dc69eb4925ad2f178e1c5e8ebf1e3d41aa8cbdb303250d347b051e3"
   },
   {
     "path": "bots/rep/loremaster.ts",
