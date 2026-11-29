@@ -400,6 +400,14 @@
     "sha256": "5869c91ec4d8e30b26b7ea901da87d031a26ebb8a2b77c526f3cecaf603c23bf"
   },
   {
+    "path": "classes/blood-sorceress/farm.ts",
+    "kind": "classes",
+    "name": "Blood Sorceress farm",
+    "desc": "Arcane Pact up, Enmity on cooldown, three-target arrows in between, and never a blood cost the pool cannot pay.",
+    "autoload": "Blood Sorceress",
+    "sha256": "6c628d67e6e720a172ec73a17707d6d937e3d969319a87ef45dd41f9c0ec61e9"
+  },
+  {
     "path": "classes/chaos-avenger/solo.ts",
     "kind": "classes",
     "name": "Chaos Avenger solo",
