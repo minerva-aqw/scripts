@@ -13,7 +13,7 @@
     "name": "Forge cape enhancement",
     "desc": "Unlock the Forge cape enhancement with the four Infernal wings.",
     "autoload": null,
-    "sha256": "78e8e445300294cef988ffd65a8697f9d32c9e4e6c4f34e85ced130a13756fa7"
+    "sha256": "07ed58a8273fc0514c182179cd83a28b0ad6468038518a614a40553b9fefb001"
   },
   {
     "path": "bots/forge/01-forge-helm.ts",
@@ -21,7 +21,7 @@
     "name": "Forge helmet enhancement",
     "desc": "Unlock the Forge helmet enhancement with the four Chaos Lord weapons.",
     "autoload": null,
-    "sha256": "dbf95c2469efffbb5fdb00ba0d3e15bf952db5ba945eec90ddfc546b6b685730"
+    "sha256": "17a475159fd7ab2c046c35329e7e4a8e5b21e1b153f6e26e310aee65b89677c1"
   },
   {
     "path": "bots/forge/01-forge-weapon.ts",
@@ -29,7 +29,7 @@
     "name": "Forge weapon enhancement",
     "desc": "Unlock the Forge weapon enhancement with the four Chaos Lord helms.",
     "autoload": null,
-    "sha256": "9d221739e475fd1179705c23095616bd9d224ca72e1c1c2d0405f28b4589b23f"
+    "sha256": "2b44c8c2d40055cdd1caa6777c37b8c2c2631d15e2c0989910828108a29d1c4e"
   },
   {
     "path": "bots/forge/02-helm-vim.ts",
@@ -37,7 +37,7 @@
     "name": "Vim",
     "desc": "Unlock the Vim Forge helm enhancement.",
     "autoload": null,
-    "sha256": "2d1dab44c96f6492fcf8cf9d16bb396be9704a3380b99ae98b25bf151ad012f6"
+    "sha256": "d5e0cbd635eaa7523cd7c6d8a06884c94f7278a9bf99876a338e8d9a8fa2d5cf"
   },
   {
     "path": "bots/forge/02-weapon-lacerate.ts",
@@ -45,7 +45,7 @@
     "name": "Lacerate",
     "desc": "Unlock the Lacerate Forge weapon enhancement.",
     "autoload": null,
-    "sha256": "6d7f9f9098c9c9a69857f91757246d3375fc23645e74df7f0663107952b0bf15"
+    "sha256": "9bb5fbdb10bcf0178b88d24afde7212b9fc6fb8085fb38d90b555faf20a550b6"
   },
   {
     "path": "bots/forge/03-helm-examen.ts",
@@ -53,7 +53,7 @@
     "name": "Examen",
     "desc": "Unlock the Examen Forge helm enhancement.",
     "autoload": null,
-    "sha256": "086df64ba5749d0fa92b7dc35ca1bd12a837677c0ac1465b28b96bec32328936"
+    "sha256": "e4408e1196877b7e133fd13713e837d50ba9c29d47ee2d1a2ae22102e6e4eca9"
   },
   {
     "path": "bots/items/blinding-light-of-destiny.ts",
@@ -61,7 +61,7 @@
     "name": "Blinding Light of Destiny",
     "desc": "Build the Blinding Light of Destiny through the Doomwood forge chain.",
     "autoload": null,
-    "sha256": "e285aa896159a45494283518dbc0272923ac2259d8ad4400038b502a8a33034b"
+    "sha256": "db01fdae61f263803eecf6b76e47eb8ec9d50a544fac84b9fdc82da319b1ef75"
   },
   {
     "path": "bots/rep/arcangrove.ts",
@@ -69,7 +69,7 @@
     "name": "Arcangrove reputation",
     "desc": "Farm the Arcangrove repeatable quests until the faction reaches rank 10.",
     "autoload": null,
-    "sha256": "e9ad0460c55ca80a4c7468755caaa14fad53a53d5df730fa85ad33c6d79c7e79"
+    "sha256": "e9972443c9be90d619e031cbdef9fd6d6cc0e22b73c01469e87deb8e94d69877"
   },
   {
     "path": "bots/rep/blacksmithing.ts",
@@ -77,7 +77,7 @@
     "name": "Blacksmithing reputation",
     "desc": "Farm Blacksmithing reputation to rank 10 with Monster Machining.",
     "autoload": null,
-    "sha256": "c4a651d4d93b76ada2eb3b9573332593fa8033a6c5217561251d82bd749d06ab"
+    "sha256": "17a1750397010661427755061b4fb7d0433a7e829b4d71c31e78168bbc0bf958"
   },
   {
     "path": "bots/rep/loremaster.ts",
@@ -85,7 +85,7 @@
     "name": "Loremaster reputation",
     "desc": "Farm Loremaster reputation to rank 10, using the member route when available.",
     "autoload": null,
-    "sha256": "de0219595f80235b860c729d0874e5711b7fb07841251a842209049477a46ab0"
+    "sha256": "bf48bfa022e2cb89b49b913d5a76401b193bf14dc33e18d7ee2155549cca02bc"
   },
   {
     "path": "bots/rep/lycan.ts",
@@ -93,7 +93,7 @@
     "name": "Lycan reputation",
     "desc": "Farm the repeatable Sanguine quest until Lycan reputation reaches rank 10.",
     "autoload": null,
-    "sha256": "dae37af371ecf829dc500f5a7021b79255e22453a2a25115641e7f7106f7eac4"
+    "sha256": "1c28bfdfb69cf0e6a17a0c83bcf7813b0d24b2e78f2aa56fc215f4b89418f238"
   },
   {
     "path": "bots/rep/mythsong.ts",
@@ -101,7 +101,7 @@
     "name": "Mythsong reputation",
     "desc": "Farm the repeatable Sugar, Sugar quest until Mythsong reputation reaches rank 10.",
     "autoload": null,
-    "sha256": "92e6f08a759fefbbaa2c0905c0cc8f2190b30a66696a63db3dd060ab54b3eb5e"
+    "sha256": "eeb5d890b5ce8db97f0600c08b4edd86dbdce6c31bebc293577dd0f535a53137"
   },
   {
     "path": "bots/story/age-of-ruin/01-termina-temple.ts",
@@ -109,7 +109,7 @@
     "name": "Termina Temple",
     "desc": "Complete the Termina Temple chapter of the Age of Ruin saga.",
     "autoload": null,
-    "sha256": "dc5751fa4b82120c9f6853199a10d280227d9a043af754db450ef34806c8bba7"
+    "sha256": "7907ba9c14a88c45f81340e7d7addbd45fc14521b3a4f1d7c861d3aca2035213"
   },
   {
     "path": "bots/story/age-of-ruin/02-ashray-village.ts",
@@ -117,7 +117,7 @@
     "name": "Ashray Village",
     "desc": "Complete the Ashray Village chapter of the Age of Ruin saga.",
     "autoload": null,
-    "sha256": "c9f3375bd80f4ec9b2f38ddc0319d5cbcd75d554efe9d9cef29da35ed7226e44"
+    "sha256": "c12378ee35d2a68bfef5383190ae086fa7e770845fea6bf22a74d37e7b669d12"
   },
   {
     "path": "bots/story/age-of-ruin/03-sunlight-zone.ts",
@@ -125,7 +125,7 @@
     "name": "Sunlight Zone",
     "desc": "Complete the Sunlight Zone chapter of the Age of Ruin saga.",
     "autoload": null,
-    "sha256": "81d5dd9969173f110d4184691ea047921c5ecdd7b849aa93ce8c9bc678963ab8"
+    "sha256": "f05f3f2ceb868411c0f2ef321ff4c0168c7e015abea0abe9d0a8aedabb8762b4"
   },
   {
     "path": "bots/story/age-of-ruin/04-twilight-zone.ts",
@@ -133,7 +133,7 @@
     "name": "Twilight Zone",
     "desc": "Complete the Twilight Zone chapter of the Age of Ruin saga.",
     "autoload": null,
-    "sha256": "a6d3a762fb38c382d3098d5c82a4fb52b3523bc2dcfbdb2c8f8cbd4e3b49e74b"
+    "sha256": "8a03cb9d5e2aee3a1a7737e3ca0255818a26dcf94ebd0e30f49703bf334aa8f3"
   },
   {
     "path": "bots/story/age-of-ruin/05-yulgar-aria.ts",
@@ -141,7 +141,7 @@
     "name": "Yulgar Aria",
     "desc": "Complete the Yulgar Aria chapter of the Age of Ruin saga.",
     "autoload": null,
-    "sha256": "595aa04e3b35a4f6eba166c0fe539fa5052361db69cfaa121b46a0d519c9385e"
+    "sha256": "b02a9ac6ae215db7ba0564096c2c4cd9c11f7eb246d48ebc7df632a8344299c5"
   },
   {
     "path": "bots/story/age-of-ruin/06-midnight-zone.ts",
@@ -149,7 +149,7 @@
     "name": "Midnight Zone",
     "desc": "Complete the Midnight Zone chapter of the Age of Ruin saga.",
     "autoload": null,
-    "sha256": "5f3cfafe139f0fbaa7434d09e41a30db91d2b9f0bfe05f747410c7ab27394720"
+    "sha256": "6ea50b4c369032ddd895de821c8d84a15f759a467665505bb75cd05f0ce282bd"
   },
   {
     "path": "bots/story/age-of-ruin/07-abyssal-zone.ts",
@@ -157,7 +157,7 @@
     "name": "Abyssal Zone",
     "desc": "Complete the Abyssal Zone chapter of the Age of Ruin saga.",
     "autoload": null,
-    "sha256": "1c6b299951300e978526642d28c16c69df8619a23bb450640e647c6e60ac6425"
+    "sha256": "9e5c0c1b93dca7ed53f0738be19e77e3144e9f6d098e6482fdc67449e2867004"
   },
   {
     "path": "bots/story/age-of-ruin/08-deep-water.ts",
@@ -165,7 +165,7 @@
     "name": "Deep Water",
     "desc": "Complete the Deep Water chapter of the Age of Ruin saga.",
     "autoload": null,
-    "sha256": "fba4e3df59f452b7b6ca222964ae125f8bf3ec195ff0575f495188f91d2a38bc"
+    "sha256": "f49f70333db90e0315aef872bf24cadd585b0137a22de862a93ab048c0d68596"
   },
   {
     "path": "bots/story/age-of-ruin/09-sea-voice.ts",
@@ -173,7 +173,7 @@
     "name": "Sea Voice",
     "desc": "Complete the Sea Voice chapter of the Age of Ruin saga.",
     "autoload": null,
-    "sha256": "1b111c3c0537c7610c80b09bb9f1aa2fe923402a0f6223cf2f22d8dc3cd76034"
+    "sha256": "e4b276f5540852cc3ff70b1bcb89af4a14714b86dad4c9ff67aebf5734cb1c0e"
   },
   {
     "path": "bots/story/age-of-ruin/10-balemorale.ts",
@@ -181,7 +181,7 @@
     "name": "Balemorale",
     "desc": "Complete the Balemorale chapter of the Age of Ruin saga.",
     "autoload": null,
-    "sha256": "a854404c71375aeafaa5c286f3fe4fb21fb7a8e135bf575f322a2a32f36680d0"
+    "sha256": "55c5d5a7adedc301f2996a681ac0d9369981227d2702707bdf658796ceae3844"
   },
   {
     "path": "bots/story/age-of-ruin/11-castle-eblana.ts",
@@ -189,7 +189,7 @@
     "name": "Castle Eblana",
     "desc": "Complete the Castle Eblana chapter of the Age of Ruin saga.",
     "autoload": null,
-    "sha256": "2c1005794941238c518873c36949d2839fc8a42cc2139cb2ffc892bcf137b26b"
+    "sha256": "1dd5b07aefe76ec55cc26a2799229e1a533f16069a616e354bd511fb0e0f4d45"
   },
   {
     "path": "bots/story/age-of-ruin/12-loughshine.ts",
@@ -197,7 +197,7 @@
     "name": "Loughshine",
     "desc": "Complete the Loughshine chapter of the Age of Ruin saga.",
     "autoload": null,
-    "sha256": "707e3750272b8d0500c09efc179ce9cf87b88af1ee3fed20dea8b84cd3a8fabd"
+    "sha256": "85a53eb245f5279e545c39caa5b4ac7dc6a651187f727c824d146ba536b82750"
   },
   {
     "path": "bots/story/age-of-ruin/13-naoise-grave.ts",
@@ -205,7 +205,7 @@
     "name": "Naoise Grave",
     "desc": "Complete the Naoise Grave chapter of the Age of Ruin saga.",
     "autoload": null,
-    "sha256": "007d137083632c1a1e137f3a416fa432d9aeab9f992d99652848081d2202e5f1"
+    "sha256": "fdcd6ab8729641cf088fb4a8648fef9046dd0c9c8670027e1615c53379d1d261"
   },
   {
     "path": "bots/story/age-of-ruin/14-lia-tara-hill.ts",
@@ -213,7 +213,7 @@
     "name": "Lia Tara Hill",
     "desc": "Complete the Lia Tara Hill chapter of the Age of Ruin saga.",
     "autoload": null,
-    "sha256": "b454c8e9435adc21a884021fdd986d605b99d159eedcc54656211cee2926ab71"
+    "sha256": "44e66caa8cc084f5860cc91278f527e33cfd74bf8e36b7465151d61733536626"
   },
   {
     "path": "bots/story/age-of-ruin/15-castle-gaheris.ts",
@@ -221,7 +221,7 @@
     "name": "Castle Gaheris",
     "desc": "Complete the Castle Gaheris chapter of the Age of Ruin saga.",
     "autoload": null,
-    "sha256": "dfa46110b7dbe2625c1bf3c2ae51904f4d943c8af075aabc1d058e64c54e48d9"
+    "sha256": "3d8564f95e238a35e9313864f4206c7d90384035e36ec7fabd6d8a8e2831ba72"
   },
   {
     "path": "bots/story/age-of-ruin/16-cold-thunder.ts",
@@ -229,7 +229,7 @@
     "name": "Cold Thunder",
     "desc": "Complete Cold Thunder and Tell-Tale Heart, the tail of the Age of Ruin saga.",
     "autoload": null,
-    "sha256": "280d03c0e29360e76f076353c8d055743102851443eae020c0a412a32178d18d"
+    "sha256": "700c058d66753fcc09eaf4cb665ae880b6e116cd2f31d047046874d6e3620d1c"
   },
   {
     "path": "bots/story/battle-under.ts",
@@ -237,7 +237,7 @@
     "name": "Battle Under",
     "desc": "Complete the Battle Under saga from A to E in one run.",
     "autoload": null,
-    "sha256": "d3cfc0aa836a95326bb11201765774644c0d0a28e30b9fc052a172b7f7320874"
+    "sha256": "733f4ff88b5825d1aa026dcb62e4e9dc5c1f0e946ea8209e9ac3a5a92853935c"
   },
   {
     "path": "bots/story/doomwood/01-doomwood-forest.ts",
@@ -245,7 +245,7 @@
     "name": "Doomwood Forest",
     "desc": "Complete the Doomwood Forest chapter, the first part of the Doomwood saga.",
     "autoload": null,
-    "sha256": "62bb62ce371aa558fc6a00ee4db98b8a9fcb0d4076f585cc881fb9959ee67502"
+    "sha256": "b0bb2f52c92664a9281041f9a9da789ad8e6b28eb20b584f908d0d9378d86165"
   },
   {
     "path": "bots/story/doomwood/02-chopping-maul.ts",
@@ -253,7 +253,7 @@
     "name": "Chopping Maul",
     "desc": "Complete the Chopping Maul chapter, the second part of the Doomwood saga.",
     "autoload": null,
-    "sha256": "546db072c9715fa64e9174158acde76d28a34f9c3ecebe12ba6aedde6556683f"
+    "sha256": "5bdc6a9f4830aaeff55f339340730ba63b3afd55ab9771432c69b28edf14182e"
   },
   {
     "path": "bots/story/doomwood/03-necro-tower.ts",
@@ -261,7 +261,7 @@
     "name": "Necro Tower",
     "desc": "Complete the Necro Tower chapter, the third part of the Doomwood saga.",
     "autoload": null,
-    "sha256": "9c5788e22d9fc449259414076f47b890059b3bf7895686d9c9848e8b0138d41f"
+    "sha256": "249253c9d5309648fa7b404a8c8e5e88d7f0b2a2b11879128925a7ac5d28deea"
   },
   {
     "path": "bots/story/doomwood/04-necro-u.ts",
@@ -269,7 +269,7 @@
     "name": "Necro U",
     "desc": "Complete the Necro U chapter, the fourth part of the Doomwood saga.",
     "autoload": null,
-    "sha256": "58e376a9ba64749678e11db0020989360dd3efbf5cde6c0a1c3a8badf0db25e3"
+    "sha256": "d079d016f09896973950885931f6d9344827794d8b8a3b998f0cd3b524956fd9"
   },
   {
     "path": "bots/story/doomwood/05-temple-of-light.ts",
@@ -277,7 +277,7 @@
     "name": "Temple of the Light",
     "desc": "Complete the Temple of the Light chapter, the fifth part of the Doomwood saga.",
     "autoload": null,
-    "sha256": "8f9535c1b9bf4bf2461b1ec7ff0d9f87ba3a12fa4e9e20ef86f80259a637df6a"
+    "sha256": "7d773af5504348be711d3bb76a2617a3512ccf20ed46909e93f1a2b6171a9c6c"
   },
   {
     "path": "bots/story/doomwood/06-mad-scientists-lab.ts",
@@ -285,7 +285,7 @@
     "name": "Mad Scientists Lab",
     "desc": "Complete the Mad Scientist's Lab chapter, the last part of the Doomwood saga.",
     "autoload": null,
-    "sha256": "c585e7ea63402c03f2a6b99dd2cff2c2b2155ec2843b88f69c06c5cb8fca0638"
+    "sha256": "a67ed181d6f18674fcd7a96be18aabe9df3384c938b43fb8eaee710aac254eb7"
   },
   {
     "path": "bots/story/dragon-of-yokai/01-yokai-pirate.ts",
@@ -293,7 +293,7 @@
     "name": "Yokai Pirate",
     "desc": "Complete the Yokai Pirate chapter of the Dragons of Yokai saga.",
     "autoload": null,
-    "sha256": "669fb57a724cc3509d8bcec8f60fc3a8f2fee57b6b30920851cc5517ba4ae3a2"
+    "sha256": "c1e5071a9e19f9df1d5410d0ae62d3b889bbfa42df1c79433687f3e86aaeec5d"
   },
   {
     "path": "bots/story/dragon-of-yokai/02-yokai-treasure.ts",
@@ -301,7 +301,7 @@
     "name": "Yokai Treasure",
     "desc": "Complete the Yokai Treasure chapter of the Dragons of Yokai saga.",
     "autoload": null,
-    "sha256": "82344e276f875272748089f7a05cf24f3c2133fb406c117bdd37f7aeddcbe86a"
+    "sha256": "bb6e473f9b114f9704d81eb994ae41d1957c74f90fd6f964bf64cc334dbe896e"
   },
   {
     "path": "bots/story/dragon-of-yokai/03-haku-village.ts",
@@ -309,7 +309,7 @@
     "name": "Haku Village",
     "desc": "Complete the Haku Village chapter of the Dragons of Yokai saga.",
     "autoload": null,
-    "sha256": "ad5329425c76c18306ccbe5855bc0fc5d1a79506afc036de5fc66e1eade73658"
+    "sha256": "de2629b0fb6ccdec68eae1fb9671a20e372f39bdf27b913cf118e27638eaff78"
   },
   {
     "path": "bots/story/dragon-of-yokai/04-haku-war.ts",
@@ -317,7 +317,7 @@
     "name": "Haku War",
     "desc": "Complete the Haku War chapter of the Dragons of Yokai saga.",
     "autoload": null,
-    "sha256": "e26252e376c43e260ee254e28a3bab1cb9433161eee0b307573fe9d0b3e4c273"
+    "sha256": "98d38f92d83b16e82510e438400562ecb53325d0b992c82833b577bda07fed59"
   },
   {
     "path": "bots/story/lynaria/01-bocklin-grove.ts",
@@ -325,7 +325,7 @@
     "name": "Bocklin Grove",
     "desc": "Complete the Bocklin Grove chapter of the Lynaria saga.",
     "autoload": null,
-    "sha256": "848955b1c3452c684aa4323a10c5cf947585ade698cfa0b65dc312f523768e00"
+    "sha256": "7a12967d4c3336d42732a2d58722926f4b1e389ca2d38f9c3613590bfaf961c2"
   },
   {
     "path": "bots/story/lynaria/02-bocklin-castle.ts",
@@ -333,7 +333,7 @@
     "name": "Bocklin Castle",
     "desc": "Complete the Bocklin Castle chapter of the Lynaria saga.",
     "autoload": null,
-    "sha256": "c57df93257b522a99fbd225d162ec2862af4d80535412a8201e8c5055f0abce3"
+    "sha256": "8f8e9d88cfd1263b3397072afad969cb9822e11d436c917ccf813088f1cc5351"
   },
   {
     "path": "bots/story/lynaria/03-bocklin-sanctum.ts",
@@ -341,7 +341,7 @@
     "name": "Bocklin Sanctum",
     "desc": "Complete the Bocklin Sanctum chapter of the Lynaria saga.",
     "autoload": null,
-    "sha256": "33952fde9a977ea69c4b451b398f36448b7ab7bc27b6a55581efdf07a492adb5"
+    "sha256": "4f49208e88569a5f00389ee1a8e0fe0a80431344b12f1a79ff506c50d3e1616d"
   },
   {
     "path": "bots/story/queen-of-monsters/01-celestial-realms.ts",
@@ -349,7 +349,7 @@
     "name": "Celestial Realm",
     "desc": "Complete A Theft of Light, the opening chapter of the Queen of Monsters saga.",
     "autoload": null,
-    "sha256": "2a06304e8c73c8ce505d15bd1b4630a75f2f15066d94b6957047be3015ea83c1"
+    "sha256": "b76e23869e4ed350789276f8c37e545fd5ac8605e1c7126b27a1429532af2b57"
   },
   {
     "path": "bots/story/shadowfalls-rise.ts",
@@ -357,7 +357,7 @@
     "name": "Shadowfall's Rise",
     "desc": "Complete the Shadowfall's Rise chapter, from Noxus Tower to Luma Fortress.",
     "autoload": null,
-    "sha256": "cafdd78fd55ee3e903c293f71841f8af0d85153ec505d49e8081a43adca3c2e2"
+    "sha256": "b342a35c9e7b794300a4e25ff4c64a901d360032054e7284608c4dcea7d986d8"
   },
   {
     "path": "bots/story/throne-of-darkness/castle-of-bones.ts",
@@ -365,7 +365,7 @@
     "name": "Castle of Bones",
     "desc": "Complete the Castle of Bones chapter of the Throne of Darkness saga.",
     "autoload": null,
-    "sha256": "edbe1967b6396deb24f7cebd79df4d55492a4dd2ffaeee211e618ae1697384e6"
+    "sha256": "4d296d79f0ad926fdcf60528df5d662ce77282c920ff295a71e269980b3d9c7a"
   },
   {
     "path": "bots/story/tower-of-doom.ts",
@@ -373,7 +373,7 @@
     "name": "Tower of Doom",
     "desc": "Climb the ten floors of the Tower of Doom story, one boss per floor.",
     "autoload": null,
-    "sha256": "a10c08f727f8aba3bb9b37bf3de85376cf3c596e90d5d2954b4478129c47b7fc"
+    "sha256": "2f0818e48fbb7c8e0f7ad7a597b8a6daf307d4c41f7612bba96eb722763b282b"
   },
   {
     "path": "bots/test.ts",
@@ -381,7 +381,7 @@
     "name": "Soak test",
     "desc": "Run the boss-blocker and multi-requirement quest legs of the live soak.",
     "autoload": null,
-    "sha256": "1e1a2f06fdd114d93bcc4d174842de0c5f70354917c4d82285698b435286fd50"
+    "sha256": "6467128d734eb89acebc9ed28fcff94f8d856624ffaf54714e816d8b76733ec7"
   },
   {
     "path": "classes/archpaladin/archpaladin.ts",

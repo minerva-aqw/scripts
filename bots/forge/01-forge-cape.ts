@@ -1,13 +1,5 @@
 /// name: Forge cape enhancement
 /// desc: Unlock the Forge cape enhancement with the four Infernal wings.
-///
-/// Quest 8758 takes one wing from each Infernal commander: the Diabolical
-/// Warlord in /lostruinswar, the Infernal Warlord in /lostruins, and Azkorath
-/// and Malxas in /infernalspire. The data gates it on level 30 and Blacksmithing
-/// rank 4 (10,000 rep); anything else the server wants is left to the accept.
-///
-/// Every one of the four stands alone in its cell, so no farm here needs a
-/// blocker.
 
 const QUEST = 8758;
 const LEVEL = 30;
@@ -15,9 +7,6 @@ const RANK = 4;
 
 const WINGS = [31040, 31044, 36468, 36473];
 
-/// Move a wing a previous run left in the bank into the backpack: the projection
-/// counts the bank, the turn-in takes the bag only. A wing that is not owned yet
-/// reads `ok:false` here and is left to the plan.
 function bagWings(): void {
   for (const wing of WINGS) bot.ensureItemState(wing, 1);
 }

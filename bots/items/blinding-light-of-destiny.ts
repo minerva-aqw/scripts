@@ -1,20 +1,5 @@
 /// name: Blinding Light of Destiny
 /// desc: Build the Blinding Light of Destiny through the Doomwood forge chain.
-///
-/// Quest slot 78, values 1 to 13: two shop purchases, the Spirit Orb ladder, a
-/// Mine Crafting daily per metal, the three weapon-kit quests, a Finding
-/// Fragments quest per weapon, then 2180.
-///
-/// Both halves of the chain are forced. 2180 wants 75 Brilliant Aura and the
-/// Light merge shop asks 25 Bright for one, so the Mace fragment quest — one
-/// Brilliant a turn-in — is the only affordable source; a Blinding weapon has
-/// to exist first, and slot 12 requires one anyway. Each weapon covers one
-/// currency: Mace 1 Brilliant, Bow 5 Bright, Blade 50 Spirit and 25 Loyal,
-/// against final requirements of 75 / 125 / 500 / 250.
-///
-/// Two gates belong to the game. Mine Crafting is a daily, so every metal costs
-/// a day and the run stops when the next one is not ready; and Blinding Aura is
-/// a 1% roll on each fragment quest, so the last one is its own grind.
 
 const SLOT = 78;
 const MINE = 2091;
@@ -49,8 +34,6 @@ const TOKEN = 40187;
 const RECOVER = 7673;
 const FINAL = 2180;
 
-// A merge shop's own turn-in list, resolved from the live shop cache: shop 422
-// for the Destiny weapons, 434 for the of-Destiny metals.
 type Cost = {
   basic?: number;
   advanced?: number;
@@ -130,10 +113,6 @@ const FRAGMENTS: QuestPlanHandlers = {
   "12704": [{ farm: { item: FRAGMENT, monster: "*", cell: "Enter", map: UNDERB } }],
 };
 
-// Skua writes quest 4614 before the two `pyramid` farms below. That is a Crux
-// Ship story write, not a map unlock, and it would mark the saga finished for
-// every bot that guards on it; both items are temp quest items of an accepted
-// 2136, so they drop without it.
 const BASIC_HANDLERS: QuestPlanHandlers = {
   "54": [{ farm: { item: 54, monster: "*", cell: "Forest3", map: "forest" } }],
   "12498": [{ farm: { item: 12498, monster: "Horc Noob", map: "noobshire", source: "temp" } }],
@@ -166,22 +145,15 @@ const ULTIMATE_HANDLERS: QuestPlanHandlers = {
   "5752": [{ farm: { item: 5752, monster: "Earth Elemental", cell: "r2", map: "dragonplane" } }],
 };
 
-/// Backpack count. A merge spends the bag only, so a banked stack is not a
-/// material until it is withdrawn.
 function held(item: number): number {
   return (bot.itemState(item) as { qty: number }).qty;
 }
 
-/// `owns(item)`: the item is in the bag or the bank, so the run is over.
 function owns(item: number): boolean {
   const record = bot.itemState(item) as { qty: number; banked: string };
   return record.qty > 0 || record.banked === "present";
 }
 
-/// `acquire(shop, item, qty, map?)`: buy or merge up to an absolute count, one
-/// trade at a time, and read the bag as the receipt. A merge shop spends its
-/// own `turnin` list, so a trade the client accepted is not a trade that
-/// delivered — the count says which.
 function acquire(shop: number, item: number, qty: number, map?: string): void {
   if (held(item) >= qty) return;
   if (map) bot.travel(map);
@@ -200,10 +172,6 @@ function acquire(shop: number, item: number, qty: number, map?: string): void {
   }
 }
 
-/// `repeatQuest(quest, handlers, item, target, ceiling, choice?)`: turn a
-/// repeatable quest in until it has paid `item` up to `target`. `questPlan`
-/// only skips a once-only quest, so the count is the caller's — every aura and
-/// fragment quest here sits behind its slot and still runs.
 function repeatQuest(
   quest: number,
   handlers: QuestPlanHandlers,
@@ -230,29 +198,18 @@ function repeatQuest(
           " turn-ins"
       );
     }
-    // A reward can land on the floor instead of the bag; the loop has to see it
-    // or it pays for another turn-in to discover the same aura.
+
     if (rounds > 0) bot.pickupNow(item);
     bot.questPlan(quest, handlers, opts);
     rounds += 1;
   }
 }
 
-/// `ensureEnergy(n)`: Undead Energy does not drop on battleunderb until 2084 is
-/// done, which is why the ladder runs before the first metal.
 function ensureEnergy(n: number): void {
   if (held(ENERGY) >= n) return;
   bot.farm({ item: ENERGY, qty: n, monster: "*", cell: "Enter", map: UNDERB });
 }
 
-/// `ensureSpirit(n)`: Spirit Orbs, cheapest source first. The Blade fragment
-/// quest pays 50 a turn-in; otherwise 2082 and 2083 pay 10-40 each for 25 Undead
-/// Essence and 40 Bone Dust, both of which drop on battleunderb.
-///
-/// The orbs arrive at the turn-in, not from a drop, and `bot.farm` owns the
-/// tick until it returns — a single farm to the orb count would never see the
-/// count move. So the pair is registered and the farm is cut to one quest's
-/// worth of material at a time, with the sweep between passes doing the paying.
 function ensureSpirit(n: number): void {
   if (held(SPIRIT) >= n) return;
   if (held(BLADE.blindingWeapon) >= 1) {
@@ -271,7 +228,6 @@ function ensureSpirit(n: number): void {
   bot.quest.unregister([2082, 2083]);
 }
 
-/// `ensureLoyal(n)`: 50 Spirit a turn-in from the Blade, or 100 Spirit a merge.
 function ensureLoyal(n: number): void {
   if (held(LOYAL) >= n) return;
   if (held(BLADE.blindingWeapon) >= 1) {
@@ -282,9 +238,6 @@ function ensureLoyal(n: number): void {
   acquire(LIGHT_SHOP, LOYAL, n, NECRO);
 }
 
-/// `ensureBright(n)`: 5 Bright a Bow turn-in, 3 rolled at 25% by 2163, or 50
-/// Loyal a merge. Before 2163 is open only the merge exists, which is why the
-/// first metal pays 10,000 orbs for the two the Bright Mace wants.
 function ensureBright(n: number): void {
   if (held(AURA_BRIGHT) >= n) return;
   if (held(BOW.blindingWeapon) >= 1) {
@@ -299,9 +252,6 @@ function ensureBright(n: number): void {
   acquire(LIGHT_SHOP, AURA_BRIGHT, n, NECRO);
 }
 
-/// `ensureBrilliant(n)`: 1 a Mace turn-in. The merge shop also sells one for 25
-/// Bright, which is 1,875 Bright for 2180's 75 — the Mace is built first so
-/// this never has to take that price.
 function ensureBrilliant(n: number): void {
   if (held(AURA_BRILLIANT) >= n) return;
   if (held(MACE.blindingWeapon) < 1) {
@@ -310,15 +260,11 @@ function ensureBrilliant(n: number): void {
   repeatQuest(MACE.fragment, FRAGMENTS, AURA_BRILLIANT, n, n + 20, 0);
 }
 
-/// `ensureKits(quest, item, handlers, n)`: the kit quests are repeatable and
-/// pay exactly one kit a turn-in, so the count is the target.
 function ensureKits(quest: number, item: number, handlers: QuestPlanHandlers, n: number): void {
   if (held(item) >= n) return;
   repeatQuest(quest, handlers, item, n, n + 4, 0);
 }
 
-/// `stock(cost)`: fill a merge's own turn-in list before the trade. The costs
-/// are the shop's numbers, so this stays a table lookup, not a second recipe.
 function stock(cost: Cost): void {
   if (cost.basic) ensureKits(2136, BASIC_KIT, BASIC_HANDLERS, cost.basic);
   if (cost.advanced) ensureKits(2162, ADVANCED_KIT, ADVANCED_HANDLERS, cost.advanced);
@@ -330,8 +276,6 @@ function stock(cost: Cost): void {
   if (cost.energy) ensureEnergy(cost.energy);
 }
 
-/// 2066 and 2067 are purchases, not farms: the Handle and the Medal are free
-/// from the Doomwood shop and the quests only gate the ladder behind them.
 function unlockChain(): void {
   if (!bot.quest(2066).done()) {
     acquire(DOOM_SHOP, 8687, 1, DOOM);
@@ -343,8 +287,6 @@ function unlockChain(): void {
   }
 }
 
-/// 2082 and 2083 are the Spirit Orb engine and 2084 wants a hundred orbs on top
-/// of its compass, so the ladder and the first metal share one farm.
 function passLadder(): void {
   if ((bot.questValue(SLOT) as number) >= 5) return;
   ensureSpirit(100);
@@ -357,8 +299,6 @@ function passLadder(): void {
   );
 }
 
-/// `mineOre(weapon)`: the daily picks its own reward, and the choice is the
-/// metal's item id — an index would be wrong on a reward list of seven.
 function mineOre(weapon: Weapon): void {
   if (held(weapon.ore) >= 1) return;
   if (bot.quest(MINE).dailyComplete()) {
@@ -381,8 +321,6 @@ function mineOre(weapon: Weapon): void {
   }
 }
 
-/// `forgeMetal(weapon)`: ore, enchantment, then the dwarfhold merge that wants
-/// the enchanted metal plus 2 Bright Aura and 5 Loyal Spirit Orbs.
 function forgeMetal(weapon: Weapon): void {
   if (held(weapon.destiny) >= 1) return;
   mineOre(weapon);
@@ -400,8 +338,6 @@ function forgeMetal(weapon: Weapon): void {
   acquire(METAL_SHOP, weapon.destiny, 1, DWARF);
 }
 
-/// One of the seven forge-key quests is all value 8 wants, and it needs the
-/// metal already in the bag plus a Forge Key — no metal spent, one returned.
 function proveMetal(weapon: Weapon): void {
   if ((bot.questValue(SLOT) as number) >= 8) return;
   bot.questPlan(
@@ -413,9 +349,6 @@ function proveMetal(weapon: Weapon): void {
   );
 }
 
-/// The kits are the chain, not only materials: 2136 opens 2162, 2162 opens
-/// 2163, and only 2163 rolls Bright Aura. Opening all three first means the
-/// Bright for the second metal is a few kit runs instead of 10,000 orbs.
 function openKits(): void {
   if ((bot.questValue(SLOT) as number) >= 11) return;
   ensureKits(2136, BASIC_KIT, BASIC_HANDLERS, 1);
@@ -423,8 +356,6 @@ function openKits(): void {
   ensureKits(2163, ULTIMATE_KIT, ULTIMATE_HANDLERS, 1);
 }
 
-/// `buildWeapon(weapon)`: the base merge, the Bright merge, the Blinding merge,
-/// each with its own materials filled first.
 function buildWeapon(weapon: Weapon): void {
   if (held(weapon.blindingWeapon) >= 1) return;
   if (held(weapon.base) < 1) {
@@ -439,9 +370,6 @@ function buildWeapon(weapon: Weapon): void {
   acquire(LIGHT_SHOP, weapon.blindingWeapon, 1, NECRO);
 }
 
-/// Blinding Aura is a 1% roll on every fragment quest, so it is the one reward
-/// that can outlast its own grind. The three weapons each own a quest; the
-/// Mace's is the cheapest and pays Brilliant as well.
 function ensureBlinding(): void {
   if (held(AURA_BLINDING) >= 1) return;
   if (held(MACE.blindingWeapon) < 1) {
@@ -450,9 +378,6 @@ function ensureBlinding(): void {
   repeatQuest(MACE.fragment, FRAGMENTS, AURA_BLINDING, 1, 400, 0);
 }
 
-/// `takeToken(quest)`: 2180 and 7673 both pay 40187, which is what opens the
-/// Menu shop. The token is a flag, not a price: the shop sells every Blinding
-/// weapon for nothing once it is in the bag.
 function takeToken(quest: number): void {
   if (held(TOKEN) >= 1) return;
   bot.questPlan(quest, {}, { choice: 0 });
@@ -463,8 +388,7 @@ function takeToken(quest: number): void {
 }
 
 if (!owns(BLOD)) {
-  // A slot at 13 means 2180 was finished in an earlier session. 7673 re-issues
-  // the token with no requirements, so the whole farm is skipped.
+
   if ((bot.questValue(SLOT) as number) >= 13) {
     takeToken(RECOVER);
   } else {
@@ -482,15 +406,11 @@ if (!owns(BLOD)) {
     forgeMetal(BLADE);
     buildWeapon(BLADE);
 
-    // 2180 wants 75 Brilliant, 125 Bright, 500 Spirit, 250 Loyal and one kit.
-    // Each is filled by the fragment quest that pays it, so the weapons are
-    // built first and the runs afterwards are only what is still short.
     stock({ brilliant: 75, bright: 125, spirit: 500, loyal: 250, ultimate: 1 });
     ensureBlinding();
     takeToken(FINAL);
   }
 
-  // Shop 1415 has no map: it is a Menu shop and the client loads it by id.
   acquire(BLOD_SHOP, BLOD, 1);
   bot.notify("Blinding Light of Destiny: in the bag");
 }

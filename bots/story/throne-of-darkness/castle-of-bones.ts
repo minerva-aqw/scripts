@@ -1,8 +1,5 @@
 /// name: Castle of Bones
 /// desc: Complete the Castle of Bones chapter of the Throne of Darkness saga.
-///
-/// Every drop is a temp quest item, so farms count temp inventory. Monster
-/// cells are located once and reused; cells named by the chapter are explicit.
 
 const MAP = "bonecastle";
 let activeQuest = 0;

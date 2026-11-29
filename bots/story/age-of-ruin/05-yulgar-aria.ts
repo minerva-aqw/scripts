@@ -1,14 +1,12 @@
 /// name: Yulgar Aria
 /// desc: Complete the Yulgar Aria chapter of the Age of Ruin saga.
-///
-/// Each quest pays a Venomous Rose, so every turn-in takes reward index 0.
 
 const MAP = "twilightzone";
 const SUN = "sunlightzone";
 const LAST = 9274;
 
 if (!bot.quest(LAST).done()) {
-  // 9270 Octotree
+
   bot.questPlan(
     9270,
     {
@@ -19,7 +17,6 @@ if (!bot.quest(LAST).done()) {
     { choice: 0 }
   );
 
-  // 9271 Thirsty Roots
   bot.questPlan(
     9271,
     {
@@ -30,7 +27,6 @@ if (!bot.quest(LAST).done()) {
     { choice: 0 }
   );
 
-  // 9272 Dollar Store Mogloween Costume
   bot.questPlan(
     9272,
     {
@@ -44,7 +40,6 @@ if (!bot.quest(LAST).done()) {
     { choice: 0 }
   );
 
-  // 9273 Sea Snow Angels
   bot.questPlan(
     9273,
     {
@@ -55,7 +50,6 @@ if (!bot.quest(LAST).done()) {
     { choice: 0 }
   );
 
-  // 9274 Ten Klicks
   bot.questPlan(
     9274,
     {

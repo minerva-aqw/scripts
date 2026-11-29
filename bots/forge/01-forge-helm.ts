@@ -1,11 +1,5 @@
 /// name: Forge helmet enhancement
 /// desc: Unlock the Forge helmet enhancement with the four Chaos Lord weapons.
-///
-/// Quest 8828 asks the same first four Chaos Lords for their weapons instead of
-/// their helms: Escherion in /escherion behind his Staff of Inversion, Vath in
-/// /stalagbite behind Stalagbite, Kitsune in /kitsune, and Wolfwing in
-/// /wolfwing. The data gates it on level 30 and Blacksmithing rank 4 (10,000
-/// rep); anything else the server wants is left to the accept.
 
 const QUEST = 8828;
 const LEVEL = 30;
@@ -13,16 +7,13 @@ const RANK = 4;
 
 const WEAPONS = [1174, 1766, 2238, 4849];
 
-/// Move a weapon a previous run left in the bank into the backpack: the
-/// projection counts the bank, the turn-in takes the bag only. A weapon that is
-/// not owned yet reads `ok:false` here and is left to the plan.
 function bagWeapons(): void {
   for (const weapon of WEAPONS) bot.ensureItemState(weapon, 1);
 }
 
 function unlock(): void {
   bagWeapons();
-  // Vath, Kitsune and Wolfwing each sit behind their chapter's own value.
+
   openQuestSlot("forge helmet", 22, 35);
   openQuestSlot("forge helmet", 25, 22);
   openQuestSlot("forge helmet", 26, 23);
@@ -53,8 +44,7 @@ function unlock(): void {
         },
       },
     ],
-    // Kitsune is invincible for three seconds every fifth of her health, so the
-    // fight has gaps; nothing here has to act on them.
+
     "2238": [
       {
         farm: {

@@ -1,13 +1,5 @@
 /// name: Tower of Doom
 /// desc: Climb the ten floors of the Tower of Doom story, one boss per floor.
-///
-/// Two gates guard this tower. The server refuses a floor's accept unless every
-/// floor below it is completed, so the floors are walked in order and never
-/// skipped. Each floor's room also refuses to be crossed while quest value slot
-/// 159 reads below `floor - 1` and drops the avatar in its Prison cell instead;
-/// the check runs on the first frame the room plays, which is the arrival move
-/// itself. The slot is therefore opened before the travel, to the tower's top
-/// value, so no frame of any floor can miss it.
 
 const SLOT = 159;
 const TOP = 10;

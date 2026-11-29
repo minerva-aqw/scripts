@@ -1,25 +1,5 @@
 /// name: Lacerate
 /// desc: Unlock the Lacerate Forge weapon enhancement.
-///
-/// Quest 8739 is the first weapon tier above the base Forge unlock: level 40 and
-/// Blacksmithing rank 5 (22,500 rep). Six materials, two of them direct boss
-/// drops (Kuro in /river, Big Jack Sprat in /graveyard) and four that are the
-/// reward of their own small quest: Massive Horc Cleaver, Sword in the Stone,
-/// Forest Axe and Black Knight Orb. The four are collected first, so the main
-/// plan only has to hunt the two drops.
-///
-/// Every temp quest item here lands on the floor as a drop, and a temp-source
-/// farm is out of the mission sweep by default, so each one declares `pickup`
-/// to claim its own drop. The two map objects are grants instead and need none.
-///
-/// Three of the four reward items land on the floor too, and a turn-in leaves
-/// them there: the cleaver, the sword and the axe are claimed right after the
-/// quest that pays them, before the next plan travels away and takes the floor
-/// with it. The Black Knight Orb is granted straight to the backpack.
-///
-/// The quest shares slot 10 with the three Hit Job quests that precede it
-/// (values 1 to 3; its own is 4), so the accept needs that chain finished. It is
-/// walked here when the slot reads lower.
 
 const QUEST = 8739;
 const UNLOCK = 92;
@@ -28,17 +8,11 @@ const RANK = 5;
 
 const MATERIALS = [1196, 1532, 1576, 1581];
 
-/// `isOwned(item)`: the material is in the backpack or the bank. The bank may
-/// read unknown on an unloaded bank, which only means its quest runs again.
 function isOwned(item: number): boolean {
   const state = bot.itemState(item) as { presence: string; banked: string };
   return state.presence === "present" || state.banked === "present";
 }
 
-/// `claimReward(item, quest)`: a reward that did not reach the bag is claimed
-/// off the floor. `pickupNow` answers `absent` without waiting when the drop has
-/// not landed yet, so the bag read at the head of each attempt is what spaces
-/// the retry.
 function claimReward(item: number, quest: number): void {
   for (let attempt = 0; attempt < 3; attempt += 1) {
     const state = bot.itemState(item) as { presence: string };
@@ -181,7 +155,7 @@ function swordInStone(): void {
   bot.questPlan(
     316,
     {
-      // Map object 54 grants 1567 itself, so it is a gather and not a farm.
+
       "1567": [{ gather: { id: 54, map: "greenguardeast", qty: 7 } }],
       "8703": [
         {
@@ -258,7 +232,7 @@ function forestAxe(): void {
   bot.questPlan(
     301,
     {
-      // Map object 55 grants 1548 itself, so it is a gather and not a farm.
+
       "1548": [{ gather: { id: 55, map: "farm", qty: 4 } }],
       "15199": [
         {
@@ -286,10 +260,8 @@ function unlock(): void {
   if (!isOwned(1576)) blackKnightOrb();
   if (!isOwned(1581)) forestAxe();
 
-  // The projection counts the bank; the turn-in takes the bag only.
   for (const item of MATERIALS) bot.ensureItemState(item, 1);
 
-  // The two main drops are permanent, so the farm sweeps its own item.
   bot.questPlan(QUEST, {
     "369": [
       {

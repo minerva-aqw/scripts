@@ -1,9 +1,5 @@
 /// name: Shadowfall's Rise
 /// desc: Complete the Shadowfall's Rise chapter, from Noxus Tower to Luma Fortress.
-///
-/// Every requirement is a temp quest item and the chapter spans three maps, so
-/// the farms count temp inventory and the bot travels once per map. Quests run
-/// in slot order; a finished chapter is a no-op.
 
 const NOXUS = "noxustower";
 const WAR = "lightguardwar";

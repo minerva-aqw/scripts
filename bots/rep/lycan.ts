@@ -1,13 +1,8 @@
 /// name: Lycan reputation
 /// desc: Farm the repeatable Sanguine quest until Lycan reputation reaches rank 10.
-///
-/// Requires the Wolfwing storyline through quest 537. The rep loop is deliberately
-/// explicit: accept, locate the live Sanguine cell, collect one mask, hand in, and
-/// read the rank again. A refused accept or turn-in fails the run instead of
-/// spinning on a sweep.
 
-const QUEST = 537; // Sanguine
-const MASK = 3750; // Sanguine Mask, a temp quest item
+const QUEST = 537;
+const MASK = 3750;
 const TARGET = 10;
 
 let rank = bot.rep("Lycan").rank;
@@ -17,8 +12,6 @@ if (rank < TARGET && !bot.quest(QUEST).done()) {
   );
 }
 
-// Farm only fights in the current cell. Join the map, then move to the cell
-// holding Sanguine; `cell()` resolves the pad.
 let cell = "";
 if (rank < TARGET) {
   bot.travel("lycan");

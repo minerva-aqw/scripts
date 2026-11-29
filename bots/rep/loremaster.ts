@@ -1,10 +1,5 @@
 /// name: Loremaster reputation
 /// desc: Farm Loremaster reputation to rank 10, using the member route when available.
-///
-/// Members reach rank 3 with Studying the Rogue, finish the four druid quests,
-/// then repeat Quite the Problem. Free accounts repeat Studying the Rogue all
-/// the way. Every requirement is filled by a declarative quest plan with temp
-/// inventory counting.
 
 const TARGET = 10;
 const WARDWARF = "wardwarf";

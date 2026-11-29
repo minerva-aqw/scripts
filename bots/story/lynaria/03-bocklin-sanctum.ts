@@ -1,8 +1,5 @@
 /// name: Bocklin Sanctum
 /// desc: Complete the Bocklin Sanctum chapter of the Lynaria saga.
-///
-/// Every requirement is a temp quest item, so the farms count temp inventory.
-/// The chapter runs in slot order; a finished chapter is a no-op.
 
 const MAP = "bocklinsanctum";
 const LAST = 10265;
