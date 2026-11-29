@@ -198,7 +198,13 @@ const GBOT_STEPS: Record<string, GbotStep> = {
     bot.travel(target, gbotValue(step.Cell, "Enter"), gbotValue(step.Pad, "Spawn"));
   },
   CmdMoveToCell: (step) => {
-    bot.cell(gbotValue(step.Cell, ""), gbotValue(step.Pad, "Spawn"));
+    // `Wait` and `Blank` are not map cells: Grimoire's own MoveToCell sends
+    // both as `Enter`, and a jump to either name parks the avatar on the
+    // map's blank area, where no arrival ever comes.
+    const cell = gbotValue(step.Cell, "");
+    const frame = cell === "Wait" || cell === "Blank" ? "Enter" : cell;
+    if (frame === "") return;
+    bot.cell(frame, gbotValue(step.Pad, "Spawn"));
   },
 
   CmdAcceptQuest: (step) => {
