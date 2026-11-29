@@ -1,21 +1,20 @@
 # API examples
 
 Worked shapes for the `bot.*` API, one per job. This file is a cookbook, not a
-reference — the other three documents own the facts:
+reference — the other documents own the facts:
 
 - **`GUIDELINES.md`** — what a script may write, and why. Read it first.
 - **`lib/bot.ts`** — every signature and every accepted field. It wins.
-- **`docs/automation.md`** (parent repo) — what a call does in the engine and
-  which fields it resumes with.
+- **`MAINTAINERS.md`** — where ids come from and what a call does in the engine.
 - **this file** — what a whole file looks like when it does one of these jobs.
 
 Every `ts` block below is scanned by `bun tools/check.ts` for known method
 names and arity, so an example cannot outlive the API it demonstrates. That
 scan does not know field meanings: take fields from `lib/bot.ts` and result
-shapes from `docs/automation.md`.
+shapes from `MAINTAINERS.md`.
 
-Each example is a whole file, header included. Ids, names and maps come from
-`refs/quest-data.json` and the live dumps, never from memory.
+Each example is a whole file, header included. Every id, name and map in one
+was resolved from the game data, never from memory.
 
 ## 1. Farm an item floor with no quest behind it
 

@@ -7,7 +7,7 @@ Shared AQW automation scripts. Anyone can PR; minerva reviews before merge.
 - **`GUIDELINES.md`** — the authoring contract. Read it before writing anything.
 - **`API-EXAMPLES.md`** — a worked file per job. Its code blocks are checked.
 - **`lib/bot.ts`** — the API. If a call is not there, it does not exist.
-- **`docs/automation.md`** (parent repo) — what each call does in the engine.
+- **`MAINTAINERS.md`** — id lookups and engine notes. Needs the engine checkout.
 
 ## Layout
 

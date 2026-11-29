@@ -6,24 +6,22 @@ API, and this file says how to use them.
 
 ## Where this file stands
 
-Three documents describe this layer. They answer different questions and none
+Four documents describe this layer. They answer different questions and none
 of them restates another:
 
 - **this file** — what a script may write, and in what shape. On any disagreement
   about the `bot.*` surface, this file wins.
-- **`docs/automation.md`** (parent repo) — what each `bot.*` call does in the
-  engine and what it resumes with. Read it when you need the exact result fields.
+- **`lib/bot.ts`** — every signature and every accepted field. The API.
 - **`API-EXAMPLES.md`** — one worked file per job: a farm floor, a quest
   plan, a chapter, a boss with a blocker, a shop round, a floor-drop object, a
   short plan, a class rotation. Its code blocks are checked, so they cannot
   drift from the API.
-- **`docs/OVERHAUL.md`** (parent repo) — the design record and the phase log. Its
-  §4 sketches are what was planned, not what is callable: `hunt`, `waitFor`
-  with a predicate, `fill`/`order` quest plans, `seq`/`choose`/`first`/`buy`,
-  `ensureAt`, and the `bot.pickup`/`bot.gather` verbs never shipped. Do not
-  write a script from that document.
+- **`MAINTAINERS.md`** — where ids are looked up and what the engine does under
+  a call. Needs the engine checkout; a script can be written without it.
 
-The API is `lib/bot.ts`. If a call is not there, it does not exist.
+The API is `lib/bot.ts`. If a call is not there, it does not exist — including
+older design notes for an API that was never built (`hunt`, a `waitFor` with a
+predicate, `fill`/`order` quest plans).
 
 ## Read in this order
 
@@ -53,12 +51,12 @@ Re-read this file on every task. Do not work from memory of an older bot.
   - player: `me`, `rep`, `questValue`, `setQuestValue`, `align`, `fish`,
     `sendPacket`, `notify`.
   A call that is not in `lib/bot.ts` does not exist, including every name that
-  only appears in `docs/OVERHAUL.md`.
+  only appears in an older design note.
 - `lib/` files load before the entry as plain globals. There are no imports, so
   an entry calls the API directly. `types/snapshot.ts` is generated from the
   engine and is the only typed surface besides `lib/bot.ts`; do not edit it.
-- If the API lacks what the bot needs, fix the engine (`native/`) or ask. Do not
-  fake engine behavior inside a script.
+- If the API lacks what the bot needs, ask a maintainer to add it in the engine.
+  Do not fake engine behavior inside a script.
 
 ## Prefer the simpler shape
 
@@ -94,24 +92,16 @@ plan.
 ## Resolve data before writing code
 
 Resolve ids, names, cells, requirements, and shops from data, not from memory:
+look them up where `MAINTAINERS.md` says, or ask a maintainer. A live dump of the
+room or the item is the fallback when a name does not resolve.
 
-- `refs/quest-data.json` for quest ids, requirements, rewards, and gates.
-- `auspex` for items, maps, shop stock, and live dumps when the cache misses.
-- Map-object ids are not in `quest-data.json`. The id a `gather` step needs is
-  the one the map's own script passes to `getMapItem`; read it from the map SWF
-  or the saga's Skua script. The requirement `ItemID` is a different number.
-- A multi-id `MapItemQuest` array is in the map's order, not the quest's. The
-  map SWF states the real pair in its `__setProp` blocks (`intItem` beside
-  `intMapItem`, or `mapItem` beside `strName`/`strCollectMsg`); a plain
-  `mapItem` object only names the map item. Do not infer the pairs from the
-  requirement order — `Shared History` (9247), `Childhood Memories` (9821) and
-  `Glacial Seal` (9774) all run the other way round.
+- Map-object ids are not in the quest data. The id a `gather` step needs is the
+  one the map's own script passes to `getMapItem`; the requirement `ItemID` is a
+  different number.
 - A shop is only served in its own map. `bot.travel(map)` before
   `bot.buyItemState`/`bot.shopState`/`bot.sellItemState`, and take the map from
-  Skua's own `BuyItem(map, shop, …)` call rather than from the map the quest
-  sits in — shop 2320 is in `seavoice` while `Dead Sea` turns in at
-  `terminatemple`, and shop 2467 is in `coldthunder`. Buying from anywhere
-  else leaves the load unanswered and can drop the connection.
+  the reference saga script rather than from the map the quest sits in. Buying
+  from anywhere else leaves the load unanswered and can drop the connection.
 
 Use the exact `ItemID` / `sName` spelling the data gives. A guessed name or id
 is a bug even when it happens to match. Confirm a name with `bot.itemState`
@@ -130,7 +120,6 @@ when the bot reads it back.
 - There is no `fill` map and no per-requirement callback: a handler is a step
   array, and it gets no `{ requirement, held, need }` argument. Read the
   requirement's own state with `bot.quest(id).info()` when the shape needs to.
-  The `fill`/`order` examples in `docs/OVERHAUL.md` §4.7 are not this API.
 - Omit `qty` inside a handler; the plan targets the requirement's own need.
   Keep `qty` only for a step with no live requirement behind it. A `farm`
   handler still names `item` and `monster`: the step parser validates the
@@ -140,8 +129,8 @@ when the bot reads it back.
 - Use `source: "temp"` when the item lands in the temp inventory (Skua's
   `tempItem`); the default counts the backpack.
 - Pass `{ choice: n }` for any quest with rewards — first reward is index 0.
-  Without it the turn-in fails with `needs a reward choice`. Check `Rewards`
-  in `refs/quest-data.json` for the id.
+  Without it the turn-in fails with `needs a reward choice`. The reward ids are
+  in the quest data (`MAINTAINERS.md`).
 - A raid-scale boss outlives the default 180s fight ceiling, and the run then
   fails as `farm … timed out`. Declare `timeout` (seconds) on that handler —
   never raise the ceiling for the whole run to accommodate one fight.
@@ -265,4 +254,5 @@ when the bot reads it back.
 1. `bun tools/check.ts`
 2. `bun tools/gen-index.ts`
 3. Read the diff: no debug leftovers, no guessed ids, no unused helper.
-4. Commit in this repo first, then bump the pin in the parent repo.
+4. Commit here; the engine repo's pointer to this tree is bumped by a
+   maintainer (`MAINTAINERS.md`).
