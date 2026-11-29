@@ -15,12 +15,15 @@ const TICKET_ID = 9036; // Faith's Fi'shtick, the temp drop the quest wants
 const SOURCE_MAP = "greenguardwest";
 const TICKET_CELL = "West4";
 const TICKET_MONSTER = "Slime";
-// Casts per trip. A cast spends an item and the window is 3.5s, so a full bag
-// would keep the bot in one map for a long time with no way to stop.
+// Bait to stock up to. A cast spends one, so this is also the longest stretch
+// spent in the fishing map before the loop checks the rank again.
 const TRIP = 20;
-// Turn-ins per stock. Two dynamite a turn-in, so a trip needs ten of them; a
-// few spare turn-ins cover a lost cast.
-const TURN_INS = 10;
+// Only top up below this. A trip that tops up at 19 spends a whole turn-in
+// cycle to gain nothing.
+const STOCK_BELOW = 5;
+// Turn-ins per stock. A turn-in hands back two dynamite, so a full trip is ten
+// of them; a couple spare cover the requirement that does not drop.
+const TURN_INS = 12;
 // Turn-ins in a row that pay nothing, before the trip is called a failure.
 const DRY_TURN_INS = 3;
 // Casts in a row that come back without a catch, before the run is called
@@ -87,7 +90,11 @@ function stockBait(): void {
 
 let rank = rankNow();
 while (rank < TARGET) {
-  stockBait();
+  // Cast what is already held before turning in anything: nineteen dynamite is
+  // nineteen casts, and restocking them costs ten fight cycles.
+  if (baitHeld() < STOCK_BELOW) {
+    stockBait();
+  }
   if (baitHeld() < 1) {
     fail("fishing: no " + BAIT + " after " + TURN_INS + " turn-ins at " + SOURCE_MAP);
   }
