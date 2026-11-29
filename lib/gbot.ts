@@ -85,6 +85,11 @@ function gbotTemp(name: string): any {
   return bot.tempState(name);
 }
 
+/** The floor: a drop still on the stack, or the bag once it is claimed. */
+function gbotDrop(name: string): any {
+  return bot.dropState(name);
+}
+
 /** Quest id from any shape a step carries: `Value1` on a statement, or the
  *  `QuestID` / `Quest` a command carries. */
 function gbotQuestId(step: any): number {
@@ -502,6 +507,18 @@ const GBOT_STATEMENTS: Record<string, GbotStep> = {
   ),
   CmdNotInTemp: (step, pc) => gbotGuard(
     !gbotHolds(gbotTemp(gbotValue(step.Value1, "")), step.Value2),
+    pc,
+  ),
+  // "Has dropped": the client's drop stack, on the floor or already claimed
+  // into the bag — the same question a bot asks before and after its pickup.
+  // Not a room census: an unclaimed drop is not in the bag, so its name is
+  // matched in the stack itself.
+  CmdItemPickupable: (step, pc) => gbotGuard(
+    gbotDrop(gbotValue(step.Value1, "")).presence === "present",
+    pc,
+  ),
+  CmdItemNotPickupable: (step, pc) => gbotGuard(
+    gbotDrop(gbotValue(step.Value1, "")).presence !== "present",
     pc,
   ),
   CmdListInInv: (step, pc) => {

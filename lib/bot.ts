@@ -429,6 +429,15 @@ const bot = {
       ? parkOp({ op: "temp_state", id: idOrName })
       : parkOp({ op: "temp_state", name: idOrName });
   },
+  // `dropState(idOrName)`: read-only floor query — the client's own pending
+  // drop stack, and the bag once a claim lands. Resumes
+  // `{id, name, presence, qty, source}` with `source` one of `floor`,
+  // `inventory`, `absent` or `unknown`. It reads; `pickupNow` claims.
+  dropState(idOrName: number | string): unknown {
+    return typeof idOrName === "number"
+      ? parkOp({ op: "drop_state", id: idOrName })
+      : parkOp({ op: "drop_state", name: idOrName });
+  },
   // `bankDeposit(name)`: move one stack from the backpack into the bank. The
   // movie resolves the name and calls the client's own send, so its gates —
   // a class, an equipped item, a full bank — decide. Resumes
