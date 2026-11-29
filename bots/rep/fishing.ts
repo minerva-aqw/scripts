@@ -59,8 +59,12 @@ function stockBait(): void {
         },
       ],
     });
-    // The reward is the only thing this trip is for: a turn-in that leaves the
-    // stack where it was has either not been paid or been paid somewhere else.
+    // The reward is the only thing this trip is for. A full bag turns a quest
+    // reward into a floor drop, so a turn-in that did not grow the stack gets
+    // one claim before it counts as unpaid.
+    if (baitHeld() <= before) {
+      bot.pickupNow(BAIT_ID);
+    }
     if (baitHeld() <= before) {
       dry += 1;
       if (dry >= DRY_TURN_INS) {
