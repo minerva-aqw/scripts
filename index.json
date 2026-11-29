@@ -496,6 +496,14 @@
     "sha256": "832ed0931beb1971ef9a0dccabfe29af579557ccb8f25da5121161d72dd4e12b"
   },
   {
+    "path": "classes/master-ranger/farm.ts",
+    "kind": "classes",
+    "name": "Master Ranger farm",
+    "desc": "Build Mark to six, spend it on Explosive Bolt, and keep the burn and the HoT on the two targets in front of you.",
+    "autoload": "Master Ranger",
+    "sha256": "79aff2323f20137711eef2d73987a4e16d48ffe0366ae40394d17eccb0f487d7"
+  },
+  {
     "path": "classes/ninja/ninja.ts",
     "kind": "classes",
     "name": "Ninja survival",
