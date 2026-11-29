@@ -534,7 +534,9 @@ const bot = {
   // frame goes out, the op reads the window the server handed the fishing clip
   // (`castWait`, 5.6-7 s in practice), waits it out, and lets the clip claim —
   // a claim of our own would race it. `castMs` is only the fallback for a cast
-  // whose reply never arrives. Resumes `{ok, bait, window_ms, server}`.
+  // whose reply never arrives. Resumes `{ok, bait, window_ms, server, caught}`
+  // — `caught` is the server's own `CatchResult`, the frame that carries the
+  // reputation, so false means the cast was spent and nothing came back.
   fish(opts?: { bait?: string; castMs?: number }): unknown {
     return parkOp({ op: "fish", bait: opts?.bait, cast_ms: opts?.castMs });
   },

@@ -20,6 +20,9 @@ const TRIP = 20;
 const TURN_INS = 10;
 // Turn-ins in a row that pay nothing, before the trip is called a failure.
 const DRY_TURN_INS = 3;
+// Casts in a row that come back without a catch, before the run is called
+// failed: the window or the bait is wrong, not the server.
+const LOST_CASTS = 12;
 // A rank this long in coming means the casts are landing but not counting.
 const DRY_LIMIT = 400;
 
@@ -89,11 +92,18 @@ while (rank < TARGET) {
 
   bot.travel(MAP);
   let dry = 0;
+  let lost = 0;
   while (casts > 0 && rank < TARGET) {
     const before = rank;
-    bot.fish({ bait: BAIT });
+    const cast = bot.fish({ bait: BAIT }) as { caught?: boolean };
     casts--;
     rank = rankNow();
+    // `caught` is the server's CatchResult, so a lost cast is named where it
+    // happened instead of showing up later as a rank that never moved.
+    lost = cast && cast.caught === false ? lost + 1 : 0;
+    if (lost >= LOST_CASTS) {
+      fail("fishing: " + lost + " casts back with no catch at " + MAP + ", rank " + rank);
+    }
     dry = rank > before ? 0 : dry + 1;
     if (dry > DRY_LIMIT) {
       fail("fishing: " + dry + " casts without a rank at " + MAP + ", rank " + rank);
