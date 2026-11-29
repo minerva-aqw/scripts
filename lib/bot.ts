@@ -412,9 +412,10 @@ const bot = {
       ? parkOp({ op: "sell_item_state", id: idOrName, qty: want })
       : parkOp({ op: "sell_item_state", name: idOrName, qty: want });
   },
-  // `me()`: read-only player snapshot — identity, wallet, vitals, location,
-  // capacity. No travel, no polling, no packets. Resumes the detail object;
-  // raw counts only, scripts subtract.
+  // `me()`: read-only player snapshot — identity, wallet, vitals, combat
+  // state, location, capacity. No travel, no polling, no packets. Resumes the
+  // detail object; raw counts only, scripts subtract. `inCombat` is the
+  // client's own `intState == 2`, so a dead avatar reads `false`.
   me(): unknown {
     return parkOp({ op: "me" });
   },

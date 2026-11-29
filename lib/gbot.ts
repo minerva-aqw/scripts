@@ -430,6 +430,10 @@ const GBOT_STATEMENTS: Record<string, GbotStep> = {
     const want = gbotValue(step.Value1, "");
     return gbotGuard(String(gbotMe().cell).toLowerCase() !== want.toLowerCase(), pc);
   },
+  // `intState == 2` is the client's own combat state, and a dead avatar reads
+  // 0: "not in combat" is also true while dead, which is what Grimoire says.
+  CmdInCombat: (step, pc) => gbotGuard(gbotMe().inCombat === true, pc),
+  CmdNotInCombat: (step, pc) => gbotGuard(gbotMe().inCombat !== true, pc),
   CmdHealthGreaterThan: (step, pc) => gbotGuard(gbotMe().hp > gbotNumber(step.Value1, 0), pc),
   CmdHealthLessThan: (step, pc) => gbotGuard(gbotMe().hp < gbotNumber(step.Value1, 0), pc),
   CmdHealthPercentageGreaterThan: (step, pc) => {
