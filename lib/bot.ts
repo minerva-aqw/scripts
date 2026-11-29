@@ -412,6 +412,25 @@ const bot = {
       ? parkOp({ op: "sell_item_state", id: idOrName, qty: want })
       : parkOp({ op: "sell_item_state", name: idOrName, qty: want });
   },
+  // `bankDeposit(name)`: move one stack from the backpack into the bank. The
+  // movie resolves the name and calls the client's own send, so its gates —
+  // a class, an equipped item, a full bank — decide. Resumes
+  // `{ok, mode, name, id, status, banked}`; `status` is `banked`, `refused`,
+  // `timeout` or `unverified`, and a refusal is a verdict, not an error.
+  bankDeposit(name: string): unknown {
+    return parkOp({ op: "bank_deposit", name });
+  },
+  // `bankWithdraw(name)`: one stack out of the bank. Same answer shape, with
+  // `status: "withdrawn"`. The bank is loaded first, because an unloaded bank
+  // reads identically to an empty one.
+  bankWithdraw(name: string): unknown {
+    return parkOp({ op: "bank_withdraw", name });
+  },
+  // `bankSwap(bagName, bankName)`: the bank item out, the backpack item in, in
+  // one exchange — the way out of a full bag, which refuses a plain withdraw.
+  bankSwap(bagName: string, bankName: string): unknown {
+    return parkOp({ op: "bank_swap", bank: bankName, bag: bagName });
+  },
   // `me()`: read-only player snapshot — identity, wallet, vitals, combat
   // state, location, capacity. No travel, no polling, no packets. Resumes the
   // detail object; raw counts only, scripts subtract. `inCombat` is the

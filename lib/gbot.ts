@@ -327,6 +327,20 @@ const GBOT_STEPS: Record<string, GbotStep> = {
   CmdEquip: (step) => {
     bot.equip(gbotValue(step.ItemName, ""));
   },
+  // A bank move names one item; the movie resolves it and the client's own
+  // gates decide, so a refused move is a step that did nothing, not a stop.
+  CmdBankTransfer: (step) => {
+    const item = gbotValue(step.ItemName, "");
+    if (item === "") return;
+    if (step.TransferFromBank === true) bot.bankWithdraw(item);
+    else bot.bankDeposit(item);
+  },
+  CmdBankSwap: (step) => {
+    const bag = gbotValue(step.InventoryItemName, "");
+    const bank = gbotValue(step.BankItemName, "");
+    if (bag === "" || bank === "") return;
+    bot.bankSwap(bag, bank);
+  },
   CmdGetDrop: (step) => {
     bot.pickupNow(gbotValue(step.ItemName, "*"));
   },
