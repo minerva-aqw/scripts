@@ -530,12 +530,11 @@ const bot = {
   aggro(): unknown {
     return parkOp({ op: "aggro" });
   },
-  // `fish({ bait?, castMs? })`: one fishing cast at the fishing map — the
-  // frame the game's fishing clip posts, the server's cast window, then the
-  // claim. `bait` defaults to `Fishing Dynamite`, `castMs` to the server's
-  // standard 3500. The engine owns both frames, so the client's own clip is
-  // what a two-line bot would write, made into one waiting action. Resumes
-  // `{ok, bait, cast_ms}`.
+  // `fish({ bait?, castMs? })`: one fishing cast at the fishing map. The cast
+  // frame goes out, the op reads the window the server handed the fishing clip
+  // (`castWait`, 5.6-7 s in practice), waits it out, and lets the clip claim —
+  // a claim of our own would race it. `castMs` is only the fallback for a cast
+  // whose reply never arrives. Resumes `{ok, bait, window_ms, server}`.
   fish(opts?: { bait?: string; castMs?: number }): unknown {
     return parkOp({ op: "fish", bait: opts?.bait, cast_ms: opts?.castMs });
   },
