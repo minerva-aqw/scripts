@@ -18,6 +18,8 @@ const TRIP = 20;
 // Turn-ins per stock. Two dynamite a turn-in, so a trip needs ten of them; a
 // few spare turn-ins cover a lost cast.
 const TURN_INS = 10;
+// Turn-ins in a row that pay nothing, before the trip is called a failure.
+const DRY_TURN_INS = 3;
 // A rank this long in coming means the casts are landing but not counting.
 const DRY_LIMIT = 400;
 
@@ -41,7 +43,9 @@ function baitHeld(): number {
 // repeatable quest in, so a stock is a loop over this, not a farm of the bait.
 function stockBait(): void {
   bot.travel(SOURCE_MAP);
+  let dry = 0;
   for (let turn = 0; turn < TURN_INS && baitHeld() < TRIP; turn++) {
+    const before = baitHeld();
     bot.questPlan(BAIT_QUEST, {
       [String(TICKET_ID)]: [
         {
@@ -55,6 +59,19 @@ function stockBait(): void {
         },
       ],
     });
+    // The reward is the only thing this trip is for: a turn-in that leaves the
+    // stack where it was has either not been paid or been paid somewhere else.
+    if (baitHeld() <= before) {
+      dry += 1;
+      if (dry >= DRY_TURN_INS) {
+        fail(
+          "fishing: " + dry + " turn-ins of quest " + BAIT_QUEST + " granted no " + BAIT +
+            " (held " + baitHeld() + "), so the reward is not landing in the bag",
+        );
+      }
+    } else {
+      dry = 0;
+    }
   }
 }
 
