@@ -283,6 +283,12 @@ const GBOT_STEPS: Record<string, GbotStep> = {
     if (frame === "") return;
     bot.cell(frame, gbotValue(step.Pad, "Spawn"));
   },
+  // Grimoire has no Yulgar class in the reference sources; the collection
+  // writes it as the map's own name, and the engine's travel already joins
+  // and lands on `Enter`/`Spawn`.
+  CmdYulgar: () => {
+    bot.travel("yulgar", "Enter", "Spawn");
+  },
 
   // A bar press. Grimoire's `Index` is 0-based into the bar, the potion at 5;
   // the movie takes 1-based slots.
@@ -354,6 +360,20 @@ const GBOT_STEPS: Record<string, GbotStep> = {
   },
   CmdEquip: (step) => {
     bot.equip(gbotValue(step.ItemName, ""));
+  },
+  // One map click. There is no ack to wait for — Grimoire's step does not
+  // wait either; the statements after it are what watch for the grant.
+  CmdMapItem: (step) => {
+    const id = gbotNumber(step.ItemId, 0);
+    if (id > 0) bot.mapItem(id);
+  },
+  // The same click, with Grimoire's own 1.5 s beat after it, which its
+  // second form adds because a following statement reads state the grant
+  // changes.
+  CmdMapItem2: (step) => {
+    const id = gbotNumber(gbotValue(step.ItemId, ""), 0);
+    if (id > 0) bot.mapItem(id);
+    gbotPause(1500);
   },
   // A bank move names one item; the movie resolves it and the client's own
   // gates decide, so a refused move is a step that did nothing, not a stop.

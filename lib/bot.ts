@@ -509,6 +509,14 @@ const bot = {
       ? parkOp({ op: "pickup_state", id: idOrName })
       : parkOp({ op: "pickup_state", name: idOrName });
   },
+  // `mapItem(id)`: one map click through the client's own `getMapItem`. The
+  // movie gates it on its own cooldown, so a repeat inside the window sends
+  // nothing — that is Grimoire's "wait for GetMapItem to be available", done
+  // by the client. There is no server ack, so the reply is the click it made,
+  // `{id}`; `gatherState` is the form that waits for the grant.
+  mapItem(id: number): unknown {
+    return parkOp({ op: "map_item", id });
+  },
   // `notify(message)`: explicit bot notification — posts a high-visibility
   // Android notification (default sound) and logs the line. No game touch,
   // no waiting: resumes bare `true` once queued. Reserve it for milestones
