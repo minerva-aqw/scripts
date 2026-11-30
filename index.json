@@ -480,6 +480,14 @@
     "sha256": "bd9abbe682d510841efeb86bc4f7a10f63941316ff129362c418a8ec3ba96799"
   },
   {
+    "path": "classes/kathool-adept/farm.ts",
+    "kind": "classes",
+    "name": "Kathool Adept farm",
+    "desc": "Madness by the auto, Feeding to five before each Frenzied Feast, Tidal on cooldown, and Call of Kathool whenever the pool can pay for it.",
+    "autoload": "Kathool Adept",
+    "sha256": "d92cc0de5add372289b9c98c7d6041e8cffcc04449d0b1e176d7971a1cbfec97"
+  },
+  {
     "path": "classes/kings-echo/damage.ts",
     "kind": "classes",
     "name": "King's Echo damage",
