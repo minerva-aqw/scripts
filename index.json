@@ -64,6 +64,14 @@
     "sha256": "ebce7b32a28c0acfb366f3f1e760125de84a200de2ffe02baaa62828d2640aef"
   },
   {
+    "path": "bots/items/blade-of-awe.ts",
+    "kind": "bots",
+    "name": "Blade of Awe",
+    "desc": "Find the five Blade pieces, farm the Blade of Awe faction, then buy the Blade from the museum.",
+    "autoload": null,
+    "sha256": "c8a7b9ec79f2233361b1de51a6aa718be028b33fb182ceaf06f6b86e4ee8fa71"
+  },
+  {
     "path": "bots/items/blinding-light-of-destiny.ts",
     "kind": "bots",
     "name": "Blinding Light of Destiny",

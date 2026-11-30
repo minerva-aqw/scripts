@@ -1,0 +1,116 @@
+/// name: Blade of Awe
+/// desc: Find the five Blade pieces, farm the Blade of Awe faction, then buy the Blade from the museum.
+
+const MAP = "museum";
+const SHOP = 631;
+const BLADE = 17585;
+const FACTION = "Blade of Awe";
+
+// Shop item 17585 gates on quest slot 123 reaching 5 and on 44,100 faction
+// rep, which the client reads as its own `iReqRep`.
+const REP = 44100;
+const ROUND_CEILING = 2000;
+
+const STONEWRIT = 2933;
+const HANDLE = 2934;
+const HILT = 2935;
+const BLADE_QUEST = 2936;
+const RUNES = 2937;
+
+// Each piece is non-stackable and sits in the backpack (bTemp 0), so the
+// requirement item and the drop are the same id.
+const STONEWRIT_FILL: QuestPlanHandlers = {
+  "17483": [{ farm: { item: 17483, monster: "Sketchy Dragon", map: "j6" } }],
+};
+const HANDLE_FILL: QuestPlanHandlers = {
+  "17484": [{ farm: { item: 17484, monster: "Fire Elemental", map: "gilead" } }],
+};
+const HILT_FILL: QuestPlanHandlers = {
+  "17485": [{ farm: { item: 17485, monster: "Skeletal Viking", cell: "Enter", map: "castleundead" } }],
+};
+const BLADE_FILL: QuestPlanHandlers = {
+  "17486": [{ farm: { item: 17486, monster: "Hydra Head", map: "hydra" } }],
+};
+// Escherion is invulnerable until the Staff of Inversion is down, and the fight
+// runs past the default ceiling.
+const RUNES_FILL: QuestPlanHandlers = {
+  "17487": [
+    {
+      farm: {
+        item: 17487,
+        monster: "Escherion",
+        cell: "Boss",
+        map: "escherion",
+        blockers: "Staff of Inversion",
+        timeout: 1800,
+      },
+    },
+  ],
+};
+
+function owns(item: number): boolean {
+  const record = bot.itemState(item) as { qty: number; banked: string };
+  return record.qty > 0 || record.banked === "present";
+}
+
+function repPoints(): number {
+  const record = bot.rep(FACTION) as { found: boolean; rep: number };
+  if (!record.found) stopRun("blade of awe: no " + FACTION + " faction on this character");
+  return record.rep;
+}
+
+function takePiece(quest: number, fills: QuestPlanHandlers): void {
+  if (bot.quest(quest).done()) return;
+  bot.questPlan(quest, fills, { choice: 0 });
+}
+
+// Find the Hilt! is the chain's repeatable quest and the faction's only repeat
+// turn-in, so the reputation comes from turning it in again and again.
+function farmHilts(): void {
+  let rounds = 0;
+  while (repPoints() < REP) {
+    if (rounds >= ROUND_CEILING) {
+      stopRun(
+        "blade of awe: " +
+          FACTION +
+          " held at " +
+          repPoints() +
+          "/" +
+          REP +
+          " rep after " +
+          rounds +
+          " hilts"
+      );
+    }
+    bot.questPlan(HILT, HILT_FILL, { choice: 0 });
+    rounds += 1;
+  }
+}
+
+function buyBlade(): void {
+  if (owns(BLADE)) return;
+  // A shop answers only in its own map.
+  bot.travel(MAP);
+  const trade = bot.buyItemState(SHOP, BLADE, 1) as { status: string; moved: number };
+  if (trade.moved < 1) {
+    stopRun("blade of awe: shop " + SHOP + " answered " + trade.status + " for item " + BLADE);
+  }
+}
+
+if (owns(BLADE)) {
+  bot.notify("Blade of Awe: already in the bag");
+} else {
+  takePiece(STONEWRIT, STONEWRIT_FILL);
+  takePiece(HANDLE, HANDLE_FILL);
+
+  // The rep grind re-turns in the Hilt, and a turn-in writes slot 123 back to
+  // its own value, so the Blade and Runes quests are walked after it, not
+  // before: the shop reads that slot and needs it at 5.
+  farmHilts();
+
+  takePiece(BLADE_QUEST, BLADE_FILL);
+  takePiece(RUNES, RUNES_FILL);
+
+  buyBlade();
+  bot.notify("Blade of Awe: in the bag");
+}
