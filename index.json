@@ -408,6 +408,14 @@
     "sha256": "6467128d734eb89acebc9ed28fcff94f8d856624ffaf54714e816d8b76733ec7"
   },
   {
+    "path": "classes/archfiend/farm.ts",
+    "kind": "classes",
+    "name": "ArchFiend farm",
+    "desc": "Consumed by the Abyss and the two 26s buttons on their clocks, Fiendish Strike to eight marks, Mark of Death filling every gap.",
+    "autoload": "ArchFiend",
+    "sha256": "5fa5e487c979b5d563cf24f37acbdf95d64c4925149aa27b7391357ad64d56bf"
+  },
+  {
     "path": "classes/archpaladin/archpaladin.ts",
     "kind": "classes",
     "name": "ArchPaladin solo support",
@@ -518,6 +526,14 @@
     "desc": "Spotlight stack upkeep with guaranteed-hit shred, Illuminate buff upkeep and heals, Burned by Light nuke.",
     "autoload": "LightCaster",
     "sha256": "81908808505adb31bd496231f4e6e9ac4db63309b0f1ea02490543395da74576"
+  },
+  {
+    "path": "classes/lord-of-order/support.ts",
+    "kind": "classes",
+    "name": "Lord of Order support",
+    "desc": "The three buffs kept standing in their own order \u2014 Resurgence, Empowerment, Clarity \u2014 then Order stacked on the target while Strike of Order fills.",
+    "autoload": "Lord of Order",
+    "sha256": "5934ff1cdf3ff03e470550cfe1ba31dca62583eb2a7c1bd07569e18d64b8d19b"
   },
   {
     "path": "classes/mage/mage.ts",
