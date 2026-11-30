@@ -38,14 +38,19 @@ function dawnOfLore(): void {
 }
 
 function buySet(): void {
-  const missing = SET.filter(function (item) {
-    return !owns(item);
-  });
-  if (missing.length === 0) return;
+  let reached = false;
+  for (let i = 0; i < SET.length; i += 1) {
+    const item = SET[i];
+    if (owns(item)) continue;
 
-  // A shop answers only in its own map.
-  bot.travel(MAP);
-  for (const item of missing) {
+    // A shop answers only in its own map. The index loop is deliberate: an
+    // `owns` call inside filter/map/forEach runs under a native frame and the
+    // engine refuses to park there ("this call cannot be suspended").
+    if (!reached) {
+      bot.travel(MAP);
+      reached = true;
+    }
+
     const trade = bot.buyItemState(SHOP, item, 1) as {
       status: string;
       moved: number;

@@ -61,7 +61,7 @@
     "name": "Apprentice of Awe",
     "desc": "Finish The Dawn of Lore, then buy all four Apprentice of Awe pieces from Trissa.",
     "autoload": null,
-    "sha256": "abf03d294a9f09bc9c0901ba847c91056c34c6201e1e230586ae556aa76e4783"
+    "sha256": "ebce7b32a28c0acfb366f3f1e760125de84a200de2ffe02baaa62828d2640aef"
   },
   {
     "path": "bots/items/blinding-light-of-destiny.ts",
