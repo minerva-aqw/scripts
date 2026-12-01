@@ -482,7 +482,7 @@ function gbotFrameAsOp(frame: string): boolean {
  * and posted as written otherwise. The engine checks the verb and the run's
  * consent, so a refused verb names itself in the refusal.
  */
-function gbotPacket(step: any, pc: number, delay: number): void {
+function gbotPacket(step: any, pc: number, delay: number, garDelay: number): void {
   if (step.Client === true) {
     throw gbotRefusal(step, pc, "client-side frames stay refused");
   }
@@ -493,7 +493,9 @@ function gbotPacket(step: any, pc: number, delay: number): void {
   if (!gbotFrameAsOp(frame)) {
     bot.sendPacket(frame);
   }
-  gbotPause(delay);
+  // `CmdPacket` gives a `gar` frame a short beat and every other frame two
+  // seconds; `CmdPacket2` has no rule of its own and keeps its `Delay`.
+  gbotPause(garDelay > 0 && frame.indexOf("%xt%zm%gar%") >= 0 ? garDelay : delay);
 }
 
 /**
@@ -670,24 +672,29 @@ const GBOT_STEPS: Record<string, GbotStep> = {
 
   CmdBuy: (step) => {
     gbotShop = gbotNumber(step.ShopId, 0);
+    gbotLeaveCombat();
     bot.buyItemState(gbotShop, gbotValue(step.ItemName, ""), 1);
   },
   CmdBuy2: (step) => {
     gbotShop = gbotNumber(step.ShopId, 0);
+    gbotLeaveCombat();
     bot.buyItemState(gbotShop, gbotValue(step.ItemName, ""), 1);
   },
   // The fast forms act on the open shop; `CmdLoad` records which one.
   CmdBuyFast: (step, pc) => {
     if (gbotShop <= 0) throw gbotRefusal(step, pc, "no shop loaded before this step");
+    gbotLeaveCombat();
     bot.buyItemState(gbotShop, gbotValue(step.ItemName, ""), 1);
   },
   CmdBuyByID: (step) => {
     gbotShop = gbotNumber(step.ShopID, 0);
+    gbotLeaveCombat();
     bot.buyItemState(gbotShop, gbotNumber(step.ItemID, 0), 1);
   },
   CmdBuyFastByID: (step) => {
     const shop = gbotNumber(step.ShopID, gbotShop);
     if (shop > 0) gbotShop = shop;
+    gbotLeaveCombat();
     bot.buyItemState(shop, gbotNumber(step.ItemID, 0), 1);
   },
   // Grimoire's own step sells one unit, by name. `Qty` is this build's
@@ -695,9 +702,14 @@ const GBOT_STEPS: Record<string, GbotStep> = {
   // instead of one step per unit; a step without it stays Grimoire's one.
   CmdSell: (step) => {
     const qty = gbotNumber(step.Qty, 1);
+    gbotLeaveCombat();
     bot.sellItemState(gbotValue(step.ItemName, ""), qty > 0 ? qty : 1);
   },
+  // The reference leaves combat before an equip the client gates, but only
+  // when the step asks for it (`Safe`); a buy and a sell do it regardless,
+  // inside the shop call itself.
   CmdEquip: (step) => {
+    if (step.Safe === true) gbotLeaveCombat();
     bot.equip(gbotValue(step.ItemName, ""));
   },
   // One map click. There is no ack to wait for — Grimoire's step does not
@@ -760,10 +772,10 @@ const GBOT_STEPS: Record<string, GbotStep> = {
   // The frame the step carries, through the engine's allowlist. `CmdPacket`
   // waits two seconds after its send, `CmdPacket2` its own `Delay`.
   CmdPacket: (step, pc) => {
-    gbotPacket(step, pc, 2000);
+    gbotPacket(step, pc, 2000, 700);
   },
   CmdPacket2: (step, pc) => {
-    gbotPacket(step, pc, gbotNumber(step.Delay, 0));
+    gbotPacket(step, pc, gbotNumber(step.Delay, 0), 0);
   },
   // Provoke on/off. Grimoire's own version spams an aggro frame; this is one
   // pass per step, and `ProvokePacket` is ignored because the client builds
