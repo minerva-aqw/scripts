@@ -507,10 +507,13 @@ const bot = {
   bankSwap(bagName: string, bankName: string): unknown {
     return parkOp({ op: "bank_swap", bank: bankName, bag: bagName });
   },
-  // `me()`: read-only player snapshot — identity, wallet, vitals, combat
-  // state, location, capacity. No travel, no polling, no packets. Resumes the
-  // detail object; raw counts only, scripts subtract. `inCombat` is the
-  // client's own `intState == 2`, so a dead avatar reads `false`.
+  // `me()`: read-only player snapshot — identity, equipped class, wallet,
+  // vitals, combat state, location, capacity. No travel, no polling, no
+  // packets. Resumes the detail object; raw counts only, scripts subtract.
+  // `inCombat` is the client's own `intState == 2`, so a dead avatar reads
+  // `false`. `class`/`classRank`/`classPoints`/`classPointsToRank` are the
+  // client's own `strClassName`/`iRank`/`iCP`/`iCPToRank`: rank 10 reads
+  // 302 500 points and a zero `classPointsToRank`.
   me(): unknown {
     return parkOp({ op: "me" });
   },
