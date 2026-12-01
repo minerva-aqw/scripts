@@ -1,5 +1,5 @@
-/// name: Dragonslayer General farm
-/// desc: Inspired and Keen Eye kept standing, Dragon's Demise spent on its clock for the Forgone Conclusion heal, Searing Steel and Piercing Wyvern's Eye filling.
+/// name: Dragonslayer General solo
+/// desc: Inspired and Keen Eye standing, Dragon's Demise on its clock, then General's Dragonbane spent into whichever of Piercing Eye, Seared Scales and Instilled Fear is missing.
 /// autoload: Dragonslayer General
 
 // Dragonslayer General (the merge/AC upgrade of Dragonslayer, Tank Melee;
@@ -23,10 +23,9 @@
 //   Resolution (+25% outgoing and damage resistance), Dragon Destroyer
 //   (skills hit Dragonkin harder; Execute below 10% HP at Rank 10).
 //
-// Only Demise costs mana (50 on a 4s cooldown), so the rotation is not mana
-// limited: the two buffs and the two shreds are free and are what the class
-// is worth, and Demise is the press that pays for itself in healing.
-// `s.usable` folds readiness and cost.
+// Single target, and only Demise costs mana, so the rotation is not mana
+// limited: the buffs and the shreds are free and are what the class is
+// worth. `s.usable` folds readiness and cost.
 //
 // Contract: the engine calls `policy(s)` every tick with the live snapshot
 // and fires the one skill it names (or holds on null).
@@ -45,18 +44,36 @@ function policy(s) {
 
   if (!target) return null;
 
-  // Keen Eye is a self buff that stacks to 5 on an 8s clock, so Piercing
+  // Keen Eye is the caster's own stack (to 5) on an 8s clock, so Piercing
   // Wyvern's Eye is spammed until capped and then only refreshed.
   const keen = me.aura("Keen Eye");
   if ((!keen || (keen.stacks || 0) < 5) && s.usable("Piercing Wyvern's Eye")) {
     return "Piercing Wyvern's Eye";
   }
 
-  // 300% and a heal over 4s: the one press worth mana, spent on its clock.
+  // Spend General's Dragonbane on whichever upgraded effect is missing,
+  // in the order that pays most: Piercing Eye (-10% hit, crit and damage,
+  // to 5), Seared Scales (-8% resistance, to 5), Instilled Fear (-25% haste
+  // and dodge). The free skill that carries the shred outdamages Demise
+  // over its life, and Demise reapplies the window on its own press.
+  const bane = target.aura("General's Dragonbane");
+  if (bane) {
+    if (!target.aura("Piercing Eye") && s.usable("Piercing Wyvern's Eye")) {
+      return "Piercing Wyvern's Eye";
+    }
+    if (!target.aura("Seared Scales") && s.usable("Searing Steel")) {
+      return "Searing Steel";
+    }
+    if (!target.aura("Instilled Fear") && s.usable("Inspired")) {
+      return "Inspired";
+    }
+  }
+
+  // 300%, the Forgone Conclusion heal, and the only General's Dragonbane
+  // source: the one press worth mana, spent on its clock.
   if (s.usable("Dragon's Demise")) return "Dragon's Demise";
 
-  // Charred is the free -15% resistance and Searing Steel is what applies
-  // it; it also takes General's Dragonbane for Seared Scales.
+  // Charred is the free -15% resistance and Searing Steel is what applies it.
   const charred = target.aura("Charred");
   if ((!charred || charred.remainingMs < 2000) && s.usable("Searing Steel")) {
     return "Searing Steel";

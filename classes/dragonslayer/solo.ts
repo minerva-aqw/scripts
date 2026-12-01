@@ -1,5 +1,5 @@
-/// name: Dragonslayer farm
-/// desc: Dragon's Bane kept on the target and spent into the heaviest free press, with Impale and Incapacitate on their clocks and Charred kept up.
+/// name: Dragonslayer solo
+/// desc: Dragon's Bane kept on the target and spent into whichever upgraded effect the fight is missing, Charred and the free presses on their clocks.
 /// autoload: Dragonslayer
 
 // Dragonslayer (Galanoth's questline, Tank Melee; the `(Infinity)` twin only
@@ -22,10 +22,9 @@
 // - Passives: Aggression (+10% hit and physical damage), Resolute (+10%
 //   damage resistance), Veteran Slayer (skills hit Dragonkin harder).
 //
-// The whole bar is free except Bane, so mana only gates the Bane press and
-// the rotation is priced around keeping Dragonbane standing rather than
-// around a mana pool. `s.usable` folds readiness and cost, so a Bane the
-// pool cannot pay for slides down to the free presses.
+// The bar is single target and free except Bane, so mana only decides when
+// the next Bane goes up. Outside Dragonkin fights Bane is a plain 120% press
+// that never misses. `s.usable` folds readiness and cost.
 //
 // Contract: the engine calls `policy(s)` every tick with the live snapshot
 // and fires the one skill it names (or holds on null).
@@ -37,24 +36,29 @@ function policy(s) {
   if (!target) return null;
 
   // Bane is the only press that costs mana and the only source of
-  // Dragonbane, which is what upgrades the other three; it goes up first.
+  // Dragonbane, which every upgraded effect below needs standing.
   const bane = target.aura("Dragonbane");
   if (!bane && s.usable("Dragon's Bane")) return "Dragon's Bane";
 
-  // Spend Dragonbane heaviest first: Incapacitate is the 200% press plus a
-  // stun, Impale the 160% one plus the stronger DoT, and Scorched Steel
-  // still takes the shred when the other two are down.
+  // With Dragonbane up, the spend goes to the upgraded effect the fight is
+  // missing rather than to raw damage: Cindered Scales is another -15%
+  // resistance, Infected Wound is the stronger DoT plus +15% haste and
+  // crit, Incapacitated is the extra outgoing cut and the stun. Rotating
+  // the three keeps them all standing, which is worth more than spending
+  // every Bane on the same 200% press.
   if (bane) {
-    if (s.usable("Incapacitate")) return "Incapacitate";
-    if (s.usable("Impale")) return "Impale";
-    if (s.usable("Scorched Steel")) return "Scorched Steel";
+    if (!target.aura("Cindered Scales") && s.usable("Scorched Steel")) {
+      return "Scorched Steel";
+    }
+    if (!target.aura("Infected Wound") && s.usable("Impale")) return "Impale";
+    if (!target.aura("Incapacitated") && s.usable("Incapacitate")) {
+      return "Incapacitate";
+    }
   }
 
   if (s.usable("Incapacitate")) return "Incapacitate";
   if (s.usable("Impale")) return "Impale";
   if (s.usable("Scorched Steel")) return "Scorched Steel";
-
-  // Nothing else is up and Bane is still the hardest hit on the bar.
   if (s.usable("Dragon's Bane")) return "Dragon's Bane";
 
   return s.usable("Auto Attack") ? "Auto Attack" : null;

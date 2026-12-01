@@ -576,20 +576,20 @@
     "sha256": "0a511e0762757df6a41f8f92d3e54c7a7c8ba5968afe9b25e8267124498bc43e"
   },
   {
-    "path": "classes/dragonslayer-general/farm.ts",
+    "path": "classes/dragonslayer-general/solo.ts",
     "kind": "classes",
-    "name": "Dragonslayer General farm",
-    "desc": "Inspired and Keen Eye kept standing, Dragon's Demise spent on its clock for the Forgone Conclusion heal, Searing Steel and Piercing Wyvern's Eye filling.",
+    "name": "Dragonslayer General solo",
+    "desc": "Inspired and Keen Eye standing, Dragon's Demise on its clock, then General's Dragonbane spent into whichever of Piercing Eye, Seared Scales and Instilled Fear is missing.",
     "autoload": "Dragonslayer General",
-    "sha256": "00357fb7dae73da659abc1c0111fb2d39b8c26362393f1c67a8b9d49f9f6df8c"
+    "sha256": "b5e83eeec6b7acc37ead7859dbed68434b44d9e7579fc9a61d3e5b6ce73c63fc"
   },
   {
-    "path": "classes/dragonslayer/farm.ts",
+    "path": "classes/dragonslayer/solo.ts",
     "kind": "classes",
-    "name": "Dragonslayer farm",
-    "desc": "Dragon's Bane kept on the target and spent into the heaviest free press, with Impale and Incapacitate on their clocks and Charred kept up.",
+    "name": "Dragonslayer solo",
+    "desc": "Dragon's Bane kept on the target and spent into whichever upgraded effect the fight is missing, Charred and the free presses on their clocks.",
     "autoload": "Dragonslayer",
-    "sha256": "41b16c2305e2c938633ca339a4bed4393c34770828ffac320454e84ff8be0650"
+    "sha256": "7a423cf1b5085535d5527e0ad26a8a9d4dbd2be50420c8ebf85e1848e38a4f62"
   },
   {
     "path": "classes/evolved-shaman/farm.ts",
