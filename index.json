@@ -32,6 +32,14 @@
     "sha256": "827c180ac3bc909357385a3cbf7b80f78f967fb40c08ff817131ae818812455a"
   },
   {
+    "path": "bots/class/legion-revenant/04-legion-revenant.ts",
+    "kind": "bots",
+    "name": "Legion Revenant - Fealty 4",
+    "desc": "Hand in quest 6900 for the class itself: twenty spellscrolls, six wreaths and ten crowns, on reward two.",
+    "autoload": null,
+    "sha256": "9f72a141008fe4762820cf05e519c05c2568ec924ca2b9f0d80e767db9d6177c"
+  },
+  {
     "path": "bots/farm/01-seven-circles-war-gold-exp.ts",
     "kind": "bots",
     "name": "Seven Circles War - Gold & EXP",
