@@ -83,6 +83,11 @@ plan.
 
 - Classic scripts only: no `import`, `export`, `await`, `async`. A durable
   `bot.*` call is an ordinary synchronous call from the script's side.
+- A `bot.*` call suspends the script's own frame, so it cannot run inside a
+  native method's callback: `pets.some((pet) => owns(pet))` throws
+  `this call cannot be suspended` once the run is going, even when the `bot.*`
+  call sits in a helper the callback calls. Walk arrays with
+  `for (const x of xs)`; `tools/check.ts` fails the tree otherwise.
 - Leading `///` lines are the headers: `name` required, `desc` optional,
   nothing else.
 - Files live under `bots/<domain>/` or `classes/<class>/`; the folder is the

@@ -1,9 +1,10 @@
 /// name: Legion Token
-/// desc: Farm 4000 Legion Tokens for a Legion Revenant turn-in, using whichever Paragon pet the character owns, else Dreadrock.
+/// desc: Farm Legion Tokens with whichever Paragon pet the character owns, else Dreadrock, up to 40 000.
 
-// 4000 is one Exalted Crown (quest 6899). Legion Token is 6521.
+// Legion Token is 6521. 40 000 is ten Legion Revenant crowns and the most one
+// run should ask for; a single crown is 4 000, a single emblem 50.
 const TOKEN = 6521;
-const WANT = 4000;
+const WANT = 40000;
 
 // The reference asks every pet route in this order and the first owned one
 // farms; a character with none falls back to `dreadrock` (quest 4849, six
@@ -164,13 +165,19 @@ const FREE: Route = {
   legs: [{ map: "dreadrock", cell: "r3", pad: "Bottom", monster: "*" }],
 };
 
-let route = FREE;
-for (const candidate of ROUTES) {
-  if (candidate.pets.some((pet) => owns(pet))) {
-    route = candidate;
-    break;
+// The pets are walked with a plain loop, not `some()`: a `bot.*` call cannot
+// suspend inside a native callback, and the answer is the first route whose pet
+// the character owns.
+function ownedRoute(): Route {
+  for (const candidate of ROUTES) {
+    for (const pet of candidate.pets) {
+      if (owns(pet)) return candidate;
+    }
   }
+  return FREE;
 }
+
+const route = ownedRoute();
 
 if (tokens() < WANT) {
   bot.quest.register(route.quests, { choice: route.choice });

@@ -9,6 +9,10 @@
 //   out of lib/bot.ts itself so the table cannot drift from the stdlib
 // - the same scan over every `ts` fence in API-EXAMPLES.md, so an example
 //   cannot outlive the API it demonstrates
+// - no `bot.*` call inside a native method's callback (`arr.some(…)`, `.map(…)`,
+//   `.forEach(…)`, …): the engine suspends the script's own frame, and a
+//   callback frame cannot be suspended, so such a call throws
+//   `this call cannot be suspended` after the run has started
 // - every classes/ file defines `function policy(s)`
 // - index.json matches the tree (same bytes gen-index would write)
 
@@ -319,6 +323,75 @@ function checkBotsCalls(
   }
 }
 
+/// Native methods that call back into the script from C++-side iteration. A
+/// `bot.*` call there cannot suspend: the engine parks the script's own frame,
+/// and the frame it would have to resume is an argument to a native method, so
+/// the call throws `this call cannot be suspended` mid-run instead of failing
+/// at load. Arrays are walked with `for (const x of xs)` in this corpus.
+const NATIVE_CALLBACKS =
+  /\.\s*(some|every|map|filter|forEach|find|findIndex|findLast|flatMap|reduce|reduceRight|sort|toSorted|reverse)\s*\(/g;
+
+/// Functions whose own body parks. A callback that calls one suspends just as
+/// surely as a callback that calls `bot.*` directly, and that is the shape the
+/// first version of this rule missed: `pets.some((pet) => owns(pet))`.
+function suspendingFunctions(stripped: string): Set<string> {
+  const out = new Set<string>();
+  const heads =
+    /(?<![\w$.])(?:function\s+([A-Za-z_$][\w$]*)\s*\([^)]*\)\s*(?::\s*[^{;]*)?\{|(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*(?:function\b|\())/g;
+  for (const match of stripped.matchAll(heads)) {
+    const name = match[1] ?? match[2];
+    if (!name) continue;
+    const brace = stripped.indexOf("{", match.index ?? 0);
+    if (brace < 0) continue;
+    let depth = 0;
+    let end = brace;
+    for (let i = brace; i < stripped.length; i++) {
+      if (stripped[i] === "{") depth++;
+      else if (stripped[i] === "}") {
+        depth--;
+        if (depth === 0) {
+          end = i;
+          break;
+        }
+      }
+    }
+    if (/\bbot\.[A-Za-z_$][\w$]*\s*\(/.test(stripped.slice(brace, end))) out.add(name);
+  }
+  return out;
+}
+
+function checkNativeCallbacks(
+  where: { path: string; src: string },
+  stripped: string,
+  failures: Failure[],
+): void {
+  const reported = new Set<number>();
+  const parks = suspendingFunctions(stripped);
+  const parksRe =
+    parks.size === 0
+      ? null
+      : new RegExp(`(?<![\\w$.])(?:${[...parks].map((name) => name.replace(/\$/g, "\\$")).join("|")})\\s*\\(`, "g");
+  for (const match of stripped.matchAll(NATIVE_CALLBACKS)) {
+    const open = match.index + match[0].length - 1;
+    const { close } = argCount(stripped, open);
+    const body = stripped.slice(open, close);
+    const calls = [
+      ...body.matchAll(/\bbot\.[A-Za-z_$][\w$]*\s*\(/g),
+      ...(parksRe ? [...body.matchAll(parksRe)] : []),
+    ];
+    for (const call of calls) {
+      const at = open + (call.index ?? 0);
+      if (reported.has(at)) continue;
+      reported.add(at);
+      failures.push({
+        path: where.path,
+        line: lineAt(where.src, at),
+        message: `bot.* inside a native ${match[1]}() callback cannot be suspended; walk it with a for…of loop`,
+      });
+    }
+  }
+}
+
 /// Top-level names a file declares. lib files share one global scope with the
 /// entry, so a bot that declares `step` while `lib/bot.ts` does too replaces
 /// the API's own helper — a stack overflow at the first call, not a clean
@@ -406,6 +479,7 @@ function main(): void {
     }
     if (entry.kind === "bots") {
       checkBotsCalls(entry, stripped, table, failures);
+      checkNativeCallbacks(entry, stripped, failures);
     }
     if (entry.kind === "classes" && !/function\s+policy\s*\(\s*s\s*\)/.test(stripped)) {
       failures.push({ path: entry.path, line: null, message: "classes/ file defines no policy(s)" });

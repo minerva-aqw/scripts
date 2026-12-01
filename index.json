@@ -43,9 +43,9 @@
     "path": "bots/farm/legion-token.ts",
     "kind": "bots",
     "name": "Legion Token",
-    "desc": "Farm 4000 Legion Tokens for a Legion Revenant turn-in, using whichever Paragon pet the character owns, else Dreadrock.",
+    "desc": "Farm Legion Tokens with whichever Paragon pet the character owns, else Dreadrock, up to 40 000.",
     "autoload": null,
-    "sha256": "9c5133193c8116127308578dc2caa119fc691a9fcb2c92d53b791b20977b0fb8"
+    "sha256": "e3b0b4771e546c8dbcccc64b5b71c23fd011e2d722353e81fdb15f99b9be52f6"
   },
   {
     "path": "bots/forge/01-forge-cape.ts",
