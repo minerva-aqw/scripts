@@ -432,6 +432,14 @@
     "sha256": "5869c91ec4d8e30b26b7ea901da87d031a26ebb8a2b77c526f3cecaf603c23bf"
   },
   {
+    "path": "classes/blaze-binder/blaze-binder.ts",
+    "kind": "classes",
+    "name": "Blaze Binder farm",
+    "desc": "Three-target burn lane: Fire in Your Skin on its 14s buff, Dark Fire and Choking Shadow Smoke kept burning, Combustion Blaze the guaranteed-crit filler.",
+    "autoload": "Blaze Binder",
+    "sha256": "bdb307e036d1ec9d017dc31552c8917efbbaf6475164cd355e08dee3a9fc5cee"
+  },
+  {
     "path": "classes/blood-sorceress/farm.ts",
     "kind": "classes",
     "name": "Blood Sorceress farm",
@@ -566,6 +574,14 @@
     "desc": "Vanish upkeep for +100% dodge, Smoke Bomb hit-down on target, Sharpened Edge for crit mana economy, Shuriken filler.",
     "autoload": "Ninja",
     "sha256": "e73c8624efe29f4a50317c6216bcbe54d4ee361e7a2566251753f7e0223dad28"
+  },
+  {
+    "path": "classes/pyromancer/pyromancer.ts",
+    "kind": "classes",
+    "name": "Pyromancer farm",
+    "desc": "Scorch on a 6s clock, spent for double damage and an Incinerate stack by Flame Orb and Withering Blast, Burning Ward when hurt.",
+    "autoload": "Pyromancer",
+    "sha256": "5b7fd73760000942d0a919bda542ae80cf19ca8c72564f3ed0314107686b95e2"
   },
   {
     "path": "classes/rogue/rogue.ts",
