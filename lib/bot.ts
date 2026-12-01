@@ -19,6 +19,8 @@
 // `ensureItemState(idOrName, qty?)` -> typed item and turn-in precondition,
 // `equip(idOrName)` -> item on through the client's own toggle,
 // `shopState`/`buyItemState`/`sellItemState` -> typed stock and trades,
+// `walk(x, y)` -> the client's own walk to a point in this cell, routed round
+// the cell's props,
 // `pickupNow(idOrName | "*")` -> `{ok, requested, claimed, remaining, reason}`,
 // `me()`/`rep`/`questValue`/`setQuestValue` -> player, faction and progression
 // reads, `notify(message)` -> bare boolean once queued.
@@ -301,6 +303,15 @@ const bot = {
   // goes through the verified cell move instead of the join's blind args.
   travel(map: string, cell?: string, pad?: string): unknown {
     return parkOp({ op: "travel", map, cell: cell ?? "Enter", pad: pad ?? "Spawn" });
+  },
+  // `bot.walk(x, y)`: walk to a point in the cell the avatar stands in and stop
+  // there. The client walks its own straight line and collides itself; when
+  // that line is blocked the route comes from the cell's own geometry, so a
+  // point behind a prop is reached instead of walked into. Waits for arrival
+  // and answers `{arrived, ticks, blind, x, y}`; `blind` means there was no
+  // geometry for the cell and the client did the colliding.
+  walk(x: number, y: number): unknown {
+    return parkOp({ op: "walk", x, y });
   },
   cell(frame: string, pad?: string): unknown {
     return parkOp({ op: "cell", frame, pad: pad ?? "Spawn" });
