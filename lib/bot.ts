@@ -203,8 +203,21 @@ function sweepQuests(): unknown {
 /// (rather than from a timer) is what makes registration work at all: the
 /// script is only running while a call is parked, and a sweep needs a parked
 /// frame to answer it.
+///
+/// A mission parks for seconds or minutes and sends nothing else, so it sweeps
+/// whatever the interval says — and carries the registered set with it, so the
+/// engine keeps sweeping between fight ticks. That is what turns a filled bag
+/// in before the rest of the count is killed.
 function parkOp(v: unknown): unknown {
-  if (questRegistry.length > 0 && Date.now() - registeredAt >= registeredEvery) {
+  const op = (v as { op?: string } | null)?.op ?? "";
+  const mission = v as { spec?: Record<string, unknown> } | null;
+  if (op === "mission" && mission?.spec && questRegistry.length > 0) {
+    mission.spec.quests = questRegistry.slice();
+    mission.spec.questChoice = registeredChoice;
+    mission.spec.questQty = registeredQty;
+  }
+  const long = op === "mission" || op === "plan" || op === "quest_plan";
+  if (questRegistry.length > 0 && (long || Date.now() - registeredAt >= registeredEvery)) {
     sweepQuests();
   }
   return park(v);
