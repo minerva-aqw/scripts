@@ -13,7 +13,7 @@
     "name": "Combat Trophy farm",
     "desc": "Bludrut Brawl \u2014 cross the war rooms' own doors, then farm Combat Trophies.",
     "autoload": null,
-    "sha256": "3491fc52b5af09141fd4b6151d92e9f411ac475b78cd145bbdb053f13deb41f9"
+    "sha256": "d796e4bfe5b8d587be622455db046a98767b172050d69f33d4a90cd9983fe9d3"
   },
   {
     "path": "bots/forge/01-forge-cape.ts",

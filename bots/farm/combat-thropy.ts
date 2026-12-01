@@ -21,6 +21,7 @@ type Door = {
 };
 
 type Doors = { ok: boolean; cell: string; doors: Door[] };
+type Census = { found: boolean; cell: string; count: number };
 
 function held(): number {
   return (bot.itemState(TROPHY) as { qty: number }).qty;
@@ -28,6 +29,14 @@ function held(): number {
 
 function doorsHere(): Doors {
   return bot.doors() as Doors;
+}
+
+// The room's own census: `*` is the kill wildcard, so this is the cell holding
+// the most monsters. It is read before every crossing, which is what stops the
+// walk at the fight instead of at the crossing budget.
+function beastCell(): string {
+  const census = bot.locate("*") as Census;
+  return census.found ? census.cell : "";
 }
 
 // A brawl cell has no walkable doorway. Each cell change is a door clip: the
@@ -40,12 +49,16 @@ function cross(door: Door): void {
   bot.door(door.cell, door.id);
 }
 
-// The door that leads somewhere this run has not been yet, so a room with a
-// door back the way we came does not turn the crossing into a loop.
-function nextDoor(here: Doors, been: string[]): Door {
+// The door that leads to the monsters, else one that leads somewhere this run
+// has not been: a room with a door back the way we came must not turn the
+// crossing into a loop.
+function nextDoor(here: Doors, want: string, been: string[]): Door {
   const anywhere = here.doors.filter((door) => door.cell !== "");
+  const straight = want === ""
+    ? undefined
+    : anywhere.filter((door) => door.cell.toLowerCase() === want.toLowerCase())[0];
   const fresh = anywhere.filter((door) => been.indexOf(door.cell.toLowerCase()) < 0);
-  const pick = fresh[0] || here.doors.filter((door) => door.id > 0)[0] || anywhere[0];
+  const pick = straight || fresh[0] || here.doors.filter((door) => door.id > 0)[0];
   if (!pick) {
     stopRun("combat trophy: " + here.cell + " has no passage out");
   }
@@ -57,13 +70,19 @@ if (held() >= WANT) {
 } else {
   bot.travel(MAP, ENTRY, "Spawn");
   const been = [ENTRY.toLowerCase()];
+  let room = doorsHere();
   for (let crossed = 0; crossed < CROSS_CEILING; crossed++) {
-    const here = doorsHere();
-    if (!here.ok) {
-      stopRun("combat trophy: no passages readable in " + here.cell);
+    room = doorsHere();
+    if (!room.ok) {
+      stopRun("combat trophy: no passages readable in " + room.cell);
     }
-    const door = nextDoor(here, been);
-    been.push(here.cell.toLowerCase());
+    const want = beastCell();
+    // Already where the monsters are: stop crossing and fight here.
+    if (want !== "" && want.toLowerCase() === room.cell.toLowerCase()) {
+      break;
+    }
+    const door = nextDoor(room, want, been);
+    been.push(room.cell.toLowerCase());
     if (door.cell !== "") {
       been.push(door.cell.toLowerCase());
     }
@@ -71,7 +90,7 @@ if (held() >= WANT) {
   }
   // Named in the log so a run that stops short of the war room says which cell
   // it stopped in: the crossing count is the one number to correct.
-  const room = doorsHere();
+  room = doorsHere();
   bot.notify("Combat Trophy: farming " + room.cell + " at " + held() + "/" + WANT);
   bot.farm({
     item: TROPHY,
