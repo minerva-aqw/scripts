@@ -40,6 +40,78 @@
     "sha256": "0bca8e7d1f03fcb27c8ec6014e7c99055e0d19c00ac9ce48f5ed32e09bddd73b"
   },
   {
+    "path": "bots/class/verus-doomknight/01-body-soul-and-domination.ts",
+    "kind": "bots",
+    "name": "Verus DoomKnight - Body, Soul and Domination",
+    "desc": "Quest 9411: thirteen plating pieces from four maps, the first of the eight class quests.",
+    "autoload": null,
+    "sha256": "afcf58a410aa72858eedacfd93c5c457f491c38950fc28938f2681c87c92bd0d"
+  },
+  {
+    "path": "bots/class/verus-doomknight/02-of-the-same-cloak.ts",
+    "kind": "bots",
+    "name": "Verus DoomKnight - Of the Same Cloak",
+    "desc": "Quest 9412: five one-off drops, the Empress' ShadowCloak being the rare one.",
+    "autoload": null,
+    "sha256": "e25eeed4456e3615b5af553ecb486b9172295d4b130980db4720b317e5c12af3"
+  },
+  {
+    "path": "bots/class/verus-doomknight/03-refracted-light.ts",
+    "kind": "bots",
+    "name": "Verus DoomKnight - Refracted Light",
+    "desc": "Quest 9413: two 150-drop farm maps, then three boss drops.",
+    "autoload": null,
+    "sha256": "a00973b9d42adfd2a72c0188b1862da915ecb8e97f96e842cbc41a824385e8f5"
+  },
+  {
+    "path": "bots/class/verus-doomknight/04-life-carve.ts",
+    "kind": "bots",
+    "name": "Verus DoomKnight - Life Carve",
+    "desc": "Quest 9417: eight traces, one per element, and the bacon one. Needs Evil rank 10.",
+    "autoload": null,
+    "sha256": "362a30bc08ceacbecf330928859e0fff54252d2f6c799670f25f0684502afc8f"
+  },
+  {
+    "path": "bots/class/verus-doomknight/05-soul-fracture.ts",
+    "kind": "bots",
+    "name": "Verus DoomKnight - Soul Fracture",
+    "desc": "Quest 9416: forty souls from each of the six chaos bosses, five of them ultras.",
+    "autoload": null,
+    "sha256": "a8db31edd948fedd318487fefd8b6d9415061326126b53d0befb01423130960a"
+  },
+  {
+    "path": "bots/class/verus-doomknight/06-doom-spikes.ts",
+    "kind": "bots",
+    "name": "Verus DoomKnight - Doom Spikes",
+    "desc": "Quest 9418: molars, dentures and the Sea Voice fight; the two Void merge pieces must already be in the bag.",
+    "autoload": null,
+    "sha256": "73f4f6d5dbc89fb87c86787a7359661dacaae510129cb14101a2c1c5c475d022"
+  },
+  {
+    "path": "bots/class/verus-doomknight/07-necrotic-blade.ts",
+    "kind": "bots",
+    "name": "Verus DoomKnight - Necrotic Blade",
+    "desc": "Quest 9414: hands in five weapons and helms this bot does not farm; it stops naming the missing one.",
+    "autoload": null,
+    "sha256": "88a1526f63e6e8300ce88246d7ae8a2134354333c0d1aa8fbf110f2f30209faa"
+  },
+  {
+    "path": "bots/class/verus-doomknight/08-unleash-doom.ts",
+    "kind": "bots",
+    "name": "Verus DoomKnight - Unleash Doom",
+    "desc": "Quest 9419: the million-drop rooms, then a hundred thousand skulls from Chaos Vordred.",
+    "autoload": null,
+    "sha256": "bd7b355461dff86ff2a08e3522056720435e071535d71d926c572f2d99bd170c"
+  },
+  {
+    "path": "bots/class/verus-doomknight/09-the-class.ts",
+    "kind": "bots",
+    "name": "Verus DoomKnight - The Class",
+    "desc": "Buy the class from the Termina Temple merge shop once the eight quests are done.",
+    "autoload": null,
+    "sha256": "b893ab09279495be747e0398532471db444ceaf6cd644430a0e866eed3664573"
+  },
+  {
     "path": "bots/farm/01-seven-circles-war-gold-exp.ts",
     "kind": "bots",
     "name": "Seven Circles War - Gold & EXP",
