@@ -24,6 +24,14 @@
     "sha256": "5fbbe4e73593bbb42356879037d3afbb05a1d62b1f3d32bc3dacbe1085603036"
   },
   {
+    "path": "bots/class/legion-revenant/03-fealty-3.ts",
+    "kind": "bots",
+    "name": "Legion Revenant - Fealty 3",
+    "desc": "Ten Exalted Crowns: four thousand Legion Tokens and the Dage currencies each, ten times over.",
+    "autoload": null,
+    "sha256": "827c180ac3bc909357385a3cbf7b80f78f967fb40c08ff817131ae818812455a"
+  },
+  {
     "path": "bots/farm/01-seven-circles-war-gold-exp.ts",
     "kind": "bots",
     "name": "Seven Circles War - Gold & EXP",
