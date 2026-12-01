@@ -648,6 +648,14 @@
     "sha256": "0a511e0762757df6a41f8f92d3e54c7a7c8ba5968afe9b25e8267124498bc43e"
   },
   {
+    "path": "classes/dragon-of-time/dragon-of-time.ts",
+    "kind": "classes",
+    "name": "Dragon of Time",
+    "desc": "Solo runs the 4-3-2-3-5 Convergence lap; a lane drops the Convergence press and spends Rend and Burning Fates on Discordance instead.",
+    "autoload": "Dragon of Time",
+    "sha256": "f2dea3b26846718d20c34374ead5e70aef2592ff1cb3f84071b2cbc9ff9fd7aa"
+  },
+  {
     "path": "classes/dragonslayer-general/solo.ts",
     "kind": "classes",
     "name": "Dragonslayer General solo",
