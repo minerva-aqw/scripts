@@ -40,6 +40,14 @@
     "sha256": "afb9ada70a0a1f8af067ab08714fb3e76528351cda991683b5ae60c9a9f9c603"
   },
   {
+    "path": "bots/farm/legion-token.ts",
+    "kind": "bots",
+    "name": "Legion Token",
+    "desc": "Farm 4000 Legion Tokens for a Legion Revenant turn-in, using whichever Paragon pet the character owns, else Dreadrock.",
+    "autoload": null,
+    "sha256": "9c5133193c8116127308578dc2caa119fc691a9fcb2c92d53b791b20977b0fb8"
+  },
+  {
     "path": "bots/forge/01-forge-cape.ts",
     "kind": "bots",
     "name": "Forge cape enhancement",
