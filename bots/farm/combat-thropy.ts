@@ -1,15 +1,25 @@
 /// name: Combat Trophy farm
-/// desc: Bludrut Brawl — walk to the captain room and clear it, round after round.
+/// desc: Bludrut Brawl — walk to the captain room, clear it, claim the trophy, leave and re-enter.
 
 const MAP = "bludrutbrawl-9999999";
 const ENTRY = "Enter0";
 const TROPHY = 4889;
 const WANT = 500;
 
+// The war resets between rounds on a re-entry, not on its own: staying in the
+// brawl after the victory leaves a dead room, and the next round has nothing to
+// clear. Skua returns to Battleon between rounds for the same reason.
+const LEAVE = "battleon";
+
+// A trophy paid on the victory lands on the floor a moment after the room
+// clears, not during the fight. Reads are all this can do: there is no call
+// that waits for a floor drop, so the wait is a bounded number of reads.
+const DROP_TRIES = 40;
+
 // Skua's `CoreFarms.BludrutBrawlBoss` route, by cell. Only the names are
 // pinned: the door ids differ per war, so each hop asks the cell's own door
 // list, and the monsters are not named at all — a war numbers its spawns per
-// room, so `MonMapID` 13/14/15/16 belong to the room they were read in.
+// room, so `MonMapID` numbers belong to the room they were read in.
 const ROUTE = [
   "Morale0C",
   "Morale0B",
@@ -31,6 +41,7 @@ type Door = {
 };
 
 type Doors = { ok: boolean; cell: string; doors: Door[] };
+type Drop = { presence: string; source: string; qty: number };
 
 function held(): number {
   return (bot.itemState(TROPHY) as { qty: number }).qty;
@@ -71,6 +82,20 @@ function ahead(): string[] {
   return at < 0 ? ROUTE : ROUTE.slice(at);
 }
 
+// The trophy is a floor drop of the victory: claim it once it is there.
+function claim(): void {
+  for (let tries = 0; tries < DROP_TRIES; tries++) {
+    const drop = bot.dropState(TROPHY) as Drop;
+    if (drop.source === "inventory") {
+      return;
+    }
+    if (drop.source === "floor") {
+      bot.pickupNow(TROPHY);
+      return;
+    }
+  }
+}
+
 if (held() >= WANT) {
   bot.notify("Combat Trophy: " + held() + " already held");
 } else {
@@ -87,8 +112,9 @@ if (held() >= WANT) {
     // The captain room is fought whole: the trophy is the war's reward for the
     // room, and which of its spawns carries it is the server's own numbering.
     bot.clear({ pickup: [TROPHY] });
-    bot.pickupNow(TROPHY);
+    claim();
     bot.notify("Combat Trophy: round " + rounds + " at " + held() + "/" + WANT);
+    bot.travel(LEAVE);
   }
   bot.notify("Combat Trophy: " + held() + " held");
 }

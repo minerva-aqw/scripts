@@ -11,9 +11,9 @@
     "path": "bots/farm/combat-thropy.ts",
     "kind": "bots",
     "name": "Combat Trophy farm",
-    "desc": "Bludrut Brawl \u2014 walk to the captain room and clear it, round after round.",
+    "desc": "Bludrut Brawl \u2014 walk to the captain room, clear it, claim the trophy, leave and re-enter.",
     "autoload": null,
-    "sha256": "95b307131847d6a1c564a2063a8988745d7c5675d6e60bb571003d3b8f71e89d"
+    "sha256": "205e547a3b8138ca1dee0e5b630b872a3c6cbad8be107a654d7317a8545d97df"
   },
   {
     "path": "bots/forge/01-forge-cape.ts",
