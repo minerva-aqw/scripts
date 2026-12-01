@@ -24,6 +24,14 @@
     "sha256": "fb9ae77d298fa99b718d084d23025109797d2cb04b8a3068f9b6ed02714afa55"
   },
   {
+    "path": "bots/farm/03-alchemy-ingredients.ts",
+    "kind": "bots",
+    "name": "Alchemy ingredients",
+    "desc": "Farm every monster-dropped alchemy reagent to 30, the stack a potion craft asks for.",
+    "autoload": null,
+    "sha256": "e8d4aae2fe12fa3a5c30ea5ab4338fdc15a4d2d0d435146011f77f8b932b98ea"
+  },
+  {
     "path": "bots/farm/combat-thropy.ts",
     "kind": "bots",
     "name": "Combat Trophy farm",
