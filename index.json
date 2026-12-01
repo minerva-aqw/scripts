@@ -16,6 +16,14 @@
     "sha256": "f10b78db1eadd3307f11a26331a7647f2a30c74b0802c11ee65be126b0f56b06"
   },
   {
+    "path": "bots/farm/02-battle-ground-e-gold.ts",
+    "kind": "bots",
+    "name": "Battle Ground E - Gold",
+    "desc": "Sweep the Battle Ground E opponents while the two war quests turn in, until the gold floor is met.",
+    "autoload": null,
+    "sha256": "fb9ae77d298fa99b718d084d23025109797d2cb04b8a3068f9b6ed02714afa55"
+  },
+  {
     "path": "bots/farm/combat-thropy.ts",
     "kind": "bots",
     "name": "Combat Trophy farm",
