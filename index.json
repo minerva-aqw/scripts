@@ -112,6 +112,14 @@
     "sha256": "db01fdae61f263803eecf6b76e47eb8ec9d50a544fac84b9fdc82da319b1ef75"
   },
   {
+    "path": "bots/items/join-the-legion.ts",
+    "kind": "bots",
+    "name": "Join the Legion",
+    "desc": "Buy the Undead Warrior, walk the five initiation quests and buy the Undead Champion that makes the character Legion.",
+    "autoload": null,
+    "sha256": "1a8c53e7fff177896c48fe0d0128d7aa969e25114e3235bfaabf47a2350f7793"
+  },
+  {
     "path": "bots/rep/arcangrove.ts",
     "kind": "bots",
     "name": "Arcangrove reputation",
