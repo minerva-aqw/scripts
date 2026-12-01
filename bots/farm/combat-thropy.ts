@@ -111,9 +111,10 @@ if (held() >= WANT) {
     for (const cell of ahead()) {
       crossTo(cell);
     }
-    // The captain room is fought whole: the trophy is the war's reward for the
-    // room, and which of its spawns carries it is the server's own numbering.
-    bot.clear({ pickup: [TROPHY] });
+    // One monster, not the room: the war's victory is the captain's death, and
+    // clearing its escort as well holds the round up. The name is a substring
+    // match, so the war's own team prefix ("Team B Captain") still answers.
+    bot.kill({ monster: "Captain", count: 1, pickup: [TROPHY] });
     claim();
     bot.travel(LEAVE);
   }
