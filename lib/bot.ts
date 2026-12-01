@@ -314,10 +314,10 @@ const bot = {
   walk(x: number, y: number): unknown {
     return parkOp({ op: "walk", x, y });
   },
-  // `bot.doors()`: the passages out of this cell, as the map writes them —
-  // `[{name, cell, pad, id, event, x, y, w, h}]`. `x`/`y` is the passage's
-  // centre in walk coordinates, `id` is the server-driven form (`0` when the
-  // passage names a cell and pad instead).
+  // `bot.doors()`: the cell it read and the passages out of it, as the map
+  // writes them — `{ok, cell, doors: [{name, cell, pad, id, event, x, y, w, h}]}`.
+  // `x`/`y` is the passage's centre in walk coordinates, `id` the server-driven
+  // form (`0` when the passage names a cell and pad instead).
   doors(): unknown {
     return parkOp({ op: "doors" });
   },

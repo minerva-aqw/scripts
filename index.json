@@ -8,6 +8,14 @@
     "sha256": "a1700764a24c16019eb311767e42b439e6d82e9dbd4465fe98bfcb54e2865e3c"
   },
   {
+    "path": "bots/farm/combat-thropy.ts",
+    "kind": "bots",
+    "name": "Combat Trophy farm",
+    "desc": "Bludrut Brawl \u2014 cross the war rooms' own doors, then farm Combat Trophies.",
+    "autoload": null,
+    "sha256": "3491fc52b5af09141fd4b6151d92e9f411ac475b78cd145bbdb053f13deb41f9"
+  },
+  {
     "path": "bots/forge/01-forge-cape.ts",
     "kind": "bots",
     "name": "Forge cape enhancement",
@@ -629,7 +637,7 @@
     "name": null,
     "desc": null,
     "autoload": null,
-    "sha256": "3449d9328d22895b2c7fbaabfe1d95bfb6a6d6504f7c85ab7120a601e3e395ff"
+    "sha256": "0cf5fa5a6e2aa162de1a7d45b55ec7688a9d143af7b5b5d4947d720f551d0ba5"
   },
   {
     "path": "lib/gates.ts",
