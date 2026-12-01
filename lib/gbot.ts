@@ -582,6 +582,22 @@ const GBOT_STEPS: Record<string, GbotStep> = {
     if (frame === "") return;
     bot.cell(frame, gbotValue(step.Pad, "Spawn"));
   },
+  // Grimoire's `CmdWalk`: a point inside the cell the avatar stands in, or a
+  // random one when `Type` reads `"Random"` (the reference's own 150..700 by
+  // 320..450 box, kept as written). The engine's walk plans the route round
+  // the cell's props and keeps ticking, so the step waits for arrival rather
+  // than for the reference's fixed 3 s guess — and a leg the client refuses
+  // (an aura, or PvP's move rate) is retried instead of being lost.
+  CmdWalk: (step) => {
+    const random = gbotValue(step.Type, "") === "Random";
+    const x = random
+      ? 150 + Math.floor(Math.random() * (700 - 150))
+      : gbotNumber(step.X, 0);
+    const y = random
+      ? 320 + Math.floor(Math.random() * (450 - 320))
+      : gbotNumber(step.Y, 0);
+    bot.walk(x, y);
+  },
   // Grimoire has no Yulgar class in the reference sources; the collection
   // writes it as the map's own name, and the engine's travel already joins
   // and lands on `Enter`/`Spawn`.
