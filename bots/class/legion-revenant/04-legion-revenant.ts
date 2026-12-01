@@ -26,6 +26,28 @@ function held(item: number): number {
   return (bot.itemState(item) as { qty: number }).qty;
 }
 
+// A quest reward lands either in the bag or as a floor drop beside the avatar —
+// the reference waits for both (`ForDrop` and then `ForPickup`), so the class
+// has to be claimed if it fell. Each read is one round trip, so this loop is its
+// own clock: no wait primitive exists in the corpus.
+const CLASS_TRIES = 30;
+
+function claimClass(): number {
+  let claimed = false;
+  for (let tries = 0; tries < CLASS_TRIES; tries++) {
+    const inBag = held(CLASS);
+    if (inBag > 0) return inBag;
+    if (!claimed) {
+      const drop = bot.dropState(CLASS) as { source: string; presence: string };
+      if (drop.source === "floor" || drop.presence === "present") {
+        bot.pickupNow(CLASS);
+        claimed = true;
+      }
+    }
+  }
+  return held(CLASS);
+}
+
 if (held(CLASS) > 0) {
   bot.notify("Legion Revenant: already in the bag, nothing turned in");
 } else {
@@ -43,5 +65,9 @@ if (held(CLASS) > 0) {
   // Every requirement is held, so the plan accepts and turns in with no
   // handlers of its own.
   bot.questPlan(QUEST, {}, { choice: CLASS_CHOICE });
-  bot.notify("Legion Revenant: quest 6900 turned in, " + held(CLASS) + " " + "in the bag");
+  const got = claimClass();
+  if (got === 0) {
+    stopRun("legion revenant: quest 6900 turned in but item " + CLASS + " is in neither the bag nor the floor");
+  }
+  bot.notify("Legion Revenant: " + got + " in the bag, reward " + CLASS_CHOICE + " taken");
 }
