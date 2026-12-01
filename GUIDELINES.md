@@ -41,7 +41,7 @@ Re-read this file on every task. Do not work from memory of an older bot.
   second namespace over `bot`.
 - Use the typed reads for anything the script decides on, and the typed writes
   for anything it changes. The surface, by what it is about:
-  - position: `travel`, `cell`, `walk`, `locate`, `mapItem`;
+  - position: `travel`, `cell`, `walk`, `doors`, `door`, `locate`, `mapItem`;
   - combat: `kill`, `clear`, `attack`, `farm`, `castSkill`, `rest`, `aggro`;
   - quests: `questPlan`, `plan`, the `quest(id)` handle, `quest.register`;
   - items: `itemState`, `tempState`, `dropState`, `ensureItemState`,

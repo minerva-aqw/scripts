@@ -20,7 +20,8 @@
 // `equip(idOrName)` -> item on through the client's own toggle,
 // `shopState`/`buyItemState`/`sellItemState` -> typed stock and trades,
 // `walk(x, y)` -> the client's own walk to a point in this cell, routed round
-// the cell's props,
+// the cell's props, `doors()` / `door(cell, id?)` -> the cell's own passages
+// and crossing one where walking is not what changes cell,
 // `pickupNow(idOrName | "*")` -> `{ok, requested, claimed, remaining, reason}`,
 // `me()`/`rep`/`questValue`/`setQuestValue` -> player, faction and progression
 // reads, `notify(message)` -> bare boolean once queued.
@@ -312,6 +313,22 @@ const bot = {
   // geometry for the cell and the client did the colliding.
   walk(x: number, y: number): unknown {
     return parkOp({ op: "walk", x, y });
+  },
+  // `bot.doors()`: the passages out of this cell, as the map writes them —
+  // `[{name, cell, pad, id, event, x, y, w, h}]`. `x`/`y` is the passage's
+  // centre in walk coordinates, `id` is the server-driven form (`0` when the
+  // passage names a cell and pad instead).
+  doors(): unknown {
+    return parkOp({ op: "doors" });
+  },
+  // `bot.door(cell?, id?)`: leave the cell through its own passage — the one
+  // that leads to `cell`, or the one whose `id` is given — and wait until that
+  // cell is the one we stand in. Walking at a doorway does not change cell: the
+  // passage fires on its own rectangle, and in PvP only when the avatar's
+  // anchor lands inside it. This uses the passage's own pair, so no pad name is
+  // guessed.
+  door(cell?: string, id?: number): unknown {
+    return parkOp({ op: "door", cell: cell ?? "", id: id ?? 0 });
   },
   cell(frame: string, pad?: string): unknown {
     return parkOp({ op: "cell", frame, pad: pad ?? "Spawn" });
