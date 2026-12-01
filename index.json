@@ -136,6 +136,14 @@
     "sha256": "17a1750397010661427755061b4fb7d0433a7e829b4d71c31e78168bbc0bf958"
   },
   {
+    "path": "bots/rep/evil.ts",
+    "kind": "bots",
+    "name": "Evil reputation",
+    "desc": "Farm the Evil faction to rank 10: Slimes to rank 4, then the bone quests.",
+    "autoload": null,
+    "sha256": "724f55d72ca667e71127042f465fedde45a4761dd5f2c3a1a5181e35f70b027c"
+  },
+  {
     "path": "bots/rep/fishing.ts",
     "kind": "bots",
     "name": "Fishing reputation",
