@@ -13,7 +13,7 @@
     "name": "Combat Trophy farm",
     "desc": "Bludrut Brawl \u2014 walk to the captain room, clear it, claim the trophy, leave and re-enter.",
     "autoload": null,
-    "sha256": "b19f2311c2ee68094f34d672962a8fbeaa0db29f6452a3b425beb58793ef6b93"
+    "sha256": "c393a438d2f5712fb66137750362c1fe3b81cd6963d32ebdeb2baa42bb7ea01e"
   },
   {
     "path": "bots/forge/01-forge-cape.ts",
