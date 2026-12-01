@@ -576,6 +576,14 @@
     "sha256": "0a511e0762757df6a41f8f92d3e54c7a7c8ba5968afe9b25e8267124498bc43e"
   },
   {
+    "path": "classes/evolved-shaman/farm.ts",
+    "kind": "classes",
+    "name": "Evolved Shaman farm",
+    "desc": "Elemental Grasp kept standing for the stacking window, Furious Gale refreshed for Tailwing, Freezing Flame filling every gap, Refreshing Rain when hurt.",
+    "autoload": "Evolved Shaman",
+    "sha256": "48bfd2aecaf8cdeac1c3cdce995e8e48d0e6225e8a5f455f43a77770d49ea0f5"
+  },
+  {
     "path": "classes/healer/healer.ts",
     "kind": "classes",
     "name": "Healer starter",
@@ -686,6 +694,14 @@
     "desc": "Flaming Dragon upkeep, Shadow Kunai stacked to 10, foresight autos, Chi Heal on a hurt bar, Shadow Soul as the emergency.",
     "autoload": "Shadow Dragon Shinobi",
     "sha256": "75e662c0e9b414d3be3044ff0e2ce531f1a93a02f34d656b19548c6096eb4bc1"
+  },
+  {
+    "path": "classes/shaman/farm.ts",
+    "kind": "classes",
+    "name": "Shaman farm",
+    "desc": "Elemental Embrace kept standing on the target, Ancestor's Flame and Hydrophobia run as a doubled pair, Dry Lightning spent the moment it is up.",
+    "autoload": "Shaman",
+    "sha256": "6c98db45d077c390641620b093f3a5e00c5f065d733a4c216331b6ef666ba6b9"
   },
   {
     "path": "classes/stonecrusher/stonecrusher.ts",
