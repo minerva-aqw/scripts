@@ -114,6 +114,20 @@ when the bot reads it back.
 
 ## Quests
 
+Three things touch a quest and only one of them runs it. Pick by what owns the
+quest, not by which call is shorter:
+
+| The bot has... | Use | Why |
+| --- | --- | --- |
+| one quest to take, fill and hand in | `bot.questPlan(id, handlers, opts?)` | it owns that quest: per-requirement handlers, per-quest `choice`, skips a completed once-only quest |
+| a chain or chapter, in order | `questPlan` per quest, guarded on the last one | same, plus a stopped run resumes at the first unfinished quest |
+| repeatable quests to hand in whenever the bag fills during a long farm | `bot.quest.register(ids, opts?)` | housekeeping: the sweep turns them in and takes them again with no plan around it |
+| a repeatable quest whose `done()` is unreliable (a slot shared with another quest) | `register` + explicit kill counts | `questPlan` would read it as finished and skip it |
+| a quest whose requirements are all held already | `questPlan(id, {})` | no handler is needed when nothing has to be filled |
+| a read to decide something | `bot.quest(id).done()` / `.active()` / `.wants()` | a read never takes, fills or hands in |
+
+Never both for one quest: a plan owns its quest, so do not also register that id.
+
 - `bot.questPlan(id, handlers, opts?)` is the default: accept, fill the first
   unmet requirement with its handler, then turn in. The plan validates every
   unsatisfied requirement before it travels.

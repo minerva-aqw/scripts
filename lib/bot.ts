@@ -152,6 +152,11 @@ function registerList(ids: number | number[]): number[] {
 /// `choice` is the reward to take (default -1 = none), `qty` is the turn-in
 /// quantity (default 1, clamped by the client), and `interval` is the minimum
 /// spacing between sweeps in ms (default 2000; 0 sweeps before every call).
+///
+/// This is housekeeping for a set: it takes and hands in whatever the
+/// projection says needs it, with no per-requirement handler and one `choice`
+/// for every id. Use `bot.questPlan` for a quest that needs handlers, and for
+/// any once-only quest — a registration cannot recover a wrong choice there.
 function registerQuests(ids: number | number[], opts?: QuestRegisterOpts): number[] {
   registerList(ids);
   if (opts) {
@@ -302,7 +307,9 @@ const bot = {
   // projection, then turn in. Handler keys are requirement item ids. The plan
   // validates every requirement before it travels, and a handler that finishes
   // without filling its requirement fails with a typed reason instead of
-  // spinning.
+  // spinning. One plan owns one quest: handlers per requirement and a choice
+  // per quest live here. A set of repeatable quests swept in the background is
+  // `bot.quest.register`, below; the same id in both is a bug.
   questPlan(id: number, handlers: QuestPlanHandlers, opts?: QuestPlanOpts): unknown {
     return parkOp({
       op: "quest_plan",
