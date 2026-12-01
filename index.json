@@ -117,7 +117,7 @@
     "name": "Join the Legion",
     "desc": "Buy the Undead Warrior, walk the five initiation quests and buy the Undead Champion that makes the character Legion.",
     "autoload": null,
-    "sha256": "1a8c53e7fff177896c48fe0d0128d7aa969e25114e3235bfaabf47a2350f7793"
+    "sha256": "b74539e124a374d3cc823d425963706b88d5a50c3cec8331ac674c0830c98b96"
   },
   {
     "path": "bots/rep/arcangrove.ts",
@@ -701,7 +701,7 @@
     "name": null,
     "desc": null,
     "autoload": null,
-    "sha256": "36aaaa870837ce349924584b40eea07b8e4ad9bfd2d13c7e0ef6aeffca150770"
+    "sha256": "1f709336be2e96ae88fe621aaa27a0d37cf780056151cb7c0018017676392773"
   },
   {
     "path": "lib/monsters.ts",

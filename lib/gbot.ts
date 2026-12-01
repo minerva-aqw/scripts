@@ -672,8 +672,12 @@ const GBOT_STEPS: Record<string, GbotStep> = {
     if (shop > 0) gbotShop = shop;
     bot.buyItemState(shop, gbotNumber(step.ItemID, 0), 1);
   },
+  // Grimoire's own step sells one unit, by name. `Qty` is this build's
+  // addition, so a stack — a refund armor, a bag of junk — leaves in one step
+  // instead of one step per unit; a step without it stays Grimoire's one.
   CmdSell: (step) => {
-    bot.sellItemState(gbotValue(step.ItemName, ""), 1);
+    const qty = gbotNumber(step.Qty, 1);
+    bot.sellItemState(gbotValue(step.ItemName, ""), qty > 0 ? qty : 1);
   },
   CmdEquip: (step) => {
     bot.equip(gbotValue(step.ItemName, ""));

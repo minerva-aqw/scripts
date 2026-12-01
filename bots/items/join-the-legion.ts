@@ -14,6 +14,13 @@ const CHAMPION_SHOP = 216;
 const TROPHY = 4889;
 const TROPHIES = 200;
 
+// The reference script asks whether to sell the Undead Warrior back once the
+// Champion is owned, because that refunds the ACs it was bought with. A script
+// cannot ask, so this file answers yes, the reference's own default; set it to
+// false to keep the armor. The sale is part of the joining run, so a finished
+// chain is left alone by a re-run.
+const SELL_BACK = true;
+
 function chainQuest(value: number, quest: number, handlers: QuestPlanHandlers): void {
   if ((bot.questValue(SLOT) as number) >= value) return;
   bot.questPlan(quest, handlers);
@@ -66,6 +73,13 @@ function buyChampion(): void {
   }
 }
 
+function sellWarriorBack(): void {
+  const trade = bot.sellItemState("Undead Warrior", 1) as { status: string; moved: number };
+  if (trade.moved < 1) {
+    stopRun("join the legion: the Undead Warrior sale answered " + trade.status);
+  }
+}
+
 if ((bot.questValue(SLOT) as number) >= LAST) {
   bot.notify("Join the Legion: the chain is already done, nothing bought");
 } else {
@@ -87,5 +101,6 @@ if ((bot.questValue(SLOT) as number) >= LAST) {
   chainQuest(5, 793, KINGS_GUARD);
 
   buyChampion();
+  if (SELL_BACK) sellWarriorBack();
   bot.notify("Join the Legion: Hail Dage");
 }
