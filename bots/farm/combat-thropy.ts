@@ -16,6 +16,9 @@ const LEAVE = "battleon";
 // that waits for a floor drop, so the wait is a bounded number of reads.
 const DROP_TRIES = 40;
 
+// The beat between the victory and the leave back to Battleon.
+const LEAVE_PAUSE_MS = 2000;
+
 // Skua's `CoreFarms.BludrutBrawlBoss` route, by cell. Only the names are
 // pinned: the door ids differ per war, so each hop asks the cell's own door
 // list, and the monsters are not named at all — a war numbers its spawns per
@@ -111,11 +114,13 @@ if (held() >= WANT) {
     for (const cell of ahead()) {
       crossTo(cell);
     }
-    // One monster, not the room: the war's victory is the captain's death, and
-    // clearing its escort as well holds the round up. The name is a substring
-    // match, so the war's own team prefix ("Team B Captain") still answers.
-    bot.kill({ monster: "Captain", count: 1, pickup: [TROPHY] });
+    // The captain room is fought whole: the trophy is the war's reward for the
+    // room, and which of its spawns carries it is the server's own numbering.
+    bot.clear({ pickup: [TROPHY] });
     claim();
+    // The victory and its trophy land a beat after the room empties, so the
+    // leave waits: a travel sent in the same breath walks away from both.
+    park({ op: "wait", ms: LEAVE_PAUSE_MS });
     bot.travel(LEAVE);
   }
 }
