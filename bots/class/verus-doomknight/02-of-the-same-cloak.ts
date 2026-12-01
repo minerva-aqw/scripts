@@ -9,8 +9,21 @@ if (!bot.quest(QUEST).done()) {
   openQuestSlot("verus doomknight", 363, 25);
 
   bot.questPlan(QUEST, {
-    // The fourth head of the five-headed Dracolich.
-    "12175": [{ farm: { item: 12175, id: 47, monster: "Dracolich", map: "necrodungeon" } }],
+    // The heads share the boss room, twenty cells deep. A MonMapID pin is not
+    // stated until that room has been entered, and r22's own pad is Down, not
+    // the default Spawn, so the cell is named with its pad and anything in it
+    // counts.
+    "12175": [
+      {
+        farm: {
+          item: 12175,
+          monster: "*",
+          map: "necrodungeon",
+          cell: "r22",
+          pad: "Down",
+        },
+      },
+    ],
     "45751": [{ farm: { item: 45751, monster: "Corrupted Luma", map: "lumafortress" } }],
     "54415": [
       {
