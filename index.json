@@ -8,6 +8,14 @@
     "sha256": "a1700764a24c16019eb311767e42b439e6d82e9dbd4465fe98bfcb54e2865e3c"
   },
   {
+    "path": "bots/class/legion-revenant/01-fealty-1.ts",
+    "kind": "bots",
+    "name": "Legion Revenant - Fealty 1",
+    "desc": "Twenty Revenant's Spellscrolls: quest 6897's four Legion kills, twenty times over.",
+    "autoload": null,
+    "sha256": "72309991ac0c7c38e38ba8946db52fa3a8e3dd3f5488968b12047c1617bf8215"
+  },
+  {
     "path": "bots/farm/01-seven-circles-war-gold-exp.ts",
     "kind": "bots",
     "name": "Seven Circles War - Gold & EXP",
