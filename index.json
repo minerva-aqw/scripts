@@ -576,6 +576,22 @@
     "sha256": "0a511e0762757df6a41f8f92d3e54c7a7c8ba5968afe9b25e8267124498bc43e"
   },
   {
+    "path": "classes/dragonslayer-general/farm.ts",
+    "kind": "classes",
+    "name": "Dragonslayer General farm",
+    "desc": "Inspired and Keen Eye kept standing, Dragon's Demise spent on its clock for the Forgone Conclusion heal, Searing Steel and Piercing Wyvern's Eye filling.",
+    "autoload": "Dragonslayer General",
+    "sha256": "00357fb7dae73da659abc1c0111fb2d39b8c26362393f1c67a8b9d49f9f6df8c"
+  },
+  {
+    "path": "classes/dragonslayer/farm.ts",
+    "kind": "classes",
+    "name": "Dragonslayer farm",
+    "desc": "Dragon's Bane kept on the target and spent into the heaviest free press, with Impale and Incapacitate on their clocks and Charred kept up.",
+    "autoload": "Dragonslayer",
+    "sha256": "41b16c2305e2c938633ca339a4bed4393c34770828ffac320454e84ff8be0650"
+  },
+  {
     "path": "classes/evolved-shaman/farm.ts",
     "kind": "classes",
     "name": "Evolved Shaman farm",
