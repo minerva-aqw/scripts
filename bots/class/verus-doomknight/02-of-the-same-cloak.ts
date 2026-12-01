@@ -7,20 +7,24 @@ if (!bot.quest(QUEST).done()) {
   requireLevel("verus doomknight", 50);
   // techfortress (24) and stonewooddeep (25) both read this slot on arrival.
   openQuestSlot("verus doomknight", 363, 25);
+  // The Necropolis Dungeon rooms are the Doomwood dungeon chain (slot 77).
+  // Below the Dracolich room's own value the client's move is refused and the
+  // avatar lands back on Enter, which is what a swallowed cell move looks like.
+  openQuestSlot("verus doomknight", 77, 17);
 
   bot.questPlan(QUEST, {
-    // The heads share the boss room, twenty cells deep. A MonMapID pin is not
-    // stated until that room has been entered, and r22's own pad is Down, not
-    // the default Spawn, so the cell is named with its pad and anything in it
-    // counts.
+    // The mask drops from the fourth head only, and the heads share the deepest
+    // room. A MonMapID pin cannot be placed before that room is entered, so the
+    // head is named and the room's own pad is given.
     "12175": [
       {
         farm: {
           item: 12175,
-          monster: "*",
+          monster: "Dracolich Head 4",
           map: "necrodungeon",
           cell: "r22",
           pad: "Down",
+          timeout: 600,
         },
       },
     ],
