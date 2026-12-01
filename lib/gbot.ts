@@ -122,6 +122,14 @@ function gbotMap(name: string): string {
   return name.replace(/-1e99$/i, "").replace(/-100000$/, "");
 }
 
+/**
+ * `Wait` and `Blank` are not map cells. Grimoire's `Player.MoveToCell` and its
+ * `CmdCellIs`/`CmdCellIsNot` both read them as `Enter`.
+ */
+function gbotCell(name: string): string {
+  return name === "Wait" || name === "Blank" ? "Enter" : name;
+}
+
 function gbotInt(key: string): number {
   const hit = gbotInts[key];
   return hit === undefined ? gbotNumber(key, 0) : hit;
@@ -561,7 +569,7 @@ const GBOT_STEPS: Record<string, GbotStep> = {
   CmdJoin: (step) => {
     bot.travel(
       gbotMap(gbotValue(step.Map, "")),
-      gbotValue(step.Cell, "Enter"),
+      gbotCell(gbotValue(step.Cell, "Enter")),
       gbotValue(step.Pad, "Spawn"),
     );
   },
@@ -571,14 +579,12 @@ const GBOT_STEPS: Record<string, GbotStep> = {
     // `1e99` is Grimoire's "any room"; a named room rides on the map name,
     // which the engine's own travel already understands.
     const target = room && room !== "1e99" ? map + "-" + room : map;
-    bot.travel(target, gbotValue(step.Cell, "Enter"), gbotValue(step.Pad, "Spawn"));
+    bot.travel(target, gbotCell(gbotValue(step.Cell, "Enter")), gbotValue(step.Pad, "Spawn"));
   },
   CmdMoveToCell: (step) => {
-    // `Wait` and `Blank` are not map cells: Grimoire's own MoveToCell sends
-    // both as `Enter`, and a jump to either name parks the avatar on the
-    // map's blank area, where no arrival ever comes.
-    const cell = gbotValue(step.Cell, "");
-    const frame = cell === "Wait" || cell === "Blank" ? "Enter" : cell;
+    // A jump to `Wait` or `Blank` parks the avatar on the map's blank area,
+    // where no arrival ever comes; Grimoire sends both as `Enter`.
+    const frame = gbotCell(gbotValue(step.Cell, ""));
     if (frame === "") return;
     bot.cell(frame, gbotValue(step.Pad, "Spawn"));
   },
@@ -625,13 +631,25 @@ const GBOT_STEPS: Record<string, GbotStep> = {
   CmdAcceptQuest2: (step) => {
     gbotQuest(gbotQuestId(step)).accept();
   },
+  // Grimoire checks `CanComplete` first and, when the client says no, logs a
+  // line and moves to the next step — the run does not end there. `ready()`
+  // is that same client gate (`canTurnInQuest`).
   CmdCompleteQuest: (step) => {
+    const quest = gbotQuest(gbotQuestId(step));
+    if (quest.ready() !== true) {
+      bot.notify("quest " + gbotQuestId(step) + " is not ready to turn in");
+      return;
+    }
     gbotBeforeTurnIn();
-    gbotQuest(gbotQuestId(step)).turnIn();
+    quest.turnIn();
   },
   CmdCompleteQuest2: (step) => {
-    gbotBeforeTurnIn();
     const id = gbotQuestId(step);
+    if (gbotQuest(id).ready() !== true) {
+      bot.notify("quest " + id + " is not ready to turn in");
+      return;
+    }
+    gbotBeforeTurnIn();
     const choice = step.ItemID === undefined || step.ItemID === null
       ? -1
       : gbotNumber(step.ItemID, -1);
@@ -825,12 +843,14 @@ const GBOT_STATEMENTS: Record<string, GbotStep> = {
     const want = gbotValue(step.Value1, "").split("-")[0];
     return gbotGuard(String(gbotMe().map).toLowerCase() !== want.toLowerCase(), pc);
   },
+  // `Wait` and `Blank` are not map cells in either place: Grimoire's own
+  // `_cell` reads both as `Enter`, the same swap `CmdMoveToCell` makes.
   CmdCellIs: (step, pc) => {
-    const want = gbotValue(step.Value1, "");
+    const want = gbotCell(gbotValue(step.Value1, ""));
     return gbotGuard(String(gbotMe().cell).toLowerCase() === want.toLowerCase(), pc);
   },
   CmdCellIsNot: (step, pc) => {
-    const want = gbotValue(step.Value1, "");
+    const want = gbotCell(gbotValue(step.Value1, ""));
     return gbotGuard(String(gbotMe().cell).toLowerCase() !== want.toLowerCase(), pc);
   },
   // `intState == 2` is the client's own combat state, and a dead avatar reads
@@ -897,9 +917,19 @@ const GBOT_STATEMENTS: Record<string, GbotStep> = {
     gbotDrop(gbotValue(step.Value1, "")).presence !== "present",
     pc,
   ),
+  // Grimoire asks the bag for one of each (`ContainsItem(x, "1")`); presence
+  // alone also counts what sits in the bank. Walked, never `every`: a `bot.*`
+  // call inside a native callback cannot be suspended.
   CmdListInInv: (step, pc) => {
     const items = gbotList(gbotDoc.Items);
-    return gbotGuard(items.every((name) => gbotItem(name).presence === "present"), pc);
+    let held = true;
+    for (const name of items) {
+      if (!gbotHolds(gbotItem(name), "1")) {
+        held = false;
+        break;
+      }
+    }
+    return gbotGuard(held, pc);
   },
   CmdEquipped: (step, pc) => gbotGuard(
     gbotItem(gbotValue(step.Value1, "")).equipped === true,
@@ -987,8 +1017,10 @@ const GBOT_STATEMENTS: Record<string, GbotStep> = {
     gbotInt(gbotValue(step.Value1, "")) !== gbotNumber(step.Value2, 0),
     pc,
   ),
+  // Grimoire's own test is `Tempvalues[v] < n` for the skip, so "greater than"
+  // holds at equality too; every other comparison in the reference uses `<=`.
   CmdIntGreaterThan: (step, pc) => gbotGuard(
-    gbotInt(gbotValue(step.Value1, "")) > gbotNumber(step.Value2, 0),
+    gbotInt(gbotValue(step.Value1, "")) >= gbotNumber(step.Value2, 0),
     pc,
   ),
   CmdIntLessThan: (step, pc) => gbotGuard(
