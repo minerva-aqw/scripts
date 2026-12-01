@@ -11,13 +11,11 @@ const WANT = 500;
 // clear. Skua returns to Battleon between rounds for the same reason.
 const LEAVE = "battleon";
 
-// A trophy paid on the victory lands on the floor a moment after the room
-// clears, not during the fight. Reads are all this can do: there is no call
-// that waits for a floor drop, so the wait is a bounded number of reads.
-const DROP_TRIES = 40;
-
-// The beat between the room emptying and its trophy reaching the floor.
-const DROP_PAUSE_MS = 2000;
+// The war pays the trophy with an `addItems` frame a beat after "The battle has
+// been decided!", not as a floor drop, so the claim waits on the bag count
+// rather than on the clock. One read is one round trip (about 100 ms), and this
+// budget is the window it is given.
+const DROP_TRIES = 60;
 
 // Skua's `CoreFarms.BludrutBrawlBoss` route, by cell. Only the names are
 // pinned: the door ids differ per war, so each hop asks the cell's own door
@@ -85,14 +83,15 @@ function ahead(): string[] {
   return at < 0 ? ROUTE : ROUTE.slice(at);
 }
 
-// The trophy is a floor drop of the victory: claim it once it is there.
-function claim(): void {
+// The victory's trophy is granted straight into the bag, so the wait is for the
+// count to move past what the round started with. A war that pays a floor drop
+// instead is still claimed, since that read is one call away.
+function claim(was: number): void {
   for (let tries = 0; tries < DROP_TRIES; tries++) {
-    const drop = bot.dropState(TROPHY) as Drop;
-    if (drop.source === "inventory") {
+    if (held() > was) {
       return;
     }
-    if (drop.source === "floor") {
+    if ((bot.dropState(TROPHY) as Drop).source === "floor") {
       bot.pickupNow(TROPHY);
       return;
     }
@@ -116,11 +115,9 @@ if (held() >= WANT) {
     }
     // The captain room is fought whole: the trophy is the war's reward for the
     // room, and which of its spawns carries it is the server's own numbering.
+    const was = held();
     bot.clear({ pickup: [TROPHY] });
-    // The victory and its trophy land a beat after the room empties, so the
-    // claim waits for them instead of reading an empty floor.
-    park({ op: "wait", ms: DROP_PAUSE_MS });
-    claim();
+    claim(was);
     bot.travel(LEAVE);
   }
 }
