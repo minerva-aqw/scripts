@@ -868,8 +868,11 @@ const GBOT_STATEMENTS: Record<string, GbotStep> = {
     gbotHolds(gbotItem(gbotValue(step.Value1, "")), step.Value2),
     pc,
   ),
+  // Grimoire's `Player.Inventory.ContainsItem(name, qty)`, which compares the
+  // count when the step gives one: "not in inventory, 100" stays true until the
+  // bag holds 100, not merely one. Presence alone ends a counter farm early.
   CmdNotInInventory: (step, pc) => gbotGuard(
-    gbotItem(gbotValue(step.Value1, "")).presence !== "present",
+    !gbotHolds(gbotItem(gbotValue(step.Value1, "")), step.Value2),
     pc,
   ),
   // Temp items are their own list — a map click grants under a server id that
