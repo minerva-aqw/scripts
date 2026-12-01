@@ -11,9 +11,9 @@
     "path": "bots/farm/combat-thropy.ts",
     "kind": "bots",
     "name": "Combat Trophy farm",
-    "desc": "Bludrut Brawl \u2014 cross the war rooms' own doors, then farm Combat Trophies.",
+    "desc": "Bludrut Brawl \u2014 walk Skua's own room route, kill each room's fighter, then the captain.",
     "autoload": null,
-    "sha256": "43522a1f604fc83b1c5f02da766e89eecf13c2d943d54bed9c7f8d379f1f36cf"
+    "sha256": "a753c07e5110d7d28647ae962744d7bd96724d6d38735665d357843220c0c8c5"
   },
   {
     "path": "bots/forge/01-forge-cape.ts",
