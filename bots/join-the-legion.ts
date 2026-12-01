@@ -45,10 +45,19 @@ const KINGS_GUARD: QuestPlanHandlers = {
   "5548": [{ farm: { item: 5548, monster: "King Alteon's Knight", map: "prison", source: "temp" } }],
 };
 
-// The Undead Warrior is the entry fee and the armor quest 792 is accepted in;
-// it is also the piece Skua offers to sell back for the AC refund, which this
-// keeps. A shop answers only in its own map.
-function buyWarrior(): void {
+// A pet/armor the character already has is never bought again: the bag and the
+// bank both count, and an unloaded bank reads `unknown` rather than absent.
+function owns(item: string): boolean {
+  const record = bot.itemState(item) as { qty: number; banked: string };
+  return record.qty > 0 || record.banked === "present";
+}
+
+// The Undead Warrior is the entry fee and the armor quest 792 is accepted in.
+// One already owned — bought earlier, or banked — is used as it is, so nothing
+// is spent twice and the copy that is not ours is never sold. A shop answers
+// only in its own map.
+function buyWarrior(): boolean {
+  if (owns("Undead Warrior")) return false;
   bot.travel(UNDERWORLD);
   const trade = bot.buyItemState(ARMOR_SHOP, "Undead Warrior", 1) as {
     status: string;
@@ -57,6 +66,7 @@ function buyWarrior(): void {
   if (trade.moved < 1) {
     stopRun("join the legion: shop " + ARMOR_SHOP + " answered " + trade.status + " for the Undead Warrior");
   }
+  return true;
 }
 
 // Buying it is what makes the character Legion. A resume that already bought it
@@ -73,6 +83,8 @@ function buyChampion(): void {
   }
 }
 
+// Only the copy this run bought is sold back, so the refund never takes an
+// armor that was already on the character.
 function sellWarriorBack(): void {
   const trade = bot.sellItemState("Undead Warrior", 1) as { status: string; moved: number };
   if (trade.moved < 1) {
@@ -83,6 +95,7 @@ function sellWarriorBack(): void {
 if ((bot.questValue(SLOT) as number) >= LAST) {
   bot.notify("Join the Legion: the chain is already done, nothing bought");
 } else {
+  let boughtWarrior = false;
   if ((bot.questValue(SLOT) as number) < 4) {
     const held = (bot.itemState(TROPHY) as { qty: number }).qty;
     if (held < TROPHIES) {
@@ -91,7 +104,7 @@ if ((bot.questValue(SLOT) as number) >= LAST) {
           held + "; run bots/farm/combat-thropy.ts first",
       );
     }
-    buyWarrior();
+    boughtWarrior = buyWarrior();
   }
 
   chainQuest(1, 789, INITIATION);
@@ -101,6 +114,6 @@ if ((bot.questValue(SLOT) as number) >= LAST) {
   chainQuest(5, 793, KINGS_GUARD);
 
   buyChampion();
-  if (SELL_BACK) sellWarriorBack();
+  if (SELL_BACK && boughtWarrior) sellWarriorBack();
   bot.notify("Join the Legion: Hail Dage");
 }
