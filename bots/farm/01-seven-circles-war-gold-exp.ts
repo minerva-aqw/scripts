@@ -1,0 +1,118 @@
+/// name: Seven Circles War - Gold & EXP
+/// desc: Run the Seven Circles War chain to the Violence guards, then grind the war map until level 100 and 100M gold.
+
+const CIRCLES = "sevencircles";
+const WAR = "sevencircleswar";
+
+// The saga's own chain slot: it holds the highest value turned in, so a value
+// below the slot is done and a re-entered file skips it.
+const SLOT = 395;
+const WAR_READY = 15;
+
+// The richest war-map cell, and the level/gold floor the run stops at. AQW
+// caps level at 100, so past that only the gold condition is still open.
+const GRIND_CELL = "r9";
+const LEVEL = 100;
+const GOLD = 100000000;
+
+const GRIND_QUESTS = [7980, 7981, 7985];
+
+function chainQuest(
+  value: number,
+  quest: number,
+  handlers: QuestPlanHandlers,
+  opts?: QuestPlanOpts
+): void {
+  if ((bot.questValue(SLOT) as number) >= value) return;
+  bot.questPlan(quest, handlers, opts);
+}
+
+if ((bot.questValue(SLOT) as number) < WAR_READY) {
+  // Circles I-IV, the Undead prison below the war map.
+  chainQuest(1, 7968, {
+    "59919": [{ farm: { item: 59919, monster: "Limbo Guard", map: CIRCLES, source: "temp" } }],
+  });
+
+  chainQuest(2, 7969, {
+    "59920": [{ farm: { item: 59920, monster: "Luxuria Guard", map: CIRCLES, source: "temp" } }],
+  });
+
+  // The three auras drop in fixed cells, so the handler pins them.
+  chainQuest(3, 7970, {
+    "59921": [{ farm: { item: 59921, monster: "Limbo Guard", map: CIRCLES, cell: "r2", pad: "Left", source: "temp" } }],
+    "59922": [{ farm: { item: 59922, monster: "Luxuria Guard", map: CIRCLES, cell: "r3", pad: "Left", source: "temp" } }],
+    "59923": [{ farm: { item: 59923, monster: "Limbo Guard", map: CIRCLES, cell: "r2", pad: "Left", source: "temp" } }],
+  });
+
+  chainQuest(4, 7971, {
+    "59924": [{ farm: { item: 59924, monster: "Luxuria", map: CIRCLES, source: "temp" } }],
+  });
+
+  // The mud is a map object, not a drop: 8206 is the id the map's own
+  // getMapItem call passes, not the requirement id 59925.
+  chainQuest(5, 7972, {
+    "59925": [{ gather: { id: 8206, map: CIRCLES } }],
+  });
+
+  chainQuest(6, 7973, {
+    "59926": [{ farm: { item: 59926, monster: "Gluttony Guard", map: CIRCLES, source: "temp" } }],
+  });
+
+  chainQuest(7, 7974, {
+    "59927": [{ farm: { item: 59927, monster: "Gluttony", map: CIRCLES, source: "temp" } }],
+  });
+
+  chainQuest(8, 7975, {
+    "59928": [{ farm: { item: 59928, monster: "Avarice Guard", map: CIRCLES, source: "temp" } }],
+  });
+
+  chainQuest(9, 7976, {
+    "59929": [{ farm: { item: 59929, monster: "Limbo Guard", map: CIRCLES, source: "temp" } }],
+    "59930": [{ farm: { item: 59930, monster: "Luxuria Guard", map: CIRCLES, source: "temp" } }],
+    "59931": [{ farm: { item: 59931, monster: "Gluttony Guard", map: CIRCLES, source: "temp" } }],
+    "59932": [{ farm: { item: 59932, monster: "Avarice Guard", map: CIRCLES, source: "temp" } }],
+  });
+
+  chainQuest(10, 7977, {
+    "59933": [{ farm: { item: 59933, monster: "Avarice", map: CIRCLES, source: "temp" } }],
+  });
+
+  // The war map. Every quest here pays a reward, so the turn-in takes index 0.
+  chainQuest(11, 7979, {
+    "60042": [{ farm: { item: 60042, monster: "Wrath Guard", map: WAR, source: "temp" } }],
+  }, { choice: 0 });
+
+  chainQuest(12, 7982, {
+    "60045": [{ farm: { item: 60045, monster: "Wrath", map: WAR, source: "temp" } }],
+  }, { choice: 0 });
+
+  chainQuest(13, 7983, {
+    "60046": [{ farm: { item: 60046, monster: "Heresy Guard", map: WAR, source: "temp" } }],
+  }, { choice: 0 });
+
+  chainQuest(14, 7984, {
+    "60047": [{ farm: { item: 60047, monster: "Violence's Gatekeeper", map: WAR, source: "temp" } }],
+  }, { choice: 0 });
+
+  chainQuest(15, 7985, {
+    "60048": [{ farm: { item: 60048, monster: "Violence Guard", map: WAR, source: "temp" } }],
+  }, { choice: 0 });
+}
+
+// The grind: the three war quests are swept from the tick, so every guard kill
+// in the cell turns in for gold and exp while the loop below counts levels.
+let me = bot.me() as { level: number; gold: number };
+if (me.level < LEVEL || me.gold < GOLD) {
+  bot.travel(WAR, GRIND_CELL, "Left");
+  bot.quest.register(GRIND_QUESTS, { choice: 0 });
+  try {
+    while (me.level < LEVEL || me.gold < GOLD) {
+      bot.kill({ monster: "*", count: 10 });
+      me = bot.me() as { level: number; gold: number };
+    }
+  } finally {
+    bot.quest.unregister(GRIND_QUESTS);
+  }
+}
+
+bot.notify("Seven Circles War: level " + LEVEL + " and " + GOLD + " gold reached");

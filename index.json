@@ -8,6 +8,14 @@
     "sha256": "a1700764a24c16019eb311767e42b439e6d82e9dbd4465fe98bfcb54e2865e3c"
   },
   {
+    "path": "bots/farm/01-seven-circles-war-gold-exp.ts",
+    "kind": "bots",
+    "name": "Seven Circles War - Gold & EXP",
+    "desc": "Run the Seven Circles War chain to the Violence guards, then grind the war map until level 100 and 100M gold.",
+    "autoload": null,
+    "sha256": "f10b78db1eadd3307f11a26331a7647f2a30c74b0802c11ee65be126b0f56b06"
+  },
+  {
     "path": "bots/farm/combat-thropy.ts",
     "kind": "bots",
     "name": "Combat Trophy farm",
