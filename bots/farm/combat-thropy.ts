@@ -6,9 +6,9 @@ const ENTRY = "Enter0";
 const TROPHY = 4889;
 const WANT = 500;
 
-// The reference path from the entry cell to the war room crosses eight doors.
-// The budget allows a couple of wrong turns before the run stops rather than
-// walking the whole brawl.
+// The reference path from the entry cell to the captain room crosses eight
+// doors. The budget allows a couple of wrong turns before the run stops rather
+// than walking the whole brawl.
 const CROSS_CEILING = 10;
 
 type Door = {
@@ -32,11 +32,22 @@ function doorsHere(): Doors {
 }
 
 // The room's own census: `*` is the kill wildcard, so this is the cell holding
-// the most monsters. It is read before every crossing, which is what stops the
-// walk at the fight instead of at the crossing budget.
+// the most monsters. Empty when the room counts none — which a brawl room does
+// whenever its opponents are avatars rather than monsters.
 function beastCell(): string {
   const census = bot.locate("*") as Census;
   return census.found ? census.cell : "";
+}
+
+// `Enter0`/`Enter1`/`Enter2` are the war's own start cells: a passage back to
+// one is a return, not progress, and the server refuses it unless the war asks
+// for it. Crossing one is how a bot ends up pacing the safe area.
+function isEntry(cell: string): boolean {
+  return cell.toLowerCase().indexOf("enter") === 0;
+}
+
+function forwardDoors(here: Doors): Door[] {
+  return here.doors.filter((door) => door.cell !== "" && !isEntry(door.cell));
 }
 
 // A brawl cell has no walkable doorway. Each cell change is a door clip: the
@@ -49,20 +60,15 @@ function cross(door: Door): void {
   bot.door(door.cell, door.id);
 }
 
-// The door that leads to the monsters, else one that leads somewhere this run
-// has not been: a room with a door back the way we came must not turn the
-// crossing into a loop.
-function nextDoor(here: Doors, want: string, been: string[]): Door {
-  const anywhere = here.doors.filter((door) => door.cell !== "");
+// The forward passage that leads to the monsters, else one that leads somewhere
+// this run has not been, so a room with a door back the way we came cannot turn
+// the crossing into a loop.
+function nextDoor(options: Door[], want: string, been: string[]): Door {
   const straight = want === ""
     ? undefined
-    : anywhere.filter((door) => door.cell.toLowerCase() === want.toLowerCase())[0];
-  const fresh = anywhere.filter((door) => been.indexOf(door.cell.toLowerCase()) < 0);
-  const pick = straight || fresh[0] || here.doors.filter((door) => door.id > 0)[0];
-  if (!pick) {
-    stopRun("combat trophy: " + here.cell + " has no passage out");
-  }
-  return pick;
+    : options.filter((door) => door.cell.toLowerCase() === want.toLowerCase())[0];
+  const fresh = options.filter((door) => been.indexOf(door.cell.toLowerCase()) < 0);
+  return straight || fresh[0] || options[0];
 }
 
 if (held() >= WANT) {
@@ -81,15 +87,19 @@ if (held() >= WANT) {
     if (want !== "" && want.toLowerCase() === room.cell.toLowerCase()) {
       break;
     }
-    const door = nextDoor(room, want, been);
-    been.push(room.cell.toLowerCase());
-    if (door.cell !== "") {
-      been.push(door.cell.toLowerCase());
+    // Only return doors left: this is the far end of the corridor and the room
+    // the war is fought in. Crossing on from here is a walk back to the start.
+    const options = forwardDoors(room);
+    if (options.length === 0) {
+      break;
     }
+    const door = nextDoor(options, want, been);
+    been.push(room.cell.toLowerCase());
+    been.push(door.cell.toLowerCase());
     cross(door);
   }
-  // Named in the log so a run that stops short of the war room says which cell
-  // it stopped in: the crossing count is the one number to correct.
+  // Named in the log so a run that stops short says which cell it stopped in:
+  // the crossing count is the one number to correct.
   room = doorsHere();
   bot.notify("Combat Trophy: farming " + room.cell + " at " + held() + "/" + WANT);
   bot.farm({
