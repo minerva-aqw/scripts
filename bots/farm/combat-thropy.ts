@@ -96,8 +96,10 @@ function claim(): void {
   }
 }
 
+// Silent by request: the run's own trace carries the steps, and the trophy
+// count is read from the bag rather than announced.
 if (held() >= WANT) {
-  bot.notify("Combat Trophy: " + held() + " already held");
+  // Already at the target.
 } else {
   let rounds = 0;
   while (held() < WANT) {
@@ -113,8 +115,6 @@ if (held() >= WANT) {
     // room, and which of its spawns carries it is the server's own numbering.
     bot.clear({ pickup: [TROPHY] });
     claim();
-    bot.notify("Combat Trophy: round " + rounds + " at " + held() + "/" + WANT);
     bot.travel(LEAVE);
   }
-  bot.notify("Combat Trophy: " + held() + " held");
 }
