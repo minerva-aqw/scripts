@@ -13,7 +13,7 @@
     "name": "Arcana Invoker - Card 1",
     "desc": "Magician's Desire (85452): Staff of Inversion, BattleMage Armor, Nightlocke War Staff, Calamitous Warlic's Tome, merged at 2434 in arcana.",
     "autoload": null,
-    "sha256": "1dc8eca447b4c1c806aad4c2bb660e7ca6dafa70a6d0ca0c346cd62f92e2646e"
+    "sha256": "93caef3ed175e3f8e623538fd384e7330aeb1a7b801afacd1452aad0b51cb7f8"
   },
   {
     "path": "bots/class/arcana-invoker/02-card-02.ts",
@@ -133,7 +133,7 @@
     "name": "Arcana Invoker - Card 16",
     "desc": "Tower's Upheaval (85481): Earth Stone 500, Dragon Runestone 20, Arcangrove Tower House, Nevanna's Revelation 16, merged at 2434 in arcana.",
     "autoload": null,
-    "sha256": "41c9fb00bf23cc57e0acfb2a876490e2164c12462e8e1a3c2fc7874a12fbfffc"
+    "sha256": "ef3ba7493033b47fdf5fb8e35da4fceb65a6bc5d3003ada6325c2e98223476b9"
   },
   {
     "path": "bots/class/arcana-invoker/17-card-17.ts",
