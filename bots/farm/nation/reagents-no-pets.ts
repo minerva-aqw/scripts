@@ -17,16 +17,16 @@ const ZUBAMI_QUEST = 10032;
 
 type Drop = { name: string; qty: number };
 
-// Only what these two quests actually pay: they guarantee Approval and Favor and
-// roll the gems. Essence of Nulgath is in neither pool, so it is left to the gold
-// method in the-assistant.ts rather than spun for here.
+// Each target is the item's own max stack: the run fills the reagent to the
+// ceiling instead of stopping at what the chains consume. Essence of Nulgath is
+// in neither source's pool, so it is left to the gold method in the-assistant.ts.
 const WANT: Drop[] = [
-  { name: "Nulgath's Approval", qty: 300 }, // VHL 300
-  { name: "Archfiend's Favor", qty: 300 }, // VHL 300
-  { name: "Tainted Gem", qty: 400 }, // 100 VHL + 300 Abyssal Star
-  { name: "Gem of Nulgath", qty: 220 }, // 20 VHL + 200 Abyssal Star
-  { name: "Dark Crystal Shard", qty: 200 }, // 200 Abyssal Star
-  { name: "Unidentified 13", qty: 13 }, // 1 VHL + 3 Void Promotion, full stack
+  { name: "Nulgath's Approval", qty: 5000 },
+  { name: "Archfiend's Favor", qty: 5000 },
+  { name: "Tainted Gem", qty: 1000 },
+  { name: "Gem of Nulgath", qty: 1000 },
+  { name: "Dark Crystal Shard", qty: 1000 },
+  { name: "Unidentified 13", qty: 13 },
 ];
 
 function held(name: string): number {

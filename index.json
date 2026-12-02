@@ -517,7 +517,7 @@
     "name": "Nation reagents (no pets)",
     "desc": "Farm Nulgath reagents from the sources that need no pet, house item or gold, best rate first.",
     "autoload": null,
-    "sha256": "aab1dd44b2df6122b1d958f94d93925dfabf58f8bbca837d9589792c7aa2506c"
+    "sha256": "a4898fc36727a4543b4504b8d0ff36ad73ce08adfbb13c81bc6014d730f1fad6"
   },
   {
     "path": "bots/farm/nation/the-assistant.ts",
