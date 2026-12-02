@@ -53,10 +53,11 @@ function owns(item: number): boolean {
   return record.qty > 0 || record.banked === "present";
 }
 
+// A faction the character has never gained is absent from the table until its
+// first turn-in, so absence is 0 rep in the loop that earns it.
 function repPoints(): number {
   const record = bot.rep(FACTION) as { found: boolean; rep: number };
-  if (!record.found) stopRun("blade of awe: no " + FACTION + " faction on this character");
-  return record.rep;
+  return record.found ? record.rep : 0;
 }
 
 function takePiece(quest: number, fills: QuestPlanHandlers): void {

@@ -17,10 +17,11 @@ const TARGET = 10;
 
 const member = (bot.me() as { upgraded: boolean }).upgraded === true;
 
+// A faction the character has never gained is absent from the table until its
+// first turn-in, so absence is rank 0 in the bot that earns it.
 function goodRank(): number {
   const record = bot.rep("Good") as { found: boolean; rank: number };
-  if (!record.found) stopRun("good reputation: no Good faction on this character");
-  return record.rank;
+  return record.found ? record.rank : 0;
 }
 
 // A quest gated on the Good side cannot be taken while the character is Evil or

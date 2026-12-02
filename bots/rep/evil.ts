@@ -16,10 +16,11 @@ const QUESTS = member ? [366, 367] : [367];
 // A quest gated on the Evil side cannot be accepted while the character is
 // Good or Chaos, and there is no readable echo of the switch: the accept that
 // follows is the check.
+// A faction the character has never gained is absent from the table until its
+// first turn-in, so absence is rank 0 in the bot that earns it.
 function evilRank(): number {
   const record = bot.rep("Evil") as { found: boolean; rank: number };
-  if (!record.found) stopRun("evil reputation: no Evil faction on this character");
-  return record.rank;
+  return record.found ? record.rank : 0;
 }
 
 bot.align("evil");

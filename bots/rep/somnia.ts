@@ -10,10 +10,11 @@ const TRUFFLE_QUEST = 7665;
 const ORPHIUM_QUEST = 7666;
 const DREAMSILK_QUEST = 7669;
 
+// A faction the character has never gained is absent from the table until its
+// first turn-in, so absence is rank 0 in the bot that earns it.
 function somniaRank(): number {
   const record = bot.rep("Somnia") as { found: boolean; rank: number };
-  if (!record.found) stopRun("somnia reputation: no Somnia faction on this character");
-  return record.rank;
+  return record.found ? record.rank : 0;
 }
 
 // One turn-in each: 8 truffles, 8 ore, 5 silk.

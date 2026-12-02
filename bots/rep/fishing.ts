@@ -17,12 +17,11 @@ const DRY_TURN_IN_LIMIT = 3;
 const LOST_CAST_LIMIT = 12;
 const DRY_CAST_LIMIT = 400;
 
+// A faction the character has never gained is absent from the table until its
+// first turn-in, so absence is rank 0 in the bot that earns it.
 function readFishingRank(): number {
   const faction = bot.rep("Fishing") as { found: boolean; rank: number };
-  if (!faction.found) {
-    throw new Error("fishing: no Fishing faction on this character");
-  }
-  return faction.rank;
+  return faction.found ? faction.rank : 0;
 }
 
 function readHeldBait(): number {

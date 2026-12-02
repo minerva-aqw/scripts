@@ -397,7 +397,7 @@
     "name": "Blade of Awe",
     "desc": "Find the five Blade pieces, farm the Blade of Awe faction, then buy the Blade from the museum.",
     "autoload": null,
-    "sha256": "c8a7b9ec79f2233361b1de51a6aa718be028b33fb182ceaf06f6b86e4ee8fa71"
+    "sha256": "e6c61aeb57f0d56b4b13442ee2eeebb75b1ae4ca117b9cb4ca8560223fdb0e2f"
   },
   {
     "path": "bots/items/blinding-light-of-destiny.ts",
@@ -461,7 +461,7 @@
     "name": "Blacksmithing reputation",
     "desc": "Farm Blacksmithing reputation to rank 10 with Monster Machining.",
     "autoload": null,
-    "sha256": "17a1750397010661427755061b4fb7d0433a7e829b4d71c31e78168bbc0bf958"
+    "sha256": "0939881dce9f831e17b5bcc52960b50f21433740174e521b701729b8f830ba92"
   },
   {
     "path": "bots/rep/evil.ts",
@@ -469,7 +469,7 @@
     "name": "Evil reputation",
     "desc": "Farm the Evil faction to rank 10: Slimes to rank 4, then the bone quests.",
     "autoload": null,
-    "sha256": "724f55d72ca667e71127042f465fedde45a4761dd5f2c3a1a5181e35f70b027c"
+    "sha256": "265355347201b0e45efa161fc49a73c2173dc124c156be168b22f6cb535d4132"
   },
   {
     "path": "bots/rep/fishing.ts",
@@ -477,7 +477,7 @@
     "name": "Fishing reputation",
     "desc": "Turn in Favor for Faith for dynamite, then cast at the fishing map until the Fishing faction reaches rank 10.",
     "autoload": null,
-    "sha256": "3f8b76be34ee15d41249596c635cdc883a0a1447e263b7e2d8cfce13886b825e"
+    "sha256": "5312961c7c69b67f31d044bee63d96b07570aa4f9a489c6b8ba207f636497859"
   },
   {
     "path": "bots/rep/good.ts",
@@ -485,7 +485,7 @@
     "name": "Good reputation",
     "desc": "Farm the Good faction to rank 10: slimes to rank 4, then the sewer or tomb quests, or the PoisonForest loyalty quest once that story is done.",
     "autoload": null,
-    "sha256": "23603b33cf8b0af2cc3a9b467f9dd4bb467a2269814f0356877119a6c2267002"
+    "sha256": "f7b142b42c30099fe2bb8e445febc2a3846b40c87a766220ec89d8f5bf5e340b"
   },
   {
     "path": "bots/rep/loremaster.ts",
@@ -517,7 +517,7 @@
     "name": "Somnia reputation",
     "desc": "Farm the three repeatable Somnia quests until the faction reaches rank 10.",
     "autoload": null,
-    "sha256": "64db83e116a8e9f8cdcf4d063b969aad1bc7101cda7c4aee982bbd18ae569a33"
+    "sha256": "6c58f6842a0fc8ce6f4e32fd3f9baaee2b80cb4d9687ec8f1d96cc1aeff4df5f"
   },
   {
     "path": "bots/story/age-of-ruin/01-termina-temple.ts",

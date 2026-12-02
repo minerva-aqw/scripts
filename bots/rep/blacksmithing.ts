@@ -16,10 +16,11 @@ function fail(message: string): never {
   throw new Error(message);
 }
 
+// A faction the character has never gained is absent from the table until its
+// first turn-in, so absence is rank 0 in the bot that earns it.
 function rankNow(): number {
   const faction = bot.rep(FACTION) as { found: boolean; rank: number };
-  if (!faction.found) fail("no " + FACTION + " faction on this character");
-  return faction.rank;
+  return faction.found ? faction.rank : 0;
 }
 
 function machining(): void {
