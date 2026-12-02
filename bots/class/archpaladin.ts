@@ -1,0 +1,235 @@
+/// name: ArchPaladin
+/// desc: Unlock the ArchPaladin class: the eight class quests with the two unlocks they hide, and the class itself.
+
+// Skua's chain (`Good/ArchPaladin.cs`): level-free, but the class shop sits on
+// Good rank 10, quest 5464 wants 1000 Undead Energy and quest 5469 wants a
+// crafted scroll. The five quests that gate the drop and the craft are in here
+// rather than in a prerequisite bot, so one entry gets the class.
+
+const CLASS = "ArchPaladin";
+const CLASS_ITEM = 36920;
+const CLASS_SHOP = 1303;
+const HUB = "darkthronehub";
+
+const SEAL = 37037;
+const SEAL_SHOP = 1308;
+const SEAL_COST = 500000;
+
+const SLOT_LAST = 5470;
+
+/// `held(id)`: the item is in the backpack (or bank) right now.
+function held(id: number): boolean {
+  return (bot.itemState(id) as { presence: string }).presence === "present";
+}
+
+/// `ownedClass(name)`: the class is equipped or in the bag.
+function ownedClass(name: string): boolean {
+  if ((bot.me() as { class: string }).class === name) return true;
+  return (bot.itemState(name) as { presence: string }).presence === "present";
+}
+
+/// `buyItem(shop, map, item, name, qty)`: a shop answers only in its own map.
+function buyItem(shop: number, map: string, item: number, name: string, qty: number): void {
+  bot.travel(map);
+  const bought = bot.buyItemState(shop, item, qty) as { ok: boolean; status: string };
+  if (!bought.ok) {
+    throw new Error("buy " + name + " at shop " + shop + " in " + map + ": " + bought.status);
+  }
+}
+
+/// `ensureSeal()`: the Exalted Paladin Seal is a 500k gold shop item, and
+/// the quests that want it consume it, so it is bought per quest instead of
+/// ahead of the run.
+function ensureSeal(): void {
+  if (held(SEAL)) return;
+  const gold = (bot.me() as { gold: number }).gold;
+  if (gold < SEAL_COST) {
+    stopRun("archpaladin: the Exalted Paladin Seal costs " + SEAL_COST + " gold, this character has " + gold);
+  }
+  buyItem(SEAL_SHOP, HUB, SEAL, "Exalted Paladin Seal", 1);
+}
+
+/// Undead Energy only drops once the Blinding Light of Destiny chain has opened
+/// it (quest 2084). 2066 and 2067 are shop hand-ins; 2082/2083 are repeatable
+/// and share slot 78 with the rest of that chain, so their own `done()` reads
+/// the chain instead of the quest and only the sweep can run them.
+function unlockUndeadEnergy(): void {
+  if (!bot.quest(2066).done()) {
+    buyItem(276, "doomwood", 8687, "Blinding Light of Destiny Handle", 1);
+    bot.questPlan(2066, {});
+  }
+  if (!bot.quest(2067).done()) {
+    buyItem(276, "doomwood", 7691, "Bonegrinder Medal", 1);
+    bot.questPlan(2067, {});
+  }
+  if (bot.quest(2084).done()) return;
+
+  bot.quest.register([2082, 2083], { choice: 0 });
+  bot.farm({
+    item: 12184,
+    qty: 100,
+    monster: "*",
+    map: "battleunderb",
+    noProgressTimeout: 0,
+    notify: "spirit orb {held}/{qty}",
+  });
+  bot.quest.unregister([2082, 2083]);
+
+  bot.questPlan(2084, {
+    "18350": [{ farm: { item: 18350, monster: "Ephemerite", map: "timevoid", source: "temp" } }],
+  });
+}
+
+/// The Scroll of Ethereal Slumber is the reward of repeatable craft quest 2347,
+/// which eats an ArchMage Ink: a SpellCrafting rank 8 shop item bought with two
+/// Mystic Shards.
+function craftScroll(): void {
+  const SCROLL = 12934;
+  if (held(SCROLL)) return;
+
+  // Faction 23 is SpellCrafting, from quest 2347's own record.
+  const rank = (bot.rep(23) as { rank: number }).rank;
+  if (rank < 8) {
+    stopRun("archpaladin: ArchMage Ink needs SpellCrafting rank 8, this character is rank " + rank);
+  }
+  bot.farm({ item: 15975, qty: 2, monster: "Skull Warrior", map: "underworld" });
+  buyItem(549, "spellcraft", 13289, "ArchMage Ink", 1);
+  bot.questPlan(2347, {}, { choice: 0 });
+
+  if (!held(SCROLL)) {
+    throw new Error("archpaladin: quest 2347 finished without a Scroll of Ethereal Slumber");
+  }
+}
+
+// A Strong Base..For Those Who Have Fallen share slot 219 values 1-4 with the
+// Paladin class quests, so a character that owns the class runs the other set
+// and both read the same chain. The client's own gate is the class.
+const PALADIN = 319;
+const SILVER_PALADIN = 8522;
+
+function paladinPath(): number[] {
+  if (ownedClass("Silver Paladin") || held(SILVER_PALADIN)) return [5475, 5476, 5477, 5478];
+  if (ownedClass("Paladin") || held(PALADIN)) return [5471, 5472, 5473, 5474];
+  return [];
+}
+
+function classicPath(): void {
+  if (!bot.quest(5463).done()) {
+    buyItem(288, "temple", 8491, "Stone Paladin Armor", 1);
+    ensureSeal();
+    bot.questPlan(5463, {});
+  }
+
+  bot.questPlan(5464, {
+    "37121": [{ farm: { item: 37121, monster: "Vordred", map: "vordredboss" } }],
+    "37124": [{ farm: { item: 37124, monster: "*", map: "dreadfight", source: "temp" } }],
+    "22341": [{ farm: { item: 22341, monster: "Desterrat Moya", map: "banished", source: "temp" } }],
+    "11285": [{ farm: { item: 11285, monster: "*", map: "battleunderb", noProgressTimeout: 0 } }],
+    "25144": [
+      { farm: { item: 25144, monster: "DoomKitten", map: "doomkitten", source: "temp", timeout: 900 } },
+    ],
+    "18093": [{ farm: { item: 18093, monster: "Binky", map: "doomvault" } }],
+  });
+
+  bot.questPlan(5465, {
+    "23823": [{ farm: { item: 23823, monster: "Proto-Air Dracolich", map: "dragonheart" } }],
+    "37045": [{ farm: { item: 37045, monster: "Lightning Ball", map: "thunderfang" } }],
+    "37046": [{ farm: { item: 37046, monster: "Crystal Mana Construct", map: "downward" } }],
+    "27719": [{ farm: { item: 27719, monster: "Karok The Fallen", map: "northstar" } }],
+    "37047": [{ farm: { item: 37047, monster: "Treeant", map: "farm" } }],
+    "32286": [{ farm: { item: 32286, monster: "Mana Phoenix", map: "thirdspell" } }],
+    "11343": [{ farm: { item: 11343, monster: "Xan", map: "xantown" } }],
+  });
+
+  if (!bot.quest(5466).done()) buyItem(88, "castle", 1843, "Holy Hand Grenade", 1);
+  bot.questPlan(5466, {
+    "37048": [{ farm: { item: 37048, monster: "Bird of Paradise", map: "manor" } }],
+    "37049": [{ farm: { item: 37049, monster: "*", map: "doomwood" } }],
+    "37050": [{ farm: { item: 37050, monster: "Amia the Cult Leader", map: "fotia" } }],
+  });
+}
+
+function classQuestPath(): void {
+  const path = paladinPath();
+  if (path.length === 0) {
+    // Slot 219 above zero means the chain is already under way, and an opening
+    // quest of a started chain reads unavailable.
+    const started = (bot.questValue(219) as number) > 0;
+    if (!started && !bot.quest(5463).available()) {
+      stopRun("archpaladin: neither A Strong Base nor the Paladin class quests are open to this character");
+    }
+    classicPath();
+    return;
+  }
+
+  bot.questPlan(path[0], {});
+  bot.questPlan(path[1], {});
+  bot.questPlan(path[2], {});
+  if (!bot.quest(path[3]).done()) ensureSeal();
+  bot.questPlan(path[3], {
+    "30616": [{ farm: { item: 30616, monster: "Colossal Primarch", map: "bosschallenge", timeout: 900 } }],
+    "37068": [{ farm: { item: 37068, monster: "Unending Avatar", map: "timevoid" } }],
+  });
+}
+
+/// Commandment, Hymn of Light, Righteous Seal, Sacred Magic: Eden. The scroll
+/// is already held by this point, so 5469 has no handler for it.
+function lastQuests(): void {
+  bot.questPlan(5467, {
+    "37051": [{ farm: { item: 37051, monster: "Painadin Overlord", map: "brightfall" } }],
+    "37052": [{ farm: { item: 37052, monster: "Grand Inquisitor", map: "citadel" } }],
+    "37053": [{ farm: { item: 37053, monster: "Good Lieutenant", map: "alliance" } }],
+  });
+
+  bot.questPlan(5468, {
+    "37056": [{ farm: { item: 37056, monster: "Alliance Healer", map: "newfinale" } }],
+    "37057": [{ farm: { item: 37057, monster: "Dove", map: "skytower" } }],
+    "11770": [{ farm: { item: 11770, monster: "Xavier Lionfang", map: "poisonforest" } }],
+    // Ultra Chaos Alteon is a raid boss: a longer fight ceiling, and it wants a
+    // room of its own rather than a solo attempt.
+    "37055": [{ farm: { item: 37055, monster: "Ultra Chaos Alteon", map: "ultraalteon", timeout: 1800 } }],
+  });
+
+  bot.questPlan(5469, {
+    "37058": [{ farm: { item: 37058, monster: "Golden Caster", map: "onslaughttower" } }],
+    "37059": [{ farm: { item: 37059, monster: "Pettivox", map: "palace" } }],
+  });
+
+  bot.questPlan(5470, {
+    "37060": [{ farm: { item: 37060, monster: "Adventus", map: "seraph" } }],
+    "37061": [{ farm: { item: 37061, monster: "Marsh Tree", map: "marsh" } }],
+    "37062": [{ farm: { item: 37062, monster: "Lotus Spider", map: "wanders" } }],
+    "37063": [{ farm: { item: 37063, monster: "Wisterrora", map: "gaiazor" } }],
+    "37064": [{ farm: { item: 37064, monster: "Trollola Plant", map: "bloodtusk" } }],
+    "37065": [{ farm: { item: 37065, monster: "Nevanna", map: "gaiazor" } }],
+    "37066": [{ farm: { item: 37066, monster: "Malxas", map: "infernalspire" } }],
+  });
+}
+
+if (held(CLASS_ITEM) || ownedClass(CLASS)) {
+  bot.notify("ArchPaladin already owned");
+} else {
+  if (!bot.quest(SLOT_LAST).done()) {
+    if (!bot.quest(5464).done()) unlockUndeadEnergy();
+    if (!bot.quest(5469).done()) craftScroll();
+
+    classQuestPath();
+    lastQuests();
+    bot.notify("ArchPaladin: the eight class quests are done, the shop is open");
+  }
+
+  if (!bot.quest(SLOT_LAST).done()) {
+    stopRun("archpaladin: Sacred Magic: Eden is not finished, the shop has nothing to sell");
+  }
+
+  bot.travel(HUB);
+  // Faction 1 is Good: the shop's own rank gate, named in the failure.
+  const rank = (bot.rep(1) as { rank: number }).rank;
+  const bought = bot.buyItemState(CLASS_SHOP, CLASS_ITEM, 1) as { ok: boolean; status: string };
+  if (!bought.ok) {
+    throw new Error(
+      "buy ArchPaladin at shop " + CLASS_SHOP + " in " + HUB + ": " + bought.status + " (Good rank " + rank + ")"
+    );
+  }
+  bot.notify("ArchPaladin unlocked");
+}

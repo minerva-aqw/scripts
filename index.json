@@ -1,5 +1,13 @@
 [
   {
+    "path": "bots/class/archpaladin.ts",
+    "kind": "bots",
+    "name": "ArchPaladin",
+    "desc": "Unlock the ArchPaladin class: the eight class quests with the two unlocks they hide, and the class itself.",
+    "autoload": null,
+    "sha256": "9b16d1a86cdbd0bdbbd0925cac640a1d269b3c225a17a839c7f0cadbc0ede06f"
+  },
+  {
     "path": "bots/class/kings-echo.ts",
     "kind": "bots",
     "name": "King's Echo",
