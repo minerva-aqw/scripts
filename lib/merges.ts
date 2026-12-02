@@ -93,9 +93,13 @@ function farmQuestMaterial(
         turnin?: Array<{ id?: number; need?: number; have?: number }>;
       };
       if (info.active !== true || !questWantsMore(info)) {
-        const pass = bot.quest.sweep() as Array<{ id?: number; did?: string }>;
+        // `{ swept: [{ id, did }] }`, an empty array when nothing is registered.
+        const pass = bot.quest.sweep() as
+          | { swept?: Array<{ id?: number; did?: string }> }
+          | Array<{ id?: number; did?: string }>;
+        const swept = Array.isArray(pass) ? pass : pass && pass.swept ? pass.swept : [];
         let did = "";
-        for (const entry of pass) {
+        for (const entry of swept) {
           if (entry.id === quest) did = entry.did || "";
         }
         // A pass that took the quest or handed it in is the progress the kill

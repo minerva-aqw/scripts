@@ -196,10 +196,10 @@ function registeredList(): number[] {
   return questRegistry.slice();
 }
 
-/// `bot.quest.sweep()`: one pass now, resuming what it did per quest
-/// (`{id, did}` with `did` one of `accept`/`turnin`/`filling`/`refused`/
-/// `choice`/`wait`/`done`/`error`). Registered quests are swept for you, so a
-/// script only calls this to sweep sooner than the interval.
+/// `bot.quest.sweep()`: one pass now, resuming what it did per quest as
+/// `{ swept: [{ id, did }] }` with `did` one of `accept`/`turnin`/`filling`/
+/// `refused`/`choice`/`wait`/`done`/`error`. Registered quests are swept for
+/// you, so a script only calls this to sweep sooner than the interval.
 function sweepQuests(): unknown {
   if (questRegistry.length === 0) return [];
   registeredAt = Date.now();
