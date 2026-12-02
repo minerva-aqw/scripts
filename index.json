@@ -1,5 +1,69 @@
 [
   {
+    "path": "bots/class/arcana-invoker/00-prerequisites.ts",
+    "kind": "bots",
+    "name": "Arcana Invoker - Prerequisites",
+    "desc": "The four gates the class sits behind: level 80, quest 8733 \"The World\", Swordhaven rank 10, Chaos rank 10.",
+    "autoload": null,
+    "sha256": "a04c328a054850cf0d346283a8f6da2a713953d8df173c2e0242fae2ca42839f"
+  },
+  {
+    "path": "bots/class/arcana-invoker/01-card-06.ts",
+    "kind": "bots",
+    "name": "Arcana Invoker - Card 6",
+    "desc": "The Lovers' Embrace (85461): Love Token 666, Time Heart 166, Storm Heart 6, Mercutio's Heart 66, merged at 2434 in arcana.",
+    "autoload": null,
+    "sha256": "3d84da8e407cc6b82507739c5916c3a0f866e3d9143f2ae16e2e7db3b3e24c38"
+  },
+  {
+    "path": "bots/class/arcana-invoker/02-card-08.ts",
+    "kind": "bots",
+    "name": "Arcana Invoker - Card 8",
+    "desc": "Justice's Righteousness (85465): Ouroboros Scale 88, Libran Scales 1, Akriloth's Scale 888, ArchFiend DragonKnight's Scale 8, merged at 2434 in arcana.",
+    "autoload": null,
+    "sha256": "5f1083384a042a75b3ae33715daff749ee58d4c81a0875ad5d905c9c9137ecb5"
+  },
+  {
+    "path": "bots/class/arcana-invoker/03-card-09.ts",
+    "kind": "bots",
+    "name": "Arcana Invoker - Card 9",
+    "desc": "The Hermit's Solitude (85467): Fa's Gamer Fuel 99, ARTX 3090 Controller 1, Soulseeker's Grim Hood 1, Nothing's Solus 999, merged at 2434 in arcana.",
+    "autoload": null,
+    "sha256": "62ab781a2301ac59e2c5829e657863789accbaf58edf1f3925b29ec4866bd484"
+  },
+  {
+    "path": "bots/class/arcana-invoker/04-card-10.ts",
+    "kind": "bots",
+    "name": "Arcana Invoker - Card 10",
+    "desc": "Wheel of Fortune's Destiny (85469): Lucky Pet 1, Second Chance Coin 10, Treasure Chest 250, Ultra Lobthulu's Fortune 100, merged at 2434 in arcana.",
+    "autoload": null,
+    "sha256": "e2a71e26ce6b9e9406503cccf921920ca64f4fb282eb96587416410c23d030d6"
+  },
+  {
+    "path": "bots/class/arcana-invoker/05-card-15.ts",
+    "kind": "bots",
+    "name": "Arcana Invoker - Card 15",
+    "desc": "Devilish Temptation (85479): Fiendish Outlaw 1, Fiendish Remains 50, Glass Horns 1, Fiend Champion's Spike 15, merged at 2434 in arcana.",
+    "autoload": null,
+    "sha256": "9fbc3a4eba1c8406285a9dcb0fb0f04a4c2a9af1e3daf1adfc730cb98bb2cbdc"
+  },
+  {
+    "path": "bots/class/arcana-invoker/06-card-17.ts",
+    "kind": "bots",
+    "name": "Arcana Invoker - Card 17",
+    "desc": "The Star's Hope (85483): Star Scrap 500, Rising Star Token 116, Dark Stars 1, Star Sapphire Fragment 17, merged at 2434 in arcana.",
+    "autoload": null,
+    "sha256": "e26fcc59a82259a9eb511fb16f3ed516cea73f3f5602f44de08defe80d6f5c8a"
+  },
+  {
+    "path": "bots/class/arcana-invoker/07-the-class.ts",
+    "kind": "bots",
+    "name": "Arcana Invoker - The Class",
+    "desc": "The five Arcana Particle quests 9693-9697 and the class at shop 2436 in arcana. Needs every card merged first.",
+    "autoload": null,
+    "sha256": "a59d04f3f7ebfc0af00c6f55a5f8345f6f5c2cf9d6b513df0b4bf9a404ba520e"
+  },
+  {
     "path": "bots/class/archpaladin.ts",
     "kind": "bots",
     "name": "ArchPaladin",
