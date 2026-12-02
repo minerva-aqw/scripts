@@ -696,6 +696,14 @@
     "sha256": "98d38f92d83b16e82510e438400562ecb53325d0b992c82833b577bda07fed59"
   },
   {
+    "path": "bots/story/dragonfable-origins.ts",
+    "kind": "bots",
+    "name": "DragonFable Origins",
+    "desc": "Slot 269 end to end: firewar, northmountain, charredplains and drakonnan, up to Ultra Drakonnan.",
+    "autoload": null,
+    "sha256": "cf3c2faec7600bd0ad27a0f609cd81fd1cb8ff5a01f82b4a0aa8fe6189b697d1"
+  },
+  {
     "path": "bots/story/legion/seraphic-war.ts",
     "kind": "bots",
     "name": "Seraphic War",
