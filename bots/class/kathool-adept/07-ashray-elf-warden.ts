@@ -38,8 +38,8 @@ if (heldQty(ITEM) >= copies) {
   ]);
 
   for (let i = heldQty(ITEM); i < copies; i++) {
-    buyMerge(SHOP, MAP, MERGE_VOUCHER, "Gold Voucher 25k", 4);
-    buyMerge(SHOP, MAP, ITEM, "Ashray Elf Warden", 1);
+    buyStock(SHOP, MAP, MERGE_VOUCHER, "Gold Voucher 25k", 4);
+    buyStock(SHOP, MAP, ITEM, "Ashray Elf Warden", 1);
   }
   if (heldQty(ITEM) < copies) {
     stopRun("kathool adept: Ashray Elf Warden merges needed " + copies + ", held " + heldQty(ITEM));

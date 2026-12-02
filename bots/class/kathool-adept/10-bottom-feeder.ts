@@ -30,7 +30,7 @@ if (bot.quest(QUEST).done() || bot.quest(SHORTCUT).done()) {
   if (heldQty(JOHNNYFISH) < 1) {
     // Johnnyfish is free but gated on Fishing rank 10.
     requireRank("kathool adept bottom feeder", "Fishing", 10);
-    buyMerge(JOHNNY_SHOP, JOHNNY_MAP, JOHNNYFISH, "Johnnyfish", 1);
+    buyStock(JOHNNY_SHOP, JOHNNY_MAP, JOHNNYFISH, "Johnnyfish", 1);
   }
 
   bot.questPlan(QUEST, {

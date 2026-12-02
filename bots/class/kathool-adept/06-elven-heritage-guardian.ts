@@ -36,8 +36,8 @@ if (heldQty(ITEM) > 0) {
     { monster: "Venerated Wraith", map: MAP, count: 8 },
   ]);
 
-  buyMerge(SHOP, MAP, MERGE_VOUCHER, "Gold Voucher 25k", 4);
-  buyMerge(SHOP, MAP, ITEM, "Elven Heritage Guardian", 1);
+  buyStock(SHOP, MAP, MERGE_VOUCHER, "Gold Voucher 25k", 4);
+  buyStock(SHOP, MAP, ITEM, "Elven Heritage Guardian", 1);
   if (heldQty(ITEM) < 1) stopRun("kathool adept: Elven Heritage Guardian did not merge at shop 2302");
   bot.notify("Kathool Adept: Elven Heritage Guardian merged");
 }

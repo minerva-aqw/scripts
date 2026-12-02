@@ -25,8 +25,8 @@ if (heldQty(ITEM) > 0) {
     { monster: "Seafoam Elemental", map: MAP, count: 1 },
   ]);
 
-  buyMerge(SHOP, MAP, MERGE_VOUCHER, "Gold Voucher 25k", 4);
-  buyMerge(SHOP, MAP, ITEM, "Ashray Villager", 1);
+  buyStock(SHOP, MAP, MERGE_VOUCHER, "Gold Voucher 25k", 4);
+  buyStock(SHOP, MAP, ITEM, "Ashray Villager", 1);
   if (heldQty(ITEM) < 1) stopRun("kathool adept: Ashray Villager did not merge at shop 2273");
   bot.notify("Kathool Adept: Ashray Villager merged");
 }

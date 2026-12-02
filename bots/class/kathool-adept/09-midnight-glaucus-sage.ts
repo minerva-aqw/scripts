@@ -61,14 +61,14 @@ if (heldQty(ITEM) > 0) {
   ]);
 
   // Each merge below eats the one before it, so the order is the recipe.
-  buyMerge(SHOP, MAP, MERGE_VOUCHER, "Gold Voucher 25k", 4);
-  buyMerge(SHOP, MAP, SAGE, "Glaucus Sage", 1);
+  buyStock(SHOP, MAP, MERGE_VOUCHER, "Gold Voucher 25k", 4);
+  buyStock(SHOP, MAP, SAGE, "Glaucus Sage", 1);
 
-  buyMerge(SHOP, MAP, MERGE_VOUCHER, "Gold Voucher 25k", 4);
-  buyMerge(SHOP, MAP, MIDNIGHT_MYSTIC, "Midnight Glaucus Mystic", 1);
+  buyStock(SHOP, MAP, MERGE_VOUCHER, "Gold Voucher 25k", 4);
+  buyStock(SHOP, MAP, MIDNIGHT_MYSTIC, "Midnight Glaucus Mystic", 1);
 
-  buyMerge(SHOP, MAP, MERGE_VOUCHER, "Gold Voucher 25k", 4);
-  buyMerge(SHOP, MAP, ITEM, "Midnight Glaucus Sage", 1);
+  buyStock(SHOP, MAP, MERGE_VOUCHER, "Gold Voucher 25k", 4);
+  buyStock(SHOP, MAP, ITEM, "Midnight Glaucus Sage", 1);
 
   if (heldQty(ITEM) < 1) stopRun("kathool adept: Midnight Glaucus Sage did not merge at shop 2320");
   bot.notify("Kathool Adept: Midnight Glaucus Sage merged");

@@ -49,3 +49,12 @@ function openQuestSlot(who: string, slot: number, value: number): void {
   if (bot.setQuestValue(slot, value) as boolean) return;
   stopRun(who + ": quest slot " + slot + " did not take " + value);
 }
+
+/// `requireDaily(who, quest)`: ends the run when the client has not opened this
+/// chain value yet. A daily chain hands out one value per reset, so "not open"
+/// is the normal answer for every link after today's, and it must read as that
+/// instead of as a failure inside the quest.
+function requireDaily(who: string, quest: number): void {
+  if (bot.quest(quest).available()) return;
+  stopRun(who + ": quest " + quest + " is not open yet, the daily continues after the reset");
+}

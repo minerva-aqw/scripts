@@ -24,10 +24,10 @@ function needGold(who: string, amount: number): void {
   }
 }
 
-/// `buyMerge(shop, map, item, name, qty)`: buy one stock row from a merge shop.
-/// The map is joined first — a shop answers only in its own map — and merge
-/// rows take their `turnin` materials, so those must already be in the bag.
-function buyMerge(shop: number, map: string, item: number, name: string, qty: number): void {
+/// `buyStock(shop, map, item, name, qty)`: buy one stock row. The map is joined
+/// first — a shop answers only in its own map — and a merge row takes its
+/// `turnin` materials, so those must already be in the bag.
+function buyStock(shop: number, map: string, item: number, name: string, qty: number): void {
   bot.travel(map);
   const bought = bot.buyItemState(shop, item, qty) as { ok: boolean; status: string };
   if (!bought.ok) {

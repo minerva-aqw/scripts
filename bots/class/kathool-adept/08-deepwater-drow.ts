@@ -37,8 +37,8 @@ if (heldQty(ITEM) > 0) {
     { monster: "Necro Adipocere", map: MAP, count: 1 },
   ]);
 
-  buyMerge(SHOP, MAP, MERGE_VOUCHER, "Gold Voucher 25k", 4);
-  buyMerge(SHOP, MAP, ITEM, "DeepWater Drow", 1);
+  buyStock(SHOP, MAP, MERGE_VOUCHER, "Gold Voucher 25k", 4);
+  buyStock(SHOP, MAP, ITEM, "DeepWater Drow", 1);
   if (heldQty(ITEM) < 1) stopRun("kathool adept: DeepWater Drow did not merge at shop 2316");
   bot.notify("Kathool Adept: DeepWater Drow merged");
 }

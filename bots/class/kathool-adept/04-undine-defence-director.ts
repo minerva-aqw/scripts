@@ -27,8 +27,8 @@ if (heldQty(ITEM) > 0) {
     { monster: "Seraphic Illusion", map: MAP, count: 10 },
   ]);
 
-  buyMerge(SHOP, MAP, MERGE_VOUCHER, "Gold Voucher 25k", 4);
-  buyMerge(SHOP, MAP, ITEM, "Undine Defence Director", 1);
+  buyStock(SHOP, MAP, MERGE_VOUCHER, "Gold Voucher 25k", 4);
+  buyStock(SHOP, MAP, ITEM, "Undine Defence Director", 1);
   if (heldQty(ITEM) < 1) stopRun("kathool adept: Undine Defence Director did not merge at shop 2288");
   bot.notify("Kathool Adept: Undine Defence Director merged");
 }

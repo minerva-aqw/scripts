@@ -34,8 +34,8 @@ if (heldQty(ITEM) > 0) {
     { monster: "Ice Guardian", map: MAP, count: 8 },
   ]);
 
-  buyMerge(SHOP, MAP, MERGE_VOUCHER, "Gold Voucher 25k", 4);
-  buyMerge(SHOP, MAP, ITEM, "Evacuation Protocol Suit", 1);
+  buyStock(SHOP, MAP, MERGE_VOUCHER, "Gold Voucher 25k", 4);
+  buyStock(SHOP, MAP, ITEM, "Evacuation Protocol Suit", 1);
   if (heldQty(ITEM) < 1) stopRun("kathool adept: Evacuation Protocol Suit did not merge at shop 2293");
   bot.notify("Kathool Adept: Evacuation Protocol Suit merged");
 }
