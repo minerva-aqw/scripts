@@ -16,6 +16,14 @@
     "sha256": "b2a07fedf71cf0538fc6d86299ba2e99e529027a7b185b486b4ced2fa9082f3b"
   },
   {
+    "path": "bots/class/kathool-adept/02-kathool-acolyte.ts",
+    "kind": "bots",
+    "name": "Kathool Adept - Kathool Acolyte",
+    "desc": "The one accept armor that is a drop instead of a merge: Kathool himself in deepchaos.",
+    "autoload": null,
+    "sha256": "0b2b2f1f0834ced2f4760bd04853ec03188bd1d3ef6eb427baebe3a5185f5d39"
+  },
+  {
     "path": "bots/class/kings-echo.ts",
     "kind": "bots",
     "name": "King's Echo",
