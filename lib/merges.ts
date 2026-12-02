@@ -36,8 +36,9 @@ function buyStock(shop: number, map: string, item: number, name: string, qty: nu
 }
 
 /// `MergeLeg`: one monster a material quest needs, and how many of it per
-/// turn-in. `timeout` is the per-fight ceiling for a boss leg.
-type MergeLeg = { monster: string; map: string; count: number; timeout?: number };
+/// turn-in. `cell` pins a room the drop only comes from; `timeout` is the
+/// per-fight ceiling for a boss leg.
+type MergeLeg = { monster: string; map: string; count: number; cell?: string; timeout?: number };
 
 /// `farmQuestMaterial(quest, item, need, choice, legs)`: hold a repeatable
 /// quest open and cycle its legs until `item` is held `need` times. The sweep
@@ -56,8 +57,8 @@ function farmQuestMaterial(
     while (heldQty(item) < need) {
       for (const leg of legs) {
         if ((bot.me() as { map: string }).map !== leg.map) bot.travel(leg.map);
-        bot.cell(findMonsterCell(leg.monster, leg.map));
-        bot.kill({ monster: leg.monster, count: leg.count, timeout: leg.timeout });
+        bot.cell(leg.cell ?? findMonsterCell(leg.monster, leg.map));
+        bot.kill({ monster: leg.monster, count: leg.count, cell: leg.cell, timeout: leg.timeout });
       }
     }
   } finally {

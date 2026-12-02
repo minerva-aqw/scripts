@@ -400,12 +400,36 @@
     "sha256": "db01fdae61f263803eecf6b76e47eb8ec9d50a544fac84b9fdc82da319b1ef75"
   },
   {
+    "path": "bots/items/doomtech-doomknight.ts",
+    "kind": "bots",
+    "name": "DoomTech DoomKnight",
+    "desc": "Merge 79599 at 2330 in doompirate from eight Gallaeon's Pieces of Eight.",
+    "autoload": null,
+    "sha256": "f1b8d3bba84b1d93393ecba9fdf81082b7c1547579226681601a0ffe936c533e"
+  },
+  {
+    "path": "bots/items/dragonlord-of-evil.ts",
+    "kind": "bots",
+    "name": "Dragonlord of Evil",
+    "desc": "Merge 77407 at 2259 in terminatemple from 60 Termina Sigils, 60 Void Auras and 100k of vouchers.",
+    "autoload": null,
+    "sha256": "d6c09dd528493b201789486aaaab914def765fc94033bd6d73f2e702198e418d"
+  },
+  {
     "path": "bots/items/sepulchures-original-helm.ts",
     "kind": "bots",
     "name": "Sepulchure's Original Helm",
     "desc": "The helm Verus DoomKnight's 9414 wants: free from the SDKA gift shop, or quest 6555 with its token chain.",
     "autoload": null,
     "sha256": "696d906b0755d3538d2352ecbfe2a11e58c0cfd6565a9ef7047ef878910e9fd7"
+  },
+  {
+    "path": "bots/items/shadowreaper-of-doom.ts",
+    "kind": "bots",
+    "name": "ShadowReaper of Doom",
+    "desc": "Merge 17488 at 618 from 300 Mirror Realm Tokens and one Undead Paladin Token.",
+    "autoload": null,
+    "sha256": "50c9b6649f451be9232106d7a07b663df1a12c40935f698b5213f0704a2e36e5"
   },
   {
     "path": "bots/join-the-legion.ts",
@@ -1093,7 +1117,7 @@
     "name": null,
     "desc": null,
     "autoload": null,
-    "sha256": "b72b9fe680f9c82cce27d3d1878f283cec24e6c01159a0b3d9cac5e414a57149"
+    "sha256": "4d25aebdfaf4c5910d39a8c369935d52e32adeb7179a578d5609bef4e30f7e96"
   },
   {
     "path": "lib/monsters.ts",
