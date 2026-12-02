@@ -152,7 +152,15 @@
     "sha256": "0e2bf4c3ae9a680b2ace9ef550b3088c6504e08cac6f7a2903e74dd4ab0230c1"
   },
   {
-    "path": "bots/class/arcana-invoker/20-the-class.ts",
+    "path": "bots/class/arcana-invoker/20-card-21.ts",
+    "kind": "bots",
+    "name": "Arcana Invoker - Card 21",
+    "desc": "The World's Voyage (85491): ten Darkon materials x22, merged at 2434 in arcana. Needs the Elegy of Madness saga finished.",
+    "autoload": null,
+    "sha256": "1d2f3df37c09ad7bfea308717a5eace0df7105e26a2c5af32b45d1b0dce14cd1"
+  },
+  {
+    "path": "bots/class/arcana-invoker/21-the-class.ts",
     "kind": "bots",
     "name": "Arcana Invoker - The Class",
     "desc": "The five Arcana Particle quests 9693-9697 and the class at shop 2436 in arcana. Needs every card merged first.",
