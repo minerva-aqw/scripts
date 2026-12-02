@@ -1272,6 +1272,22 @@
     "sha256": "0a511e0762757df6a41f8f92d3e54c7a7c8ba5968afe9b25e8267124498bc43e"
   },
   {
+    "path": "classes/chrono-shadowhunter/dps.ts",
+    "kind": "classes",
+    "name": "Chrono ShadowHunter DPS",
+    "desc": "FMJ six times into Silver Bullet on the empty cylinder, then Reload; Tracer Rounds instead when hurt, Fire! spam inside Gunslinger Stance.",
+    "autoload": "Chrono ShadowHunter",
+    "sha256": "8ca431c817cb6883f50683d5255e99eecf15dee691cf5d6629ba765d7fae3d0d"
+  },
+  {
+    "path": "classes/chrono-shadowslayer/dps.ts",
+    "kind": "classes",
+    "name": "Chrono ShadowSlayer DPS",
+    "desc": "FMJ six times into Silver Bullet on the empty cylinder, then Reload; Tracer Rounds instead when hurt, Fire! spam inside Gunslinger Stance.",
+    "autoload": "Chrono ShadowSlayer",
+    "sha256": "624a58500c1898378a2c7b79633eb53dcaf5dc0e5904b908f271dcfd6672aee6"
+  },
+  {
     "path": "classes/dragon-of-time/dragon-of-time.ts",
     "kind": "classes",
     "name": "Dragon of Time",
