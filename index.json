@@ -515,9 +515,9 @@
     "path": "bots/farm/nation/reagents-no-pets.ts",
     "kind": "bots",
     "name": "Nation reagents (no pets)",
-    "desc": "Farm Nulgath reagents from the sources that need no pet, house item or gold, best rate first.",
+    "desc": "Farm Nulgath reagents from Proof of Recruitment, the one source that needs no pet, house item or gold.",
     "autoload": null,
-    "sha256": "a4898fc36727a4543b4504b8d0ff36ad73ce08adfbb13c81bc6014d730f1fad6"
+    "sha256": "0a7d0378adc2c1b65e0c367debdc303cee12b6afacb74676eac63ba761f28bf6"
   },
   {
     "path": "bots/farm/nation/the-assistant.ts",
