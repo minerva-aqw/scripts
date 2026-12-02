@@ -10,6 +10,9 @@ const BRIGHT = "brightforest";
 const BRIGHT_SHOP = 1911;
 const SCRAP_QUEST = 7768;
 const SCRAP = 57237;
+// The saga's own progression slot and the value 7768 needs there.
+const SCRAP_SLOT = 368;
+const SCRAP_READY = 31;
 
 /// Backpack count of a card, a material or a reward.
 function bag(id: number | string): number {
@@ -70,6 +73,22 @@ if (bag(CARD) > 0) {
   drop("Cysero's Cookie", 200, "goose", "Queen's Sage");
 
   if (bag("ShadowFlame Empress") < 1) {
+    // 7768 sits at the tail of the Shadows of Chaos line (slot 368), and the
+    // client only offers a slotted quest once the slot reads its own value
+    // minus one — `QFrameMC.isQuestAvailable` — so 32 asks for 31, which
+    // "Return to Iadoa" (7766) writes. A short chain refuses the accept and
+    // the kills pay nothing, so it is named here instead of farming zero.
+    const line = bot.questValue(SCRAP_SLOT) as number;
+    if (line < SCRAP_READY) {
+      stopRun(
+        "arcana invoker card 3: quest 7768 needs the Shadows of Chaos line at " +
+          SCRAP_READY +
+          " on slot " +
+          SCRAP_SLOT +
+          " (finish 7766 Return to Iadoa, in shadowoff and brightforest); this character is at " +
+          line
+      );
+    }
     farmQuestMaterial(SCRAP_QUEST, SCRAP, 200, 0, [
       { monster: "Shadowflame Scout", map: BRIGHT, count: 30 },
       { monster: "ShadowFlame Dragon", map: BRIGHT, count: 1 },
