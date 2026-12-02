@@ -517,7 +517,7 @@
     "name": "Void Aura",
     "desc": "Farm Void Auras to a full 7500 stack through 4439 (SDKA), 4438 (member) or 4432 (free).",
     "autoload": null,
-    "sha256": "26e92369543e03c75f7b0ec82edc05e4ff40cb487bda1a3889de0fcbcb690e12"
+    "sha256": "c9715a94ccfb87ba1ed6ff97122c3d79f3b3a5a90906217fb0e2908fb03f5680"
   },
   {
     "path": "bots/forge/01-forge-cape.ts",
