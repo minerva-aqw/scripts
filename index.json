@@ -29,7 +29,7 @@
     "name": "Arcana Invoker - Card 3",
     "desc": "Empress' Initiative (85455): Queen's Sage Scythe, ShadowFlame Empress, Fragment of the Queen 10, Empress' Finger's Ring 3, merged at 2434 in arcana.",
     "autoload": null,
-    "sha256": "51fb9a47f7e72cbdd43e4250fadbe64c9f646fff5e53d6767d5d9f00aa92d437"
+    "sha256": "ea78e8cf279ba55d587c4679c1857adaff1f21f2fd183c5be98d12b071d6cb66"
   },
   {
     "path": "bots/class/arcana-invoker/04-card-04.ts",
@@ -1469,7 +1469,7 @@
     "name": null,
     "desc": null,
     "autoload": null,
-    "sha256": "a98b09981b5fd392148eb4a7b07a59fbed7a123b1240a25ed097eefba786f974"
+    "sha256": "8ed40bc47f4909c864ac0e9658a9cec520055ece56ad162e3501cb51af162294"
   },
   {
     "path": "lib/monsters.ts",

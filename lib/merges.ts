@@ -37,8 +37,16 @@ function buyStock(shop: number, map: string, item: number, name: string, qty: nu
 
 /// `MergeLeg`: one monster a material quest needs, and how many of it per
 /// turn-in. `cell` pins a room the drop only comes from; `timeout` is the
-/// per-fight ceiling for a boss leg.
-type MergeLeg = { monster: string; map: string; count: number; cell?: string; timeout?: number };
+/// per-fight ceiling for a boss leg; `item` is the requirement this leg fills,
+/// so the leg can stop at that requirement's own count instead of a fixed one.
+type MergeLeg = {
+  monster: string;
+  map: string;
+  count: number;
+  cell?: string;
+  timeout?: number;
+  item?: number;
+};
 
 /// Rounds the loop may pass with nothing left to farm before it stops: a
 /// requirement list that reads full and a hand-in that never lands is a
@@ -58,6 +66,24 @@ function questWantsMore(info: { turnin?: Array<{ need?: number; have?: number }>
   return needs.length === 0;
 }
 
+/// What one leg still has to kill: the requirement it names minus what the
+/// projection reads held. A leg with no `item` keeps its fixed count, and a
+/// leg whose requirement is already held — a counter this run did not fill, or
+/// one a turn-in left behind — kills nothing at all.
+function legLeft(
+  info: { turnin?: Array<{ id?: number; need?: number; have?: number }> },
+  leg: MergeLeg
+): number {
+  if (leg.item === undefined) return leg.count;
+  const wants = (info.turnin || []).filter(function (requirement) {
+    return requirement.id === leg.item;
+  })[0];
+  if (!wants) return leg.count;
+  const need = wants.need || leg.count;
+  const held = wants.have === undefined || wants.have < 0 ? 0 : wants.have;
+  return need - held;
+}
+
 /// The requirement counts as `held/need, ...`, for a failure that names them.
 function questHeld(info: { turnin?: Array<{ id?: number; need?: number; have?: number }> }): string {
   return (info.turnin || [])
@@ -71,6 +97,8 @@ function questHeld(info: { turnin?: Array<{ id?: number; need?: number; have?: n
 /// quest open and cycle its legs until `item` is held `need` times. The sweep
 /// is what turns the quest in, so the reward — not the kill count — is what
 /// the loop reads, and a turn-in that lands late just ends the round early.
+/// A leg that names its requirement (`item`) is capped by that requirement's
+/// own count, so a counter already filled costs no kill.
 function farmQuestMaterial(
   quest: number,
   item: number,
@@ -118,9 +146,19 @@ function farmQuestMaterial(
       }
       idle = 0;
       for (const leg of legs) {
+        // A leg reads its own requirement here, not the quest as a whole: a
+        // counter this run did not fill is not a reason to kill the leg count
+        // again, and a partly filled one is only worth the gap.
+        const left = legLeft(info, leg);
+        if (left <= 0) continue;
         if ((bot.me() as { map: string }).map !== leg.map) bot.travel(leg.map);
         bot.cell(leg.cell ?? findMonsterCell(leg.monster, leg.map));
-        bot.kill({ monster: leg.monster, count: leg.count, cell: leg.cell, timeout: leg.timeout });
+        bot.kill({
+          monster: leg.monster,
+          count: Math.min(leg.count, left),
+          cell: leg.cell,
+          timeout: leg.timeout,
+        });
       }
     }
   } finally {

@@ -90,8 +90,12 @@ if (bag(CARD) > 0) {
       );
     }
     farmQuestMaterial(SCRAP_QUEST, SCRAP, 200, 0, [
-      { monster: "Shadowflame Scout", map: BRIGHT, count: 30 },
-      { monster: "ShadowFlame Dragon", map: BRIGHT, count: 1 },
+      // The two counters this quest keeps: 57235 is one per Shadowflame Scout
+      // (30 a turn-in), 57236 one for the dragon. Named so a leg already held
+      // — a run stopped after the scouts, or a counter the last turn-in left
+      // behind — kills nothing instead of another 30.
+      { monster: "Shadowflame Scout", map: BRIGHT, count: 30, item: 57235 },
+      { monster: "ShadowFlame Dragon", map: BRIGHT, count: 1, item: 57236 },
     ]);
     needGold("arcana invoker card 3", 16 * 25000);
     stock(BRIGHT_SHOP, BRIGHT, "Gold Voucher 25k", 16);
