@@ -29,8 +29,10 @@ if (bag(CARD) > 0) {
   bot.notify("Arcana Invoker: card 7 already held");
 } else {
   // Thirty turn-ins of the trophy quest, read back from the held count so a
-  // late turn-in cannot overshoot the loop.
+  // late turn-in cannot overshoot the loop. The quest has no requirements but
+  // is only offered on the table's own screen.
   if (heldQty(TROPHY) < 300) {
+    bot.travel("table");
     bot.quest.register([TROPHY_QUEST], { choice: TROPHY_ROW, interval: 0 });
     let rounds = 0;
     while (heldQty(TROPHY) < 300) {
