@@ -400,6 +400,14 @@
     "sha256": "db01fdae61f263803eecf6b76e47eb8ec9d50a544fac84b9fdc82da319b1ef75"
   },
   {
+    "path": "bots/items/sepulchures-original-helm.ts",
+    "kind": "bots",
+    "name": "Sepulchure's Original Helm",
+    "desc": "The helm Verus DoomKnight's 9414 wants: free from the SDKA gift shop, or quest 6555 with its token chain.",
+    "autoload": null,
+    "sha256": "696d906b0755d3538d2352ecbfe2a11e58c0cfd6565a9ef7047ef878910e9fd7"
+  },
+  {
     "path": "bots/join-the-legion.ts",
     "kind": "bots",
     "name": "Join the Legion",
