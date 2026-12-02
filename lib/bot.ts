@@ -50,7 +50,7 @@ type PlanStep =
   | { travel: { map: string; cell?: string; pad?: string } }
   | { waitFor: { map: string; cell?: string } }
   | { gather: { id: number; map: string; qty?: number } }
-  | { attack: { name: string; count?: number; blockers?: string | string[]; pickup?: number | number[] } }
+  | { attack: { name: string; count?: number; blockers?: string | string[]; pickup?: (number | string) | (number | string)[] } }
   | { kill: MissionOpts }
   | { clear: MissionOpts }
   | { farm: FarmOpts };
@@ -101,10 +101,13 @@ type MissionOpts = {
   // `kill_timeout` (180s); a raid-scale boss that cannot die that fast names
   // its own, so one long fight is not read as a stuck mission.
   timeout?: number;
-  // Drop ids to settle after a fight. The result's `pickups` classifies
-  // each as `floor`, `temp`, `inventory`, or `absent`; temp/direct grants
-  // are reported without needing a floor claim.
-  pickup?: number | number[];
+  // Drops to settle after a fight: ids, or the names an imported bot's drop
+  // whitelist carries. A name is resolved from the client's lookup, an active
+  // quest's turn-in list, or the floor entry that names it, then claimed like
+  // an id. The result's `pickups` classifies each as `floor`, `temp`,
+  // `inventory`, or `absent`; temp/direct grants are reported without needing a
+  // floor claim.
+  pickup?: (number | string) | (number | string)[];
   // Mission-scoped survival rules; `questPlan` kill/farm handlers inherit
   // them because the whole step body is the mission spec.
   rules?: CombatRule[];

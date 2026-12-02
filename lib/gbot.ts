@@ -393,6 +393,19 @@ function gbotNotifyDrops(policy: GbotPolicy): void {
   }
 }
 
+/**
+ * The fine whitelist as a mission pickup scope. Grimoire takes a whitelisted
+ * drop from its drop *event*, the moment it lands; a step here first runs to
+ * its own end, so the same names have to ride the mission and be claimed after
+ * each of its fights. `EnablePickupAll` names nothing, so it adds nothing: the
+ * sweep that follows the step drains the rest.
+ */
+function gbotPickupScope(): string[] | undefined {
+  const policy = gbotPolicyRef;
+  if (policy === null || !policy.pickupOn || policy.pickupAll) return undefined;
+  return policy.pickupNames.length > 0 ? policy.pickupNames : undefined;
+}
+
 /** The drop hook: notify, then pick up, exactly where Grimoire's event does. */
 function gbotDropsAfter(): void {
   const policy = gbotPolicyRef;
@@ -550,11 +563,15 @@ const GBOT_STEPS: Record<string, GbotStep> = {
   CmdBlank3: () => {},
 
   CmdKill: (step) => {
-    bot.kill({ monster: gbotValue(step.Monster, "*"), count: 1 });
+    bot.kill({
+      monster: gbotValue(step.Monster, "*"),
+      count: 1,
+      pickup: gbotPickupScope(),
+    });
     gbotDropsAfter();
   },
   CmdAttack: (step) => {
-    bot.attack({ monster: gbotValue(step.Monster, "*") });
+    bot.attack({ monster: gbotValue(step.Monster, "*"), pickup: gbotPickupScope() });
     gbotDropsAfter();
   },
   CmdKillFor: (step) => {
@@ -564,6 +581,7 @@ const GBOT_STEPS: Record<string, GbotStep> = {
       itemName: gbotValue(step.ItemName, ""),
       qty: gbotNumber(step.Quantity, 1),
       source: temp ? "temp" : "inventory",
+      pickup: gbotPickupScope(),
     });
     gbotDropsAfter();
   },

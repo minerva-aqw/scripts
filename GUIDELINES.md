@@ -186,8 +186,9 @@ Never both for one quest: a plan owns its quest, so do not also register that id
 - `blockers` are priority names that engage but never count. They are checked
   in the current cell only; a guard in another cell is a prerequisite mission,
   not a blocker.
-- `pickup` lists the drop ids the mission claims after each fight. That is the
-  whole drop scope of a plain farm.
+- `pickup` lists the drops the mission claims after each fight: ids, or names.
+  A name is resolved the same way an imported `itemName` is, so a whitelist of
+  names works as written. That is the whole drop scope of a plain farm.
 - `itemName` without `item` is the imported-bot shape (Grimlite's kill-for step
   carries a name and no id). The engine learns the id from the client's lookup,
   the turn-in list of an active quest, or the drop floor, and fails naming the
