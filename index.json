@@ -24,6 +24,62 @@
     "sha256": "0b2b2f1f0834ced2f4760bd04853ec03188bd1d3ef6eb427baebe3a5185f5d39"
   },
   {
+    "path": "bots/class/kathool-adept/03-ashray-villager.ts",
+    "kind": "bots",
+    "name": "Kathool Adept - Ashray Villager",
+    "desc": "Merge 72843 at 2273 in ashray: 30 Treasure Chests and 50 Sur-gion Tokens.",
+    "autoload": null,
+    "sha256": "d818a709312f7c629c9f9b1deb33ccda69a204326f1dfdbe645f1b8ba14137a1"
+  },
+  {
+    "path": "bots/class/kathool-adept/04-undine-defence-director.ts",
+    "kind": "bots",
+    "name": "Kathool Adept - Undine Defence Director",
+    "desc": "Merge 77964 at 2288 in sunlightzone: 200 Sun Zone Chits and 10 Undine Base Scrips.",
+    "autoload": null,
+    "sha256": "9e80aa61163008998374c94083653d099680cc12ce7c9339765d2d7de2f732d3"
+  },
+  {
+    "path": "bots/class/kathool-adept/05-evacuation-protocol-suit.ts",
+    "kind": "bots",
+    "name": "Kathool Adept - Evacuation Protocol Suit",
+    "desc": "Merge 77092 at 2293 in twilightzone: 100 Sundered Tentacles and 12 Undine Visitor Badges.",
+    "autoload": null,
+    "sha256": "515ddc4eddcf8ad06a99e16cf920a932424b7d964827980820307ef08fe31048"
+  },
+  {
+    "path": "bots/class/kathool-adept/06-elven-heritage-guardian.ts",
+    "kind": "bots",
+    "name": "Kathool Adept - Elven Heritage Guardian",
+    "desc": "Merge 77487 at 2302 in midnightzone: 40 Water Elf Pearls and 14 Undine Base Scrips.",
+    "autoload": null,
+    "sha256": "cdd976e1278b14f279a8c24396a357db24b1170a2efe293709c0972bf67858d2"
+  },
+  {
+    "path": "bots/class/kathool-adept/07-ashray-elf-warden.ts",
+    "kind": "bots",
+    "name": "Kathool Adept - Ashray Elf Warden",
+    "desc": "Merge 67431 at 2304 in abyssalzone: 200 Water Elf Antlers and 10 Undine Base Scrips, twice when DeepWater Drow is still unmerged.",
+    "autoload": null,
+    "sha256": "b76525e0e447252490ab4ace3efb525efd0fa84618e90b5b7110cb4d85c922cc"
+  },
+  {
+    "path": "bots/class/kathool-adept/08-deepwater-drow.ts",
+    "kind": "bots",
+    "name": "Kathool Adept - DeepWater Drow",
+    "desc": "Merge 79050 at 2316 in trenchobserve: 30 Dark Elf Pearls, 10 Undine Base Scrips and one Ashray Elf Warden.",
+    "autoload": null,
+    "sha256": "6ffd2b319fbc46e03370548094fd84a102c08ee1e887eda856dd03bf60581c33"
+  },
+  {
+    "path": "bots/class/kathool-adept/09-midnight-glaucus-sage.ts",
+    "kind": "bots",
+    "name": "Kathool Adept - Midnight Glaucus Sage",
+    "desc": "Merge 79161 at 2320 in seavoice, which needs the three Glaucus merges under it and 90 Bioluminessence.",
+    "autoload": null,
+    "sha256": "07acf37a628b194be101ef4f866a6b80259da77742eb6db510ec42856128348d"
+  },
+  {
     "path": "bots/class/kings-echo.ts",
     "kind": "bots",
     "name": "King's Echo",
@@ -910,6 +966,14 @@
     "desc": null,
     "autoload": null,
     "sha256": "ae05de69cf2ac0189fe15fef857c49469d34789733d0338a78f7537b555d7fff"
+  },
+  {
+    "path": "lib/merges.ts",
+    "kind": "lib",
+    "name": null,
+    "desc": null,
+    "autoload": null,
+    "sha256": "580660e48386a095a6ce8a072640d519a344922a6b69396f51d1aa5a3260f1d4"
   },
   {
     "path": "lib/monsters.ts",
