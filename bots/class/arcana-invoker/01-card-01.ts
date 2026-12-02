@@ -60,8 +60,11 @@ if (bag(CARD) > 0) {
     });
   }
 
-  // BattleMage Armor is stock 12773 at 749 in castleroof, gated on Swordhaven 10.
-  merge(749, "castleroof", 12773);
+  // BattleMage Armor is 100,000 gold at 749 in castleroof, gated on Swordhaven
+  // 10. It is bought by name: 12773 in the reference script is the shop row's
+  // own id, not the item's, and buyItemState wants the item.
+  requireRank("arcana invoker", "Swordhaven", 10);
+  merge(749, "castleroof", "BattleMage Armor");
 
   drop("Nightlocke War Staff", 1, "aqw3d", "Nightlocke Staff", "r13");
   drop("Calamitous Warlic's Tome", 1, "ruinedcrown", "Calamitous Warlic", "r10");

@@ -13,7 +13,6 @@ const EARTH_STONE = 22317;
 const ALCHEMY = "alchemyacademy";
 const ALCHEMY_SHOP = 395;
 const VOUCHER_100K = 62749;
-const RUNESTONE = 7679;
 
 // Arcangrove Tower House is four lines of material at 1729 in buyhouse.
 const HOUSE = "buyhouse";
@@ -66,10 +65,11 @@ if (bag(CARD) > 0) {
     { monster: "Undead Satyr", map: "fableforest", count: 5, cell: "r2" },
   ]);
 
-  if (heldQty(RUNESTONE) < 20) {
+  if (bag("Dragon Runestone") < 20) {
     needGold("arcana invoker card 16", 20 * 100000);
     merge(ALCHEMY_SHOP, ALCHEMY, VOUCHER_100K, 20);
-    merge(ALCHEMY_SHOP, ALCHEMY, RUNESTONE, 20);
+    // By name: 7679 in the reference script is the shop row's id, not the item's.
+  merge(ALCHEMY_SHOP, ALCHEMY, "Dragon Runestone", 20);
   }
 
   if (bag("Arcangrove Tower House") < 1) {
