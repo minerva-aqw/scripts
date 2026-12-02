@@ -33,14 +33,14 @@ function drop(name: string, qty: number, map: string, monster: string, cell?: st
     cell?: string;
     timeout?: number;
     noProgressTimeout: number;
-    notify: string;
   } = {
     itemName: name,
     qty: qty,
     monster: monster,
     map: map,
+    // No banner: 200 cookies at one notification a drop buries the screen, and
+    // the farm's own trace line already shows the count every fight.
     noProgressTimeout: 0,
-    notify: name + " {held}/{qty}",
   };
   if (cell) spec.cell = cell;
   if (timeout) spec.timeout = timeout;
