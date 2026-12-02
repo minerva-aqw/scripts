@@ -520,6 +520,14 @@
     "sha256": "0a7d0378adc2c1b65e0c367debdc303cee12b6afacb74676eac63ba761f28bf6"
   },
   {
+    "path": "bots/farm/nation/supplies-to-spin.ts",
+    "kind": "bots",
+    "name": "Nation supplies (Swindle)",
+    "desc": "Kill Escherion for Relic of Chaos and spin Supplies to the Wheel of Chance until the reagents are full.",
+    "autoload": null,
+    "sha256": "49e31b20e41b75036492874aecc9f639fa8bd4961b928dd43800c152610fa026"
+  },
+  {
     "path": "bots/farm/nation/the-assistant.ts",
     "kind": "bots",
     "name": "The Assistant",
