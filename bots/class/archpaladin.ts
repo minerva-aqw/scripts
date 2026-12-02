@@ -179,7 +179,11 @@ function classicPath(): void {
 
   bot.questPlan(5464, {
     "37121": [{ farm: { item: 37121, monster: "Vordred", map: "vordredboss" } }],
-    "37124": [{ farm: { item: 37124, monster: "*", map: "dreadfight", source: "temp" } }],
+    // dreadfight has no numbered cells: the room is the map's own `Enter`
+    // frame off the `Spawn` pad, so an auto cell never lands there.
+    "37124": [
+      { farm: { item: 37124, monster: "*", map: "dreadfight", cell: "Enter", pad: "Spawn", source: "temp" } },
+    ],
     "22341": [{ farm: { item: 22341, monster: "Desterrat Moya", map: "banished", source: "temp" } }],
     "11285": [{ farm: { item: 11285, monster: "*", map: "battleunderb", noProgressTimeout: 0 } }],
     "25144": [
