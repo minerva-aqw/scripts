@@ -1272,6 +1272,14 @@
     "sha256": "48bfd2aecaf8cdeac1c3cdce995e8e48d0e6225e8a5f455f43a77770d49ea0f5"
   },
   {
+    "path": "classes/glacial-berserker/glacial-berserker.ts",
+    "kind": "classes",
+    "name": "Glacial Berserker combo",
+    "desc": "Ancestral Rage stacks, Fists of Frost to chill, then Shout, Calm Before the Storm and Glacial Storm down the Ancestral chain.",
+    "autoload": "Glacial Berserker",
+    "sha256": "1bec385b174697ea689cb550bf0eb6f9b9cb0995936a80717c90a6f18d634c3a"
+  },
+  {
     "path": "classes/healer/healer.ts",
     "kind": "classes",
     "name": "Healer starter",
