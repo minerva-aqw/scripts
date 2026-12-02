@@ -56,7 +56,103 @@
     "sha256": "e26fcc59a82259a9eb511fb16f3ed516cea73f3f5602f44de08defe80d6f5c8a"
   },
   {
-    "path": "bots/class/arcana-invoker/07-the-class.ts",
+    "path": "bots/class/arcana-invoker/08-card-02.ts",
+    "kind": "bots",
+    "name": "Arcana Invoker - Card 2",
+    "desc": "The High Priestess' Intuition (85453): Dishpan Cleric Costume, Chaotic Healer, Battle Cleric of the Dragon, Amia's Cult Secret 2, merged at 2434 in arcana.",
+    "autoload": null,
+    "sha256": "fd4e723664ab7c5c0685f166b9e9c91bf0faa8e1f27dff16df50de3726af72e5"
+  },
+  {
+    "path": "bots/class/arcana-invoker/09-card-03.ts",
+    "kind": "bots",
+    "name": "Arcana Invoker - Card 3",
+    "desc": "The Empress' Initiative (85455): Queen's Sage Scythe, ShadowFlame Empress, Fragment of the Queen 10, Empress' Finger's Ring 3, merged at 2434 in arcana.",
+    "autoload": null,
+    "sha256": "01cb1b5590cad3d100cf6522a9b8a04db38df560bd845e9af682380845e6ac22"
+  },
+  {
+    "path": "bots/class/arcana-invoker/10-card-04.ts",
+    "kind": "bots",
+    "name": "Arcana Invoker - Card 4",
+    "desc": "The Emperor's Authority (85457): King Klunk's Crown, Crowned Skull of Na'al, Zealous Crown, Lich Emperor's Catalyst 4, merged at 2434 in arcana.",
+    "autoload": null,
+    "sha256": "6ff0008d62cb8159285e991056232019bec4976ac74632131aa7be1f58e68607"
+  },
+  {
+    "path": "bots/class/arcana-invoker/11-card-05.ts",
+    "kind": "bots",
+    "name": "Arcana Invoker - Card 5",
+    "desc": "The Hierophant's Servitude (85459): Divine Elixir 55, Blessed Abezeth, Inquisitor of the Light, Chaos Weaver Cleric's Doctrine 5, merged at 2434 in arcana.",
+    "autoload": null,
+    "sha256": "6a58e19bc9532f47741de41e951bdd0661fde51cc1ef79339f34f3806a0385ad"
+  },
+  {
+    "path": "bots/class/arcana-invoker/12-card-07.ts",
+    "kind": "bots",
+    "name": "Arcana Invoker - Card 7",
+    "desc": "The Chariot's Triumph (85463): Racing Trophy 300, Sphinx Sentinel, Dread Deadmoor BattleAxe, SMU Brutalcorn's Horn 77, merged at 2434 in arcana.",
+    "autoload": null,
+    "sha256": "8b62345bc30e5bcababfde7e9c66db3a36ec755397e9dae584c7a2d986981504"
+  },
+  {
+    "path": "bots/class/arcana-invoker/13-card-12.ts",
+    "kind": "bots",
+    "name": "Arcana Invoker - Card 12",
+    "desc": "The Hanged Man's Discernment (85473): Chained Rune Bonebreakers, Noble Sacrifice, The Answer, Astero's Insight 12, merged at 2434 in arcana.",
+    "autoload": null,
+    "sha256": "e9205998077fc84922205f0031cacb376ce477a373ffaf16e11ce59fa6949a80"
+  },
+  {
+    "path": "bots/class/arcana-invoker/14-card-13.ts",
+    "kind": "bots",
+    "name": "Arcana Invoker - Card 13",
+    "desc": "Death's Mortality (85475): Death's Oversight 10, Death Pit Arena Medal 250, Enchanted DeathKnight, Super Death's Scythe Fragment 13, merged at 2434 in arcana.",
+    "autoload": null,
+    "sha256": "a067116ba71c8971d87666e1cdf007dda36385e4a01c9130cfbc4be6da3483ea"
+  },
+  {
+    "path": "bots/class/arcana-invoker/15-card-14.ts",
+    "kind": "bots",
+    "name": "Arcana Invoker - Card 14",
+    "desc": "Temperance's Frugality (85477): Celestial Wings of Guiding, Blessed Coffee Cup, Northern Crown 10, Azkorath's Wing 14, merged at 2434 in arcana.",
+    "autoload": null,
+    "sha256": "c0ef55db0f9a54c6b2115169586a49a31fcd701da43642c3b4f08009d7a0a223"
+  },
+  {
+    "path": "bots/class/arcana-invoker/16-card-16.ts",
+    "kind": "bots",
+    "name": "Arcana Invoker - Card 16",
+    "desc": "The Tower's Upheaval (85481): Earth Stone 500, Dragon Runestone 20, Arcangrove Tower House, Nevanna's Revelation 16, merged at 2434 in arcana.",
+    "autoload": null,
+    "sha256": "8c7ae4a335c2c18f4044b50e1b2b43c6371085e86566ea7f5f2843123e2de35a"
+  },
+  {
+    "path": "bots/class/arcana-invoker/17-card-19.ts",
+    "kind": "bots",
+    "name": "Arcana Invoker - Card 19",
+    "desc": "The Sun's Optimism (85487): Golden Sun Seal 190, Sun Zone Chit 190, Armor of the Sun, The Sun's Enlightenment 19, merged at 2434 in arcana.",
+    "autoload": null,
+    "sha256": "15f431da8aa235470cc166707aee86e9f3eb36944f8a48b3c0b7db9750aeaed8"
+  },
+  {
+    "path": "bots/class/arcana-invoker/18-card-01.ts",
+    "kind": "bots",
+    "name": "Arcana Invoker - Card 1",
+    "desc": "The Magician's Desire (85452): Staff of Inversion, BattleMage Armor, Nightlocke War Staff, Calamitous Warlic's Tome, merged at 2434 in arcana.",
+    "autoload": null,
+    "sha256": "260f2209a6ea361af6e17ae66d3a2d6c8b35f825d938e3c82969bcb8183a2de5"
+  },
+  {
+    "path": "bots/class/arcana-invoker/19-card-18.ts",
+    "kind": "bots",
+    "name": "Arcana Invoker - Card 18",
+    "desc": "The Moon's Illusion (85485): Moon Rock Fragments 300, Blood Moon Warrior, Celestial Khopesh, The Moon's Reflection 18, merged at 2434 in arcana.",
+    "autoload": null,
+    "sha256": "0e2bf4c3ae9a680b2ace9ef550b3088c6504e08cac6f7a2903e74dd4ab0230c1"
+  },
+  {
+    "path": "bots/class/arcana-invoker/20-the-class.ts",
     "kind": "bots",
     "name": "Arcana Invoker - The Class",
     "desc": "The five Arcana Particle quests 9693-9697 and the class at shop 2436 in arcana. Needs every card merged first.",
