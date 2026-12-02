@@ -13,6 +13,13 @@ const SCRAP = 57237;
 // The saga's own progression slot and the value 7768 needs there.
 const SCRAP_SLOT = 368;
 const SCRAP_READY = 31;
+// Queen's Sage Scythe is the goose merge shop's 200-cookie row, and only
+// Queen's Sage drops the cookies, so one visit pays the material and the merge.
+const GOOSE = "goose";
+const GOOSE_SHOP = 58;
+const SCYTHE = "Queen's Sage Scythe";
+const COOKIE = "Cysero's Cookie";
+const COOKIE_COST = 200;
 
 /// Backpack count of a card, a material or a reward.
 function bag(id: number | string): number {
@@ -69,8 +76,15 @@ if (bag(CARD) > 0) {
   bot.notify("Arcana Invoker: card 3 already held");
 } else {
   // 200 Cysero's Cookies, and only Queen's Sage drops them — the room's other
-  // monsters (the goose, the archsage, the rest) pay nothing.
-  drop("Cysero's Cookie", 200, "goose", "Queen's Sage");
+  // monsters (the goose, the archsage, the rest) pay nothing. They are the
+  // scythe's price, not a material of their own: the merge spends the stack.
+  if (bag(SCYTHE) < 1) {
+    drop(COOKIE, COOKIE_COST, GOOSE, "Queen's Sage");
+    merge(GOOSE_SHOP, GOOSE, SCYTHE);
+    if (bag(SCYTHE) < 1) {
+      stopRun("arcana invoker: " + SCYTHE + " did not merge at " + GOOSE_SHOP);
+    }
+  }
 
   if (bag("ShadowFlame Empress") < 1) {
     // 7768 sits at the tail of the Shadows of Chaos line (slot 368), and the
