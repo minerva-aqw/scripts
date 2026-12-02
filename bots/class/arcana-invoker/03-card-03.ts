@@ -65,8 +65,9 @@ function merge(shop: number, map: string, item: string | number, qty?: number): 
 if (bag(CARD) > 0) {
   bot.notify("Arcana Invoker: card 3 already held");
 } else {
-  // 200 Cysero's Cookies, off every monster in Cysero's Secret.
-  drop("Cysero's Cookie", 200, "goose", "*");
+  // 200 Cysero's Cookies, and only Queen's Sage drops them — the room's other
+  // monsters (the goose, the archsage, the rest) pay nothing.
+  drop("Cysero's Cookie", 200, "goose", "Queen's Sage");
 
   if (bag("ShadowFlame Empress") < 1) {
     farmQuestMaterial(SCRAP_QUEST, SCRAP, 200, 0, [
