@@ -77,12 +77,20 @@ if (bag(CARD) > 0) {
   }
 
   // BattleMage Armor is 100,000 gold at 749 in castleroof, gated on Swordhaven
-  // 10. It is bought by name: 12773 in the reference script is the shop row's
-  // own id, not the item's, and buyItemState wants the item.
+  // 10. The shop carries the name twice — a 500 AC copy and the gold one the
+  // merge wants — so the row is resolved by its stock record (the engine picks
+  // the gold row, `bCoins: 0`) and gated on that item id. 12773 in the
+  // reference script is the shop row's own id, not the item's.
   requireRank("arcana invoker", "Swordhaven", 10);
-  if (bag("BattleMage Armor") < 1) {
+  bot.travel("castleroof");
+  const armor = bot.shopState(749, "BattleMage Armor") as {
+    stock: string;
+    item: { id: number } | null;
+  };
+  if (!armor.item) stopRun("arcana invoker: shop 749 carries no BattleMage Armor");
+  if (bag(armor.item.id) < 1) {
     needGold("arcana invoker card 1", 100000);
-    merge(749, "castleroof", "BattleMage Armor");
+    merge(749, "castleroof", armor.item.id);
   }
 
   drop("Nightlocke War Staff", 1, "aqw3d", "Nightlocke Staff", "r13");

@@ -13,7 +13,7 @@
     "name": "Arcana Invoker - Card 1",
     "desc": "Magician's Desire (85452): Staff of Inversion, BattleMage Armor, Nightlocke War Staff, Calamitous Warlic's Tome, merged at 2434 in arcana.",
     "autoload": null,
-    "sha256": "af99e272dc9da0f93eb30398679922a0e0e9e4225414bd022bc8ca21c5933092"
+    "sha256": "5ac4c37397ec1c3848baf682bfa64bdfb9fba7dc5d7b7f4f73f3c2b026bddba1"
   },
   {
     "path": "bots/class/arcana-invoker/02-card-02.ts",
