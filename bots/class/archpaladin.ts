@@ -189,23 +189,32 @@ function classicPath(): void {
     "25144": [
       { farm: { item: 25144, monster: "DoomKitten", map: "doomkitten", source: "temp", timeout: 900 } },
     ],
-    "18093": [{ farm: { item: 18093, monster: "Binky", map: "doomvault" } }],
+    // r5 holds Binky; the other rooms of doomvault are the walk in.
+    "18093": [
+      { farm: { item: 18093, monster: "Binky", map: "doomvault", cell: "r5", pad: "Left" } },
+    ],
   });
 
   bot.questPlan(5465, {
     "23823": [{ farm: { item: 23823, monster: "Proto-Air Dracolich", map: "dragonheart" } }],
     "37045": [{ farm: { item: 37045, monster: "Lightning Ball", map: "thunderfang" } }],
-    "37046": [{ farm: { item: 37046, monster: "Crystal Mana Construct", map: "downward" } }],
+    "37046": [
+      { farm: { item: 37046, monster: "Crystal Mana Construct", map: "downward", cell: "r11", pad: "Right" } },
+    ],
     "27719": [{ farm: { item: 27719, monster: "Karok The Fallen", map: "northstar" } }],
     "37047": [{ farm: { item: 37047, monster: "Treeant", map: "farm" } }],
     "32286": [{ farm: { item: 32286, monster: "Mana Phoenix", map: "thirdspell" } }],
-    "11343": [{ farm: { item: 11343, monster: "Xan", map: "xantown" } }],
+    // xantown is aggro wall to wall, so the one room Xan stands in is pinned.
+    "11343": [{ farm: { item: 11343, monster: "Xan", map: "xantown", cell: "r8", pad: "Left" } }],
   });
 
   if (!bot.quest(5466).done()) buyItem(88, "castle", 1843, "Holy Hand Grenade", 1);
   bot.questPlan(5466, {
     "37048": [{ farm: { item: 37048, monster: "Bird of Paradise", map: "manor" } }],
-    "37049": [{ farm: { item: 37049, monster: "*", map: "doomwood" } }],
+    // Any doomwood monster drops the shoelace; r6 is the room that has them.
+    "37049": [
+      { farm: { item: 37049, monster: "*", map: "doomwood", cell: "r6", pad: "Right" } },
+    ],
     "37050": [{ farm: { item: 37050, monster: "Amia the Cult Leader", map: "fotia" } }],
   });
 }
@@ -233,6 +242,24 @@ function classQuestPath(): void {
   });
 }
 
+/// `openShurpu()`: Xan's Lair cave chapter (Skua's `Xan.DoAll`, 2151-2156) off
+/// chain slot 53, which reaches 34 on 2156. The guardian's own cell in xancave
+/// stays shut until Crossing Over (2155) is done — the server refuses that move
+/// however often it is sent — and 5469 wants its drop.
+function openShurpu(): void {
+  if ((bot.questValue(53) as number) >= 34) return;
+  bot.questPlan(2151, { "12568": [{ gather: { id: 1220, map: "xancave" } }] });
+  bot.questPlan(2152, { "12569": [{ farm: { item: 12569, monster: "Lava Goblin", map: "xancave" } }] });
+  bot.questPlan(2153, { "12570": [{ gather: { id: 1221, map: "xancave" } }] });
+  bot.questPlan(2154, { "12571": [{ farm: { item: 12571, monster: "Lava Goblin", map: "xancave" } }] });
+  bot.questPlan(2155, {
+    "12572": [{ farm: { item: 12572, monster: "Lava Goblin", map: "xancave" } }],
+    "12573": [{ farm: { item: 12573, monster: "Lava Goblin", map: "xancave" } }],
+    "12574": [{ gather: { id: 1223, map: "xancave", qty: 8 } }],
+  });
+  bot.questPlan(2156, { "12575": [{ farm: { item: 12575, monster: "Shurpu Ring Guardian", map: "xancave" } }] });
+}
+
 /// Commandment, Hymn of Light, Righteous Seal, Sacred Magic: Eden. The scroll
 /// is already held by this point, so 5469 has no handler for it.
 function lastQuests(): void {
@@ -251,7 +278,9 @@ function lastQuests(): void {
     "37055": [{ farm: { item: 37055, monster: "Ultra Chaos Alteon", map: "ultraalteon", timeout: 1800 } }],
   });
 
+  if (!bot.quest(5469).done()) openShurpu();
   bot.questPlan(5469, {
+    "12583": [{ farm: { item: 12583, monster: "Shurpu Ring Guardian", map: "xancave" } }],
     "37058": [{ farm: { item: 37058, monster: "Golden Caster", map: "onslaughttower" } }],
     "37059": [{ farm: { item: 37059, monster: "Pettivox", map: "palace" } }],
   });
@@ -259,7 +288,9 @@ function lastQuests(): void {
   bot.questPlan(5470, {
     "37060": [{ farm: { item: 37060, monster: "Adventus", map: "seraph" } }],
     "37061": [{ farm: { item: 37061, monster: "Marsh Tree", map: "marsh" } }],
-    "37062": [{ farm: { item: 37062, monster: "Lotus Spider", map: "wanders" } }],
+    "37062": [
+      { farm: { item: 37062, monster: "Lotus Spider", map: "wanders", cell: "r5", pad: "Left" } },
+    ],
     "37063": [{ farm: { item: 37063, monster: "Wisterrora", map: "gaiazor" } }],
     "37064": [{ farm: { item: 37064, monster: "Trollola Plant", map: "bloodtusk" } }],
     "37065": [{ farm: { item: 37065, monster: "Nevanna", map: "gaiazor" } }],
@@ -270,6 +301,12 @@ function lastQuests(): void {
 if (held(CLASS_ITEM) || ownedClass(CLASS)) {
   bot.notify("ArchPaladin already owned");
 } else {
+  // The shop's own gate: everything below is an hour of work that a rank it
+  // cannot open would throw away.
+  const good = (bot.rep(1) as { rank: number }).rank;
+  if (good < 10) {
+    stopRun("archpaladin: the class shop needs Good rank 10, this character is rank " + good);
+  }
   if (!bot.quest(SLOT_LAST).done()) {
     if (!bot.quest(5464).done()) unlockUndeadEnergy();
     if (!bot.quest(5469).done()) craftScroll();
@@ -284,13 +321,9 @@ if (held(CLASS_ITEM) || ownedClass(CLASS)) {
   }
 
   bot.travel(HUB);
-  // Faction 1 is Good: the shop's own rank gate, named in the failure.
-  const rank = (bot.rep(1) as { rank: number }).rank;
   const bought = bot.buyItemState(CLASS_SHOP, CLASS_ITEM, 1) as { ok: boolean; status: string };
   if (!bought.ok) {
-    throw new Error(
-      "buy ArchPaladin at shop " + CLASS_SHOP + " in " + HUB + ": " + bought.status + " (Good rank " + rank + ")"
-    );
+    throw new Error("buy ArchPaladin at shop " + CLASS_SHOP + " in " + HUB + ": " + bought.status);
   }
   bot.notify("ArchPaladin unlocked");
 }
