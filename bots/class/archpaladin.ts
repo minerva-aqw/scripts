@@ -80,9 +80,62 @@ function unlockUndeadEnergy(): void {
   });
 }
 
+const INK = 13289;
+const INK_SHOP = 549;
+const INK_MAP = "spellcraft";
+const SHARDS = 15975;
+
+/// `trade` is the `buyItemState` answer, cut to the fields a refusal reports.
+type Trade = {
+  ok: boolean;
+  status: string;
+  limit: number | null;
+  before: number;
+  after: number;
+};
+
+/// `shardsHeld()`: Mystic Shards in the bag — the merge pays from there, and a
+/// banked stack does not count.
+function shardsHeld(): number {
+  const stack = bot.itemState(SHARDS) as { qty?: number };
+  return stack.qty || 0;
+}
+
+/// `buyInk()`: one merge row. The ink is not sold singly — shop 549 merges two
+/// Mystic Shards into a bundle of five, and the row's own `qty` is that bundle,
+/// which is also what the client's gate counts up to. Asking for a single ink
+/// leaves the server with nothing to merge, so the ask is the row's count. A
+/// refusal names the gate, the movement seen and the shards on hand, because a
+/// silent no-grant is otherwise indistinguishable from a slow one.
+function buyInk(): void {
+  bot.travel(INK_MAP);
+  const shop = bot.shopState(INK_SHOP, INK) as {
+    stock: string;
+    item: { qty?: number } | null;
+  };
+  if (shop.stock !== "present" || shop.item === null) {
+    throw new Error(
+      "archpaladin: ArchMage Ink at shop " + INK_SHOP + " in " + INK_MAP +
+        " reads stock " + shop.stock + ", Mystic Shards " + shardsHeld() + " in the bag"
+    );
+  }
+  const bundle = shop.item.qty || 1;
+  let trade = bot.buyItemState(INK_SHOP, INK, bundle) as Trade;
+  if (!trade.ok && typeof trade.limit === "number" && trade.limit > bundle) {
+    trade = bot.buyItemState(INK_SHOP, INK, trade.limit) as Trade;
+  }
+  if (!trade.ok) {
+    throw new Error(
+      "archpaladin: ArchMage Ink at shop " + INK_SHOP + " in " + INK_MAP + ": " + trade.status +
+        " (asked " + bundle + ", limit " + trade.limit + ", bag " + trade.before + "->" + trade.after +
+        ", Mystic Shards " + shardsHeld() + "/2)"
+    );
+  }
+}
+
 /// The Scroll of Ethereal Slumber is the reward of repeatable craft quest 2347,
-/// which eats an ArchMage Ink: a SpellCrafting rank 8 shop item bought with two
-/// Mystic Shards.
+/// which eats an ArchMage Ink: a SpellCrafting rank 8 merge paid with two Mystic
+/// Shards.
 function craftScroll(): void {
   const SCROLL = 12934;
   if (held(SCROLL)) return;
@@ -92,8 +145,12 @@ function craftScroll(): void {
   if (rank < 8) {
     stopRun("archpaladin: ArchMage Ink needs SpellCrafting rank 8, this character is rank " + rank);
   }
-  bot.farm({ item: 15975, qty: 2, monster: "Skull Warrior", map: "underworld" });
-  buyItem(549, "spellcraft", 13289, "ArchMage Ink", 1);
+  if (!held(INK)) {
+    if (shardsHeld() < 2) {
+      bot.farm({ item: SHARDS, qty: 2, monster: "Skull Warrior", map: "underworld" });
+    }
+    buyInk();
+  }
   bot.questPlan(2347, {}, { choice: 0 });
 
   if (!held(SCROLL)) {
