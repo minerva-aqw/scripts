@@ -728,6 +728,14 @@
     "sha256": "4f49208e88569a5f00389ee1a8e0fe0a80431344b12f1a79ff506c50d3e1616d"
   },
   {
+    "path": "bots/story/nation/citadel-ruins.ts",
+    "kind": "bots",
+    "name": "Citadel Ruins",
+    "desc": "Slot 15 end to end: Murry's eight quests in citadel and Polish's eleven in citadelruins, up to Mage's Gratitude.",
+    "autoload": null,
+    "sha256": "43ca0963aa57655745fe9042d99d6933de202142d03667572f88fc20fbfe76f7"
+  },
+  {
     "path": "bots/story/queen-of-monsters/01-celestial-realms.ts",
     "kind": "bots",
     "name": "Celestial Realm",
