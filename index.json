@@ -1275,17 +1275,33 @@
     "path": "classes/chrono-shadowhunter/dps.ts",
     "kind": "classes",
     "name": "Chrono ShadowHunter DPS",
-    "desc": "FMJ six times into Silver Bullet on the empty cylinder, then Reload; Tracer Rounds instead when hurt, Fire! spam inside Gunslinger Stance.",
+    "desc": "FMJ Rounds three times, Reload at three rifts, six more FMJ Rounds into Silver Bullet \u2014 the nine-shot nuke; Fire! spam inside Gunslinger Stance.",
     "autoload": "Chrono ShadowHunter",
-    "sha256": "8ca431c817cb6883f50683d5255e99eecf15dee691cf5d6629ba765d7fae3d0d"
+    "sha256": "7a9fedc806a9a6900e6a93d0f59033697b5853d27477938f6b9286898129639a"
+  },
+  {
+    "path": "classes/chrono-shadowhunter/evade.ts",
+    "kind": "classes",
+    "name": "Chrono ShadowHunter Evade",
+    "desc": "Tracer Rounds and FMJ Rounds alternating, Reload at three rifts, six more shots into Silver Bullet \u2014 the nine-shot nuke with the dodge buff kept up.",
+    "autoload": null,
+    "sha256": "506c811b2132f707ef9aac9f1329f0d7ba2b4bd4c5830705c3632c67940991fe"
   },
   {
     "path": "classes/chrono-shadowslayer/dps.ts",
     "kind": "classes",
     "name": "Chrono ShadowSlayer DPS",
-    "desc": "FMJ six times into Silver Bullet on the empty cylinder, then Reload; Tracer Rounds instead when hurt, Fire! spam inside Gunslinger Stance.",
+    "desc": "FMJ Rounds three times, Reload at three rifts, six more FMJ Rounds into Silver Bullet \u2014 the nine-shot nuke; Fire! spam inside Gunslinger Stance.",
     "autoload": "Chrono ShadowSlayer",
-    "sha256": "624a58500c1898378a2c7b79633eb53dcaf5dc0e5904b908f271dcfd6672aee6"
+    "sha256": "58ac40f99c285c32a7458bc2b71a3114b91c9a919c516a952c72814e3b484b5f"
+  },
+  {
+    "path": "classes/chrono-shadowslayer/evade.ts",
+    "kind": "classes",
+    "name": "Chrono ShadowSlayer Evade",
+    "desc": "Tracer Rounds and FMJ Rounds alternating, Reload at three rifts, six more shots into Silver Bullet \u2014 the nine-shot nuke with the dodge buff kept up.",
+    "autoload": null,
+    "sha256": "ba8fad6d54ad1e4494d9ea3d2dcebe18d1de01b95a4ae17f843a927e686fa4ab"
   },
   {
     "path": "classes/dragon-of-time/dragon-of-time.ts",

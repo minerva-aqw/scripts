@@ -1,5 +1,5 @@
 /// name: Chrono ShadowSlayer DPS
-/// desc: FMJ six times into Silver Bullet on the empty cylinder, then Reload; Tracer Rounds instead when hurt, Fire! spam inside Gunslinger Stance.
+/// desc: FMJ Rounds three times, Reload at three rifts, six more FMJ Rounds into Silver Bullet — the nine-shot nuke; Fire! spam inside Gunslinger Stance.
 /// autoload: Chrono ShadowSlayer
 
 // Chrono ShadowSlayer (2024 calendar / HeroMart, Luck Hybrid DPS). Refs,
@@ -9,7 +9,7 @@
 // - Fire! (aa): 105% hybrid, cannot miss. Applies Bang on the caster,
 //   stacking to 6, and the sixth stack becomes Rounds Empty (mana to 0, mana
 //   cost +5000%). There is no free auto attack on this bar — Tracer and FMJ
-//   fire it for you.
+//   fire it for you, so one FMJ is one Bang and one Temporal Rift.
 // - Reload (a1): refills the cylinder to 6 shots and mana to 100. At 4
 //   Temporal Rift it spends them for Gunslinger Stance: 2s of free shots
 //   (Bang never applies) that leave Chaos Rift, +20% crit damage a stack.
@@ -24,19 +24,27 @@
 // - Passives: Reinforced Chamber (+10% damage), Sharpshooter (+10% crit),
 //   Blessed Ammunition (+20% luck).
 //
-// The loop is the guide's full-DPS combo (vanaheim.app, post-Ravenous
-// change): FMJ x6 -> Silver Bullet -> Reload. Every shot is a Temporal Rift,
-// so a six-shot cylinder always lands the nuke at the 4-stack multiplier;
-// nuking earlier throws away recorded damage. Each shot also pays its own
-// Fire (5 + 15 mana) out of a bar that only Reload refills, so a dry bar and
-// a dry cylinder are the same answer — Reload — which is why that press sits
-// in front of the manual Fire. Tracer Rounds keeps its dodge and HoT half for
-// a low bar: it fires a shot and banks a rift too, so the loop still runs.
+// The loop is the nine-shot nuke: the six-shot combo everyone runs, with a
+// second cylinder spliced into the middle of it.
+//
+//   FMJ x3 -> Reload -> FMJ x6 -> Silver Bullet -> Reload (stance) -> repeat
+//   (4 4 4 2 4 4 4 4 4 4 5)
+//
+// Silver Bullet is paid by the damage recorded in the last 10 seconds, so
+// what a nuke is worth is the number of shots fired inside that window, not
+// how full the cylinder was. Three shots in, the rift sits at exactly three:
+// one below the four Reload would spend on Gunslinger Stance. Reloading
+// there is therefore a plain refill — it keeps the rifts, empties nothing
+// else, hands back the mana and the six shots — and buys three more FMJ
+// before Silver Bullet spends the cylinder: nine shots in the cycle instead
+// of six. It is also what keeps the tail of the cycle affordable, since every
+// shot pays its own Fire (5 + 15 mana) out of a bar only Reload refills.
 //
 // Contract: the engine calls `policy(s)` every tick with the live snapshot
 // and fires the one skill it names (or holds on null). Readiness and mana are
 // the snapshot's own answers (`s.usable`), so this function decides by aura
-// state only.
+// state only: `Bang` counts the shots in the cylinder, `Rounds Empty` is its
+// end, `Temporal Rift` is the multiplier Silver Bullet will read.
 function policy(s) {
   const me = s.self;
   if (!me || !me.alive) return null;
@@ -44,38 +52,40 @@ function policy(s) {
   const target = s.target;
   if (!target || !target.alive) return null;
 
-  // Gunslinger Stance: 2s of free shots, and Bang cannot apply inside it, so
-  // the cylinder can be fanned empty for nothing. FMJ's own shot is the only
-  // rift this window has not blocked, so take it if Fire is not up.
+  // Gunslinger Stance: 2s of free shots with Bang suppressed, so the cylinder
+  // can be fanned empty for nothing. Fire is the spam; FMJ is the shot that
+  // still carries damage if the default is not up.
   if (me.aura("Gunslinger Stance")) {
     if (s.usable("Fire!")) return "Fire!";
     if (s.usable("FMJ Rounds")) return "FMJ Rounds";
   }
 
   const rift = me.aura("Temporal Rift");
-  const stacks = rift ? rift.stacks : 0;
+  const rifts = rift ? rift.stacks : 0;
   const bang = me.aura("Bang");
-  const empty = !!me.aura("Rounds Empty") || (!!bang && bang.stacks >= 6);
+  const shots = bang ? bang.stacks : 0;
+  const empty = !!me.aura("Rounds Empty") || shots >= 6;
 
-  // Silver Bullet wants a full cylinder's worth of recorded damage and the
-  // 4-stack rift behind it. It spends both, so it never presses into a
-  // cylinder that still has rounds to bank.
-  if (empty && stacks >= 4 && s.usable("Silver Bullet")) return "Silver Bullet";
+  // The nuke: a spent cylinder and the four rifts behind it, which is the
+  // 1.5x step. It spends both, so it never fires into rounds still banked.
+  if (empty && rifts >= 4 && s.usable("Silver Bullet")) return "Silver Bullet";
 
-  // Empty and nothing to nuke with: Reload, which at 4 rifts opens the
+  // The nine-shot reload: three shots in, three rifts banked. `rifts === 3`
+  // is what makes it a refill instead of the stance (that needs four), and
+  // `shots` is what keeps it to once per cylinder — after a reload the count
+  // is zero while the rifts stay at three.
+  if (!empty && shots >= 3 && rifts === 3 && s.usable("Reload")) return "Reload";
+
+  // Spent with nothing to nuke with: Reload, which at 4 rifts opens the
   // stance instead of a plain refill.
   if (empty && s.usable("Reload")) return "Reload";
-
-  // The dodge half of the kit is worth a shot once the bar is low: Tracer
-  // still fires and still banks its rift.
-  if (me.hpPct < 60 && s.usable("Tracer Rounds")) return "Tracer Rounds";
 
   if (s.usable("FMJ Rounds")) return "FMJ Rounds";
   if (s.usable("Tracer Rounds")) return "Tracer Rounds";
 
-  // Out of both rounds skills is either a cooldown or an empty bar, and
-  // Reload refills the bar to 100. Place it before the manual Fire so a
-  // starved tick does not spend its last 15 mana on a shot with no rift.
+  // Both rounds skills down is either a cooldown or an empty bar, and Reload
+  // refills the bar. Place it before the manual Fire so a starved tick does
+  // not spend its last 15 mana on a shot with no rift.
   if (s.usable("Reload")) return "Reload";
 
   return s.usable("Fire!") ? "Fire!" : null;

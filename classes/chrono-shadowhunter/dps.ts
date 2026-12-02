@@ -1,5 +1,5 @@
 /// name: Chrono ShadowHunter DPS
-/// desc: FMJ six times into Silver Bullet on the empty cylinder, then Reload; Tracer Rounds instead when hurt, Fire! spam inside Gunslinger Stance.
+/// desc: FMJ Rounds three times, Reload at three rifts, six more FMJ Rounds into Silver Bullet — the nine-shot nuke; Fire! spam inside Gunslinger Stance.
 /// autoload: Chrono ShadowHunter
 
 // Chrono ShadowHunter (HeroMart merge, Luck Hybrid DPS). Same kit as Chrono
@@ -10,13 +10,13 @@
 // a3 FMJ Rounds (5/1.5s), a4 Silver Bullet (5/6s).
 // - Fire! (aa): 105% hybrid, cannot miss. Applies Bang to the caster, to 6,
 //   and the sixth stack becomes Rounds Empty (mana to 0, mana cost +5000%).
-//   Tracer and FMJ fire it for you; there is no free auto attack here.
+//   Tracer and FMJ fire it for you, so one FMJ is one Bang and one rift.
 // - Reload (a1): 6 shots and mana back to 100. At 4 Temporal Rift it spends
 //   them for Gunslinger Stance, 2s of free shots that leave Chaos Rift,
 //   +20% crit damage a stack.
 // - Tracer Rounds (a2): +20% defence, +40% dodge until reload, a HoT and a
-//   Temporal Rift (to 4, 10s); Painted on the target, -6% its damage, dodge
-//   and crit a stack.
+//   Temporal Rift; Painted on the target, -6% its damage, dodge and crit a
+//   stack.
 // - FMJ Rounds (a3): the damage shot, +25% physical until reload, a Temporal
 //   Rift, Shredded, -6% target damage resistance a stack (6 max).
 // - Silver Bullet (a4): the nuke, scaled by the damage dealt in the last 10s
@@ -25,18 +25,26 @@
 // - Passives: Reinforced Chamber (+10% damage), Sharpshooter (+10% crit),
 //   Blessed Ammunition (+20% luck).
 //
-// The loop is the guide's full-DPS combo shared with ShadowSlayer
-// (vanaheim.app, post-Ravenous change): FMJ x6 -> Silver Bullet -> Reload.
-// Every shot banks a Temporal Rift, so a six-shot cylinder always lands the
-// nuke at the 4-stack multiplier and nuking early only loses recorded damage.
-// Each shot pays its own Fire (5 + 15 mana) from a bar only Reload refills,
-// so a dry bar answers exactly like a dry cylinder: Reload. Tracer keeps the
-// dodge/HoT half for a low bar and still fires and banks its rift.
+// The loop is the nine-shot nuke, shared with Chrono ShadowSlayer: the
+// six-shot combo with a second cylinder spliced into the middle of it.
+//
+//   FMJ x3 -> Reload -> FMJ x6 -> Silver Bullet -> Reload (stance) -> repeat
+//   (4 4 4 2 4 4 4 4 4 4 5)
+//
+// Silver Bullet is paid by the damage recorded in the last 10 seconds, so a
+// nuke is worth the number of shots fired inside that window, not how full
+// the cylinder was. Three shots in, the rift is at exactly three — one below
+// the four Reload would spend on Gunslinger Stance — so reloading there is a
+// plain refill: the rifts stay, the mana and the six shots come back, and
+// three more FMJ land before Silver Bullet empties the cylinder: nine shots
+// in the cycle instead of six. It also keeps the tail affordable, since every
+// shot pays its own Fire (5 + 15 mana) out of a bar only Reload refills.
 //
 // Contract: the engine calls `policy(s)` every tick with the live snapshot
 // and fires the one skill it names (or holds on null). Readiness and mana are
 // the snapshot's own answers (`s.usable`), so this function decides by aura
-// state only.
+// state only: `Bang` counts the shots in the cylinder, `Rounds Empty` is its
+// end, `Temporal Rift` is the multiplier Silver Bullet will read.
 function policy(s) {
   const me = s.self;
   if (!me || !me.alive) return null;
@@ -53,21 +61,24 @@ function policy(s) {
   }
 
   const rift = me.aura("Temporal Rift");
-  const stacks = rift ? rift.stacks : 0;
+  const rifts = rift ? rift.stacks : 0;
   const bang = me.aura("Bang");
-  const empty = !!me.aura("Rounds Empty") || (!!bang && bang.stacks >= 6);
+  const shots = bang ? bang.stacks : 0;
+  const empty = !!me.aura("Rounds Empty") || shots >= 6;
 
-  // Silver Bullet needs the cylinder spent and the 4-stack rift multiplier
-  // behind it; it consumes both, so it never fires into rounds still banked.
-  if (empty && stacks >= 4 && s.usable("Silver Bullet")) return "Silver Bullet";
+  // The nuke: a spent cylinder and the four rifts behind it, which is the
+  // 1.5x step. It spends both, so it never fires into rounds still banked.
+  if (empty && rifts >= 4 && s.usable("Silver Bullet")) return "Silver Bullet";
 
-  // Empty with nothing to nuke with: Reload, which at 4 rifts enters the
+  // The nine-shot reload: three shots in, three rifts banked. `rifts === 3`
+  // is what makes it a refill instead of the stance (that needs four), and
+  // `shots` is what keeps it to once per cylinder — after a reload the count
+  // is zero while the rifts stay at three.
+  if (!empty && shots >= 3 && rifts === 3 && s.usable("Reload")) return "Reload";
+
+  // Spent with nothing to nuke with: Reload, which at 4 rifts opens the
   // stance rather than a plain refill.
   if (empty && s.usable("Reload")) return "Reload";
-
-  // Low bar: Tracer's dodge and HoT are worth the shot, and it still banks a
-  // rift so the loop does not stall.
-  if (me.hpPct < 60 && s.usable("Tracer Rounds")) return "Tracer Rounds";
 
   if (s.usable("FMJ Rounds")) return "FMJ Rounds";
   if (s.usable("Tracer Rounds")) return "Tracer Rounds";
