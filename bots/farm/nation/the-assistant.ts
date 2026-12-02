@@ -13,17 +13,15 @@ type Drop = { name: string; qty: number };
 // What the run spins until, by the exact name the quest data gives. The wheel
 // pays its rewards as quest grants (the data marks them AutoAdd), so nothing
 // here is ever on the floor and there is no pickup list: this is a goal list,
-// read back with itemState. Only what the two chains consume and what nothing
-// else drops is listed — a stack-1 Unidentified item cannot be stocked past 1,
-// so spinning for the whole pool would never finish. Add a line for anything
-// else you need a stack of.
+// read back with itemState. Each target is the item's own max stack, except the
+// Unidentified one-offs, which stack to 1. Add a line for anything else you
+// need a stack of.
 const DROP_WHITELIST: Drop[] = [
-  // Void Highlord 5660 + the ArchFiend class's Abyssal Star merge (8476).
-  { name: "Gem of Nulgath", qty: 220 }, // 20 VHL + 200 Abyssal Star
-  { name: "Tainted Gem", qty: 400 }, // 100 VHL + 300 Abyssal Star
-  { name: "Dark Crystal Shard", qty: 200 }, // 200 Abyssal Star
-  { name: "Essence of Nulgath", qty: 50 }, // 50 VHL, +100 more for AFDL 5260
-  { name: "Unidentified 13", qty: 13 }, // 1 VHL + 3 Void Promotion, full stack
+  { name: "Gem of Nulgath", qty: 1000 },
+  { name: "Tainted Gem", qty: 1000 },
+  { name: "Dark Crystal Shard", qty: 1000 },
+  { name: "Essence of Nulgath", qty: 100 },
+  { name: "Unidentified 13", qty: 13 },
   // Unidentified 22, 23, 24 and 25 come at 1% and nothing else drops them.
   { name: "Unidentified 25", qty: 1 },
   { name: "Unidentified 22", qty: 1 },
