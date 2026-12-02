@@ -93,7 +93,7 @@
     "name": "Arcana Invoker - Card 7",
     "desc": "The Chariot's Triumph (85463): Racing Trophy 300, Sphinx Sentinel, Dread Deadmoor BattleAxe, SMU Brutalcorn's Horn 77, merged at 2434 in arcana.",
     "autoload": null,
-    "sha256": "8b62345bc30e5bcababfde7e9c66db3a36ec755397e9dae584c7a2d986981504"
+    "sha256": "405a16c1a687dc5af1d0add7d2b822fb594853a24cd210788bc9e9ccfe63b581"
   },
   {
     "path": "bots/class/arcana-invoker/13-card-12.ts",
