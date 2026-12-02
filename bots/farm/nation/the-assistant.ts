@@ -11,10 +11,12 @@ const STACK = 250;
 type Drop = { name: string; qty: number };
 
 // What the run spins until, by the exact name the quest data gives. The wheel
-// pays a random reward group, so this list is the whole drop scope of the run.
-// Only what the two chains consume and what nothing else drops is listed: a
-// stack-1 Unidentified item cannot be stocked past 1, so spinning for the whole
-// pool would never finish. Add a line for anything else you need a stack of.
+// pays its rewards as quest grants (the data marks them AutoAdd), so nothing
+// here is ever on the floor and there is no pickup list: this is a goal list,
+// read back with itemState. Only what the two chains consume and what nothing
+// else drops is listed — a stack-1 Unidentified item cannot be stocked past 1,
+// so spinning for the whole pool would never finish. Add a line for anything
+// else you need a stack of.
 const DROP_WHITELIST: Drop[] = [
   // Void Highlord 5660 + the ArchFiend class's Abyssal Star merge (8476).
   { name: "Gem of Nulgath", qty: 220 }, // 20 VHL + 200 Abyssal Star
