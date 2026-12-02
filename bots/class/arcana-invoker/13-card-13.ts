@@ -5,13 +5,16 @@ const CARD = 85475;
 const CARD_NAME = "13 - Death's Mortality";
 
 // Enchanted DeathKnight is 60 Bonecastle Tokens at 1242 in bonecastle.
+const BONE = "bonecastle";
 const BONE_SHOP = 1242;
 
-function bag(name: string): number {
-  return (bot.itemState(name) as { qty?: number }).qty || 0;
+/// Backpack count of a card, a material or a reward.
+function bag(id: number | string): number {
+  return (bot.itemState(id) as { qty?: number }).qty || 0;
 }
 
-function drop(name: string, qty: number, monster: string, map: string, cell?: string): void {
+/// One monster drop, skipped once the bag already holds the floor.
+function drop(name: string, qty: number, map: string, monster: string, cell?: string): void {
   if (bag(name) >= qty) return;
   const spec: {
     itemName: string;
@@ -33,21 +36,27 @@ function drop(name: string, qty: number, monster: string, map: string, cell?: st
   bot.farm(spec);
 }
 
+/// One merge row. A shop is only served in its own map, and the materials have
+/// to be in the bag before the row is bought.
+function merge(shop: number, map: string, item: string | number, qty?: number): void {
+  buyStock(shop, map, item, String(item), qty === undefined ? 1 : qty);
+}
+
+
 if (bag(CARD) > 0) {
   bot.notify("Arcana Invoker: card 13 already held");
 } else {
-  drop("Death's Oversight", 10, "Death", "shadowattack", "Boss");
-  drop("Death Pit Arena Medal", 250, "Training Dummy", "deathpit");
+  drop("Death's Oversight", 10, "shadowattack", "Death", "Boss");
+  drop("Death Pit Arena Medal", 250, "deathpit", "*", "r15");
 
   if (bag("Enchanted DeathKnight") < 1) {
-    drop("Bonecastle Token", 60, "Undead Golden Knight", "bonecastlec");
-    buyStock(BONE_SHOP, "bonecastle", "Enchanted DeathKnight", "Enchanted DeathKnight", 1);
+    drop("Bonecastle Token", 60, BONE, "*", "r25");
+    merge(BONE_SHOP, BONE, "Enchanted DeathKnight");
     if (bag("Enchanted DeathKnight") < 1) stopRun("arcana invoker: Enchanted DeathKnight did not merge at " + BONE_SHOP);
   }
 
-  drop("Super Death's Scythe Fragment", 13, "Super Death", "superdeath");
-
-  buyStock(2434, "arcana", CARD, CARD_NAME, 1);
+  drop("Super Death's Scythe Fragment", 13, "superdeath", "*", "r13");
+  merge(2434, "arcana", CARD);
   if (bag(CARD) < 1) stopRun("arcana invoker: card 13 did not merge at 2434");
   bot.notify("Arcana Invoker: card 13 merged");
 }
