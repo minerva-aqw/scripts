@@ -304,6 +304,14 @@
     "sha256": "eeb5d890b5ce8db97f0600c08b4edd86dbdce6c31bebc293577dd0f535a53137"
   },
   {
+    "path": "bots/rep/somnia.ts",
+    "kind": "bots",
+    "name": "Somnia reputation",
+    "desc": "Farm the three repeatable Somnia quests until the faction reaches rank 10.",
+    "autoload": null,
+    "sha256": "64db83e116a8e9f8cdcf4d063b969aad1bc7101cda7c4aee982bbd18ae569a33"
+  },
+  {
     "path": "bots/story/age-of-ruin/01-termina-temple.ts",
     "kind": "bots",
     "name": "Termina Temple",
