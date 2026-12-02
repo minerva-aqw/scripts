@@ -1064,6 +1064,86 @@
     "sha256": "b342a35c9e7b794300a4e25ff4c64a901d360032054e7284608c4dcea7d986d8"
   },
   {
+    "path": "bots/story/shadows-of-chaos/01-dualplane.ts",
+    "kind": "bots",
+    "name": "Shadows of Chaos - Dualplane",
+    "desc": "Complete the Dualplane chapter that opens the Shadows of Chaos saga.",
+    "autoload": null,
+    "sha256": "940905bee3a7601d313f0d01d21206d0a6b162ff12e571bbec5de58b7d43d835"
+  },
+  {
+    "path": "bots/story/shadows-of-chaos/02-chaos-amulet.ts",
+    "kind": "bots",
+    "name": "Shadows of Chaos - Chaos Amulet",
+    "desc": "Complete the Chaos Amulet chapter: the Shadow Medals and Goldun.",
+    "autoload": null,
+    "sha256": "1872f00413580a8511f965f8d8e00519c94d4a20494a28d8629069e32155e4b5"
+  },
+  {
+    "path": "bots/story/shadows-of-chaos/03-laguna-beach.ts",
+    "kind": "bots",
+    "name": "Shadows of Chaos - Laguna Beach",
+    "desc": "Complete the Laguna Beach chapter, up to the Chaos-ShadowFlame sample.",
+    "autoload": null,
+    "sha256": "461e4ff5dc06cd4c883c1018ba323e09ffd2f8d98907dec440710a87ef8a4578"
+  },
+  {
+    "path": "bots/story/shadows-of-chaos/04-laguna.ts",
+    "kind": "bots",
+    "name": "Shadows of Chaos - Laguna",
+    "desc": "Complete the Laguna chapter: the ship, Captain Laguna and the Chaos Amulet.",
+    "autoload": null,
+    "sha256": "0a05902d9c0ccdc43136a43feba67851d50eeecdbe66802780ad456da516d993"
+  },
+  {
+    "path": "bots/story/shadows-of-chaos/05-shadowoff.ts",
+    "kind": "bots",
+    "name": "Shadows of Chaos - Shadowoff",
+    "desc": "Complete the Shadowoff chapter, where the Shadowflame invasion lands.",
+    "autoload": null,
+    "sha256": "058e231146d02c4d8640df41167b5a36b771780f1296bbab3db9a21b433ea7eb"
+  },
+  {
+    "path": "bots/story/shadows-of-chaos/06-brightshadow.ts",
+    "kind": "bots",
+    "name": "Shadows of Chaos - Brightshadow",
+    "desc": "Complete the Brightshadow chapter, up to Mirror Gravelyn.",
+    "autoload": null,
+    "sha256": "9ed1cb3d61b009d28360fda0c59da8a85e999ea24ebd98996d6731f10f64066e"
+  },
+  {
+    "path": "bots/story/shadows-of-chaos/07-brightchaos.ts",
+    "kind": "bots",
+    "name": "Shadows of Chaos - Brightchaos",
+    "desc": "Complete the Brightchaos chapter, up to the unending blight.",
+    "autoload": null,
+    "sha256": "feaf7983717b0d83a4e971bb68d82bdffece281003978e2a245909c9edb25a47"
+  },
+  {
+    "path": "bots/story/shadows-of-chaos/08-brightforest.ts",
+    "kind": "bots",
+    "name": "Shadows of Chaos - Brightforest",
+    "desc": "Complete the Brightforest chapter: the oils and the incense.",
+    "autoload": null,
+    "sha256": "f9b982510f72b0621db911a12583936c91f65f414b4640a191161cd11ab69c50"
+  },
+  {
+    "path": "bots/story/shadows-of-chaos/09-brightforest-past.ts",
+    "kind": "bots",
+    "name": "Shadows of Chaos - Brightforest Past",
+    "desc": "Complete the Brightforest Past chapter, up to Iadoa.",
+    "autoload": null,
+    "sha256": "15d8ea5363e8a897c82a89824b72a18f127cd983ccbe18564f9b578119017d7e"
+  },
+  {
+    "path": "bots/story/shadows-of-chaos/10-brightforest-extra.ts",
+    "kind": "bots",
+    "name": "Shadows of Chaos - Brightforest Extra",
+    "desc": "Complete the ShadowFlame Dragon and the scrap the merge farms.",
+    "autoload": null,
+    "sha256": "b68aaf85b62fa91588203aedfa690015d797d777beed0c6da9cdddbaef8c6fe2"
+  },
+  {
     "path": "bots/story/throne-of-darkness/castle-of-bones.ts",
     "kind": "bots",
     "name": "Castle of Bones",
