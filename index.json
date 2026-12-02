@@ -267,9 +267,9 @@
     "path": "bots/class/verus-doomknight/07-necrotic-blade.ts",
     "kind": "bots",
     "name": "Verus DoomKnight - Necrotic Blade",
-    "desc": "Quest 9414: hands in five weapons and helms this bot does not farm; it stops naming the missing one.",
+    "desc": "Quest 9414: hands in the five weapons and helms farmed by bots/items; it stops naming the one that is missing.",
     "autoload": null,
-    "sha256": "88a1526f63e6e8300ce88246d7ae8a2134354333c0d1aa8fbf110f2f30209faa"
+    "sha256": "2fdf64113b90261044e65915368d4ed2f40781ae90857b387e48922c49262022"
   },
   {
     "path": "bots/class/verus-doomknight/08-unleash-doom.ts",

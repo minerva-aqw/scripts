@@ -1,16 +1,16 @@
 /// name: Verus DoomKnight - Necrotic Blade
-/// desc: Quest 9414: hands in five weapons and helms this bot does not farm; it stops naming the missing one.
+/// desc: Quest 9414: hands in the five weapons and helms farmed by bots/items; it stops naming the one that is missing.
 
 const QUEST = 9414;
 
-// The five turn-in items are each their own multi-quest farm, so this file only
-// sequences the hand-in. A missing one names itself and ends the run.
+// 9414 consumes all five, so this file only unbanks and hands them in. Each
+// piece has its own bot under bots/items/.
 const PIECES = [
-  { id: 17488, name: "ShadowReaper Of Doom", from: "ShadowReaperOfDoom" },
-  { id: 45253, name: "Sepulchure's Original Helm", from: "SepulchuresOriginalHelm" },
-  { id: 47838, name: "Arch DoomKnight Helm", from: "ArchDoomKnight" },
-  { id: 77407, name: "Dragonlord of Evil", from: "TerminaTempleMerge" },
-  { id: 79599, name: "DoomTech DoomKnight", from: "DoomPirateHaulMerge" },
+  { id: 17488, name: "ShadowReaper Of Doom", file: "bots/items/shadowreaper-of-doom.ts" },
+  { id: 45253, name: "Sepulchure's Original Helm", file: "bots/items/sepulchures-original-helm.ts" },
+  { id: 47838, name: "Arch DoomKnight Helm", file: "bots/items/arch-doomknight-helm.ts" },
+  { id: 77407, name: "Dragonlord of Evil", file: "bots/items/dragonlord-of-evil.ts" },
+  { id: 79599, name: "DoomTech DoomKnight", file: "bots/items/doomtech-doomknight.ts" },
 ];
 
 if (!bot.quest(QUEST).done()) {
@@ -22,9 +22,9 @@ if (!bot.quest(QUEST).done()) {
       stopRun(
         "verus doomknight: 9414 consumes " +
           piece.name +
-          " and this character holds none; farm it first (" +
-          piece.from +
-          ")"
+          " and this character holds none; run " +
+          piece.file +
+          " first"
       );
     }
   }
