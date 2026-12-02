@@ -517,7 +517,7 @@
     "name": "The Assistant",
     "desc": "Buy War-Torn Memorabilia from Yulgar and spin The Assistant until the whitelisted drops are held.",
     "autoload": null,
-    "sha256": "2701f473946169f34e605b32b766468c74b3888c1004e705cea6bc2c7c15549b"
+    "sha256": "a789f6ebf3c1f35bfcceaf4d0c9761a3d5dc69fdb11272e3a80ff8cdc9d6a7c2"
   },
   {
     "path": "bots/farm/void-aura.ts",
