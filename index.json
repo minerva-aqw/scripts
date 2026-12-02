@@ -384,6 +384,14 @@
     "sha256": "ebce7b32a28c0acfb366f3f1e760125de84a200de2ffe02baaa62828d2640aef"
   },
   {
+    "path": "bots/items/arch-doomknight-helm.ts",
+    "kind": "bots",
+    "name": "Arch DoomKnight Helm",
+    "desc": "Quest 6798 and the three quests under it, for the helm Verus DoomKnight's 9414 wants.",
+    "autoload": null,
+    "sha256": "7b2bd1a8740658341eeeff859c854f7b73528fface5e737f6b22449a5b9f73e3"
+  },
+  {
     "path": "bots/items/blade-of-awe.ts",
     "kind": "bots",
     "name": "Blade of Awe",
