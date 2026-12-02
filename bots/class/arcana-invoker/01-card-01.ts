@@ -42,13 +42,15 @@ function merge(shop: number, map: string, item: string | number, qty?: number): 
 if (bag(CARD) > 0) {
   bot.notify("Arcana Invoker: card 1 already held");
 } else {
-  // Escherion cannot be targeted while his staff stands, so the room is cleared
-  // whole: the staff falls first, then he does.
+  // Escherion is untargetable while his staff stands, so the staff is a blocker:
+  // it preempts the fight at any time and its death never counts, which leaves
+  // Escherion as the only kill the mission is counting.
   if (bag("Staff of Inversion") < 1) {
     bot.farm({
       itemName: "Staff of Inversion",
       qty: 1,
-      monster: "*",
+      monster: "Escherion",
+      blockers: ["Staff of Inversion"],
       map: "escherion",
       timeout: 1800,
       noProgressTimeout: 0,
