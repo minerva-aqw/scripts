@@ -928,6 +928,78 @@
     "sha256": "cf3c2faec7600bd0ad27a0f609cd81fd1cb8ff5a01f82b4a0aa8fe6189b697d1"
   },
   {
+    "path": "bots/story/elegy-of-madness/01-eridani.ts",
+    "kind": "bots",
+    "name": "Elegy of Madness - 01 Eridani",
+    "desc": "Complete the Eridani chapter of the Elegy of Madness saga.",
+    "autoload": null,
+    "sha256": "7b209d6d608278863c8f247a72cbb3294fdd1302ce586e71700249dc647e9d67"
+  },
+  {
+    "path": "bots/story/elegy-of-madness/02-astravia.ts",
+    "kind": "bots",
+    "name": "Elegy of Madness - 02 Astravia",
+    "desc": "Complete the Astravia chapter of the Elegy of Madness saga.",
+    "autoload": null,
+    "sha256": "7abbff988863691200808de5d1e710b5c5915610cbc364d8b8175afe2aa70d35"
+  },
+  {
+    "path": "bots/story/elegy-of-madness/03-astravia-castle.ts",
+    "kind": "bots",
+    "name": "Elegy of Madness - 03 Astravia Castle",
+    "desc": "Complete the Astravia Castle chapter of the Elegy of Madness saga.",
+    "autoload": null,
+    "sha256": "3e6472ebbd5237a0c152743ae5dfab8496fac376e1537c7d4e360b0ae4013af2"
+  },
+  {
+    "path": "bots/story/elegy-of-madness/04-astravia-judgement.ts",
+    "kind": "bots",
+    "name": "Elegy of Madness - 04 Astravia Judgement",
+    "desc": "Complete the Astravia Judgement chapter of the Elegy of Madness saga.",
+    "autoload": null,
+    "sha256": "859d580eebfc6aa054248951781c30d3f7972ee89205ebfaa5d0ab31b0a5d483"
+  },
+  {
+    "path": "bots/story/elegy-of-madness/05-eridani-past.ts",
+    "kind": "bots",
+    "name": "Elegy of Madness - 05 Eridani Past",
+    "desc": "Complete the Eridani Past chapter of the Elegy of Madness saga.",
+    "autoload": null,
+    "sha256": "ce468fe52743be5dbe7aef48752f1f4b82d7ba0cb3583d56641c20ae5448115a"
+  },
+  {
+    "path": "bots/story/elegy-of-madness/06-astravia-past.ts",
+    "kind": "bots",
+    "name": "Elegy of Madness - 06 Astravia Past",
+    "desc": "Complete the Astravia Past chapter of the Elegy of Madness saga.",
+    "autoload": null,
+    "sha256": "c31425d368e166c1003c94c3ddaf32994db83c06868770ed634fddd76d4c1c47"
+  },
+  {
+    "path": "bots/story/elegy-of-madness/07-first-observatory.ts",
+    "kind": "bots",
+    "name": "Elegy of Madness - 07 First Observatory",
+    "desc": "Complete the First Observatory chapter of the Elegy of Madness saga.",
+    "autoload": null,
+    "sha256": "83d28fa3c70c1a408f9b6b8653db0ec04c583f1b01967c614262eaeec100c630"
+  },
+  {
+    "path": "bots/story/elegy-of-madness/08-genesis-garden.ts",
+    "kind": "bots",
+    "name": "Elegy of Madness - 08 Genesis Garden",
+    "desc": "Complete the Genesis Garden chapter of the Elegy of Madness saga.",
+    "autoload": null,
+    "sha256": "867b3a50fe2654aa104ac6b4cc9ba73c760f49ed4b51eab8e55a43bd44f27d76"
+  },
+  {
+    "path": "bots/story/elegy-of-madness/09-the-world.ts",
+    "kind": "bots",
+    "name": "Elegy of Madness - 09 The World",
+    "desc": "Complete The World, the final chapter of the Elegy of Madness saga.",
+    "autoload": null,
+    "sha256": "1389e74fa0b66738ac986bd6db536cad013a1167111ffdfd2a635ed64a3bdea2"
+  },
+  {
     "path": "bots/story/legion/seraphic-war.ts",
     "kind": "bots",
     "name": "Seraphic War",
