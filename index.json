@@ -13,7 +13,7 @@
     "name": "Arcana Invoker - Card 1",
     "desc": "Magician's Desire (85452): Staff of Inversion, BattleMage Armor, Nightlocke War Staff, Calamitous Warlic's Tome, merged at 2434 in arcana.",
     "autoload": null,
-    "sha256": "93caef3ed175e3f8e623538fd384e7330aeb1a7b801afacd1452aad0b51cb7f8"
+    "sha256": "af99e272dc9da0f93eb30398679922a0e0e9e4225414bd022bc8ca21c5933092"
   },
   {
     "path": "bots/class/arcana-invoker/02-card-02.ts",
@@ -21,7 +21,7 @@
     "name": "Arcana Invoker - Card 2",
     "desc": "High Priestess' Intuition (85453): Dishpan Cleric Costume, Chaotic Healer, Battle Cleric of the Dragon, Amia's Cult Secret 2, merged at 2434 in arcana.",
     "autoload": null,
-    "sha256": "f3c4283a78815be04c6137d98263916e4c3b4f711b0b305628b451c9607ea84c"
+    "sha256": "8f7f21e91f095b2a35da65c5d46b18cab8507da73512b483d354ce30992be986"
   },
   {
     "path": "bots/class/arcana-invoker/03-card-03.ts",
@@ -29,7 +29,7 @@
     "name": "Arcana Invoker - Card 3",
     "desc": "Empress' Initiative (85455): Queen's Sage Scythe, ShadowFlame Empress, Fragment of the Queen 10, Empress' Finger's Ring 3, merged at 2434 in arcana.",
     "autoload": null,
-    "sha256": "385ee23bf62d6a54c94c1fd06f439fc7243f2390fbdf344c359880a9633bdaa1"
+    "sha256": "6f251a3c91dada03182e5b3b5078c9d35d780e1c579a4c8b3533ebc0abd0ce24"
   },
   {
     "path": "bots/class/arcana-invoker/04-card-04.ts",
@@ -37,7 +37,7 @@
     "name": "Arcana Invoker - Card 4",
     "desc": "Emperor's Authority (85457): King Klunk's Crown, Crowned Skull of Na'al, Zealous Crown, Lich Emperor's Catalyst 4, merged at 2434 in arcana.",
     "autoload": null,
-    "sha256": "c5add2d61c8cd2da91fa835042e4ceb9ec93482198531850a239b8cb8564e479"
+    "sha256": "c68c25af2c36aaccbeab83297ef6be40688fdea027143827f07e62703275aa60"
   },
   {
     "path": "bots/class/arcana-invoker/05-card-05.ts",
@@ -45,7 +45,7 @@
     "name": "Arcana Invoker - Card 5",
     "desc": "Hierophant's Servitude (85459): Divine Elixir 55, Blessed Abezeth, Inquisitor of the Light, Chaos Weaver Cleric's Doctrine 5, merged at 2434 in arcana.",
     "autoload": null,
-    "sha256": "a255e4503dee8c0ebb25761163398060b2fa22204dfaa8601efd9cbe48f7b4a5"
+    "sha256": "d752da12fd8a3b9a7e700391ab4c2a5f5c14c7cbf9b5aff63092e820db1b6ddb"
   },
   {
     "path": "bots/class/arcana-invoker/06-card-06.ts",
@@ -53,7 +53,7 @@
     "name": "Arcana Invoker - Card 6",
     "desc": "Lovers' Embrace (85461): Love Token 666, Time Heart 166, Storm Heart 6, Mercutio's Heart 66, merged at 2434 in arcana.",
     "autoload": null,
-    "sha256": "53c3d50a61f1c5feec89947967b860c896ca70edd6391045f5bb01cf4ed05e18"
+    "sha256": "2b1efbd8084936c36344fc7d05a0131d4e8eb0dc2548ae7585eceef470e5bb37"
   },
   {
     "path": "bots/class/arcana-invoker/07-card-07.ts",
@@ -61,7 +61,7 @@
     "name": "Arcana Invoker - Card 7",
     "desc": "Chariot's Triumph (85463): Racing Trophy 300, Sphinx Sentinel, Dread Deadmoor BattleAxe, SMU Brutalcorn's Horn 77, merged at 2434 in arcana.",
     "autoload": null,
-    "sha256": "9926c5d61215575571ec19aa0430b1fceaec8d223218cadf4d6f949d33334b86"
+    "sha256": "4ea489df4e42e659602822dda73dea20ec3af49c79952ea6acfd66ff7f07f915"
   },
   {
     "path": "bots/class/arcana-invoker/08-card-08.ts",
@@ -69,7 +69,7 @@
     "name": "Arcana Invoker - Card 8",
     "desc": "Justice's Righteousness (85465): Ouroboros Scale 88, Libran Scales, Akriloth's Scale 888, ArchFiend DragonKnight's Scale 8, merged at 2434 in arcana.",
     "autoload": null,
-    "sha256": "8b9aa4b0f00b24730e385d9e1221dc7cba21a9062dd60bbdd3a0dc600f17a95e"
+    "sha256": "996a221ce1a0d9dd1fb995a6ff6ef878574653fe01626a459f3b68cacb055291"
   },
   {
     "path": "bots/class/arcana-invoker/09-card-09.ts",
@@ -77,7 +77,7 @@
     "name": "Arcana Invoker - Card 9",
     "desc": "Hermit's Solitude (85467): Fa's Gamer Fuel 99, ARTX 3090 Controller, Soulseeker's Grim Hood, Nothing's Solus 999, merged at 2434 in arcana.",
     "autoload": null,
-    "sha256": "bc084266f51e676ac33afffa3af36f8dabbda972fe23cd0847c889a2361d049e"
+    "sha256": "8675fc71e03f655a0e2ce5fa477b32a9057e74a5e2097c2d42b510fbdd0b5bdf"
   },
   {
     "path": "bots/class/arcana-invoker/10-card-10.ts",
@@ -85,7 +85,7 @@
     "name": "Arcana Invoker - Card 10",
     "desc": "Wheel of Fortune's Destiny (85469): Lucky Pet, Second Chance Coin 10, Treasure Chest 250, Ultra Lobthulu's Fortune 100, merged at 2434 in arcana.",
     "autoload": null,
-    "sha256": "e2303fc8c6bc557f12ef88d52002a1913aefb0b9f04a383e3649fcaca89e996f"
+    "sha256": "a3a0a79ee488b4f643894107e6e00c22298b2d367070dec4003a2b41cd5004d9"
   },
   {
     "path": "bots/class/arcana-invoker/11-card-11.ts",
@@ -93,7 +93,7 @@
     "name": "Arcana Invoker - Card 11",
     "desc": "Strength's Fortitude (85471): Enchanted Martial Artist's Gi, Strong Axe of Golmoth, Fortitude Tonic 11, Strong Drag's Intact Wing 11, merged at 2434 in arcana.",
     "autoload": null,
-    "sha256": "af6b43a9c95ff4e4337e23cd2424671ecac06268af77aba21f0d716c356516af"
+    "sha256": "e9a0b11d01b753a61907aa2eac0ef02dbc611bc63fca5f0daf642428850c7e13"
   },
   {
     "path": "bots/class/arcana-invoker/12-card-12.ts",
@@ -101,7 +101,7 @@
     "name": "Arcana Invoker - Card 12",
     "desc": "Hanged Man's Discernment (85473): Chained Rune Bonebreakers, Noble Sacrifice, The Answer, Astero's Insight 12, merged at 2434 in arcana.",
     "autoload": null,
-    "sha256": "3389a54e1d4387fc9af22714786c05db566bd5916f13af7d8e2feb2eee051214"
+    "sha256": "c81e8ede8ce928414f828264ef81b8e30cc28702be2a083d26ebbc9117ec76fe"
   },
   {
     "path": "bots/class/arcana-invoker/13-card-13.ts",
@@ -109,7 +109,7 @@
     "name": "Arcana Invoker - Card 13",
     "desc": "Death's Mortality (85475): Death's Oversight 10, Death Pit Arena Medal 250, Enchanted DeathKnight, Super Death's Scythe Fragment 13, merged at 2434 in arcana.",
     "autoload": null,
-    "sha256": "df2da8a86788fb1e76fbe61c20fe0a748b7a9994a1c48c6d0e695b7674033367"
+    "sha256": "f30b9f146775d5087de383587670baf237f964f28fd006d733a8b33bcc5bb1e5"
   },
   {
     "path": "bots/class/arcana-invoker/14-card-14.ts",
@@ -117,7 +117,7 @@
     "name": "Arcana Invoker - Card 14",
     "desc": "Temperance's Frugality (85477): Celestial Wings of Guiding, Blessed Coffee Cup, Northern Crown 10, Azkorath's Wing 14, merged at 2434 in arcana.",
     "autoload": null,
-    "sha256": "65709653a5d42e24d30c5c5af4c7baf5591a95ee59c4f24d3055b071523e3235"
+    "sha256": "1d6e0eb9aa4b028dee84b921b83bd0d197924e3b8e6f91a5f4c3ac40a9f52e88"
   },
   {
     "path": "bots/class/arcana-invoker/15-card-15.ts",
@@ -125,7 +125,7 @@
     "name": "Arcana Invoker - Card 15",
     "desc": "Devilish Temptation (85479): Fiendish Outlaw, Fiendish Remains 50, Glass Horns, Fiend Champion's Spike 15, merged at 2434 in arcana.",
     "autoload": null,
-    "sha256": "463f9c3aedcaf8725cf8d18e2e85d600e92426388d7761983648637b6e19a72c"
+    "sha256": "41aff9357b4383b087acbb00386a845d2f31fe94a13ecc00574880f99447ae0b"
   },
   {
     "path": "bots/class/arcana-invoker/16-card-16.ts",
@@ -133,7 +133,7 @@
     "name": "Arcana Invoker - Card 16",
     "desc": "Tower's Upheaval (85481): Earth Stone 500, Dragon Runestone 20, Arcangrove Tower House, Nevanna's Revelation 16, merged at 2434 in arcana.",
     "autoload": null,
-    "sha256": "ef3ba7493033b47fdf5fb8e35da4fceb65a6bc5d3003ada6325c2e98223476b9"
+    "sha256": "935e51dfd1fff136e93d8bf501508b0ff4a3cfed6f7da719ec60323c969bba4c"
   },
   {
     "path": "bots/class/arcana-invoker/17-card-17.ts",
@@ -141,7 +141,7 @@
     "name": "Arcana Invoker - Card 17",
     "desc": "Star's Hope (85483): Star Scrap 500, Rising Star Token 116, Dark Stars, Star Sapphire Fragment 17, merged at 2434 in arcana.",
     "autoload": null,
-    "sha256": "c91c0ad57e84db9b873961bec104b1217dcfdd0b34cf7e03c8b118a154356d64"
+    "sha256": "850d5c2270629477adb273b64b1eeabd6cdb85f84ba69beb824cfa9fd0dc1d8e"
   },
   {
     "path": "bots/class/arcana-invoker/18-card-18.ts",
@@ -149,7 +149,7 @@
     "name": "Arcana Invoker - Card 18",
     "desc": "Moon's Illusion (85485): Moon Rock Fragments 300, Blood Moon Warrior, Celestial Khopesh, The Moon's Reflection 18, merged at 2434 in arcana.",
     "autoload": null,
-    "sha256": "05d2531b71a384358deb502efe0d3f1e548d736e8b217dbbc6e2a277ce83eb23"
+    "sha256": "39aa4d0e673b00bed051a80a720da0cbfd162820c54e1be6f4d5df514caf44ab"
   },
   {
     "path": "bots/class/arcana-invoker/19-card-19.ts",
@@ -157,7 +157,7 @@
     "name": "Arcana Invoker - Card 19",
     "desc": "Sun's Optimism (85487): Golden Sun Seal 190, Sun Zone Chit 190, Armor of the Sun, The Sun's Enlightenment 19, merged at 2434 in arcana.",
     "autoload": null,
-    "sha256": "78a02422910381c43cc1330b3967d965c6a32409d0a9b2b38b545367abae6e6b"
+    "sha256": "f6645ccd142e3ad08a3298467ed13d0fbc1ff5085e31e7bd376ab2e807240abc"
   },
   {
     "path": "bots/class/arcana-invoker/20-card-20.ts",
@@ -165,7 +165,7 @@
     "name": "Arcana Invoker - Card 20",
     "desc": "Judgement's Absolution (85489): Trumpet, Judgment Tonic 20, Enchanted Lance of Doom Reborn, Minos' Sentence 20, merged at 2434 in arcana.",
     "autoload": null,
-    "sha256": "5b9f28f2b08e174845e4198387f566a87242906e1919a473c531d4970af9ff3d"
+    "sha256": "6b854565b0cf61b9a6938b96900fd19039805b688cb5500f21cd96a9d0cddad3"
   },
   {
     "path": "bots/class/arcana-invoker/21-card-21.ts",
@@ -173,7 +173,7 @@
     "name": "Arcana Invoker - Card 21",
     "desc": "The World's Voyage (85491): ten Darkon materials x22, merged at 2434 in arcana. Needs the Elegy of Madness saga finished.",
     "autoload": null,
-    "sha256": "1d2f3df37c09ad7bfea308717a5eace0df7105e26a2c5af32b45d1b0dce14cd1"
+    "sha256": "679ebd17e137d2f9d6f22793981b2ae6f47543034da2a69c31cf0014d3efdc23"
   },
   {
     "path": "bots/class/arcana-invoker/22-the-class.ts",

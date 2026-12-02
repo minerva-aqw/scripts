@@ -23,15 +23,22 @@ function bag(id: number | string): number {
   return (bot.itemState(id) as { qty?: number }).qty || 0;
 }
 
-/// One monster drop, skipped once the bag already holds the floor.
-function drop(name: string, qty: number, map: string, monster: string, cell?: string): void {
+/// One monster drop, skipped once the character owns the floor. A banked stack
+/// counts as owned, so a full bag does not send the bot back to the floor for
+/// a material it already has.
+function drop(name: string, qty: number, map: string, monster: string, cell?: string, timeout?: number): void {
   if (bag(name) >= qty) return;
+  if ((bot.itemState(name) as { banked?: string }).banked === "present") {
+    bot.ensureItemState(name, qty);
+    if (bag(name) >= qty) return;
+  }
   const spec: {
     itemName: string;
     qty: number;
     monster: string;
     map: string;
     cell?: string;
+    timeout?: number;
     noProgressTimeout: number;
     notify: string;
   } = {
@@ -43,7 +50,16 @@ function drop(name: string, qty: number, map: string, monster: string, cell?: st
     notify: name + " {held}/{qty}",
   };
   if (cell) spec.cell = cell;
+  if (timeout) spec.timeout = timeout;
   bot.farm(spec);
+}
+
+/// One shop row bought up to a floor. A stack already in the bag is not paid
+/// for twice, so a re-run after a failed merge does not burn gold.
+function stock(shop: number, map: string, item: string | number, qty: number): void {
+  const short = qty - bag(item);
+  if (short <= 0) return;
+  merge(shop, map, item, short);
 }
 
 /// One merge row. A shop is only served in its own map, and the materials have
@@ -57,6 +73,10 @@ if (bag(CARD) > 0) {
   bot.notify("Arcana Invoker: card 7 already held");
 } else {
   if (heldQty(TROPHY) < 300) {
+    // The quest is a table reward, not a chain the bot can open itself.
+    if (!bot.quest(TROPHY_QUEST).available()) {
+      stopRun("arcana invoker: quest 746 Trophy Reward 10 is not open on this character");
+    }
     bot.travel("table");
     bot.quest.register([TROPHY_QUEST], { choice: TROPHY_ROW, interval: 0 });
     let rounds = 0;
@@ -83,7 +103,7 @@ if (bag(CARD) > 0) {
       { monster: "Sobekemsaph", map: RIVER, count: 1 },
     ]);
     needGold("arcana invoker card 7", 4 * 25000);
-    merge(RIVER_SHOP, RIVER, "Gold Voucher 25k", 4);
+    stock(RIVER_SHOP, RIVER, "Gold Voucher 25k", 4);
     merge(RIVER_SHOP, RIVER, "Sphinx Sentinel");
     if (bag("Sphinx Sentinel") < 1) stopRun("arcana invoker: Sphinx Sentinel did not merge at " + RIVER_SHOP);
   }

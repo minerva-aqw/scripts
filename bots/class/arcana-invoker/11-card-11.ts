@@ -20,15 +20,22 @@ function bag(id: number | string): number {
   return (bot.itemState(id) as { qty?: number }).qty || 0;
 }
 
-/// One monster drop, skipped once the bag already holds the floor.
-function drop(name: string, qty: number, map: string, monster: string, cell?: string): void {
+/// One monster drop, skipped once the character owns the floor. A banked stack
+/// counts as owned, so a full bag does not send the bot back to the floor for
+/// a material it already has.
+function drop(name: string, qty: number, map: string, monster: string, cell?: string, timeout?: number): void {
   if (bag(name) >= qty) return;
+  if ((bot.itemState(name) as { banked?: string }).banked === "present") {
+    bot.ensureItemState(name, qty);
+    if (bag(name) >= qty) return;
+  }
   const spec: {
     itemName: string;
     qty: number;
     monster: string;
     map: string;
     cell?: string;
+    timeout?: number;
     noProgressTimeout: number;
     notify: string;
   } = {
@@ -40,7 +47,16 @@ function drop(name: string, qty: number, map: string, monster: string, cell?: st
     notify: name + " {held}/{qty}",
   };
   if (cell) spec.cell = cell;
+  if (timeout) spec.timeout = timeout;
   bot.farm(spec);
+}
+
+/// One shop row bought up to a floor. A stack already in the bag is not paid
+/// for twice, so a re-run after a failed merge does not burn gold.
+function stock(shop: number, map: string, item: string | number, qty: number): void {
+  const short = qty - bag(item);
+  if (short <= 0) return;
+  merge(shop, map, item, short);
 }
 
 /// One merge row. A shop is only served in its own map, and the materials have
@@ -59,7 +75,7 @@ if (bag(CARD) > 0) {
     drop("Fatal Lily", 25, SLAYIN, "*", "r3");
     drop("Pockey Ball", 25, SLAYIN, "*", "r2");
     needGold("arcana invoker card 11", 4 * 25000);
-    merge(SLAYIN_SHOP, SLAYIN, "Gold Voucher 25k", 4);
+    stock(SLAYIN_SHOP, SLAYIN, "Gold Voucher 25k", 4);
     merge(SLAYIN_SHOP, SLAYIN, "Enchanted Martial Artist's Gi");
     if (bag("Enchanted Martial Artist's Gi") < 1) {
       stopRun("arcana invoker: Enchanted Martial Artist's Gi did not merge at " + SLAYIN_SHOP);
@@ -78,9 +94,10 @@ if (bag(CARD) > 0) {
 
   if (bag("Fortitude Tonic") < 11) {
     // Two 500k vouchers a tonic, so twenty-two of them.
-    needGold("arcana invoker card 11", 22 * 500000);
-    merge(TONIC_SHOP, ALCHEMY, VOUCHER_500K, 22);
-    merge(TONIC_SHOP, ALCHEMY, "Fortitude Tonic", 11);
+    const tonics = 11 - bag("Fortitude Tonic");
+    needGold("arcana invoker card 11", tonics * 2 * 500000);
+    stock(TONIC_SHOP, ALCHEMY, VOUCHER_500K, tonics * 2);
+    stock(TONIC_SHOP, ALCHEMY, "Fortitude Tonic", 11);
   }
 
   drop("Strong Drag's Intact Wing", 11, "dracocon", "Strong Drag", "r14");

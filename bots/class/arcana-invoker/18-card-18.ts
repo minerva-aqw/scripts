@@ -24,15 +24,22 @@ function bag(id: number | string): number {
   return (bot.itemState(id) as { qty?: number }).qty || 0;
 }
 
-/// One monster drop, skipped once the bag already holds the floor.
-function drop(name: string, qty: number, map: string, monster: string, cell?: string): void {
+/// One monster drop, skipped once the character owns the floor. A banked stack
+/// counts as owned, so a full bag does not send the bot back to the floor for
+/// a material it already has.
+function drop(name: string, qty: number, map: string, monster: string, cell?: string, timeout?: number): void {
   if (bag(name) >= qty) return;
+  if ((bot.itemState(name) as { banked?: string }).banked === "present") {
+    bot.ensureItemState(name, qty);
+    if (bag(name) >= qty) return;
+  }
   const spec: {
     itemName: string;
     qty: number;
     monster: string;
     map: string;
     cell?: string;
+    timeout?: number;
     noProgressTimeout: number;
     notify: string;
   } = {
@@ -44,7 +51,16 @@ function drop(name: string, qty: number, map: string, monster: string, cell?: st
     notify: name + " {held}/{qty}",
   };
   if (cell) spec.cell = cell;
+  if (timeout) spec.timeout = timeout;
   bot.farm(spec);
+}
+
+/// One shop row bought up to a floor. A stack already in the bag is not paid
+/// for twice, so a re-run after a failed merge does not burn gold.
+function stock(shop: number, map: string, item: string | number, qty: number): void {
+  const short = qty - bag(item);
+  if (short <= 0) return;
+  merge(shop, map, item, short);
 }
 
 /// One merge row. A shop is only served in its own map, and the materials have
@@ -61,14 +77,21 @@ if (bag(CARD) > 0) {
   drop("Blood Moon Warrior", 1, "marchosiasfight", "*", "r2");
 
   if (bag("Celestial Khopesh") < 1) {
-    // Every rung but the first eats a seal, and the first is the seasonal item
+    // A half-built ladder resumes at the rung already owned: every merge eats
+    // the rung below it, so the lower ones would be paid for twice.
+    let from = 0;
+    for (let i = 0; i < RUNGS.length; i++) {
+      if (bag(RUNGS[i]) > 0) from = i + 1;
+    }
+    // Every rung above the first eats a seal, and the first is the seasonal item
     // itself: off Mogloween the shop refuses and the run says so.
-    drop(SEAL, 4, "cruxship", "*", "r13");
+    const seals = RUNGS.length - 1 - Math.min(from, RUNGS.length - 1);
+    if (seals > 0) drop(SEAL, seals, "cruxship", "*", "r13");
     bot.travel("bookoflore");
-    for (const rung of RUNGS) {
-      const bought = bot.buyItemState(KHOPESH_SHOP, rung, 1) as { ok: boolean; status: string };
+    for (let i = from; i < RUNGS.length; i++) {
+      const bought = bot.buyItemState(KHOPESH_SHOP, RUNGS[i], 1) as { ok: boolean; status: string };
       if (!bought.ok) {
-        stopRun("arcana invoker: " + rung + " needs the Mogloween Book of Lore shop (" + bought.status + ")");
+        stopRun("arcana invoker: " + RUNGS[i] + " needs the Mogloween Book of Lore shop (" + bought.status + ")");
       }
     }
   }

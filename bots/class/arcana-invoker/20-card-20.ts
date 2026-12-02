@@ -29,15 +29,22 @@ function bag(id: number | string): number {
   return (bot.itemState(id) as { qty?: number }).qty || 0;
 }
 
-/// One monster drop, skipped once the bag already holds the floor.
-function drop(name: string, qty: number, map: string, monster: string, cell?: string): void {
+/// One monster drop, skipped once the character owns the floor. A banked stack
+/// counts as owned, so a full bag does not send the bot back to the floor for
+/// a material it already has.
+function drop(name: string, qty: number, map: string, monster: string, cell?: string, timeout?: number): void {
   if (bag(name) >= qty) return;
+  if ((bot.itemState(name) as { banked?: string }).banked === "present") {
+    bot.ensureItemState(name, qty);
+    if (bag(name) >= qty) return;
+  }
   const spec: {
     itemName: string;
     qty: number;
     monster: string;
     map: string;
     cell?: string;
+    timeout?: number;
     noProgressTimeout: number;
     notify: string;
   } = {
@@ -49,7 +56,16 @@ function drop(name: string, qty: number, map: string, monster: string, cell?: st
     notify: name + " {held}/{qty}",
   };
   if (cell) spec.cell = cell;
+  if (timeout) spec.timeout = timeout;
   bot.farm(spec);
+}
+
+/// One shop row bought up to a floor. A stack already in the bag is not paid
+/// for twice, so a re-run after a failed merge does not burn gold.
+function stock(shop: number, map: string, item: string | number, qty: number): void {
+  const short = qty - bag(item);
+  if (short <= 0) return;
+  merge(shop, map, item, short);
 }
 
 /// One merge row. A shop is only served in its own map, and the materials have
@@ -65,16 +81,20 @@ if (bag(CARD) > 0) {
   drop("Trumpet", 1, "astraviajudge", "*", "r5");
 
   if (bag("Judgment Tonic") < 20) {
-    // One 500k voucher a tonic on the voucher row.
-    needGold("arcana invoker card 20", 20 * 500000);
-    merge(395, ALCHEMY, VOUCHER_500K, 20);
-    merge(TONIC_SHOP, ALCHEMY, "Judgment Tonic", 20);
+    // One 500k voucher a tonic on the voucher row, only for what is missing.
+    const tonics = 20 - bag("Judgment Tonic");
+    needGold("arcana invoker card 20", tonics * 500000);
+    stock(395, ALCHEMY, VOUCHER_500K, tonics);
+    stock(TONIC_SHOP, ALCHEMY, "Judgment Tonic", 20);
   }
 
   if (bag("Enchanted Lance of Doom Reborn") < 1) {
     // Both rungs sit in the Friday the 13th shop; off-season the row refuses.
-    whispers(30);
-    merge(SHADOW_SHOP, SHADOW, "Lance of Doom Reborn");
+    // A resume that already holds the plain lance skips its thirty whispers.
+    if (bag("Lance of Doom Reborn") < 1) {
+      whispers(30);
+      merge(SHADOW_SHOP, SHADOW, "Lance of Doom Reborn");
+    }
     whispers(30);
     merge(SHADOW_SHOP, SHADOW, "Enchanted Lance of Doom Reborn");
     if (bag("Enchanted Lance of Doom Reborn") < 1) {

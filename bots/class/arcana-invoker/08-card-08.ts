@@ -14,15 +14,22 @@ function bag(id: number | string): number {
   return (bot.itemState(id) as { qty?: number }).qty || 0;
 }
 
-/// One monster drop, skipped once the bag already holds the floor.
-function drop(name: string, qty: number, map: string, monster: string, cell?: string): void {
+/// One monster drop, skipped once the character owns the floor. A banked stack
+/// counts as owned, so a full bag does not send the bot back to the floor for
+/// a material it already has.
+function drop(name: string, qty: number, map: string, monster: string, cell?: string, timeout?: number): void {
   if (bag(name) >= qty) return;
+  if ((bot.itemState(name) as { banked?: string }).banked === "present") {
+    bot.ensureItemState(name, qty);
+    if (bag(name) >= qty) return;
+  }
   const spec: {
     itemName: string;
     qty: number;
     monster: string;
     map: string;
     cell?: string;
+    timeout?: number;
     noProgressTimeout: number;
     notify: string;
   } = {
@@ -34,7 +41,16 @@ function drop(name: string, qty: number, map: string, monster: string, cell?: st
     notify: name + " {held}/{qty}",
   };
   if (cell) spec.cell = cell;
+  if (timeout) spec.timeout = timeout;
   bot.farm(spec);
+}
+
+/// One shop row bought up to a floor. A stack already in the bag is not paid
+/// for twice, so a re-run after a failed merge does not burn gold.
+function stock(shop: number, map: string, item: string | number, qty: number): void {
+  const short = qty - bag(item);
+  if (short <= 0) return;
+  merge(shop, map, item, short);
 }
 
 /// One merge row. A shop is only served in its own map, and the materials have
@@ -54,8 +70,8 @@ if (bag(CARD) > 0) {
   ]);
 
   drop("Libran Scales", 1, "lightoviacave", "Imbalanced Mage");
-  drop("Akriloth's Scale", 888, "shadowstrike", "Sepulchuroth");
-  drop("ArchFiend DragonKnight's Scale", 8, "underlair", "ArchFiend DragonKnight", "r3");
+  drop("Akriloth's Scale", 888, "shadowstrike", "Sepulchuroth", undefined, 1800);
+  drop("ArchFiend DragonKnight's Scale", 8, "underlair", "ArchFiend DragonKnight", "r3", 1800);
   merge(2434, "arcana", CARD);
   if (bag(CARD) < 1) stopRun("arcana invoker: card 8 did not merge at 2434");
   bot.notify("Arcana Invoker: card 8 merged");

@@ -111,6 +111,7 @@ if (bag(CARD) > 0) {
       monster: "*",
       map: "theworld",
       cell: "r9",
+      timeout: 1800,
       noProgressTimeout: 0,
       notify: "Unfinished Musical Score {held}/{qty}",
     });
