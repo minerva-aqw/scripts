@@ -282,6 +282,7 @@ interface GbotPolicy {
   exitCombatBeforeRest: boolean;
   exitCombatBeforeQuest: boolean;
   pickupAll: boolean;
+  pickupOn: boolean;
   pickupNames: string[];
   dropDelay: number;
   notifyDrops: string[];
@@ -311,6 +312,7 @@ function gbotPolicy(doc: any): GbotPolicy {
     exitCombatBeforeRest: doc.ExitCombatBeforeRest === true,
     exitCombatBeforeQuest: doc.ExitCombatBeforeQuest === true,
     pickupAll: doc.EnablePickupAll === true,
+    pickupOn: doc.EnablePickup === true,
     pickupNames: gbotNames(doc.Drops),
     dropDelay: Math.max(0, gbotNumber(doc.DropDelay, 0)),
     notifyDrops: gbotNames(doc.NotifyUponDrop),
@@ -358,7 +360,9 @@ function gbotRest(policy: GbotPolicy): void {
 
 /**
  * Grimoire picks drops from its drop event, not from a command: everything
- * when `EnablePickupAll`, otherwise only the names the document lists. Its
+ * when `EnablePickupAll`, otherwise only the names the document lists and only
+ * while `EnablePickup` is on (`Bot.cs:188-198` gates the name branch on it, so a
+ * leftover `Drops` list with pickup switched off picks nothing up). Its
  * `EnablePickupAcTagged` needs the client's AC tag, which is not a read here,
  * so it stays inert rather than picking up the wrong things.
  */
@@ -368,6 +372,7 @@ function gbotPickup(policy: GbotPolicy): void {
     bot.pickupNow("*");
     return;
   }
+  if (!policy.pickupOn) return;
   let left = GBOT_PICKUP_NAMES;
   for (const name of policy.pickupNames) {
     if (left-- <= 0) break;
