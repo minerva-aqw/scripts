@@ -80,6 +80,22 @@
     "sha256": "07acf37a628b194be101ef4f866a6b80259da77742eb6db510ec42856128348d"
   },
   {
+    "path": "bots/class/kathool-adept/10-bottom-feeder.ts",
+    "kind": "bots",
+    "name": "Kathool Adept - Bottom Feeder",
+    "desc": "Quest 10918 unlocks the class quest: 75 Kultist's Morsels and one Johnnyfish, or 10919 when Adeptus Kathooli is owned.",
+    "autoload": null,
+    "sha256": "6fe57231d2b22d8fa500f9f6448d059cfa4013f6a3763aaf124f923a9970410f"
+  },
+  {
+    "path": "bots/class/kathool-adept/11-call-of-kathool.ts",
+    "kind": "bots",
+    "name": "Kathool Adept - Call of Kathool",
+    "desc": "Quest 10920: one Mad Morsel for the class itself.",
+    "autoload": null,
+    "sha256": "3321babf0d4ce2b7a1817258b57ac6a6cbd2743a0b9d57a7d7cea5605df51c83"
+  },
+  {
     "path": "bots/class/kings-echo.ts",
     "kind": "bots",
     "name": "King's Echo",
