@@ -188,6 +188,13 @@ Never both for one quest: a plan owns its quest, so do not also register that id
   not a blocker.
 - `pickup` lists the drop ids the mission claims after each fight. That is the
   whole drop scope of a plain farm.
+- `itemName` without `item` is the imported-bot shape (Grimlite's kill-for step
+  carries a name and no id). The engine learns the id from the client's lookup,
+  the turn-in list of an active quest, or the drop floor, and fails naming the
+  id when no read can. A hand-written bot names `item`.
+- A count that never moves while the drop piles up in the *other* inventory is
+  a wrong `source`, and the failure says so rather than reporting a dry streak.
+  `source: "temp"` counts the temp inventory; the default counts the backpack.
 
 ## Story chapters
 

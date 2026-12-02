@@ -111,6 +111,11 @@ type MissionOpts = {
 };
 type FarmOpts = MissionOpts & {
   item?: number;
+  // For imported bots, whose kill-for step carries a name and no id: the
+  // engine learns the id from the client's lookup, the turn-in list of an
+  // active quest, or the drop floor, and fails naming the id if no read can.
+  // A hand-written bot names `item`. An item that keeps landing in the other
+  // inventory fails with that said out loud, not as a dry streak.
   itemName?: string;
   qty?: number;
   // Where the floor is counted: the permanent backpack (default) or the
