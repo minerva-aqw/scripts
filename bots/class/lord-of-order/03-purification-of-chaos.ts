@@ -3,7 +3,16 @@
 
 const QUEST = 7158;
 const CLASS_ITEM = 50741;
+
+// Chaoroot is a merge row in Swindle's Ripoff Emporium: one Receipt of Swindle
+// (300k gold, same shop) buys ten roots, so the quest's fifteen is two merges.
 const CHAOROOT = 11481;
+const RECEIPT = 57446;
+const RECEIPT_COST = 300000;
+const ROOT_SHOP = 1951;
+const ROOT_MAP = "tercessuinotlim";
+const ROOTS_PER_MERGE = 10;
+const ROOTS_NEEDED = 15;
 
 if (heldQty(CLASS_ITEM) > 0) {
   bot.notify("Lord of Order already owned");
@@ -15,7 +24,15 @@ if (heldQty(CLASS_ITEM) > 0) {
   // stormtemple jails the arrival frame below its own unlock (quest 2814).
   openQuestSlot("lord of order purification of chaos", 117, 17);
 
-  buyStock(1951, "tercessuinotlim", CHAOROOT, "Chaoroot", 15);
+  const merges = Math.ceil((ROOTS_NEEDED - heldQty(CHAOROOT)) / ROOTS_PER_MERGE);
+  if (merges > 0) {
+    needGold("lord of order purification of chaos", RECEIPT_COST * merges);
+    buyStock(ROOT_SHOP, ROOT_MAP, RECEIPT, "Receipt of Swindle", merges);
+    buyStock(ROOT_SHOP, ROOT_MAP, CHAOROOT, "Chaoroot", merges);
+  }
+  if (heldQty(CHAOROOT) < ROOTS_NEEDED) {
+    stopRun("lord of order: Chaoroot reads " + heldQty(CHAOROOT) + " after " + merges + " merges");
+  }
 
   bot.questPlan(
     QUEST,

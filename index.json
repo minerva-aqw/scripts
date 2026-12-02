@@ -157,7 +157,7 @@
     "name": "Lord of Order - Purification of Chaos",
     "desc": "Daily 3 of 10: quest 7158, Chaoroot from the Nation shop and three chaos drops.",
     "autoload": null,
-    "sha256": "42c0617f4f86e518ebae490675c6c851329383ae9a15d3c61c98d6481c3197c2"
+    "sha256": "46a19708bfbf0dfbfce58113696184c34c95b5673a1791463205d3735af41c06"
   },
   {
     "path": "bots/class/lord-of-order/04-steadfast-will.ts",
