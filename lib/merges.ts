@@ -40,6 +40,33 @@ function buyStock(shop: number, map: string, item: number, name: string, qty: nu
 /// per-fight ceiling for a boss leg.
 type MergeLeg = { monster: string; map: string; count: number; cell?: string; timeout?: number };
 
+/// Rounds the loop may pass with nothing left to farm before it stops: a
+/// requirement list that reads full and a hand-in that never lands is a
+/// refused or blocked turn-in, not a farm to keep running.
+const FARM_QUEST_IDLE_ROUNDS = 60;
+
+/// Whether any turn-in requirement is still short. Nothing to fill means a
+/// kill pays nothing — the requirement counter is capped — so the only work
+/// left is the hand-in the sweep makes.
+function questWantsMore(info: { turnin?: Array<{ need?: number; have?: number }> }): boolean {
+  const needs = info.turnin || [];
+  for (const requirement of needs) {
+    const held = requirement.have === undefined ? 0 : requirement.have;
+    if (held < (requirement.need || 1)) return true;
+  }
+  // No requirement list at all: nothing to read, so farm the legs as written.
+  return needs.length === 0;
+}
+
+/// The requirement counts as `held/need, ...`, for a failure that names them.
+function questHeld(info: { turnin?: Array<{ id?: number; need?: number; have?: number }> }): string {
+  return (info.turnin || [])
+    .map(function (requirement) {
+      return (requirement.have === undefined ? 0 : requirement.have) + "/" + (requirement.need || 1);
+    })
+    .join(", ");
+}
+
 /// `farmQuestMaterial(quest, item, need, choice, legs)`: hold a repeatable
 /// quest open and cycle its legs until `item` is held `need` times. The sweep
 /// is what turns the quest in, so the reward — not the kill count — is what
@@ -54,7 +81,38 @@ function farmQuestMaterial(
   if (heldQty(item) >= need) return;
   bot.quest.register(quest, { choice });
   try {
+    let idle = 0;
     while (heldQty(item) < need) {
+      // A leg farms a fixed count, so it cannot see that the quest already
+      // holds what it wants. Read the requirements first: an inactive quest
+      // (not accepted yet, or just handed in) pays nothing for a kill, and a
+      // quest that reads full wants only the hand-in. Both are the sweep's
+      // job, not a round of kills at a capped counter.
+      const info = bot.quest(quest).info() as {
+        active?: boolean;
+        turnin?: Array<{ id?: number; need?: number; have?: number }>;
+      };
+      if (info.active !== true || !questWantsMore(info)) {
+        const pass = bot.quest.sweep() as Array<{ id?: number; did?: string }>;
+        let did = "";
+        for (const entry of pass) {
+          if (entry.id === quest) did = entry.did || "";
+        }
+        // A pass that took the quest or handed it in is the progress the kill
+        // would have made; anything else is a refused or unreadable hand-in.
+        idle = did === "accept" || did === "turnin" ? 0 : idle + 1;
+        if (idle > FARM_QUEST_IDLE_ROUNDS) {
+          stopRun(
+            "quest " +
+              quest +
+              " reads " +
+              questHeld(info) +
+              " but did not turn in, so there is nothing left to farm for it"
+          );
+        }
+        continue;
+      }
+      idle = 0;
       for (const leg of legs) {
         if ((bot.me() as { map: string }).map !== leg.map) bot.travel(leg.map);
         bot.cell(leg.cell ?? findMonsterCell(leg.monster, leg.map));

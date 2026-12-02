@@ -1469,7 +1469,7 @@
     "name": null,
     "desc": null,
     "autoload": null,
-    "sha256": "4d25aebdfaf4c5910d39a8c369935d52e32adeb7179a578d5609bef4e30f7e96"
+    "sha256": "95c67b3960629f7cbeddac5e9ceec6ebb6ace1fd06eee127aa30c15005dc6780"
   },
   {
     "path": "lib/monsters.ts",
