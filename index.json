@@ -8,6 +8,14 @@
     "sha256": "9b16d1a86cdbd0bdbbd0925cac640a1d269b3c225a17a839c7f0cadbc0ede06f"
   },
   {
+    "path": "bots/class/kathool-adept/01-ka-prerequisites.ts",
+    "kind": "bots",
+    "name": "Kathool Adept - prerequisites",
+    "desc": "Gates for the class quests: level 80, the Sea Voice chapter, Somnia rank 10 and Fishing rank 10.",
+    "autoload": null,
+    "sha256": "b2a07fedf71cf0538fc6d86299ba2e99e529027a7b185b486b4ced2fa9082f3b"
+  },
+  {
     "path": "bots/class/kings-echo.ts",
     "kind": "bots",
     "name": "King's Echo",
