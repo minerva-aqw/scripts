@@ -1080,6 +1080,14 @@
     "sha256": "b76e23869e4ed350789276f8c37e545fd5ac8605e1c7126b27a1429532af2b57"
   },
   {
+    "path": "bots/story/queen-of-monsters/02-infernal-arena.ts",
+    "kind": "bots",
+    "name": "Infernal Arena",
+    "desc": "Walk the Infernal Arena chain through Na'al, which unlocks the arena's merge shop.",
+    "autoload": null,
+    "sha256": "bb6182974454a0181efdae341be444f440de190710b8dc3829f1f0cd04352a11"
+  },
+  {
     "path": "bots/story/shadowfalls-rise.ts",
     "kind": "bots",
     "name": "Shadowfall's Rise",
