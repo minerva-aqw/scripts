@@ -189,7 +189,7 @@
     "name": "ArchPaladin",
     "desc": "Unlock the ArchPaladin class: the eight class quests with the two unlocks they hide, and the class itself.",
     "autoload": null,
-    "sha256": "3f7ad6a11f24c9f94665b72ec81d54e109eb85e1146d30557ebd06561cb57b64"
+    "sha256": "9a5eee4f8c4b8cf84d53e979328ff08de6c707ae7960854b1a4f4e4ba60bb23e"
   },
   {
     "path": "bots/class/kathool-adept/01-ka-prerequisites.ts",

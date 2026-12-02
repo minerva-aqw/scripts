@@ -301,11 +301,14 @@ function lastQuests(): void {
 if (held(CLASS_ITEM) || ownedClass(CLASS)) {
   bot.notify("ArchPaladin already owned");
 } else {
-  // The shop's own gate: everything below is an hour of work that a rank it
-  // cannot open would throw away.
-  const good = (bot.rep(1) as { rank: number }).rank;
-  if (good < 10) {
-    stopRun("archpaladin: the class shop needs Good rank 10, this character is rank " + good);
+  // The shop's own gate: everything below is an hour of work a rank it cannot
+  // open would throw away. Read by name, the way the client resolves a faction
+  // (`sName` exactly) and `bots/rep/good.ts` reads it too; a record this run
+  // cannot read is no verdict at all, so the shop buy at the end stays the
+  // authority.
+  const good = bot.rep("Good") as { found: boolean; rank: number };
+  if (good.found && good.rank < 10) {
+    stopRun("archpaladin: the class shop needs Good rank 10, this character is rank " + good.rank);
   }
   if (!bot.quest(SLOT_LAST).done()) {
     if (!bot.quest(5464).done()) unlockUndeadEnergy();
