@@ -272,6 +272,14 @@
     "sha256": "3f8b76be34ee15d41249596c635cdc883a0a1447e263b7e2d8cfce13886b825e"
   },
   {
+    "path": "bots/rep/good.ts",
+    "kind": "bots",
+    "name": "Good reputation",
+    "desc": "Farm the Good faction to rank 10: slimes to rank 4, then the sewer or tomb quests, or the PoisonForest loyalty quest once that story is done.",
+    "autoload": null,
+    "sha256": "23603b33cf8b0af2cc3a9b467f9dd4bb467a2269814f0356877119a6c2267002"
+  },
+  {
     "path": "bots/rep/loremaster.ts",
     "kind": "bots",
     "name": "Loremaster reputation",
