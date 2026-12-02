@@ -89,7 +89,19 @@ if (bag(CARD) > 0) {
   }
 
   drop("Dread Deadmoor BattleAxe", 1, "deadmoor", "Lucid Nightmare", "r31");
-  drop("SMU Brutalcorn's Horn", 77, "ultrabrutalcorn", "SMU BrutalCorn", "r2");
+  // An ultra-tuned room: one fight can outlast the default fight ceiling.
+  if (bag("SMU Brutalcorn's Horn") < 77) {
+    bot.farm({
+      itemName: "SMU Brutalcorn's Horn",
+      qty: 77,
+      monster: "SMU BrutalCorn",
+      map: "ultrabrutalcorn",
+      cell: "r2",
+      timeout: 1800,
+      noProgressTimeout: 0,
+      notify: "SMU Brutalcorn's Horn {held}/{qty}",
+    });
+  }
   merge(2434, "arcana", CARD);
   if (bag(CARD) < 1) stopRun("arcana invoker: card 7 did not merge at 2434");
   bot.notify("Arcana Invoker: card 7 merged");

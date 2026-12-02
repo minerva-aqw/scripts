@@ -52,6 +52,8 @@ if (bag(CARD) > 0) {
       monster: "Escherion",
       blockers: ["Staff of Inversion"],
       map: "escherion",
+      // The same screen the forge and Blade of Awe bots fight him on.
+      cell: "Boss",
       timeout: 1800,
       noProgressTimeout: 0,
       notify: "Staff of Inversion {held}/{qty}",

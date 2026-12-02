@@ -13,7 +13,7 @@
     "name": "Arcana Invoker - Card 1",
     "desc": "Magician's Desire (85452): Staff of Inversion, BattleMage Armor, Nightlocke War Staff, Calamitous Warlic's Tome, merged at 2434 in arcana.",
     "autoload": null,
-    "sha256": "e07be41316d046facd0d39c5de9026511e65d842153d406b56728dc5e6c55673"
+    "sha256": "1dc8eca447b4c1c806aad4c2bb660e7ca6dafa70a6d0ca0c346cd62f92e2646e"
   },
   {
     "path": "bots/class/arcana-invoker/02-card-02.ts",
@@ -61,7 +61,7 @@
     "name": "Arcana Invoker - Card 7",
     "desc": "Chariot's Triumph (85463): Racing Trophy 300, Sphinx Sentinel, Dread Deadmoor BattleAxe, SMU Brutalcorn's Horn 77, merged at 2434 in arcana.",
     "autoload": null,
-    "sha256": "0dce37f28006039073c50eaebf9743cd603d99e5c8bd82ca414a8b9904463f21"
+    "sha256": "9926c5d61215575571ec19aa0430b1fceaec8d223218cadf4d6f949d33334b86"
   },
   {
     "path": "bots/class/arcana-invoker/08-card-08.ts",
