@@ -544,6 +544,14 @@
     "sha256": "4aef6a0c0f509e4e1f7f815b8eddf9afda892aa1c40c9fcdb8e510ea64fe1f52"
   },
   {
+    "path": "bots/farm/nation/malgor-set.ts",
+    "kind": "bots",
+    "name": "Malgor's Armor Set",
+    "desc": "Quest 9127 in fireavatar for ShadowLord's Helm and Malgor the ShadowLord: thirty Gold Voucher 500k and six Shadow of War merge pieces, two turn-ins for the two rewards.",
+    "autoload": null,
+    "sha256": "41e64021599d12590580d143cc91b8f18439d6cdb0739d153a06b18c20f230c6"
+  },
+  {
     "path": "bots/farm/nation/nulgath-demands-work.ts",
     "kind": "bots",
     "name": "Nulgath Demands Work",
