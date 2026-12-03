@@ -632,6 +632,14 @@
     "sha256": "e4408e1196877b7e133fd13713e837d50ba9c29d47ee2d1a2ae22102e6e4eca9"
   },
   {
+    "path": "bots/forge/03-weapon-smite.ts",
+    "kind": "bots",
+    "name": "Smite",
+    "desc": "Unlock the Smite Forge weapon enhancement (quest 8740): Escherion's Chaotic Power, the Ultra Battle Gem's Gem Power, the Pure Shadowscythes' Empowered Essence, Death's Power and ten Power Tonics.",
+    "autoload": null,
+    "sha256": "cecf061aa96ff6c85d9479ea01b046e3536107d7905ef5201bcaaec8d37eaa93"
+  },
+  {
     "path": "bots/forge/08-weapon-elysium.ts",
     "kind": "bots",
     "name": "Elysium",
@@ -640,7 +648,7 @@
     "sha256": "5653f0031b9a7d73b5efae3acc93bb9ab17b908af0336ea329e17c316e0dac6e"
   },
   {
-    "path": "bots/forge/09-weapon-ravenous.ts",
+    "path": "bots/forge/10-weapon-ravenous.ts",
     "kind": "bots",
     "name": "Ravenous",
     "desc": "Unlock the Ravenous Forge weapon enhancement: turn 10 Roentgenium of Nulgath into a Gluttonous Maw at the Prime Fiend Shard's own shop, then hand it in at /forge.",
