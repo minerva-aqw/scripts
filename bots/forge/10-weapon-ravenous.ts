@@ -20,15 +20,11 @@ const ROENTS = "Roentgenium of Nulgath";
 const ROENTS_NEEDED = 10;
 
 const GATE_ROUTE =
-  "the Fiend Shard chain (9555 through " +
-  GATE +
-  ") has no bot in this tree yet — docs/analyzed/ravenous-fiend-shard-questline.md is the plan for it";
+  "bots/story/nation/fiend-shard.ts walks the Fiend Shard chain (9555 through " + GATE + ")";
 const VHL_ROUTE =
-  "nothing in this tree builds " +
-  VHL +
-  "; refs/skua-scripts/Nation/VHL/VoidHighlordsChallenge.cs is the reference";
+  "nothing in the library builds the " + VHL + " class yet — the Void Highlord Challenge questline is where it starts";
 const ROENTS_ROUTE =
-  "quest 5660 (Void Highlord Challenge) pays them and its Elders' Blood leg is a daily, so ten roents is ten resets; nothing in this tree farms quest 5660 yet";
+  "bots/farm/nation/roents.ts turns quest 5660 in for them, and its Elders' Blood leg is a daily, so ten roents is ten resets";
 
 /// A class that has to be owned before the quest can be accepted, not an item
 /// the quest spends: the record is read, never unbanked.

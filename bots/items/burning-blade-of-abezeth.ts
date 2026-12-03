@@ -29,7 +29,7 @@ if (heldQty(ITEM) > 0) {
         GATE +
         " (FINAL FIGHT!, /" +
         ARENA +
-        ") done, and the Celestial Arena chapter has no bot in this tree yet"
+        ") done — bots/story/queen-of-monsters/03-celestial-arena.ts walks it"
     );
   }
 

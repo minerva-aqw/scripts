@@ -20,7 +20,7 @@ const TARO = "Taro Blademaster";
 // sits inside the Tercessuinotlim map chain rather than in a file of its own.
 const UNLOCK = 9541;
 const UNLOCK_ROUTE =
-  "quest 9540 (Death's Head Demolished, citadel/Death's Head) then 9541, walked by refs/skua-scripts/Story/Nation/Tercessuinotlim.cs — this tree has no tercessuinotlim story bot yet";
+  "run bots/story/nation/abyssal-contract.ts (quest 9540 Death's Head in citadel, then 9541), after bots/story/nation/tercessuinotlim.ts";
 
 // The member route buys Taro's Manslayer off quest 1111 (Gem of Nulgath plus a
 // Dark Makai Rune) and is faster; it also needs the Gem front, so this bot

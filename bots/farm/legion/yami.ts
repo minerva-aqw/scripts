@@ -16,7 +16,7 @@ const CELL = "r2";
 // this quest: 7419 Shadows Encroach through 7428 Underfiend.
 const UNLOCK = 7428;
 const UNLOCK_ROUTE =
-  "run the Shadows of War DarkAlly chapter (7419 through 7428), which refs/skua-scripts/Story/ShadowsOfWar/CoreSoW.cs walks — this tree's chapter bots 01 through 07 stop at 6974, so 08 DarkAlly is still unwritten";
+  "run bots/story/shadows-of-war/08-dark-ally.ts (7419 through 7428), which opens darkally";
 
 if (heldQty(YAMI) >= WANT) {
   bot.notify("Yami x" + WANT + " already held");

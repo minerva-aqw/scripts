@@ -37,10 +37,10 @@ const DRAGONSOUL_NAME = "DragonSoul Shinobi";
 const YAMI = 53846;
 const YAMI_NEED = 3;
 const YAMI_ROUTE =
-  "it comes from quest 7409's Dark Wisps in darkally, behind the Shadows of War story (DarkAlly, 7419 through 7428), and refs/skua-scripts/Legion/YamiNoRonin/CoreYnR.cs is the reference";
+  "bots/farm/legion/yami.ts turns quest 7409 in for it, once bots/story/shadows-of-war/08-dark-ally.ts opens darkally";
 
 const TOKEN_ROUTE =
-  "quest 7924 needs the Yokai questline open — refs/skua-scripts/Story/Yokai/ is the reference, and this tree has no yokai story bot yet";
+  "quest 7924 needs the Yokai questline open, and nothing in the library walks that one yet";
 
 function heldOf(item: number | string): number {
   return (bot.itemState(item) as { qty?: number }).qty || 0;

@@ -19,7 +19,7 @@ const CLASS_SHOP = 170;
 const CLASSHALLA = "classhalla";
 
 const CLASS_ROUTE =
-  "Classhalla rent sells it for gold and refs/skua-scripts/Enhancement/UnlockForgeEnhancements.cs ranks it up before taking the quest";
+  "Classhalla rent sells it for gold, and it has to be ranked before the quest takes it";
 
 function owned(item: number | string): boolean {
   const record = bot.itemState(item) as { presence: string; banked: string };

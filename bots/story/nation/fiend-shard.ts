@@ -13,28 +13,26 @@ const ESSENCE_CELL = "m2";
 type Need = { item: number; qty: number; name: string; route: string };
 type Link = { quest: number; level: number; essence: number; needs: Need[] };
 
-const NATION_SHOP =
-  "refs/skua-scripts/Nation/MergeShops/NationMerge.cs merges it in shadowblast at Lucia's Nation shop";
-const DIAMOND_SHOP =
-  "refs/skua-scripts/Nation/MergeShops/NulgathDiamondMerge.cs merges it in evilwarnul at Dilligas' Nulgath Diamond shop";
-const ORB_SHOP =
-  "refs/skua-scripts/Nation/Various/ArchFiendEnchantedOrbs.cs merges it in tercessuinotlim at Lae's shop";
-const REFUGE_SHOP =
-  "refs/skua-scripts/Nation/MergeShops/VoidRefugeMerge.cs merges it in voidrefuge";
+// The map and the NPC behind each route sit in the reference merges; the paths
+// stay out of the strings because a stop message is read in game, where they
+// name nothing.
+const NATION_SHOP = "it merges in shadowblast at Lucia's Nation shop";
+const DIAMOND_SHOP = "it merges in evilwarnul at Dilligas' Nulgath Diamond shop";
+const ORB_SHOP = "it merges in tercessuinotlim at Lae's shop";
+const REFUGE_SHOP = "it merges in voidrefuge";
 const DIRTLICKER_SHOP =
-  "refs/skua-scripts/Nation/MergeShops/DirtlickersMerge.cs merges it in archportal, for Favor 20, Approval 40, Gem of Nulgath 10 and a Raw Dreadsaw";
+  "it merges in archportal, for Favor 20, Approval 40, Gem of Nulgath 10 and a Raw Dreadsaw";
 const TEMPLE_SHOP =
-  "refs/skua-scripts/Nation/MergeShops/TempleDelveMerge.cs merges it in templedelve, and its Void Nation Ritualist leg drops off the Doomed Fiend there";
-const SHOGUN_SHOP = "refs/skua-scripts/Nation/MergeShops/DilligasMerge.cs merges it";
+  "it merges in templedelve, and its Void Nation Ritualist leg drops off the Doomed Fiend there";
+const SHOGUN_SHOP = "it merges in evilwarnul at Dilligas' shop";
 const DRAGONBONE =
-  "quest 629 Combat Style: Dragonbone Axe pays it — refs/skua-scripts/Nation/CoreNation.cs farms the Uni 13 and the gems it wants";
-const PALADIN = "quest 5827 Deeper and Deeper into Darkness pays it — refs/skua-scripts/Nation/Various/VoidPaladin.cs";
-const SPARTAN = "quest 5982 Void Spartan pays it — refs/skua-scripts/Nation/Various/VoidSpartan.cs";
-const SWIRLING =
-  "the Swirling Abyss quest pays it — refs/skua-scripts/Nation/Various/SwirlingTheAbyss.cs";
-const WRATH = "refs/skua-scripts/Other/Weapons/WrathofNulgath.cs";
-const AVENGER = "quest 5025 Eternal Rest pays it — refs/skua-scripts/Other/Weapons/VoidAvengerScythe.cs";
-const DEATHLORD = "quest 7899/7900 pay it — refs/skua-scripts/Nation/Various/ArchfiendDeathLord.cs";
+  "quest 629 Combat Style: Dragonbone Axe pays it, on the same nation reagents the other links farm";
+const PALADIN = "quest 5827 Deeper and Deeper into Darkness pays it";
+const SPARTAN = "quest 5982 Void Spartan pays it";
+const SWIRLING = "the Swirling Abyss quest pays it";
+const WRATH = "the Wrath of Nulgath questline drops it, and nothing in the library farms that yet";
+const AVENGER = "quest 5025 Eternal Rest pays it";
+const DEATHLORD = "quests 7899 and 7900 pay it";
 const DOOMBLADE = "bots/farm/nation/nulgath-demands-work.ts turns quest 5259 in for it";
 const ROENTS = "bots/farm/nation/roents.ts — one roent is one daily Elders' Blood, so ten is ten resets";
 const TAINTED = "bots/farm/nation/reagents-no-pets.ts fills 1000 in one run";
@@ -44,8 +42,7 @@ const GEM = "bots/farm/nation/reagents-no-pets.ts fills 1000 in one run";
 const UNI13 = "bots/farm/nation/reagents-no-pets.ts fills 13 in one run";
 const BLOOD_GEM =
   "bots/farm/nation/bloody-chaos.ts holds six a run, so a hundred is seventeen of them";
-const TOTEM =
-  "there is no Totem of Nulgath bot in this tree yet — refs/skua-scripts/Nation/CoreNation.cs has both the wheel and Taros' method";
+const TOTEM = "bots/farm/nation/totems.ts turns quest 726 in for it";
 
 const LINKS: Link[] = [
   {

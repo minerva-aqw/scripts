@@ -533,7 +533,7 @@
     "name": "Yami",
     "desc": "Turn Embracing Darkness (7409) in for Yami: 444 Dark Wisps off the r2 monsters in darkally a Yami, three Yami for Praxis.",
     "autoload": null,
-    "sha256": "2c76d2248554b7bc38f6ac378ad4076454e550ebd4dd6d4782848c4f47e432e6"
+    "sha256": "42d721be18516433daffc68ac35bec2e2310607f49bda520b2d4acb5786b59cf"
   },
   {
     "path": "bots/farm/nation/bloody-chaos.ts",
@@ -557,7 +557,7 @@
     "name": "The Power of Darkness",
     "desc": "The Ebony Chest chain behind The Power of Darkness: the ??? row off The Dark Box, the three dreadfire keys into an Arcane Lodestone, the Mercury Elixir, then the two shop rows Acheron buys.",
     "autoload": null,
-    "sha256": "661ab21cc1ae8a0eb8937a5215433d84d31c5421bec984db32881eff5d594446"
+    "sha256": "5559c41593e22cc2704f7b74c3cbe141448066432a8a82648df29628c8d7791f"
   },
   {
     "path": "bots/farm/nation/reagents-no-pets.ts",
@@ -597,7 +597,7 @@
     "name": "Totem of Nulgath",
     "desc": "Turn Totem of Nulgath (726) in from 25 Essence of Nulgath and one Taro's Manslayer a totem: Dark Makai and the Taro Blademaster in tercessuinotlim.",
     "autoload": null,
-    "sha256": "c2611c531bf0e8afdc1662cb848338742f8e6e0330ec2fa2fbef3eff02ac0d1d"
+    "sha256": "dabe69a97e20543eba6e0ecc550e6e929265634c18b14d5fd25e0ebf639fea4f"
   },
   {
     "path": "bots/farm/nation/uni-34.ts",
@@ -701,7 +701,7 @@
     "name": "Anima",
     "desc": "Unlock the Anima Forge helm enhancement: the Warrior class from Classhalla and 650 Ethereal Essence from the Tower of Doom's floor 8.",
     "autoload": null,
-    "sha256": "2f30504666879b49d677f28d357f6bb41894e64d0c6d9fc66502c24cb491e618"
+    "sha256": "f18419133b1944937ba2cdd4ef62256143e8a27b72dc5dc5d2d9523e43b75dc6"
   },
   {
     "path": "bots/forge/04-weapon-praxis.ts",
@@ -709,7 +709,7 @@
     "name": "Praxis",
     "desc": "Unlock the Praxis Forge weapon enhancement: three shop armors, the Dragon Rogue off Ektorax and the DragonSoul Shinobi for 100 Dragon Shinobi Tokens, into quest 9171.",
     "autoload": null,
-    "sha256": "98f7775a31a5263c1be0d1e8dc84bd79eba08540009de12d71f60e4b58e8820a"
+    "sha256": "a9718ceced4e296f8f51aac01173d75e1d3df30bde13f561f6b33df8767a4f1f"
   },
   {
     "path": "bots/forge/05-cape-penitence.ts",
@@ -725,7 +725,7 @@
     "name": "Pneuma",
     "desc": "Unlock the Pneuma Forge helm enhancement: the Mage class from Classhalla and 650 Ethereal Essence from the Tower of Doom's floor 8.",
     "autoload": null,
-    "sha256": "3da23dde163140134735313b02c14ae30d331ba4702e520a0cfc6335ace93a4b"
+    "sha256": "e5f18d8ea6b8fb236f1f98837aa79878e3f80f081f1d5467db2b7ae2b9d9cae8"
   },
   {
     "path": "bots/forge/06-cape-lament.ts",
@@ -741,7 +741,7 @@
     "name": "Acheron",
     "desc": "Unlock the Acheron Forge weapon enhancement: twenty Dark Potions off the Dark Box quest and The Mortal Coil off Nulgath, into quest 8820.",
     "autoload": null,
-    "sha256": "700aea959d9c6ec825e53eb6f33444a6341ccc821d963306eed0288f6a85bc48"
+    "sha256": "2a133a2281b0a61342ebe45a89be3f7c5041c6535e297d687ed87575df919609"
   },
   {
     "path": "bots/forge/08-weapon-elysium.ts",
@@ -757,7 +757,7 @@
     "name": "Ravenous",
     "desc": "Unlock the Ravenous Forge weapon enhancement: turn 10 Roentgenium of Nulgath into a Gluttonous Maw at the Prime Fiend Shard's own shop, then hand it in at /forge.",
     "autoload": null,
-    "sha256": "329b5769a1008bb8429f254f5fd3fa3c040da1054970dd647ad01e0e332c7c9b"
+    "sha256": "4f650bd1f6fc9450e6f453ff8197ef7e3eac9cbff4a291db166e0a09d8335950"
   },
   {
     "path": "bots/items/apprentice-of-awe.ts",
@@ -797,7 +797,7 @@
     "name": "Burning Blade Of Abezeth",
     "desc": "Merge 41453 at the Celestial Champion shop (1474) in /celestialarena from 20 Champion Sash off Aranx and 3 Gold Voucher 500k.",
     "autoload": null,
-    "sha256": "120708697b89f03f6cd0f1f1454b6799cb3f167b5f8e826c7887925ee1774710"
+    "sha256": "4193f9f125ffa60f2d9887466d6eab3f90cf515bfd6076a1432d9a9440fd3fae"
   },
   {
     "path": "bots/items/doomtech-doomknight.ts",
@@ -1269,7 +1269,7 @@
     "name": "Fiend Shard",
     "desc": "Walk the Fiend Shard chain (9555 through 9559) that opens the Prime Fiend Shard's own shop: farms Essence of Nulgath here and stops naming the merge and resource fronts each link still needs.",
     "autoload": null,
-    "sha256": "7d509820122ccf6080edee9de30b32960a4cae44a6dd040b3a9291c4e8eae532"
+    "sha256": "ff6bfd74ac8f3b6b891d3223c21a264b69d03e04c302ee2820474947474f3f30"
   },
   {
     "path": "bots/story/nation/tercessuinotlim.ts",

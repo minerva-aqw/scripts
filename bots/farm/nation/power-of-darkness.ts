@@ -44,7 +44,7 @@ function darkBoxHeld(): void {
       box +
       " and Dark Key " +
       key +
-      "; the pair comes out of the monthly treasure chest, which this tree has no bot for"
+      "; the pair comes out of the monthly treasure chest, so open it before running this"
   );
 }
 
@@ -119,21 +119,21 @@ if (heldQty(POWER) >= 1) {
     );
   }
 
-  // Both shop rows are rows, not quests, and this tree carries no shop data:
-  // the ids are the merge's own, so the two buys are named for the hand.
+  // Neither shop row is a quest, and this tree carries no shop data: the rows
+  // are named for the hand rather than guessed at.
   if (!bot.quest(TYNDARIUS).done()) {
     stopRun(
       "power of darkness: the chest chain is done and the rest is three shop rows — buy Void Lodestone at shop 1381 in doomwood (it takes the Arcane Lodestone and the Mercury Elixir), finish Tyndarius (quest " +
         TYNDARIUS +
-        ", the InnerShadows chain after bots/story/shadows-of-war/08-dark-ally.ts, walked by refs/skua-scripts/Story/ShadowsOfWar/CoreSoW.cs), then buy " +
+        ", the InnerShadows chain that follows bots/story/shadows-of-war/08-dark-ally.ts), then buy " +
         POWER +
         " at shop 1380 in tercessuinotlim"
     );
   }
 
   stopRun(
-    "power of darkness: " +
+    "power of darkness: Tyndarius is done and " +
       POWER +
-      " is not held and its shop row is not in this tree's data — buy it at shop 1380 in tercessuinotlim with the Void Lodestone in the bag"
+      " is still not in the bag — buy it at shop 1380 in tercessuinotlim"
   );
 }

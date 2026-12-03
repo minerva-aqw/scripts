@@ -20,9 +20,13 @@ const POWER_ROUTE =
   DARK_BOX +
   " and Dark Key " +
   DARK_KEY +
-  ", which come from quest 5723's keys in dreadfire and then the Golden Key at the house shop 336; the shop is also behind Void Lodestone (quest 5723 through 5757 and doomwood 1381) and SoW.Tyndarius, so refs/skua-scripts/Enhancement/UnlockForgeEnhancements.cs is the reference for all of it";
+  ", which wants the Dark Box " +
+  DARK_BOX +
+  " and the Dark Key " +
+  DARK_KEY +
+  " in the bag; the pair comes out of the monthly treasure chest and the Ebony Chest chain, and the shop row also stays shut until Void Lodestone is bought at the doomwood shop 1381 and Tyndarius' InnerShadows chain is done";
 
-// The Dark Box 5710 is repeatable and its reward list is eighteen rows wide.
+// The Dark Box 5710 is repeatable and its reward list is seventeen rows wide.
 // Counting the client's own order: 0 Heavy Bag of Gold through 13 Sinister
 // Black Knight Shroud, 14 "???", 15 Class Boost, 16 Dark Potion.
 const POTION = 38575;
