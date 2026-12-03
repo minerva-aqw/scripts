@@ -1048,6 +1048,14 @@
     "sha256": "1c28bfdfb69cf0e6a17a0c83bcf7813b0d24b2e78f2aa56fc215f4b89418f238"
   },
   {
+    "path": "bots/rep/mysterious-dungeon.ts",
+    "kind": "bots",
+    "name": "Mysterious Dungeon reputation",
+    "desc": "Farm the repeatable Cursed Artifact Shop quest until the faction reaches rank 10.",
+    "autoload": null,
+    "sha256": "c63d78f5fc914afae18c61e4357650d4cbc023e579df925b99f8a2555631bd2d"
+  },
+  {
     "path": "bots/rep/mythsong.ts",
     "kind": "bots",
     "name": "Mythsong reputation",
