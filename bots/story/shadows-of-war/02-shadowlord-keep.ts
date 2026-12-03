@@ -1,0 +1,78 @@
+/// name: Shadowlord Keep
+/// desc: Complete Shadowlord Keep, the second chapter of the Shadows of War saga: nine quests through the keep and out the portal.
+
+const KEEP = "shadowlordkeep";
+const STREAM = "timestream";
+const LAST = 6864;
+
+const MINION = 48344;
+const CAVE_IN = 48345;
+const GUNPOWDER = 48346;
+const TORCH = 48347;
+const CLOTH = 48348;
+const FUSE = 48349;
+const CREATURES = 48350;
+const POTION = 48351;
+const STRAY = 48352;
+const OVERLOADED = 48353;
+const GUARD = 48354;
+const PORTAL = 48355;
+
+// Slot 304 8-16. The chapter's map objects are its own gates (the cave-in, the
+// fuse, the field, the portal), so each is a gather step on this chapter's map.
+if (!bot.quest(LAST).done()) {
+  bot.questPlan(6856, {
+    "48344": [
+      { farm: { item: MINION, monster: "Shadow Gunner", map: KEEP, source: "temp", pickup: MINION } },
+    ],
+    "48345": [{ gather: { id: 6390, map: KEEP } }],
+  });
+
+  bot.questPlan(6857, {
+    "48346": [
+      { farm: { item: GUNPOWDER, monster: "Shadow Gunner", map: KEEP, source: "temp", pickup: GUNPOWDER } },
+    ],
+  });
+
+  bot.questPlan(6858, {
+    "48348": [{ farm: { item: CLOTH, monster: "Shadow Mage", map: KEEP, source: "temp", pickup: CLOTH } }],
+    "48347": [{ farm: { item: TORCH, monster: "Shadow Mage", map: KEEP, source: "temp", pickup: TORCH } }],
+  });
+
+  bot.questPlan(6859, {
+    "48349": [{ gather: { id: 6391, map: KEEP } }],
+  });
+
+  bot.questPlan(6860, {
+    "48350": [
+      { farm: { item: CREATURES, monster: "Shadow Imp", map: KEEP, source: "temp", pickup: CREATURES } },
+    ],
+  });
+
+  bot.questPlan(6861, {
+    "48351": [
+      { farm: { item: POTION, monster: "Shadow Mage", map: KEEP, source: "temp", pickup: POTION } },
+    ],
+  });
+
+  bot.questPlan(6862, {
+    "48352": [
+      { farm: { item: STRAY, monster: "Stray Energy", map: KEEP, source: "temp", pickup: STRAY } },
+    ],
+    "48353": [{ gather: { id: 6392, map: KEEP } }],
+  });
+
+  bot.questPlan(6863, {
+    "48354": [
+      { farm: { item: GUARD, monster: "Portal Guard", map: KEEP, source: "temp", pickup: GUARD } },
+    ],
+  });
+
+  // The portal itself is in the Timestream room, which is why the chapter's
+  // last step travels out of the keep.
+  bot.questPlan(6864, {
+    "48355": [{ gather: { id: 6393, map: STREAM } }],
+  });
+
+  bot.notify("Shadowlord Keep: portal open");
+}

@@ -1216,6 +1216,30 @@
     "sha256": "b68aaf85b62fa91588203aedfa690015d797d777beed0c6da9cdddbaef8c6fe2"
   },
   {
+    "path": "bots/story/shadows-of-war/01-shadow-war.ts",
+    "kind": "bots",
+    "name": "Shadow War",
+    "desc": "Complete Shadow War, the opening chapter of the Shadows of War saga: seven quests from the village defence to Malgor.",
+    "autoload": null,
+    "sha256": "dfc4b6ce25eb4cc2c7b99731dcbb320552dd6411ffb5d158ae12c495b3b0584a"
+  },
+  {
+    "path": "bots/story/shadows-of-war/02-shadowlord-keep.ts",
+    "kind": "bots",
+    "name": "Shadowlord Keep",
+    "desc": "Complete Shadowlord Keep, the second chapter of the Shadows of War saga: nine quests through the keep and out the portal.",
+    "autoload": null,
+    "sha256": "09bf4ad71ebedfbfccd5c5879ba88735a8c93f5cc00514f5ea969f74768a395e"
+  },
+  {
+    "path": "bots/story/shadows-of-war/03-timestream.ts",
+    "kind": "bots",
+    "name": "Timestream",
+    "desc": "Complete Timestream, the third chapter of the Shadows of War saga: nine spacetime energies, the rift, and ShadowKnight Gar.",
+    "autoload": null,
+    "sha256": "a5f8ddf2aa7fa14f8667959fccb445d6e49da60c9d10d7b8a583b05ec59765f7"
+  },
+  {
     "path": "bots/story/throne-of-darkness/castle-of-bones.ts",
     "kind": "bots",
     "name": "Castle of Bones",
