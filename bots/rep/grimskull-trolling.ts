@@ -61,20 +61,36 @@ const GAOL = [
   { travel: { map: OUT } },
 ];
 
-// The weapons are what the boulder answers to, and none of them is a rep
-// grind: a missing one is a quest this bot does not run for you.
-function weapons(): void {
-  const smite = bot.ensureItemState(SMITE, 1) as { ok: boolean };
-  if (!smite.ok) {
-    stopRun("grimskull trolling reputation: no Smite (70990); run Forge: Smite at forge 2142 first");
+// The gaol's boulders answer to their own weapon, and the first one answers to
+// the Smite enhancement itself: quest 9463 keeps item 70990 Smite, so the buy is
+// part of the chain, not a boost. Both are plain shop buys the reference makes,
+// so the bot tries the buy and lets a refusal name the unlock it needs.
+function need(
+  shopMap: string,
+  shopId: number,
+  item: number | string,
+  want: string,
+  why: string
+): void {
+  const held = bot.ensureItemState(item, 1) as { ok: boolean };
+  if (held.ok) return;
+  // A shop is only served in its own map; loading it from elsewhere is
+  // unanswered and can drop the session.
+  bot.travel(shopMap);
+  const bought = bot.buyItemState(shopId, item, 1) as { ok: boolean; status: string };
+  if (!bought.ok) {
+    stopRun("grimskull trolling reputation: " + want + " not bought (" + bought.status + "); " + why);
   }
+}
+
+function weapons(): void {
+  need("forge", 2142, SMITE, "Smite", "run Forge: Smite first");
+  need("hyperspace", 194, HAMMER, "J6's Hammer", "run the J6 saga first");
+  // The Scythe of Azalith is an Infernal Arena merge: its turn-in materials
+  // are a farm of their own, so this bot carries it, never buys it.
   const scythe = bot.ensureItemState(AZALITH, 1) as { ok: boolean };
   if (!scythe.ok) {
     stopRun("grimskull trolling reputation: no " + AZALITH + "; run the Infernal Arena merge first");
-  }
-  const hammer = bot.ensureItemState(HAMMER, 1) as { ok: boolean };
-  if (!hammer.ok) {
-    stopRun("grimskull trolling reputation: no " + HAMMER + "; run the J6 saga and buy it from hyperspace 194 first");
   }
 }
 
