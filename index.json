@@ -1144,6 +1144,14 @@
     "sha256": "43ca0963aa57655745fe9042d99d6933de202142d03667572f88fc20fbfe76f7"
   },
   {
+    "path": "bots/story/nation/fiend-shard.ts",
+    "kind": "bots",
+    "name": "Fiend Shard",
+    "desc": "Walk the Fiend Shard chain (9555 through 9559) that opens the Prime Fiend Shard's own shop: farms Essence of Nulgath here and stops naming the merge and resource fronts each link still needs.",
+    "autoload": null,
+    "sha256": "7d509820122ccf6080edee9de30b32960a4cae44a6dd040b3a9291c4e8eae532"
+  },
+  {
     "path": "bots/story/queen-of-monsters/01-celestial-realms.ts",
     "kind": "bots",
     "name": "Celestial Realm",
