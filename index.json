@@ -771,9 +771,9 @@
     "path": "bots/forge/09-weapon-dauntless.ts",
     "kind": "bots",
     "name": "Dauntless",
-    "desc": "Unlock the Dauntless forge weapon enhancement: the Malgor set and the Infernal Flame Pyromancer quest 9172 accepts only when owned, plus the fifteen ultra insignias it spends.",
+    "desc": "Unlock the Dauntless forge weapon enhancement: the Malgor set quest 9172 accepts only when owned, the ShadowFlame blade built off twenty elemental cores, and the thirty-five ultra insignias the set and the hand-in spend.",
     "autoload": null,
-    "sha256": "1f946c462dc6833054a2be69e9498b89100e8b4b193a05912699ea0ca288e5fd"
+    "sha256": "cf21b1197e4e51e9c22848204a7beb60faa575096e4c2900b8fc94cf3173dd8e"
   },
   {
     "path": "bots/forge/10-weapon-ravenous.ts",
