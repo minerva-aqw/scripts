@@ -1232,6 +1232,14 @@
     "sha256": "4f49208e88569a5f00389ee1a8e0fe0a80431344b12f1a79ff506c50d3e1616d"
   },
   {
+    "path": "bots/story/nation/abyssal-contract.ts",
+    "kind": "bots",
+    "name": "Abyssal Contract",
+    "desc": "The two links that open tercessuinotlim's own quests: Beyond the Portal's Death's Head in citadel, then Contract With the Abyss.",
+    "autoload": null,
+    "sha256": "c468c1af3d137a4a7f648f7789e4305a0b8a02803407df45b115c94119ef6fb4"
+  },
+  {
     "path": "bots/story/nation/citadel-ruins.ts",
     "kind": "bots",
     "name": "Citadel Ruins",
