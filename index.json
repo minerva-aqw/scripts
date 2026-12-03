@@ -696,6 +696,14 @@
     "sha256": "3da23dde163140134735313b02c14ae30d331ba4702e520a0cfc6335ace93a4b"
   },
   {
+    "path": "bots/forge/06-cape-lament.ts",
+    "kind": "bots",
+    "name": "Lament",
+    "desc": "Unlock the Lament Forge cape enhancement: Smoldur's Flame Hearts, ULTRA Sepulchure's Doom Heart and the Mutated Plague's Bloodless Hearts behind the HazMat Suit, for quest 8823.",
+    "autoload": null,
+    "sha256": "d719de694848f35ab43c3c87b506b32f8d86d1880faddcc03bd3ead0b1da1da0"
+  },
+  {
     "path": "bots/forge/08-weapon-elysium.ts",
     "kind": "bots",
     "name": "Elysium",
