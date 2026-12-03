@@ -1248,6 +1248,14 @@
     "sha256": "7d509820122ccf6080edee9de30b32960a4cae44a6dd040b3a9291c4e8eae532"
   },
   {
+    "path": "bots/story/nation/tercessuinotlim.ts",
+    "kind": "bots",
+    "name": "Tercessuinotlim",
+    "desc": "Walk the Tercessuinotlim chain from Jadzia's Starting off Small through The Wanderer's Words, which opens the Dark Makai and the rest of the map's quests.",
+    "autoload": null,
+    "sha256": "0e121f14f3111d98c87e3245414f7b22adf829227daff3d6cf585da57bfc7032"
+  },
+  {
     "path": "bots/story/queen-of-monsters/01-celestial-realms.ts",
     "kind": "bots",
     "name": "Celestial Realm",
