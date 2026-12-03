@@ -135,7 +135,7 @@ if (heldQty(POWER) >= 1) {
     stopRun(
       "power of darkness: the Void Lodestone is bought and the row is still shut — finish Tyndarius (quest " +
         TYNDARIUS +
-        ", the InnerShadows chain that follows bots/story/shadows-of-war/08-dark-ally.ts)"
+        ", marched by bots/story/shadows-of-war/12-tyndarius.ts)"
     );
   }
 

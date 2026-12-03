@@ -62,7 +62,7 @@ const CORE_ROUTE =
 const TYNDARIUS_ROUTE =
   "quest " +
   TYNDARIUS_QUEST +
-  " opens fireavatar, and the InnerShadows chain that follows bots/story/shadows-of-war/08-dark-ally.ts walks up to it";
+  " opens fireavatar, and bots/story/shadows-of-war/12-tyndarius.ts walks up to it";
 const MERGE_ROUTE =
   "the sword is off the Titan now, so quest " +
   SET_QUEST +

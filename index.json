@@ -557,7 +557,7 @@
     "name": "The Power of Darkness",
     "desc": "The Ebony Chest chain behind The Power of Darkness: the ??? row off The Dark Box, the three dreadfire keys into an Arcane Lodestone, the Mercury Elixir, then the two shop rows Acheron buys.",
     "autoload": null,
-    "sha256": "e371f079f48af40c5e8e5ab0323328f69dab62871e1a811357db7102bc487c31"
+    "sha256": "a639ead37064945eebc6daf889005417fc42780ed6d07895a9f8524b4e36ae7b"
   },
   {
     "path": "bots/farm/nation/reagents-no-pets.ts",
@@ -773,7 +773,7 @@
     "name": "Dauntless",
     "desc": "Unlock the Dauntless forge weapon enhancement: the Malgor set quest 9172 accepts only when owned, the ShadowFlame blade built off twenty elemental cores, and the thirty-five ultra insignias the set and the hand-in spend.",
     "autoload": null,
-    "sha256": "cf21b1197e4e51e9c22848204a7beb60faa575096e4c2900b8fc94cf3173dd8e"
+    "sha256": "3dbcd6f50732aa40f369c9bc2f6990b32a9d246b2cc23c508271ccb99fe04ca5"
   },
   {
     "path": "bots/forge/10-weapon-ravenous.ts",
