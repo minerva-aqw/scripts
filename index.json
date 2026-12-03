@@ -192,6 +192,110 @@
     "sha256": "9a5eee4f8c4b8cf84d53e979328ff08de6c707ae7960854b1a4f4e4ba60bb23e"
   },
   {
+    "path": "bots/class/dragon-of-time/00-prerequisites.ts",
+    "kind": "bots",
+    "name": "Dragon of Time - prerequisites",
+    "desc": "The two gates the class sits behind: level 75 and Loremaster rank 4 for the librarium shop.",
+    "autoload": null,
+    "sha256": "61bd4c13bf33d9a0828ffd5dd4aee2c2cbd3b5589580f432d2450d641e70062c"
+  },
+  {
+    "path": "bots/class/dragon-of-time/01-acquiring-ancient-secrets.ts",
+    "kind": "bots",
+    "name": "Dragon of Time - Acquiring Ancient Secrets",
+    "desc": "Quest 7716: mummy glyphs, the librarium lore, historia pages, the Frost King's story and the bacon cat's memories.",
+    "autoload": null,
+    "sha256": "adb7756ec789feeb8af83963a0ee706cf9cf4d5a5e070248a8dc8a2dc5657717"
+  },
+  {
+    "path": "bots/class/dragon-of-time/02-time-to-train-yourself.ts",
+    "kind": "bots",
+    "name": "Dragon of Time - Time to Train Yourself",
+    "desc": "Quest 7717: Desoloth, Nythera, Goregold, Victorious and three Trigoras phase-two kills.",
+    "autoload": null,
+    "sha256": "9f5eedc73c4f52d6eb7f1954557925bc78fe766fee3af54fcf2c956e7ca4b81a"
+  },
+  {
+    "path": "bots/class/dragon-of-time/03-golden-blade-of-fate.ts",
+    "kind": "bots",
+    "name": "Dragon of Time - Golden Blade of Fate",
+    "desc": "The eleven-quest forge chain that pays the Golden Blade of Fate, 7718's first blade turn-in.",
+    "autoload": null,
+    "sha256": "c6842c974fadcbb4f4dcb7580d9ff7704177d4c139ad11ceab2afbc358d89b4d"
+  },
+  {
+    "path": "bots/class/dragon-of-time/04-pink-blade-of-destruction.ts",
+    "kind": "bots",
+    "name": "Dragon of Time - Pink Blade of Destruction",
+    "desc": "Forging a Friendship (7650): the dyes, the badges, the lab bosses and 500 Spirit Orbs, 7718's second blade turn-in.",
+    "autoload": null,
+    "sha256": "8ee1ef8900dd7ca5e4e5cb681c3e78f29cf25193aacfc50efbb95e589b9f1f5b"
+  },
+  {
+    "path": "bots/class/dragon-of-time/05-do-you-have-the-time.ts",
+    "kind": "bots",
+    "name": "Dragon of Time - Do You Have the Time?",
+    "desc": "Quest 7718: the stabilizer from Laken, the codex behind the Dragonoid's hour key, and one hundred timestream strings.",
+    "autoload": null,
+    "sha256": "81db2320c16371d4e8cf318f99a8e75dc2961b1d6e2b50551d2130fc960d498e"
+  },
+  {
+    "path": "bots/class/dragon-of-time/06-through-the-wormhole.ts",
+    "kind": "bots",
+    "name": "Dragon of Time - Through the Wormhole",
+    "desc": "Quest 7719: the Incarnation of Time, the portal war, the ChronoLord and Cornholio, for the Dragon of Time Armor.",
+    "autoload": null,
+    "sha256": "e94264e5248f2e55f0fc1982b7a736c22cd0b4b60319478471bc32d971d895ae"
+  },
+  {
+    "path": "bots/class/dragon-of-time/07-rend.ts",
+    "kind": "bots",
+    "name": "Dragon of Time - Rend",
+    "desc": "Quest 7720: the Dragon Summoner's portals, ten studied slashes and one hundred and twenty-five hydra fangs.",
+    "autoload": null,
+    "sha256": "5517b291752970d7c261b193dbccedc0e3895e4540ae0b8d09815e33c8e3d015"
+  },
+  {
+    "path": "bots/class/dragon-of-time/08-confluence-of-fates.ts",
+    "kind": "bots",
+    "name": "Dragon of Time - Confluence of Fates",
+    "desc": "Quest 7721: the void sword, a hundred Darkon receipts, Terrane's feather, the cross-dimensional armory, the star serpent and the collector's shop.",
+    "autoload": null,
+    "sha256": "430e86bdc7f6d2a04c94b84eb7d3181369cb8be5d45c4a9398e9497736e9b33a"
+  },
+  {
+    "path": "bots/class/dragon-of-time/09-dragons-will.ts",
+    "kind": "bots",
+    "name": "Dragon of Time - Dragon's Will",
+    "desc": "Quest 7722: slime, void dragon cells, ArchFiend plasma, kraken vertebrae, Dread Fang and the Ultra Chaos Dragon.",
+    "autoload": null,
+    "sha256": "b7374048decaee051e0631dc09834963f1d6022c54020c9435e79858a3c5c997"
+  },
+  {
+    "path": "bots/class/dragon-of-time/10-burning-fates.ts",
+    "kind": "bots",
+    "name": "Dragon of Time - Burning Fates",
+    "desc": "Quest 7723: three thousand fire essences, Akriloth's tongue, Ultra Phedra's embers and the Void Reaper's ashes.",
+    "autoload": null,
+    "sha256": "f2f4e601f605541b83abd41306b7b069e43f2efc0dc73a66493b4e1fda6b9bd0"
+  },
+  {
+    "path": "bots/class/dragon-of-time/11-heros-heartbeat.ts",
+    "kind": "bots",
+    "name": "Dragon of Time - Hero's Heartbeat",
+    "desc": "Quest 7724: the Mysterious Egg, a Conquered Past, one hundred Slugbutter trophies and Icewing's laurel \u2014 the class reward.",
+    "autoload": null,
+    "sha256": "2062b4c0ec5a417d48fa3be1cff3f627aa125caaa3902c63ba777d4637651d2f"
+  },
+  {
+    "path": "bots/class/dragon-of-time/12-im-loving-it-my-way.ts",
+    "kind": "bots",
+    "name": "Dragon of Time - I'm Loving It My Way",
+    "desc": "Quest 7725: the three horn and wing rows, one Borgar bought in Borgars per turn-in.",
+    "autoload": null,
+    "sha256": "32f5f75f2c75fda872ee787b3e07b331f6a2c15ee3b0be961f37c1348d99910b"
+  },
+  {
     "path": "bots/class/kathool-adept/01-ka-prerequisites.ts",
     "kind": "bots",
     "name": "Kathool Adept - prerequisites",

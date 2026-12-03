@@ -1,0 +1,88 @@
+/// name: Dragon of Time - Golden Blade of Fate
+/// desc: The eleven-quest forge chain that pays the Golden Blade of Fate, 7718's first blade turn-in.
+
+const BLADE = 38356;
+const LAST = 5679;
+
+const FRAGMENTS = 38345;
+const COIN = 38346;
+const FEATHER = 38347;
+const ARMOR_FRAGMENT = 38348;
+const SCALES = 38349;
+const SCENT = 38350;
+const SHARD = 38351;
+const SKULL = 38352;
+const DUST = 38353;
+const DARK_SPIRIT = 38354;
+const STRANGER = 38355;
+
+// Map objects are the ids the maps pass to their own getMapItem; the handler key
+// above each gather is the requirement item, a different number.
+const ORCPATH_OBJECT = 5143;
+const WELL_OBJECT = 5144;
+const YULGAR_OBJECT = 5145;
+
+function owned(id: number): boolean {
+  if (heldQty(id) > 0) return true;
+  return (bot.itemState(id) as { banked?: string }).banked === "present";
+}
+
+if (owned(BLADE)) {
+  bot.notify("Dragon of Time: Golden Blade of Fate already held");
+} else {
+  bot.questPlan(5669, {
+    [String(FRAGMENTS)]: [{ farm: { item: FRAGMENTS, monster: "Horc Tutor Trainer", map: "tutor" } }],
+  });
+
+  bot.questPlan(5670, {
+    [String(COIN)]: [{ farm: { item: COIN, monster: "Piggy Drake", map: "prison" } }],
+  });
+
+  bot.questPlan(5671, {
+    [String(FEATHER)]: [{ farm: { item: FEATHER, monster: "Phedra", map: "lavarun" } }],
+  });
+
+  bot.questPlan(5672, {
+    [String(ARMOR_FRAGMENT)]: [
+      { farm: { item: ARMOR_FRAGMENT, monster: "Chaorrupted Armor", map: "chaoscrypt" } },
+    ],
+  });
+
+  bot.questPlan(5673, {
+    [String(SCALES)]: [{ farm: { item: SCALES, monster: "Sketchy Frogzard", map: "j6" } }],
+  });
+
+  bot.questPlan(5674, {
+    [String(SCENT)]: [{ gather: { id: ORCPATH_OBJECT, map: "orcpath" } }],
+  });
+
+  bot.questPlan(5675, {
+    [String(SHARD)]: [{ farm: { item: SHARD, monster: "Red Dragon", map: "lair" } }],
+  });
+
+  bot.questPlan(5676, {
+    [String(SKULL)]: [{ gather: { id: WELL_OBJECT, map: "well" } }],
+  });
+
+  bot.questPlan(5677, {
+    [String(DUST)]: [{ farm: { item: DUST, monster: "GreenRat", map: "cellar" } }],
+  });
+
+  bot.questPlan(5678, {
+    [String(DARK_SPIRIT)]: [
+      { farm: { item: DARK_SPIRIT, monster: "Dark Sepulchure", map: "sepulchure", timeout: 1800 } },
+    ],
+  });
+
+  // The last step is one yulgar map object, and the blade is the quest's reward.
+  if (!(bot.quest(LAST).done() as boolean)) {
+    bot.questPlan(
+      LAST,
+      { [String(STRANGER)]: [{ gather: { id: YULGAR_OBJECT, map: "yulgar" } }] },
+      { choice: 0 }
+    );
+  }
+
+  if (!owned(BLADE)) stopRun("dragon of time: 5679 The Mysterious Reward did not pay the Golden Blade of Fate");
+  bot.notify("Dragon of Time: Golden Blade of Fate obtained");
+}
