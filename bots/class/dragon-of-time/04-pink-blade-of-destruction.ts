@@ -27,8 +27,10 @@ const UNICORN = 55882;
 const GEM = 55883;
 const LAB = "undergroundlabb";
 
-// Doomwood part three ends at 1169, and 7650's chain opens behind it.
-const DOOMWOOD_LAST = 1169;
+// Doomwood part three closes at 7646 The Thing (chain value 24); 7650 shares
+// value 25 with 7653 The Final Form, so 7646 is the value that has to be held
+// before 7650 is offered.
+const DOOMWOOD_LAST = 7646;
 
 function owned(id: number): boolean {
   if (heldQty(id) > 0) return true;
@@ -54,8 +56,10 @@ function spiritOrbs(need: number): void {
       bot.farm({ item: TERROR_SOUL, qty: 1, monster: "Bone Terror", map: "battleundera", cell: "r7", pad: "Left", source: "temp" });
       bot.farm({ item: CHAMPION_SOUL, qty: 1, monster: "Undead Champion", map: "battleunderb", cell: "r3", pad: "Right", source: "temp" });
       rounds += 1;
+      // 939 pays essences, 2082 and 2083 spend them on orbs, so a dry round is
+      // three kills that paid nothing yet; 120 of those in a row is a stall.
       flat = heldQty(ORB) > before ? 0 : flat + 1;
-      if (flat >= 40) {
+      if (flat >= 120) {
         stopRun(
           "dragon of time: 939/2082/2083 read " + heldQty(ORB) + "/" + need + " orbs after " + rounds + " rounds and stopped moving"
         );
@@ -70,7 +74,7 @@ if (owned(BLADE)) {
   bot.notify("Dragon of Time: Pink Blade of Destruction already held");
 } else {
   if (!(bot.quest(DOOMWOOD_LAST).done() as boolean)) {
-    stopRun("dragon of time: 7650 Forging a Friendship opens after Doomwood part three, run bots/story/doomwood/06-mad-scientists-lab.ts first");
+    stopRun("dragon of time: 7650 Forging a Friendship opens at Doomwood part three value 25; run Thornsgarde, Stonewood, TechDungeon, StonewoodForest and TechFortress through 7646 The Thing first (no bot covers that saga yet)");
   }
 
   // Each dye row is five amaranth and three coral turn-ins; each badge row is

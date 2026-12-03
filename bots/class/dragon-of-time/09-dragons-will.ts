@@ -29,9 +29,7 @@ if (owned(REAPER) || owned(WINGBLADE)) {
   bot.questPlan(
     QUEST,
     {
-      "56816": [
-        { farm: { item: SLIME, monster: "Slime Mold", map: "moonlab", cell: "r1", pad: "Left" } },
-      ],
+      "56816": [{ farm: { item: SLIME, monster: "Slime Mold", map: "moonlab" } }],
       "56817": [
         { farm: { item: CELLS, monster: "Mutated Void Dragon", map: "bosschallenge", timeout: 1800 } },
       ],

@@ -31,20 +31,29 @@ if (owned(BLADE)) {
   bot.notify("Dragon of Time: Golden Blade of Fate already held");
 } else {
   bot.questPlan(5669, {
-    [String(FRAGMENTS)]: [{ farm: { item: FRAGMENTS, monster: "Horc Tutor Trainer", map: "tutor" } }],
+    [String(FRAGMENTS)]: [
+      { farm: { item: FRAGMENTS, monster: "Horc Tutor Trainer", map: "tutor", source: "temp" } },
+    ],
   });
 
   bot.questPlan(5670, {
-    [String(COIN)]: [{ farm: { item: COIN, monster: "Piggy Drake", map: "prison" } }],
+    [String(COIN)]: [{ farm: { item: COIN, monster: "Piggy Drake", map: "prison", source: "temp" } }],
   });
 
   bot.questPlan(5671, {
-    [String(FEATHER)]: [{ farm: { item: FEATHER, monster: "Phedra", map: "lavarun" } }],
+    [String(FEATHER)]: [{ farm: { item: FEATHER, monster: "Phedra", map: "lavarun", source: "temp" } }],
   });
 
   bot.questPlan(5672, {
     [String(ARMOR_FRAGMENT)]: [
-      { farm: { item: ARMOR_FRAGMENT, monster: "Chaorrupted Armor", map: "chaoscrypt" } },
+      {
+        farm: {
+          item: ARMOR_FRAGMENT,
+          monster: "Chaorrupted Armor",
+          map: "chaoscrypt",
+          source: "temp",
+        },
+      },
     ],
   });
 
@@ -57,7 +66,7 @@ if (owned(BLADE)) {
   });
 
   bot.questPlan(5675, {
-    [String(SHARD)]: [{ farm: { item: SHARD, monster: "Red Dragon", map: "lair" } }],
+    [String(SHARD)]: [{ farm: { item: SHARD, monster: "Red Dragon", map: "lair", source: "temp" } }],
   });
 
   bot.questPlan(5676, {
@@ -70,18 +79,26 @@ if (owned(BLADE)) {
 
   bot.questPlan(5678, {
     [String(DARK_SPIRIT)]: [
-      { farm: { item: DARK_SPIRIT, monster: "Dark Sepulchure", map: "sepulchure", timeout: 1800 } },
+      {
+        farm: {
+          item: DARK_SPIRIT,
+          monster: "Dark Sepulchure",
+          map: "sepulchure",
+          source: "temp",
+          timeout: 1800,
+        },
+      },
     ],
   });
 
   // The last step is one yulgar map object, and the blade is the quest's reward.
-  if (!(bot.quest(LAST).done() as boolean)) {
-    bot.questPlan(
-      LAST,
-      { [String(STRANGER)]: [{ gather: { id: YULGAR_OBJECT, map: "yulgar" } }] },
-      { choice: 0 }
-    );
-  }
+  // 5679 is repeatable and its slot reads the chain rather than the blade, so it
+  // runs whenever the bag is short instead of trusting done().
+  bot.questPlan(
+    LAST,
+    { [String(STRANGER)]: [{ gather: { id: YULGAR_OBJECT, map: "yulgar" } }] },
+    { choice: 0 }
+  );
 
   if (!owned(BLADE)) stopRun("dragon of time: 5679 The Mysterious Reward did not pay the Golden Blade of Fate");
   bot.notify("Dragon of Time: Golden Blade of Fate obtained");

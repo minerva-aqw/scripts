@@ -20,12 +20,13 @@ const LUST = 40901;
 const ENVY = 40975;
 const WRATH = 42116;
 
-// 5944 pays the Hazmat Suit the Sloth room needs to spawn Phlegnn.
+// 5944 Protective Gear Required pays the HazMat Suit from two map objects, and
+// that suit is temporary: it does not survive the travel away from Sloth.
 const SUIT_QUEST = 5944;
-const SUIT = 40664;
-const HELMET = 40665;
+const SUIT_NAME = "Hazmat Suit (Temp)";
 const SUIT_OBJECT = 5381;
 const HELMET_OBJECT = 5380;
+const SLOTH_MAP = "sloth";
 
 // /chaoslord reads slot 182, /maloth reads slot 246 on their entry frames.
 const CHAOS_SLOT = 182;
@@ -40,9 +41,33 @@ const CONQUERED = 56826;
 const TROPHY = 56827;
 const LAUREL = 56828;
 
-function owned(id: number): boolean {
+function owned(id: number | string): boolean {
   if (heldQty(id) > 0) return true;
   return (bot.itemState(id) as { banked?: string }).banked === "present";
+}
+
+function inTemp(item: string): boolean {
+  return (bot.tempState(item) as { presence: string }).presence === "present";
+}
+
+/// Build the suit in the Sloth room and wear it: the room is what spawns
+/// Phlegnn, and a suit built anywhere else is gone by the time the plan travels.
+function hazmatSuit(): void {
+  if (inTemp(SUIT_NAME)) {
+    bot.equip(SUIT_NAME) as { ok: boolean; status: string };
+    return;
+  }
+
+  bot.travel(SLOTH_MAP);
+  const quest = bot.quest(SUIT_QUEST);
+  if (!quest.active()) quest.accept();
+  for (const id of [SUIT_OBJECT, HELMET_OBJECT]) bot.gatherState(id, SLOTH_MAP, 1, SUIT_QUEST);
+  bot.questPlan(SUIT_QUEST, {}, { choice: 0 });
+
+  if (!inTemp(SUIT_NAME)) {
+    stopRun("dragon of time: 5944 Protective Gear Required did not pay the " + SUIT_NAME + ", and Sloth will not spawn Phlegnn without it");
+  }
+  bot.equip(SUIT_NAME) as { ok: boolean; status: string };
 }
 
 if (owned(CLASS) || owned(MORPH)) {
@@ -53,15 +78,10 @@ if (owned(CLASS) || owned(MORPH)) {
   }
 
   if (!owned(EGG)) {
-    if (!owned(SUIT)) {
-      bot.questPlan(SUIT_QUEST, {
-        [String(SUIT)]: [{ gather: { id: SUIT_OBJECT, map: "Sloth" } }],
-        [String(HELMET)]: [{ gather: { id: HELMET_OBJECT, map: "Sloth" } }],
-      }, { choice: 0 });
-    }
-
     openQuestSlot("dragon of time heros heartbeat", ENVY_SLOT, ENVY_VALUE);
 
+    // Six keys are plain rooms. Sloth is held back for the suit, so this pass
+    // fills the other six and leaves the hand-in to the second call.
     bot.questPlan(EGG_QUEST, {
       [String(PRIDE)]: [
         { farm: { item: PRIDE, monster: "Valsarian", map: "pride", cell: "r13", pad: "Left" } },
@@ -80,10 +100,15 @@ if (owned(CLASS) || owned(MORPH)) {
       [String(GREED)]: [
         { farm: { item: GREED, monster: "Goregold", map: "greed", cell: "r16", pad: "Left" } },
       ],
-      [String(SLOTH)]: [{ farm: { item: SLOTH, monster: "Phlegnn", map: "sloth" } }],
       [String(LUST)]: [{ farm: { item: LUST, monster: "Lascivia", map: "lust" } }],
       [String(ENVY)]: [{ farm: { item: ENVY, monster: "Maloth", map: "maloth" } }],
       [String(WRATH)]: [{ farm: { item: WRATH, monster: "Gorgorath", map: "wrath" } }],
+    }, { turnIn: false });
+
+    hazmatSuit();
+
+    bot.questPlan(EGG_QUEST, {
+      [String(SLOTH)]: [{ farm: { item: SLOTH, monster: "Phlegnn", map: SLOTH_MAP } }],
     }, { choice: EGG_CHOICE });
 
     if (!owned(EGG)) stopRun("dragon of time: 6171 Mysterious Chest did not pay the Mysterious Egg");
@@ -123,7 +148,8 @@ if (owned(CLASS) || owned(MORPH)) {
       { choice: 0 }
     );
   } finally {
-    bot.setQuestValue(CHAOS_SLOT, chaosBefore);
+    // A read of -1 is "no record", not a value to write back.
+    if (chaosBefore >= 0) bot.setQuestValue(CHAOS_SLOT, chaosBefore);
   }
 
   if (!owned(CLASS) && !owned(MORPH)) stopRun("dragon of time: 7724 Hero's Heartbeat did not pay the class");

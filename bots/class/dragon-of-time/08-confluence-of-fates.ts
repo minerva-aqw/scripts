@@ -38,13 +38,14 @@ if (owned(RUNES) || owned(RUNES_TIME)) {
   bot.notify("Dragon of Time: quest 7721 already taken");
 } else {
   if (!(bot.quest(TERRARIUM_LAST).done() as boolean)) {
-    stopRun("dragon of time: 7721 needs the collector row at shop 325 in collection, run bots/story/summer-2015 last chapter first (1348)");
+    stopRun("dragon of time: 7721 needs the collector row at shop 325 in collection, which opens after the Terrarium chapter of Summer 2015 closes at 1348 (no bot covers that saga yet)");
   }
 
   // Two reward rows: the debris is index 0 and the receipt is index 1, so the
-  // choice is the receipt and not the default first row.
+  // choice is the receipt and not the default first row. The leg names the
+  // requirement, so it stops at the quest's own 22 bananas.
   farmQuestMaterial(DARKON_QUEST, RECEIPT, RECEIPT_WANT, 1, [
-    { monster: "*", map: "arcangrove", cell: "LeftBack", pad: "Left", count: 22, item: BANANA },
+    { monster: "*", map: "arcangrove", cell: "LeftBack", count: 22, item: BANANA },
   ]);
 
   if (!owned(FEATHER)) {

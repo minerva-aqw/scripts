@@ -32,7 +32,7 @@ if (short.length === 0) {
   bot.notify("Dragon of Time: the horns and wings are already held");
 } else {
   if (!(bot.quest(BORGARS_LAST).done() as boolean)) {
-    stopRun("dragon of time: 7725 needs a Borgar from shop 1884 in borgars, run bots/story/borgars first (7522)");
+    stopRun("dragon of time: 7725 needs a Borgar from shop 1884 in borgars, which opens when Burglinster's Revenge 7522 closes the Borgars chapter (no bot covers it yet)");
   }
 
   for (const extra of short) {

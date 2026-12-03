@@ -38,7 +38,7 @@ if (owned(FANGBLADE) || owned(DUAL)) {
         { farm: { item: CODEX, monster: "Chaos Lord Iadoa", map: "timespace", timeout: 1800 } },
       ],
       "56804": [
-        { farm: { item: STRING, monster: "Timestream Rider", map: "arena", cell: "r2", pad: "Left" } },
+        { farm: { item: STRING, monster: "Timestream Rider", map: "arena", timeout: 1800 } },
       ],
     },
     { choice: 0 }
