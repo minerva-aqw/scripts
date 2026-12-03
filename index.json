@@ -1144,6 +1144,14 @@
     "sha256": "b64544f9c718c79a563f9a88fb2ab07bd5509e75022ff06a5c4b205d66e8886d"
   },
   {
+    "path": "bots/story/queen-of-monsters/03-celestial-arena.ts",
+    "kind": "bots",
+    "name": "Celestial Arena",
+    "desc": "Walk the Celestial Arena chain through its arena B, C and D floors to Aranx, which unlocks the Celestial Challenger and Celestial Champion merge shops.",
+    "autoload": null,
+    "sha256": "e1515a3654db7f81904922dc8e36ca72af1249bdeef27b177a929b9a118e32d6"
+  },
+  {
     "path": "bots/story/shadowfalls-rise.ts",
     "kind": "bots",
     "name": "Shadowfall's Rise",
