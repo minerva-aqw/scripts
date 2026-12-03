@@ -1488,6 +1488,30 @@
     "sha256": "a10c8fb21f6baae87a3e7ac7ef11ae478a124331600c5a0e48f1b8c2e06a6b91"
   },
   {
+    "path": "bots/story/shadows-of-war/10-fireplane.ts",
+    "kind": "bots",
+    "name": "Shadows of War - 10 Fireplane",
+    "desc": "Walk the fireplanewar and shadowfireplane chapters of the Shadows of War saga up to Elius, the first half of the Tyndarius front.",
+    "autoload": null,
+    "sha256": "96d5706529eeb6a1f972a51343c5416cddf330470575291e9719d42c0edf7a92"
+  },
+  {
+    "path": "bots/story/shadows-of-war/11-fire-invasion.ts",
+    "kind": "bots",
+    "name": "Shadows of War - 11 FireInvasion",
+    "desc": "Walk the fireinvasion chapter of the Shadows of War saga from Elementary Defense to Fire Fighting, the middle of the Tyndarius front.",
+    "autoload": null,
+    "sha256": "c6e31ef3ec9011bea925cf195c10d127882f1cd5d2247b5c2782d54c29f9e3c3"
+  },
+  {
+    "path": "bots/story/shadows-of-war/12-tyndarius.ts",
+    "kind": "bots",
+    "name": "Shadows of War - 12 Tyndarius",
+    "desc": "Walk the wartraining and fireavatar chapters of the Shadows of War saga through Avatar Tyndarius, the bot that opens the fireavatar shop and the Tyndarius insignia.",
+    "autoload": null,
+    "sha256": "a8a2cc8b7a54260c937f9ef5ce267441f25aee4e5353bc515ebd68b3cd9a30e2"
+  },
+  {
     "path": "bots/story/thirdspell.ts",
     "kind": "bots",
     "name": "ThirdSpell",
