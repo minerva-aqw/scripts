@@ -229,7 +229,7 @@
     "name": "Dragon of Time - Pink Blade of Destruction",
     "desc": "Forging a Friendship (7650): the dyes, the badges, the lab bosses and 500 Spirit Orbs, 7718's second blade turn-in.",
     "autoload": null,
-    "sha256": "29e1faf53da78a3b46aa35d83aeb1939a284968506282fcbe83860e95232c227"
+    "sha256": "957ef9fa62f689b3754d5e9dd3e832a0cd87cdb003f7bebfd8f2f76f0fea1e6e"
   },
   {
     "path": "bots/class/dragon-of-time/05-do-you-have-the-time.ts",
@@ -1214,6 +1214,14 @@
     "desc": "The whole of Doomwood part two in one run: the Necropolis Dungeon descent and the Necropolis Cavern, quests 2044-2077.",
     "autoload": null,
     "sha256": "d91c42b683a2e6db54c230e372e60b994ef2d8bc41c4d88999b5fec87d6ba4f6"
+  },
+  {
+    "path": "bots/story/doomwood/03-doomwood-story.ts",
+    "kind": "bots",
+    "name": "Doomwood - part three",
+    "desc": "The whole of Doomwood part three in one run: Thornsgarde, Stonewood, the Tech Dungeon, Stonewood Deep and the Tech Fortress, quests 7589-7653.",
+    "autoload": null,
+    "sha256": "dfc9e254fdfc7d5d6eb4ecf55a6244ad682f0e1890fe048a0af8504cc8b4da7a"
   },
   {
     "path": "bots/story/dragon-of-yokai/01-yokai-pirate.ts",

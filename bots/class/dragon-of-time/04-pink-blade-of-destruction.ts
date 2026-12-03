@@ -74,7 +74,7 @@ if (owned(BLADE)) {
   bot.notify("Dragon of Time: Pink Blade of Destruction already held");
 } else {
   if (!(bot.quest(DOOMWOOD_LAST).done() as boolean)) {
-    stopRun("dragon of time: 7650 Forging a Friendship opens at Doomwood part three value 25; run Thornsgarde, Stonewood, TechDungeon, StonewoodForest and TechFortress through 7646 The Thing first (no bot covers that saga yet)");
+    stopRun("dragon of time: 7650 Forging a Friendship opens at Doomwood part three value 25; run bots/story/doomwood/03-doomwood-story.ts through 7646 The Thing first");
   }
 
   // Each dye row is five amaranth and three coral turn-ins; each badge row is
