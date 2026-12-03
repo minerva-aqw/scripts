@@ -512,6 +512,22 @@
     "sha256": "e3b0b4771e546c8dbcccc64b5b71c23fd011e2d722353e81fdb15f99b9be52f6"
   },
   {
+    "path": "bots/farm/legion/01-indulgence.ts",
+    "kind": "bots",
+    "name": "Indulgence",
+    "desc": "Turn Circles of Fate (7978) in for Indulgence: 25 Souls of Limbo and one essence each of Luxuria, Gluttony and Avarice a turn-in, from the Seven Circles.",
+    "autoload": null,
+    "sha256": "56db533515d060d91ec6d1810cb2cec1c51b1a71c829924bbcba78b972c221df"
+  },
+  {
+    "path": "bots/farm/legion/02-penance.ts",
+    "kind": "bots",
+    "name": "Penance",
+    "desc": "Merge Penance at shop 1984 in the Seven Circles War: one essence each of Wrath, Violence and Treachery plus 15 Souls of Heresy a Penance.",
+    "autoload": null,
+    "sha256": "4633127ddce83452a62453dfee2f70e618589bed82e06f3678b286344a06edf2"
+  },
+  {
     "path": "bots/farm/nation/bloody-chaos.ts",
     "kind": "bots",
     "name": "Bloody Chaos",
