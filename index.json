@@ -632,6 +632,14 @@
     "sha256": "5653f0031b9a7d73b5efae3acc93bb9ab17b908af0336ea329e17c316e0dac6e"
   },
   {
+    "path": "bots/forge/09-weapon-ravenous.ts",
+    "kind": "bots",
+    "name": "Ravenous",
+    "desc": "Unlock the Ravenous Forge weapon enhancement: turn 10 Roentgenium of Nulgath into a Gluttonous Maw at the Prime Fiend Shard's own shop, then hand it in at /forge.",
+    "autoload": null,
+    "sha256": "329b5769a1008bb8429f254f5fd3fa3c040da1054970dd647ad01e0e332c7c9b"
+  },
+  {
     "path": "bots/items/apprentice-of-awe.ts",
     "kind": "bots",
     "name": "Apprentice of Awe",
