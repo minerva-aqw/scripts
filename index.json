@@ -856,6 +856,14 @@
     "sha256": "98c79532d957d5b55843aa61e5a7df3278f8b994c920c439ad292372ef3f5d7a"
   },
   {
+    "path": "bots/items/radiant-goddess-of-war.ts",
+    "kind": "bots",
+    "name": "Radiant Goddess of War",
+    "desc": "Quest 9184 at the Ultra Speaker: five war blades and a cloak into the Goddess Of War merge, fifty Malgor Insignia, and the six armors the quest accepts, for the Radiant Goddess of War armor.",
+    "autoload": null,
+    "sha256": "c52510e2afc45e4424ae97b9de2f1b46175629773cd16e6c98f29876d6b1771d"
+  },
+  {
     "path": "bots/items/sepulchures-original-helm.ts",
     "kind": "bots",
     "name": "Sepulchure's Original Helm",
