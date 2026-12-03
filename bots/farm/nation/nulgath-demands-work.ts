@@ -49,9 +49,7 @@ const TERCESS = "tercessuinotlim";
 const MARSH = "evilmarsh";
 
 const UNI34_ROUTE = "run bots/farm/nation/uni-34.ts, it turns Willpower Extraction (5258) in for them";
-const BLOOD_GEM_ROUTE =
-  "quest 4922 (Forge Blood Gems for Nulgath) pays them, from Bloodstone and Quartz of Nulgath, " +
-  "which are not farmed here";
+const BLOOD_GEM_ROUTE = "run bots/farm/nation/bloody-chaos.ts, it turns Bloody Chaos (7816) in for them";
 const GHV_ROUTE = "it is a merge at shop 456 in evilwarnul and its materials are not farmed here";
 
 function held(id: number): number {
