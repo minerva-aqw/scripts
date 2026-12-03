@@ -6,17 +6,13 @@ const STREAM = "timestream";
 const LAST = 6864;
 
 const MINION = 48344;
-const CAVE_IN = 48345;
 const GUNPOWDER = 48346;
 const TORCH = 48347;
 const CLOTH = 48348;
-const FUSE = 48349;
 const CREATURES = 48350;
 const POTION = 48351;
 const STRAY = 48352;
-const OVERLOADED = 48353;
 const GUARD = 48354;
-const PORTAL = 48355;
 
 // Slot 304 8-16. The chapter's map objects are its own gates (the cave-in, the
 // fuse, the field, the portal), so each is a gather step on this chapter's map.

@@ -1229,7 +1229,7 @@
     "name": "Shadowlord Keep",
     "desc": "Complete Shadowlord Keep, the second chapter of the Shadows of War saga: nine quests through the keep and out the portal.",
     "autoload": null,
-    "sha256": "09bf4ad71ebedfbfccd5c5879ba88735a8c93f5cc00514f5ea969f74768a395e"
+    "sha256": "ee56698e10af9fbc5943fb74333bbad2a4f70ad936fa2398731e99ee9612583c"
   },
   {
     "path": "bots/story/shadows-of-war/03-timestream.ts",
@@ -1237,7 +1237,39 @@
     "name": "Timestream",
     "desc": "Complete Timestream, the third chapter of the Shadows of War saga: nine spacetime energies, the rift, and ShadowKnight Gar.",
     "autoload": null,
-    "sha256": "a5f8ddf2aa7fa14f8667959fccb445d6e49da60c9d10d7b8a583b05ec59765f7"
+    "sha256": "a9d6de1d37fb8398978e724146cc238415d2987d97ef153c293773ccfafb465c"
+  },
+  {
+    "path": "bots/story/shadows-of-war/04-granite-cove.ts",
+    "kind": "bots",
+    "name": "Granite Cove",
+    "desc": "Complete Granite Cove, the fourth chapter of the Shadows of War saga: the disguise, the scavenger hunt and Pirate Queen Teja.",
+    "autoload": null,
+    "sha256": "73895d83848ec1f857a639675854ba438fbc59b3478a08cc4d95cdd99a6c9768"
+  },
+  {
+    "path": "bots/story/shadows-of-war/05-blacksea-keep.ts",
+    "kind": "bots",
+    "name": "Blacksea Keep",
+    "desc": "Complete Blacksea Keep, the fifth chapter of the Shadows of War saga: keys, chests, the spell and First Mate Bloodbone.",
+    "autoload": null,
+    "sha256": "e4b6043775ebedc93207b9c5f6abf5381ccb81ee5c6cc6100a1fab6e38a16a34"
+  },
+  {
+    "path": "bots/story/shadows-of-war/06-junkhoard.ts",
+    "kind": "bots",
+    "name": "Junkhoard",
+    "desc": "Complete Junkhoard, the sixth chapter of the Shadows of War saga: magpies, junk golems, the forge and Magpie Junk Heap.",
+    "autoload": null,
+    "sha256": "3c7177c113765a6e52cff89a92f7277d6ddf07e5c900ec8d16f84575eac7402e"
+  },
+  {
+    "path": "bots/story/shadows-of-war/07-junkheap.ts",
+    "kind": "bots",
+    "name": "Junkheap",
+    "desc": "Complete Junkheap, the seventh chapter of the Shadows of War saga: the rifts, Niknak's rescue, the wounded and the portal home.",
+    "autoload": null,
+    "sha256": "a2e71f2adfa063258fed96711bf5644b8f744ce0c96da2efa6fde836fab7fdc7"
   },
   {
     "path": "bots/story/throne-of-darkness/castle-of-bones.ts",

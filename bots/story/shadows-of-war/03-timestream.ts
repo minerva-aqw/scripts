@@ -5,7 +5,6 @@ const STREAM = "timestream";
 const LAST = 6867;
 
 const ENERGY = 48356;
-const RIFT = 48357;
 const GAR = 48358;
 
 // Slot 304 17-19.
