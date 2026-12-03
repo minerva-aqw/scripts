@@ -576,6 +576,14 @@
     "sha256": "21996430527c3448ea0b61df111b6b38514c09882fb5fe5cdde3cca9326cf8de"
   },
   {
+    "path": "bots/farm/nation/totems.ts",
+    "kind": "bots",
+    "name": "Totem of Nulgath",
+    "desc": "Turn Totem of Nulgath (726) in from 25 Essence of Nulgath and one Taro's Manslayer a totem: Dark Makai and the Taro Blademaster in tercessuinotlim.",
+    "autoload": null,
+    "sha256": "9a723aad96d72567499b0ed3058ae8a9d6aa8fd7cae7043a8b8b7ca0e1985fe2"
+  },
+  {
     "path": "bots/farm/nation/uni-34.ts",
     "kind": "bots",
     "name": "Unidentified 34",
