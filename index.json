@@ -712,6 +712,14 @@
     "sha256": "bf0f67abca2ca7269a5c89e6b4bcc28272990a9a7cba7e7ae728e64acfbad5ea"
   },
   {
+    "path": "bots/forge/07-weapon-acheron.ts",
+    "kind": "bots",
+    "name": "Acheron",
+    "desc": "Unlock the Acheron Forge weapon enhancement: twenty Dark Potions off the Dark Box quest and The Mortal Coil off Nulgath, into quest 8820.",
+    "autoload": null,
+    "sha256": "700aea959d9c6ec825e53eb6f33444a6341ccc821d963306eed0288f6a85bc48"
+  },
+  {
     "path": "bots/forge/08-weapon-elysium.ts",
     "kind": "bots",
     "name": "Elysium",
