@@ -8,7 +8,6 @@ const DARK_GEM = 38571;
 
 const BRONZE = 38680;
 const SILVER = 38679;
-const GOLDEN = 38574;
 const ARCANE = 38681;
 
 const MERCURY = 38828;
@@ -19,7 +18,16 @@ const CHEST_QUEST = 5723;
 const MERCURY_QUEST = 5757;
 
 const POWER = 38834;
+const POWER_NAME = "The Power of Darkness";
+const POWER_SHOP = 1380;
 const TYNDARIUS = 8243;
+
+// Void Lodestone is a shop row too, and the row takes the two links above: the
+// Arcane Lodestone and the Mercury Elixir. Its item id is not in any data this
+// tree carries, so the row is bought and read by name.
+const VOID_LODESTONE = "Void Lodestone";
+const VOID_SHOP = 1381;
+const DOOMWOOD = "doomwood";
 
 const GOLDEN_SHOP = 336;
 const HOUSE = "house";
@@ -90,9 +98,9 @@ if (heldQty(POWER) >= 1) {
   // One reward row: the Arcane Lodestone. Two keys come off dreadfire, the
   // third is bought for gold in the player's own house.
   if (heldQty(ARCANE) < 1) {
-    if (heldQty(GOLDEN) < 1 && heldQty(5289) < 1) {
-      buyStock(GOLDEN_SHOP, HOUSE, GOLDEN, "Golden Key", 1);
-    }
+    // The house shop sells the Golden Key for gold, and the reference buys it by
+    // name, so the client resolves the row instead of this bot carrying an id.
+    buyNamed(GOLDEN_SHOP, HOUSE, "Golden Key");
     bot.questPlan(
       CHEST_QUEST,
       {
@@ -119,21 +127,21 @@ if (heldQty(POWER) >= 1) {
     );
   }
 
-  // Neither shop row is a quest, and this tree carries no shop data: the rows
-  // are named for the hand rather than guessed at.
+  buyNamed(VOID_SHOP, DOOMWOOD, VOID_LODESTONE);
+
+  // The Power of Darkness row stays shut until Tyndarius falls, and the
+  // reference buys it where the bot stands rather than from a fixed map.
   if (!bot.quest(TYNDARIUS).done()) {
     stopRun(
-      "power of darkness: the chest chain is done and the rest is three shop rows — buy Void Lodestone at shop 1381 in doomwood (it takes the Arcane Lodestone and the Mercury Elixir), finish Tyndarius (quest " +
+      "power of darkness: the Void Lodestone is bought and the row is still shut — finish Tyndarius (quest " +
         TYNDARIUS +
-        ", the InnerShadows chain that follows bots/story/shadows-of-war/08-dark-ally.ts), then buy " +
-        POWER +
-        " at shop 1380 in tercessuinotlim"
+        ", the InnerShadows chain that follows bots/story/shadows-of-war/08-dark-ally.ts)"
     );
   }
 
-  stopRun(
-    "power of darkness: Tyndarius is done and " +
-      POWER +
-      " is still not in the bag — buy it at shop 1380 in tercessuinotlim"
-  );
+  buyNamed(POWER_SHOP, (bot.me() as { map: string }).map, POWER_NAME);
+  if (heldOf(POWER) < 1) {
+    stopRun("power of darkness: shop " + POWER_SHOP + " did not hand over " + POWER_NAME);
+  }
+  bot.notify("The Power of Darkness: held");
 }
