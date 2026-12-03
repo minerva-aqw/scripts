@@ -1,8 +1,13 @@
 /// name: Infernal Arena
-/// desc: Walk the Infernal Arena chain through Na'al, which unlocks the arena's merge shop.
+/// desc: Walk the Infernal Arena chain through Na'al, which unlocks the arena's merge shop; Deadly Duo is fought as ArchPaladin and the chain comes back as SwordMaster, or as the run's own class when either is not owned.
 
 const ARENA = "infernalarena";
 const LAST = 9377;
+// Deadly Duo is the first raid-grade link: ArchPaladin carries it, and the
+// three links after it are fought back on SwordMaster.
+const DUO = 9373;
+const DUO_CLASS = "ArchPaladin";
+const AFTER_CLASS = "SwordMaster";
 
 // Chain order is the quest's own slot value, and every step needs one temp drop
 // from its own boss. The last five are raid-grade fights, so they name their own
@@ -36,10 +41,34 @@ const STEPS: Step[] = [
   { quest: 9377, monster: "Na'al", item: 79650, timeout: 1800 },
 ];
 
+/// Put an owned class on. A swap the character cannot make is not a failed
+/// chain: the class the run started with goes back on and the run says so.
+function equipClass(name: string, fallback: string): void {
+  const put = bot.equip(name) as { ok: boolean; status: string };
+  if (put.ok || put.status === "already") return;
+  if (put.status === "absent") {
+    if (fallback && fallback !== name) {
+      bot.notify("infernal arena: " + name + " not owned, back to " + fallback);
+      bot.equip(fallback);
+    } else {
+      bot.notify("infernal arena: " + name + " not owned");
+    }
+    return;
+  }
+  throw new Error("equip " + name + ": " + put.status);
+}
+
 // The arena shop, and the Arcana Invoker card 4 merge that needs it, stay
 // locked until the last link is done, so that is the guard.
 if (!bot.quest(LAST).done()) {
+  // The swap after Deadly Duo is SwordMaster, and a character without it
+  // finishes the chain on the class the run was started on.
+  const previous = (bot.me() as { class?: string }).class || "";
+
   for (const step of STEPS) {
+    const duo = step.quest === DUO && !bot.quest(DUO).done();
+    if (duo) equipClass(DUO_CLASS, previous);
+
     bot.questPlan(step.quest, {
       [String(step.item)]: [
         {
@@ -53,6 +82,8 @@ if (!bot.quest(LAST).done()) {
         },
       ],
     });
+
+    if (duo) equipClass(AFTER_CLASS, previous);
   }
 
   bot.notify("Infernal Arena: Na'al down, the arena shop is open");

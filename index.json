@@ -1083,9 +1083,9 @@
     "path": "bots/story/queen-of-monsters/02-infernal-arena.ts",
     "kind": "bots",
     "name": "Infernal Arena",
-    "desc": "Walk the Infernal Arena chain through Na'al, which unlocks the arena's merge shop.",
+    "desc": "Walk the Infernal Arena chain through Na'al, which unlocks the arena's merge shop; Deadly Duo is fought as ArchPaladin and the chain comes back as SwordMaster, or as the run's own class when either is not owned.",
     "autoload": null,
-    "sha256": "bb6182974454a0181efdae341be444f440de190710b8dc3829f1f0cd04352a11"
+    "sha256": "b64544f9c718c79a563f9a88fb2ab07bd5509e75022ff06a5c4b205d66e8886d"
   },
   {
     "path": "bots/story/shadowfalls-rise.ts",
