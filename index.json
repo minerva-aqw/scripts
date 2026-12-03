@@ -728,12 +728,28 @@
     "sha256": "e5f18d8ea6b8fb236f1f98837aa79878e3f80f081f1d5467db2b7ae2b9d9cae8"
   },
   {
+    "path": "bots/forge/05-weapon-heros-valiance.ts",
+    "kind": "bots",
+    "name": "Hero's Valiance",
+    "desc": "Unlock the Hero's Valiance forge weapon enhancement: the Eternity Blade off Slugbutter, the ArchPaladin Armor off the dark throne, and the saga pieces quest 8741 accepts only when they are already owned.",
+    "autoload": null,
+    "sha256": "8cf3309649531aefdc245f602a388c8f23711f21e9c9750c6d89dc96edad02a4"
+  },
+  {
     "path": "bots/forge/06-cape-lament.ts",
     "kind": "bots",
     "name": "Lament",
     "desc": "Unlock the Lament Forge cape enhancement: Smoldur's Flame Hearts, ULTRA Sepulchure's Doom Heart and the Mutated Plague's Bloodless Hearts behind the HazMat Suit, for quest 8823.",
     "autoload": null,
     "sha256": "bf0f67abca2ca7269a5c89e6b4bcc28272990a9a7cba7e7ae728e64acfbad5ea"
+  },
+  {
+    "path": "bots/forge/06-weapon-arcanas-concerto.ts",
+    "kind": "bots",
+    "name": "Arcana's Concerto",
+    "desc": "Unlock the Arcana's Concerto forge weapon enhancement: the Prince Darkon's Poleaxe and the reconstructed debris quest 8742 accepts only when owned, plus the ten ultra insignias it spends.",
+    "autoload": null,
+    "sha256": "1856a80e0fd96e04a83192285bfd28f49bb79da067b2845045a6750c0f266846"
   },
   {
     "path": "bots/forge/07-weapon-acheron.ts",
@@ -750,6 +766,14 @@
     "desc": "Unlock the Elysium Forge weapon enhancement: farms the 15 Bones from the Void Realm, and stops naming the Blademaster Sword Scroll, the Archfiend Essence Fragments and The Divine Will it cannot farm.",
     "autoload": null,
     "sha256": "5653f0031b9a7d73b5efae3acc93bb9ab17b908af0336ea329e17c316e0dac6e"
+  },
+  {
+    "path": "bots/forge/09-weapon-dauntless.ts",
+    "kind": "bots",
+    "name": "Dauntless",
+    "desc": "Unlock the Dauntless forge weapon enhancement: the Malgor set and the Infernal Flame Pyromancer quest 9172 accepts only when owned, plus the fifteen ultra insignias it spends.",
+    "autoload": null,
+    "sha256": "1f946c462dc6833054a2be69e9498b89100e8b4b193a05912699ea0ca288e5fd"
   },
   {
     "path": "bots/forge/10-weapon-ravenous.ts",
