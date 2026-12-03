@@ -189,6 +189,12 @@ const GBOT_AGGRO_GAP = 1500;
 /** The gap Grimoire leaves between two bank transfers. */
 const GBOT_BANK_GAP = 70;
 
+/** How long a short hunt stands in a cell before the rotation steps on. The
+ *  fork's own figure: `WaitUntil(available, interval: 50)` with `WaitUntil`'s
+ *  default fifteen iterations, so 750 ms per cell. */
+const GBOT_HUNT_POLL = 50;
+const GBOT_HUNT_TRIES = 15;
+
 /** Its one item that is never banked on stop. */
 const GBOT_TREASURE_POTION = "Treasure Potion";
 
@@ -555,6 +561,157 @@ function gbotBankItems(policy: GbotPolicy): void {
   }
 }
 
+// ---------------------------------------------------------- short hunt
+
+/**
+ * What a `CmdShortHunt` waits on, the way the fork reads it: a comma list of
+ * item names with a comma list of counts, every pair met at once
+ * (`CmdShortHunt.cs` splits `ItemName` and `Quantity` the same way), or — when
+ * the step names no item — the quest whose turn-in gate ends the hunt.
+ */
+interface GbotHunt {
+  names: string[];
+  counts: number[];
+  temp: boolean;
+  quest: number;
+}
+
+function gbotHunt(step: any): GbotHunt {
+  // The fork reads `QuestId` first and takes that branch whenever it parses,
+  // item list or not, so a step carrying both ends on the quest's gate.
+  const quest = gbotNumber(step.QuestId, 0);
+  const names: string[] = [];
+  const counts: number[] = [];
+  if (quest <= 0) {
+    const raw = gbotValue(step.Quantity, "").split(",");
+    let at = 0;
+    for (const entry of gbotValue(step.ItemName, "").split(",")) {
+      const name = entry.trim();
+      at++;
+      if (name === "") continue;
+      if (names.length >= GBOT_ITEM_NAMES) break;
+      names.push(name);
+      counts.push(Math.max(1, gbotNumber(raw[at - 1], 1)));
+    }
+  }
+  const temp = step.ItemType === 1 || step.ItemType === "TempItems";
+  return {
+    names,
+    counts,
+    temp,
+    quest,
+  };
+}
+
+/** Every named item at its own count, or the quest can be handed in — the
+ *  fork's two ends, whichever the step named. `CmdKillFor` already waits the
+ *  same item floor, so the count, not the presence, is what ends a hunt. */
+function gbotHuntDone(hunt: GbotHunt): boolean {
+  if (hunt.names.length === 0) {
+    return hunt.quest > 0 && gbotQuest(hunt.quest).ready() === true;
+  }
+  for (let i = 0; i < hunt.names.length; i++) {
+    const state = hunt.temp ? gbotTemp(hunt.names[i]) : gbotItem(hunt.names[i]);
+    if (!gbotHolds(state, String(hunt.counts[i]))) return false;
+  }
+  return true;
+}
+
+/**
+ * The fork's monitor question — `World.IsMonsterAvailable(Monster)` — read
+ * where its monitor reads it: the awake monsters in the cell the avatar stands
+ * in, never the room at large. `"*"` is any monster, which is how the corpus
+ * writes a hunt for drops.
+ */
+function gbotHuntHere(monster: string): boolean {
+  if (monster === "*") return gbotCellMonsters(true) > 0;
+  const cell = String(gbotMe().cell || "");
+  const here = (gbotLocate(monster).cells || []).find((entry: any) => entry.cell === cell);
+  return here !== undefined && here.alive > 0;
+}
+
+/**
+ * Grimlite-Li's `CmdShortHunt` (`Grimoire/Botting/Commands/Combat/CmdShortHunt.cs`,
+ * a command of that fork and not one of GrimliteRev's 162): `CmdKillFor` that
+ * holds its own cells. The fork fights in one task and walks a `Cell`/`Pad`
+ * list in another, so a monster that spawns in the next cell is met instead of
+ * waited out where the bot happens to stand.
+ *
+ * This interpreter runs one step at a time and cannot hold two tasks, so the
+ * same shape is one loop: stand in the cell the rotation names, wait there out
+ * the fork's own 750 ms for the monster to be awake, kill it, and step to the
+ * next cell. An empty cell is a beat in the rotation, not a stop. The floor is
+ * `CmdKillFor`'s — the held count, read off the bag or the temp list — and the
+ * hunt ends on it, not on a kill count.
+ *
+ * `KillPriority` and `AntiCounter` ride the fork's kill; this build's `kill`
+ * takes blockers by name and has no counter reading, so a step that carries
+ * them hunts without them, the same way the `CmdKillFor` adapter does.
+ */
+function gbotShortHunt(step: any, pc: number): void {
+  const hunt = gbotHunt(step);
+  if (hunt.names.length === 0 && hunt.quest <= 0) {
+    throw gbotRefusal(step, pc, "short hunt names no item and no quest");
+  }
+  if (gbotHuntDone(hunt)) return;
+
+  const cells: string[] = [];
+  for (const entry of gbotValue(step.Cell, "").split(",")) {
+    const cell = gbotCell(entry.trim());
+    if (cell !== "" && cells.indexOf(cell) < 0) cells.push(cell);
+  }
+  if (cells.length === 0) throw gbotRefusal(step, pc, "short hunt needs a cell");
+  const pads: string[] = [];
+  for (const entry of gbotValue(step.Pad, "").split(",")) pads.push(entry.trim());
+  const padAt = (i: number): string => pads[i] || pads[0] || "Spawn";
+
+  const monster = gbotValue(step.Monster, "*").trim() || "*";
+  const delay = Math.max(0, gbotNumber(step.DelayAfterKill, 50));
+  const map = gbotMap(gbotValue(step.Map, ""));
+  // The fought drop is the hunt's own: Grimoire's kill-for has it in scope,
+  // and the `CmdKillFor` adapter here gets it from `farm`. A wave is one
+  // `kill`, so the names ride the mission's pickup instead — a floor claim,
+  // resolved from the drop that names it, which is what a never-held item
+  // needs. A temp item never lies on the floor, so it adds nothing there.
+  const pickup = hunt.temp
+    ? gbotPickupScope()
+    : (gbotPickupScope() || []).concat(hunt.names);
+  // `BlankFirst` is the fork's own join help — leave combat before the join,
+  // the retreat this build already owns. An empty `Map` is "hunt where you
+  // stand", the same as the fork's `Map` check before its join.
+  if (step.BlankFirst === true) gbotLeaveCombat();
+  if (map !== "") bot.travel(map, cells[0], padAt(0));
+  // The fork's quest branch takes the quest before it fights and ends on the
+  // turn-in gate instead of on a count.
+  if (hunt.quest > 0) {
+    const taken = gbotQuest(hunt.quest);
+    if (taken.active() !== true) taken.accept();
+  }
+
+  let at = 0;
+  while (!gbotHuntDone(hunt)) {
+    if (String(gbotMe().cell || "").toLowerCase() !== cells[at].toLowerCase()) {
+      bot.cell(cells[at], padAt(at));
+    }
+    // The fork's monitor patience, per cell: poll for a spawn, and let the
+    // rotation step on when the cell stays empty rather than holding the bot
+    // there for the whole hunt.
+    let here = gbotHuntHere(monster);
+    let pat = 0;
+    while (!here && pat < GBOT_HUNT_TRIES) {
+      gbotPause(GBOT_HUNT_POLL);
+      pat += 1;
+      here = gbotHuntHere(monster);
+    }
+    if (here) {
+      bot.kill({ monster, count: 1, map, pickup });
+      gbotDropsAfter();
+      gbotPause(delay);
+    }
+    at = at + 1 >= cells.length ? 0 : at + 1;
+  }
+}
+
 // -------------------------------------------------------------- steps
 
 const GBOT_STEPS: Record<string, GbotStep> = {
@@ -584,6 +741,9 @@ const GBOT_STEPS: Record<string, GbotStep> = {
       pickup: gbotPickupScope(),
     });
     gbotDropsAfter();
+  },
+  CmdShortHunt: (step, pc) => {
+    gbotShortHunt(step, pc);
   },
   // The class file owns the rotation, so the skill-set label has nothing to
   // select here.
