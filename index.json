@@ -568,6 +568,14 @@
     "sha256": "2b44c8c2d40055cdd1caa6777c37b8c2c2631d15e2c0989910828108a29d1c4e"
   },
   {
+    "path": "bots/forge/02-cape-absolution.ts",
+    "kind": "bots",
+    "name": "Absolution",
+    "desc": "Unlock the Absolution Forge cape enhancement: 150 Slimed Sigil, then the Ascended Paladin pair from the Rift shop.",
+    "autoload": null,
+    "sha256": "c319a1d2167be10c4b1d8e56b9d73733c966a2286ddb3f52f3ed28c752ec1351"
+  },
+  {
     "path": "bots/forge/02-helm-vim.ts",
     "kind": "bots",
     "name": "Vim",
