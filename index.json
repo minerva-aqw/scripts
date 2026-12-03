@@ -1480,6 +1480,14 @@
     "sha256": "99cd9e9df36aaab7335bd649dce3015e4c9d67dee3a7ff4a252cc59b1cce0f77"
   },
   {
+    "path": "bots/story/shadows-of-war/09-inner-shadows.ts",
+    "kind": "bots",
+    "name": "Shadows of War - 09 InnerShadows",
+    "desc": "Walk the InnerShadows chapter of the Shadows of War saga through Krahen, the chain the Tyndarius front sits on top of.",
+    "autoload": null,
+    "sha256": "a10c8fb21f6baae87a3e7ac7ef11ae478a124331600c5a0e48f1b8c2e06a6b91"
+  },
+  {
     "path": "bots/story/thirdspell.ts",
     "kind": "bots",
     "name": "ThirdSpell",
