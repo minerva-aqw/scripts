@@ -552,6 +552,14 @@
     "sha256": "9fef6f1d302be5c7ab0d443138339620fae50e6bc3933ad453f7f8ba43f8de46"
   },
   {
+    "path": "bots/farm/nation/power-of-darkness.ts",
+    "kind": "bots",
+    "name": "The Power of Darkness",
+    "desc": "The Ebony Chest chain behind The Power of Darkness: the ??? row off The Dark Box, the three dreadfire keys into an Arcane Lodestone, the Mercury Elixir, then the two shop rows Acheron buys.",
+    "autoload": null,
+    "sha256": "661ab21cc1ae8a0eb8937a5215433d84d31c5421bec984db32881eff5d594446"
+  },
+  {
     "path": "bots/farm/nation/reagents-no-pets.ts",
     "kind": "bots",
     "name": "Nation reagents (no pets)",
