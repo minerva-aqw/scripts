@@ -27,8 +27,9 @@ if (heldQty(YAMI) >= WANT) {
 
   // One turn-in is 444 wisps and the reward is a single row, so the plan targets
   // the requirement's own count and the floor is read back as the Yami itself.
-  // MergeLeg carries only monster/map/count/cell/timeout/item, so the dry-spell
-  // guard is the leg's own ceiling rather than a flag this form cannot take.
+  // MergeLeg carries only monster/map/count/cell/timeout/item: there is no
+  // dry-spell flag on this form, so if the engine reads the wisp leg as "made no
+  // progress" it wants a direct farm step with noProgressTimeout 0 instead.
   farmQuestMaterial(QUEST, YAMI, WANT, CHOICE, [
     {
       monster: "*",

@@ -533,7 +533,7 @@
     "name": "Yami",
     "desc": "Turn Embracing Darkness (7409) in for Yami: 444 Dark Wisps off the r2 monsters in darkally a Yami, three Yami for Praxis.",
     "autoload": null,
-    "sha256": "18d453ccc937383d587c485db9a6238a2f78b4999bf01c79c9675026918f3eaf"
+    "sha256": "2c76d2248554b7bc38f6ac378ad4076454e550ebd4dd6d4782848c4f47e432e6"
   },
   {
     "path": "bots/farm/nation/bloody-chaos.ts",
