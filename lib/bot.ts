@@ -48,6 +48,7 @@ type QuestInfo = {
 // requirement's own need.
 type PlanStep =
   | { travel: { map: string; cell?: string; pad?: string } }
+  | { dungeon: DungeonOpts }
   | { waitFor: { map: string; cell?: string } }
   | { gather: { id: number; map: string; qty?: number } }
   | { attack: { name: string; count?: number; blockers?: string | string[]; pickup?: (number | string) | (number | string)[] } }
@@ -56,6 +57,7 @@ type PlanStep =
   | { farm: FarmOpts };
 
 type QuestPlanOpts = { choice?: number; qty?: number; turnIn?: boolean };
+type DungeonOpts = { map: string; room?: number; cell?: string; pad?: string };
 type QuestPlanHandlers = Record<string, PlanStep[]>;
 // `bot.quest.register(ids, opts?)`: reward choice taken at each sweep, turn-in
 // quantity, and the minimum spacing between sweeps in ms (0 = every call).
@@ -332,6 +334,22 @@ const bot = {
   // goes through the verified cell move instead of the join's blind args.
   travel(map: string, cell?: string, pad?: string): unknown {
     return parkOp({ op: "travel", map, cell: cell ?? "Enter", pad: pad ?? "Spawn" });
+  },
+  // `bot.dungeon({ map, room?, cell?, pad? })`: enter a dungeon through its
+  // own queue. A dungeon is not in the world graph and the server refuses
+  // `/join` on it, so `travel` cannot reach it: the only door is the client's
+  // own `World.queueDungeon` frame. The queue names `map-<room>` — the public
+  // `100000` when none is asked — and a name that already carries a room goes
+  // as written. Arrival is the same verdict a travel waits on, and a
+  // non-default `cell` follows through the verified cell move.
+  dungeon(opts: DungeonOpts): unknown {
+    return parkOp({
+      op: "dungeon",
+      map: opts.map,
+      room: opts.room ?? null,
+      cell: opts.cell ?? null,
+      pad: opts.pad ?? null,
+    });
   },
   // `bot.walk(x, y)`: walk to a point in the cell the avatar stands in and stop
   // there. The client walks its own straight line and collides itself; when

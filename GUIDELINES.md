@@ -41,7 +41,8 @@ Re-read this file on every task. Do not work from memory of an older bot.
   second namespace over `bot`.
 - Use the typed reads for anything the script decides on, and the typed writes
   for anything it changes. The surface, by what it is about:
-  - position: `travel`, `cell`, `walk`, `doors`, `door`, `locate`, `mapItem`;
+  - position: `travel`, `dungeon`, `cell`, `walk`, `doors`, `door`, `locate`,
+    `mapItem`;
   - combat: `kill`, `clear`, `attack`, `farm`, `castSkill`, `rest`, `aggro`;
   - quests: `questPlan`, `plan`, the `quest(id)` handle, `quest.register`;
   - items: `itemState`, `tempState`, `dropState`, `ensureItemState`,
@@ -219,6 +220,23 @@ Never both for one quest: a plan owns its quest, so do not also register that id
   the arrival move plays, so open the slot before the travel, not after it, and
   open it to the chain's top value: frames past the entry frame jail on any
   value below the map's own unlock.
+
+## Dungeons
+
+A dungeon is not in the world graph and the server refuses `/join` on it, so
+`travel` cannot reach one. `{ dungeon: { map, room?, cell?, pad? } }` (or
+`bot.dungeon(...)`) queues `map-<room>` through the client's own
+`World.queueDungeon`, the public `100000` when no room is named, and waits for
+the same arrival verdict a travel does. A name that already carries a room goes
+as written.
+
+- Join out to a town at the end of the run: `{ dungeon }` on the map we
+  already stand in is a no-op, so a second pass would fight an empty gaol.
+- The dungeon's screens are cells: `{ travel: { map, cell: "r3" } }` moves
+  between them, and the pad comes from the map's own table, not from the
+  reference's `Left`.
+- Rooms are `{ clear: { monster: "*" } }` unless a boss needs a count; the
+  screens refill on entry and empty on a clear.
 
 ## Drops
 

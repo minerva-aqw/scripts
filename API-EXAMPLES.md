@@ -239,9 +239,9 @@ bot.plan([
 ]);
 ```
 
-- A step is one action: `{ travel }`, `{ waitFor }`, `{ gather }`, `{ attack }`,
-  `{ kill }`, `{ clear }`, `{ farm }`. The scheduler applies one per tick,
-  pauses on death and cutscene, and resumes where it was.
+- A step is one action: `{ travel }`, `{ dungeon }`, `{ waitFor }`, `{ gather }`,
+  `{ attack }`, `{ kill }`, `{ clear }`, `{ farm }`. The scheduler applies one
+  per tick, pauses on death and cutscene, and resumes where it was.
 - `pickup` on the mission is the whole drop scope; there is no global want
   list to maintain.
 - Reach for `plan` when the order matters and nothing decides between steps.
@@ -273,3 +273,37 @@ function policy(s) {
   One claimant per class, case-insensitive.
 - Combat rules on a mission run before this function; keep the rotation about
   auras and skills, not about survival potions.
+
+## 9. A dungeon behind its own queue
+
+```ts
+/// name: Grimgaol clear
+/// desc: Queue into the gaol, clear every screen, and hand the run in.
+
+const MAP = "grimgaol";
+const OUT = "whitemap";
+const QUEST = 9467;
+const CLEARED = 81293;
+
+// A dungeon is not in the world graph and the server refuses `/join` on it, so
+// `travel` cannot reach one: the queue is the only door, and the screens are
+// cells inside it.
+const GAOL = [
+  { dungeon: { map: MAP } },
+  { clear: { monster: "*", timeout: 900 } },
+  { travel: { map: MAP, cell: "r2" } },
+  { clear: { monster: "*", timeout: 600 } },
+  { travel: { map: OUT } },
+];
+
+const handlers: Record<string, unknown> = {};
+handlers[String(CLEARED)] = GAOL;
+bot.questPlan(QUEST, handlers);
+```
+
+- `{ dungeon: { map } }` queues `map-100000`, the public room; a `room` names a
+  private instance, and a name that already carries one goes as written.
+- Join out before the next pass: `{ dungeon }` on the map we already stand in
+  is a no-op, so a second run would fight an empty room.
+- `timeout` on a boss screen is the per-fight ceiling; a screen of trash takes
+  none.

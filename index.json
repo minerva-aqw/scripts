@@ -1032,6 +1032,14 @@
     "sha256": "f7b142b42c30099fe2bb8e445febc2a3846b40c87a766220ec89d8f5bf5e340b"
   },
   {
+    "path": "bots/rep/grimskull-trolling.ts",
+    "kind": "bots",
+    "name": "Grimskull Trolling reputation",
+    "desc": "Clear the Grimgaol dungeon for its repeatable gaol quest until Grimskull Trolling reaches rank 10.",
+    "autoload": null,
+    "sha256": "32b07cb808cd8586ae495084f5497b32c508c6ba8d30bc07c57fa898320435a7"
+  },
+  {
     "path": "bots/rep/loremaster.ts",
     "kind": "bots",
     "name": "Loremaster reputation",
@@ -1973,7 +1981,7 @@
     "name": null,
     "desc": null,
     "autoload": null,
-    "sha256": "93873166e88dd9e84ca57afba8f0ec1393442b8a7d22b71522d11de6e148ea5b"
+    "sha256": "271d52a7158daddead658ae53ef78dac8a256c3278f92ca0e6dbe5a04626eee1"
   },
   {
     "path": "lib/gates.ts",
