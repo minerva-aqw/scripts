@@ -36,7 +36,12 @@ function unlock(): void {
     }
   }
   if (!bot.quest(QUEST).available()) {
-    stopRun("pneuma: quest " + QUEST + " still refuses with " + CLASS_NAME + " in the bag — " + CLASS_ROUTE);
+    // The class is the accept row this file reads, but the real gate can also be a
+    // Blacksmithing rank past the 7 checked here, so both are named.
+    stopRun(
+      "pneuma: quest " + QUEST + " still refuses with " + CLASS_NAME + " in the bag — it may want a "
+        + "higher Blacksmithing rank than this bot checks, or the class ranked up; " + CLASS_ROUTE
+    );
   }
 
   bot.notify("Pneuma: " + NEED + " Ethereal Essence from floor 8");
