@@ -640,6 +640,22 @@
     "sha256": "cecf061aa96ff6c85d9479ea01b046e3536107d7905ef5201bcaaec8d37eaa93"
   },
   {
+    "path": "bots/forge/04-helm-anima.ts",
+    "kind": "bots",
+    "name": "Anima",
+    "desc": "Unlock the Anima Forge helm enhancement: the Warrior class from Classhalla and 650 Ethereal Essence from the Tower of Doom's floor 8.",
+    "autoload": null,
+    "sha256": "42fce4204f7d0547f0e79060d5e8117479caa666894e64c0bd28226a58b73fbe"
+  },
+  {
+    "path": "bots/forge/05-helm-pneuma.ts",
+    "kind": "bots",
+    "name": "Pneuma",
+    "desc": "Unlock the Pneuma Forge helm enhancement: the Mage class from Classhalla and 650 Ethereal Essence from the Tower of Doom's floor 8.",
+    "autoload": null,
+    "sha256": "34de090665cc26af2a76f280133ab1a2b511fe93e57b5414bf7b62c96c2d4007"
+  },
+  {
     "path": "bots/forge/08-weapon-elysium.ts",
     "kind": "bots",
     "name": "Elysium",
