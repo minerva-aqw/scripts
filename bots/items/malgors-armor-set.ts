@@ -1,5 +1,5 @@
 /// name: Malgor's Armor Set
-/// desc: Quest 9127 in fireavatar for ShadowLord's Helm and Malgor the ShadowLord: five Shadow of War materials, elemental cores and eighty-five vouchers into seven merge rows, then two turn-ins.
+/// desc: ShadowLord's Helm and Malgor the ShadowLord off quest 9127 in fireavatar: five Shadow of War materials, elemental cores and eighty-five vouchers into seven merge rows, then two turn-ins.
 
 const QUEST = 9127;
 const LEVEL = 80;

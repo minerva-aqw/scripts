@@ -54,9 +54,9 @@ const SET_QUEST = 9127;
 const TYNDARIUS_QUEST = 8243;
 
 const SET_ROUTE =
-  "quest " +
+  "bots/items/malgors-armor-set.ts builds both rows for quest " +
   SET_QUEST +
-  " merges the helm and the armour off seven Shadow of War pieces and thirty Gold Voucher 500k, and nothing in the library walks that merge";
+  " — five Shadow of War materials, forty elemental cores and eighty-five vouchers a set";
 const CORE_ROUTE =
   "quest " + CORE_QUEST + " is not done, and its manacradle monsters are behind the Mana Cradle chain";
 const TYNDARIUS_ROUTE =

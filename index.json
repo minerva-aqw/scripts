@@ -544,14 +544,6 @@
     "sha256": "4aef6a0c0f509e4e1f7f815b8eddf9afda892aa1c40c9fcdb8e510ea64fe1f52"
   },
   {
-    "path": "bots/farm/nation/malgor-set.ts",
-    "kind": "bots",
-    "name": "Malgor's Armor Set",
-    "desc": "Quest 9127 in fireavatar for ShadowLord's Helm and Malgor the ShadowLord: five Shadow of War materials, elemental cores and eighty-five vouchers into seven merge rows, then two turn-ins.",
-    "autoload": null,
-    "sha256": "cc70b4a0e17b9e5d11a7b52b00bd0c0af2cde61cd99b5867702f88cfb50a00ce"
-  },
-  {
     "path": "bots/farm/nation/nulgath-demands-work.ts",
     "kind": "bots",
     "name": "Nulgath Demands Work",
@@ -781,7 +773,7 @@
     "name": "Dauntless",
     "desc": "Unlock the Dauntless forge weapon enhancement: the Malgor set quest 9172 accepts only when owned, the ShadowFlame blade built off twenty elemental cores, and the thirty-five ultra insignias the set and the hand-in spend.",
     "autoload": null,
-    "sha256": "3dbcd6f50732aa40f369c9bc2f6990b32a9d246b2cc23c508271ccb99fe04ca5"
+    "sha256": "14480cb29785bb735e1bd091d4ef1b5ba004ce771fdfc7309460ed9107d87294"
   },
   {
     "path": "bots/forge/10-weapon-ravenous.ts",
@@ -854,6 +846,14 @@
     "desc": "Merge 79817 at the Deep Trobble Shop (2338) in /pirates from 66 of each Elegy of Madness material and 222 Bounty Hunter Dubloons.",
     "autoload": null,
     "sha256": "2a875da264faa1cd54cb4af6a9b165057bcfea196974b6acd75c2558adf4b6a1"
+  },
+  {
+    "path": "bots/items/malgors-armor-set.ts",
+    "kind": "bots",
+    "name": "Malgor's Armor Set",
+    "desc": "ShadowLord's Helm and Malgor the ShadowLord off quest 9127 in fireavatar: five Shadow of War materials, elemental cores and eighty-five vouchers into seven merge rows, then two turn-ins.",
+    "autoload": null,
+    "sha256": "98c79532d957d5b55843aa61e5a7df3278f8b994c920c439ad292372ef3f5d7a"
   },
   {
     "path": "bots/items/sepulchures-original-helm.ts",
