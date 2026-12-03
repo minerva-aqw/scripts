@@ -475,9 +475,9 @@
     "path": "bots/farm/01-seven-circles-war-gold-exp.ts",
     "kind": "bots",
     "name": "Seven Circles War - Gold & EXP",
-    "desc": "Run the Seven Circles War chain to the Violence guards, then grind the war map until level 100 and 100M gold.",
+    "desc": "Run the whole Seven Circles War chain to The Beast, then grind the war map until level 100 and 100M gold.",
     "autoload": null,
-    "sha256": "f10b78db1eadd3307f11a26331a7647f2a30c74b0802c11ee65be126b0f56b06"
+    "sha256": "ea9b05cf3ee7c34304bd93250116ef2ce3c52cf26531557c5ed023484af2a9f2"
   },
   {
     "path": "bots/farm/02-battle-ground-e-gold.ts",
@@ -525,7 +525,7 @@
     "name": "Penance",
     "desc": "Merge Penance at shop 1984 in the Seven Circles War: one essence each of Wrath, Violence and Treachery plus 15 Souls of Heresy a Penance.",
     "autoload": null,
-    "sha256": "4633127ddce83452a62453dfee2f70e618589bed82e06f3678b286344a06edf2"
+    "sha256": "6ed0fea42a5c966105a2652e6cf7a8fbade7ee3f07776cd91712d0830aba37c5"
   },
   {
     "path": "bots/farm/legion/yami.ts",
@@ -1893,7 +1893,7 @@
     "name": null,
     "desc": null,
     "autoload": null,
-    "sha256": "553b437ca232c4c5a770b3a1ace7e15d0d47bc890313fb6a4ea984e5f704eb2c"
+    "sha256": "e309f17f7fdb54c451f8ecfd76e438aea5a4d2c1554abfe87807ced37fa1701a"
   },
   {
     "path": "lib/merges.ts",

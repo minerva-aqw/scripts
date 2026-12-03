@@ -28,8 +28,11 @@ const SOULS_PER = 15;
 const SOULS_MAX_STACK = 300;
 const CHUNK = SOULS_MAX_STACK / SOULS_PER;
 
+// Wrath is chain value 11, Heresy 13, Violence 15 and Treachery 18, so the gate
+// is the 7988 link: a character at 15 has the first three open and Treachery
+// shut, which is what this stop has to say.
 const WAR_ROUTE =
-  "run bots/farm/01-seven-circles-war-gold-exp.ts first, it walks the sevencircleswar chain these quests sit behind";
+  "run bots/farm/01-seven-circles-war-gold-exp.ts first — the sevencircleswar chain has to reach value 18 (Treachery), and it stops short of that on any character walked only to the Violence guards";
 
 function heldOf(item: number | string): number {
   return (bot.itemState(item) as { qty?: number }).qty || 0;

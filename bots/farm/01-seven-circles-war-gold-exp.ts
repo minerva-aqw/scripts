@@ -1,13 +1,15 @@
 /// name: Seven Circles War - Gold & EXP
-/// desc: Run the Seven Circles War chain to the Violence guards, then grind the war map until level 100 and 100M gold.
+/// desc: Run the whole Seven Circles War chain to The Beast, then grind the war map until level 100 and 100M gold.
 
 const CIRCLES = "sevencircles";
 const WAR = "sevencircleswar";
 
 // The saga's own chain slot: it holds the highest value turned in, so a value
 // below the slot is done and a re-entered file skips it.
+// Values 11 through 20. The last five are the ones the Penance shop sits behind:
+// Treachery is 18, so stopping at the Violence guards at 15 leaves 7988 shut.
 const SLOT = 395;
-const WAR_READY = 15;
+const WAR_READY = 20;
 
 // The richest war-map cell, and the level/gold floor the run stops at. AQW
 // caps level at 100, so past that only the gold condition is still open.
@@ -97,6 +99,30 @@ if ((bot.questValue(SLOT) as number) < WAR_READY) {
   chainQuest(15, 7985, {
     "60048": [{ farm: { item: 60048, monster: "Violence Guard", map: WAR, source: "temp" } }],
   }, { choice: 0 });
+
+  chainQuest(16, 7986, {
+    "60049": [{ farm: { item: 60049, monster: "Geryon", map: WAR, timeout: 900, source: "temp" } }],
+  });
+
+  chainQuest(17, 7987, {
+    "60050": [{ farm: { item: 60050, monster: "Violence", map: WAR, timeout: 1800, source: "temp" } }],
+  }, { choice: 0 });
+
+  // Treachery: the guard count, then the lord. These two are what the Penance
+  // merge's 7988 gate is actually waiting on.
+  chainQuest(18, 7988, {
+    "60051": [{ farm: { item: 60051, monster: "Treachery Guard", map: WAR, count: 12, source: "temp" } }],
+  }, { choice: 0 });
+
+  chainQuest(19, 7989, {
+    "60052": [{ farm: { item: 60052, monster: "Treachery", map: WAR, timeout: 1800, source: "temp" } }],
+  }, { choice: 0 });
+
+  // The Beast is the saga's once-only finale: done reads the chain slot, so a
+  // finished character skips it.
+  chainQuest(20, 7990, {
+    "60053": [{ farm: { item: 60053, monster: "The Beast", map: WAR, timeout: 1800, source: "temp" } }],
+  });
 }
 
 // The grind: the three war quests are swept from the tick, so every guard kill
