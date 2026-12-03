@@ -600,6 +600,14 @@
     "sha256": "e4408e1196877b7e133fd13713e837d50ba9c29d47ee2d1a2ae22102e6e4eca9"
   },
   {
+    "path": "bots/forge/08-weapon-elysium.ts",
+    "kind": "bots",
+    "name": "Elysium",
+    "desc": "Unlock the Elysium Forge weapon enhancement: farms the 15 Bones from the Void Realm, and stops naming the Blademaster Sword Scroll, the Archfiend Essence Fragments and The Divine Will it cannot farm.",
+    "autoload": null,
+    "sha256": "c62b8b5991367a1038014f3e3554e4204c11a721fbb0901389f7106f09fdb2b6"
+  },
+  {
     "path": "bots/items/apprentice-of-awe.ts",
     "kind": "bots",
     "name": "Apprentice of Awe",
