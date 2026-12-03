@@ -4,9 +4,12 @@
 const QUEST = 5660;
 const ROENT = 35767;
 const ROENT_NAME = "Roentgenium of Nulgath";
-// One roent is one turn-in, and Elders' Blood is one per reset: ten roents is
-// ten days. Quest 9559 wants ten more on top of the maw's ten.
-const WANT = 10;
+// One roent is one turn-in, and Elders' Blood is one per reset. Twenty covers
+// both halves of the Ravenous path — ten for quest 9559 and ten for the maw —
+// and the reagent fronts are topped up once partway: twenty turn-ins want
+// Approval and Favor 6000 and Unidentified 13 by twenty, past what one
+// reagents-no-pets run fills, so that run is done twice.
+const WANT = 20;
 // Reward rows of 5660, in the client's own order: 0 Unidentified 10,
 // 1 Roentgenium of Nulgath, 2 Void Highlord Armor, 3 Helm of the Highlord,
 // 4 Highlord's Void Wrap. A turn-in grants the row it names and nothing beside
@@ -61,7 +64,7 @@ const UNI13 = "Unidentified 13";
 const UNI13_NEED = 1;
 
 const REAGENT_ROUTE =
-  "run bots/farm/nation/reagents-no-pets.ts (it fills Approval, Favor, Tainted Gem, Gem of Nulgath and Emblem of Nulgath), and bots/farm/nation/supplies-to-spin.ts for Unidentified 13 — this bot farms one turn-in's worth and no more";
+  "run bots/farm/nation/reagents-no-pets.ts (it fills Approval, Favor, Tainted Gem, Gem of Nulgath and Emblem of Nulgath) and bots/farm/nation/supplies-to-spin.ts for Unidentified 13 — this bot farms none of them, only the essence and the orb";
 
 function heldOf(item: number | string): number {
   return (bot.itemState(item) as { qty?: number }).qty || 0;

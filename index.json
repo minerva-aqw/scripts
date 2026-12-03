@@ -541,7 +541,7 @@
     "name": "Roentgenium of Nulgath",
     "desc": "Turn Void HighLord's Challenge (5660) in for Roentgenium of Nulgath: farms Essence of Nulgath, the daily Elders' Blood, the Black Knight Orb and the two shop items here, and stops naming the reagents that bots/farm/nation/reagents-no-pets.ts already fills.",
     "autoload": null,
-    "sha256": "f838f230b5aead6f3fa461147d4c6c3a29f4745ff7b722eb2781bc4cf97e6d6a"
+    "sha256": "63961deed3a22ed4a3e6ee275d2d2eed2cb69d529f6007eb6b8e96e332f2aedf"
   },
   {
     "path": "bots/farm/nation/supplies-to-spin.ts",
