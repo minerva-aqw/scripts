@@ -1200,52 +1200,12 @@
     "sha256": "733f4ff88b5825d1aa026dcb62e4e9dc5c1f0e946ea8209e9ac3a5a92853935c"
   },
   {
-    "path": "bots/story/doomwood/01-doomwood-forest.ts",
+    "path": "bots/story/doomwood/01-doomwood-story.ts",
     "kind": "bots",
-    "name": "Doomwood Forest",
-    "desc": "Complete the Doomwood Forest chapter, the first part of the Doomwood saga.",
+    "name": "Doomwood - part one",
+    "desc": "The whole of Doomwood part one in one run: Forest, Chopping Maul, Necro Tower, Necro U, Temple of the Light and the Mad Scientist's Lab, quests 1064-1170.",
     "autoload": null,
-    "sha256": "b0bb2f52c92664a9281041f9a9da789ad8e6b28eb20b584f908d0d9378d86165"
-  },
-  {
-    "path": "bots/story/doomwood/02-chopping-maul.ts",
-    "kind": "bots",
-    "name": "Chopping Maul",
-    "desc": "Complete the Chopping Maul chapter, the second part of the Doomwood saga.",
-    "autoload": null,
-    "sha256": "5bdc6a9f4830aaeff55f339340730ba63b3afd55ab9771432c69b28edf14182e"
-  },
-  {
-    "path": "bots/story/doomwood/03-necro-tower.ts",
-    "kind": "bots",
-    "name": "Necro Tower",
-    "desc": "Complete the Necro Tower chapter, the third part of the Doomwood saga.",
-    "autoload": null,
-    "sha256": "249253c9d5309648fa7b404a8c8e5e88d7f0b2a2b11879128925a7ac5d28deea"
-  },
-  {
-    "path": "bots/story/doomwood/04-necro-u.ts",
-    "kind": "bots",
-    "name": "Necro U",
-    "desc": "Complete the Necro U chapter, the fourth part of the Doomwood saga.",
-    "autoload": null,
-    "sha256": "d079d016f09896973950885931f6d9344827794d8b8a3b998f0cd3b524956fd9"
-  },
-  {
-    "path": "bots/story/doomwood/05-temple-of-light.ts",
-    "kind": "bots",
-    "name": "Temple of the Light",
-    "desc": "Complete the Temple of the Light chapter, the fifth part of the Doomwood saga.",
-    "autoload": null,
-    "sha256": "7d773af5504348be711d3bb76a2617a3512ccf20ed46909e93f1a2b6171a9c6c"
-  },
-  {
-    "path": "bots/story/doomwood/06-mad-scientists-lab.ts",
-    "kind": "bots",
-    "name": "Mad Scientists Lab",
-    "desc": "Complete the Mad Scientist's Lab chapter, the last part of the Doomwood saga.",
-    "autoload": null,
-    "sha256": "a67ed181d6f18674fcd7a96be18aabe9df3384c938b43fb8eaee710aac254eb7"
+    "sha256": "f1aa5ba7d72777da72d1c53863837040ae2a6dd70184770a1168bfe2387250c8"
   },
   {
     "path": "bots/story/dragon-of-yokai/01-yokai-pirate.ts",
