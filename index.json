@@ -1208,6 +1208,14 @@
     "sha256": "f1aa5ba7d72777da72d1c53863837040ae2a6dd70184770a1168bfe2387250c8"
   },
   {
+    "path": "bots/story/doomwood/02-doomwood-story.ts",
+    "kind": "bots",
+    "name": "Doomwood - part two",
+    "desc": "The whole of Doomwood part two in one run: the Necropolis Dungeon descent and the Necropolis Cavern, quests 2044-2077.",
+    "autoload": null,
+    "sha256": "d91c42b683a2e6db54c230e372e60b994ef2d8bc41c4d88999b5fec87d6ba4f6"
+  },
+  {
     "path": "bots/story/dragon-of-yokai/01-yokai-pirate.ts",
     "kind": "bots",
     "name": "Yokai Pirate",
