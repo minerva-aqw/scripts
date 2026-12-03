@@ -517,7 +517,7 @@
     "name": "Nulgath Demands Work",
     "desc": "Turn Nulgath Demands Work (5259) in for Archfiend Essence Fragments: farms the wheel and Proof of Recruitment materials here, and stops naming the Uni 34, Blood Gem and Golden Hanzo Void legs it cannot.",
     "autoload": null,
-    "sha256": "c7f48c08c4db427e617f5ebd691dc253d50d34276588cfcc1a0f53ed3de75c67"
+    "sha256": "cb4211692cb07d027d0061c1d9f902417e730ea130ff8f9c6aa3bcbf3215925c"
   },
   {
     "path": "bots/farm/nation/reagents-no-pets.ts",
@@ -542,6 +542,14 @@
     "desc": "Buy War-Torn Memorabilia from Yulgar and spin The Assistant until the whitelisted drops are held.",
     "autoload": null,
     "sha256": "21996430527c3448ea0b61df111b6b38514c09882fb5fe5cdde3cca9326cf8de"
+  },
+  {
+    "path": "bots/farm/nation/uni-34.ts",
+    "kind": "bots",
+    "name": "Unidentified 34",
+    "desc": "Farm Willpower Extraction (5258) for Unidentified 34: the Nulgath gold shops, the wheel, and the Facebreakers and Totem chains behind it.",
+    "autoload": null,
+    "sha256": "047dd2ab1549240737122803e89774c90524daa487f9457b8e623dc8db6e4087"
   },
   {
     "path": "bots/farm/void-aura.ts",
@@ -613,7 +621,7 @@
     "name": "Elysium",
     "desc": "Unlock the Elysium Forge weapon enhancement: farms the 15 Bones from the Void Realm, and stops naming the Blademaster Sword Scroll, the Archfiend Essence Fragments and The Divine Will it cannot farm.",
     "autoload": null,
-    "sha256": "c62b8b5991367a1038014f3e3554e4204c11a721fbb0901389f7106f09fdb2b6"
+    "sha256": "5653f0031b9a7d73b5efae3acc93bb9ab17b908af0336ea329e17c316e0dac6e"
   },
   {
     "path": "bots/items/apprentice-of-awe.ts",

@@ -28,7 +28,7 @@ const SCROLL_ROUTE =
   "quest 7410 (Legion Sword Training: PvP trophies, Aeacus Empowered, Sapphire Orb) or 7443 " +
   "(The Path to Power: Meditation, 17 500 Legion Tokens, Aeacus Empowered, Sapphire Orb) — " +
   "both need an army or a ranked BladeMaster/SwordMaster, so neither is farmed here";
-const FRAGMENT_ROUTE = "Nulgath Demands Work (5259) pays them, and its seven materials are a run of their own";
+const FRAGMENT_ROUTE = "run bots/farm/nation/nulgath-demands-work.ts, it turns Nulgath Demands Work (5259) in for them";
 const WILL_ROUTE = "Azalith drops it in celestialpast and she is not soloable; kill her with an army and re-run";
 
 // The free Void Aura quest, 4432: 20 of each of the ten essences.

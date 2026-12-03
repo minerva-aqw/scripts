@@ -48,9 +48,7 @@ const MAKAI = "Dark Makai";
 const TERCESS = "tercessuinotlim";
 const MARSH = "evilmarsh";
 
-const UNI34_ROUTE =
-  "quest 5258 (Willpower Extraction) pays them, and its Totem of Nulgath and Facebreakers of Nulgath " +
-  "are chains of their own, so they are not farmed here";
+const UNI34_ROUTE = "run bots/farm/nation/uni-34.ts, it turns Willpower Extraction (5258) in for them";
 const BLOOD_GEM_ROUTE =
   "quest 4922 (Forge Blood Gems for Nulgath) pays them, from Bloodstone and Quartz of Nulgath, " +
   "which are not farmed here";
