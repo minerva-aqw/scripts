@@ -680,6 +680,14 @@
     "sha256": "2f30504666879b49d677f28d357f6bb41894e64d0c6d9fc66502c24cb491e618"
   },
   {
+    "path": "bots/forge/05-cape-penitence.ts",
+    "kind": "bots",
+    "name": "Penitence",
+    "desc": "Unlock the Penitence Forge cape enhancement: Yulgar's Worst Nightmare for the Night Mare Scythe, then the Legion Lich Lord, Warlord Icewing and the ArchFiend DragonLord for quest 8822.",
+    "autoload": null,
+    "sha256": "02e056cefad0e6cd4a01e9c897c616fc7d290071f499f5d85c9d2f66daa613b8"
+  },
+  {
     "path": "bots/forge/05-helm-pneuma.ts",
     "kind": "bots",
     "name": "Pneuma",
