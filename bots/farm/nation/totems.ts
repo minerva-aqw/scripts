@@ -87,8 +87,15 @@ if (heldOf(TOTEM) >= WANT) {
   }
 
   totems();
-  if (heldOf(TOTEM) < WANT) {
-    stopRun("totems: " + heldOf(TOTEM) + "/" + WANT + " totems after the count was read as full");
+  // A stop the player asked for is a safe place to stop, not a failed count.
+  if (!bot.ShouldExit && heldOf(TOTEM) < WANT) {
+    stopRun(
+      "totems: " +
+        heldOf(TOTEM) +
+        "/" +
+        WANT +
+        " after the loop ran out — the essence or the manslayer was not in the bag it read"
+    );
   }
   bot.notify("Totem of Nulgath: " + heldOf(TOTEM) + "/" + WANT + " held");
 }
