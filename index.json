@@ -1216,6 +1216,14 @@
     "sha256": "700c058d66753fcc09eaf4cb665ae880b6e116cd2f31d047046874d6e3620d1c"
   },
   {
+    "path": "bots/story/banished.ts",
+    "kind": "bots",
+    "name": "Banished",
+    "desc": "Walk the Banished saga: Hikari's six tasks and the Diabolical chain, then Knave1's route to the Void and the Desterrat Moya.",
+    "autoload": null,
+    "sha256": "cd8c36ebbec47c8256521aab9c79958fabe15a5a2c3ed8bb2ecf9f918c738b8d"
+  },
+  {
     "path": "bots/story/battle-under.ts",
     "kind": "bots",
     "name": "Battle Under",
