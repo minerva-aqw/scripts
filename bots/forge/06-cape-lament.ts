@@ -30,8 +30,7 @@ const HAZMAT = "Hazmat Suit (Temp)";
 const HAZMAT_OBJECTS = [5381, 5380];
 
 const SUN = 30903;
-const SUN_ROUTE =
-  "it comes from the ThirdSpell story (the Heart of the Sun chain behind quest 4474), and this tree has no thirdspell bot yet — refs/skua-scripts/Story/ThirdSpell.cs is the reference";
+const SUN_ROUTE = "run bots/story/thirdspell.ts — it walks quests 4474 through 4491 for the Heart of the Sun";
 
 function heldOf(item: number | string): number {
   return (bot.itemState(item) as { qty?: number }).qty || 0;

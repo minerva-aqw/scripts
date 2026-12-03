@@ -701,7 +701,7 @@
     "name": "Lament",
     "desc": "Unlock the Lament Forge cape enhancement: Smoldur's Flame Hearts, ULTRA Sepulchure's Doom Heart and the Mutated Plague's Bloodless Hearts behind the HazMat Suit, for quest 8823.",
     "autoload": null,
-    "sha256": "d719de694848f35ab43c3c87b506b32f8d86d1880faddcc03bd3ead0b1da1da0"
+    "sha256": "bf0f67abca2ca7269a5c89e6b4bcc28272990a9a7cba7e7ae728e64acfbad5ea"
   },
   {
     "path": "bots/forge/08-weapon-elysium.ts",
@@ -1390,6 +1390,14 @@
     "desc": "Complete Junkheap, the seventh chapter of the Shadows of War saga: the rifts, Niknak's rescue, the wounded and the portal home.",
     "autoload": null,
     "sha256": "a2e71f2adfa063258fed96711bf5644b8f744ce0c96da2efa6fde836fab7fdc7"
+  },
+  {
+    "path": "bots/story/thirdspell.ts",
+    "kind": "bots",
+    "name": "ThirdSpell",
+    "desc": "Walk the ThirdSpell chain from Breakfast With... Brains? through Mother Knows The Sun for the Heart of the Sun. The two links after it are not walked: they spend the heart again.",
+    "autoload": null,
+    "sha256": "2f02f321ed7cfa5abbb318ccf9b2e331f1db9e8115bfac7a8c80cba042bdfef7"
   },
   {
     "path": "bots/story/throne-of-darkness/castle-of-bones.ts",
