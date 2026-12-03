@@ -1488,6 +1488,14 @@
     "sha256": "41a3de54740d94005a661c06889ea50f0228fdb37e3988d1023404fdf1c70f83"
   },
   {
+    "path": "classes/verus-doomknight/solo.ts",
+    "kind": "classes",
+    "name": "Verus DoomKnight solo",
+    "desc": "Keep Fractured Soul and Spiked standing, bank Doom to ten, then open Unleashed Doom and spend the gathered Darkness on Demise.",
+    "autoload": "Verus DoomKnight",
+    "sha256": "7493cb55eb7a4d3fa7e852eeccc1ec3afef8e5ff2759f6c632ebebb7fe10e772"
+  },
+  {
     "path": "classes/void-highlord/burst.ts",
     "kind": "classes",
     "name": "Void Highlord burst",
