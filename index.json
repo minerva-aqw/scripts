@@ -624,6 +624,14 @@
     "sha256": "9bb5fbdb10bcf0178b88d24afde7212b9fc6fb8085fb38d90b555faf20a550b6"
   },
   {
+    "path": "bots/forge/03-cape-vainglory.ts",
+    "kind": "bots",
+    "name": "Vainglory",
+    "desc": "Unlock the Vainglory Forge cape enhancement: the five Awe relics off the Armor of Awe fragment quests, then quest 8744.",
+    "autoload": null,
+    "sha256": "12ff28617e8d03bc9581d76c85d87705cd7a3b68f6cd3fa033ea783423979ae9"
+  },
+  {
     "path": "bots/forge/03-helm-examen.ts",
     "kind": "bots",
     "name": "Examen",
