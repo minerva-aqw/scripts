@@ -664,6 +664,14 @@
     "sha256": "db01fdae61f263803eecf6b76e47eb8ec9d50a544fac84b9fdc82da319b1ef75"
   },
   {
+    "path": "bots/items/burning-blade-of-apezeth.ts",
+    "kind": "bots",
+    "name": "Burning Blade Of Abezeth",
+    "desc": "Merge 41453 at the Celestial Champion shop (1474) in /celestialarena from 20 Champion Sash off Aranx and 3 Gold Voucher 500k.",
+    "autoload": null,
+    "sha256": "120708697b89f03f6cd0f1f1454b6799cb3f167b5f8e826c7887925ee1774710"
+  },
+  {
     "path": "bots/items/doomtech-doomknight.ts",
     "kind": "bots",
     "name": "DoomTech DoomKnight",
