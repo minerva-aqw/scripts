@@ -1080,6 +1080,14 @@
     "sha256": "6c58f6842a0fc8ce6f4e32fd3f9baaee2b80cb4d9687ec8f1d96cc1aeff4df5f"
   },
   {
+    "path": "bots/rep/swordhaven.ts",
+    "kind": "bots",
+    "name": "Swordhaven reputation",
+    "desc": "Farm the seven Swordhaven castle repeatables until the faction reaches rank 10.",
+    "autoload": null,
+    "sha256": "fab6b23f9bc7ac463b29cf23ea5e5ed4d36dd77197363b1b20da077c19312559"
+  },
+  {
     "path": "bots/story/age-of-ruin/01-termina-temple.ts",
     "kind": "bots",
     "name": "Termina Temple",
