@@ -680,6 +680,14 @@
     "sha256": "d6c09dd528493b201789486aaaab914def765fc94033bd6d73f2e702198e418d"
   },
   {
+    "path": "bots/items/higure.ts",
+    "kind": "bots",
+    "name": "Higure",
+    "desc": "Merge 79817 at the Deep Trobble Shop (2338) in /pirates from 66 of each Elegy of Madness material and 222 Bounty Hunter Dubloons.",
+    "autoload": null,
+    "sha256": "2a875da264faa1cd54cb4af6a9b165057bcfea196974b6acd75c2558adf4b6a1"
+  },
+  {
     "path": "bots/items/sepulchures-original-helm.ts",
     "kind": "bots",
     "name": "Sepulchure's Original Helm",
