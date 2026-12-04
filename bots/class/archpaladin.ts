@@ -281,20 +281,31 @@ function classQuestPath(): void {
 }
 
 /// `openShurpu()`: Xan's Lair cave chapter (Skua's `Xan.DoAll`, 2151-2156) off
-/// chain slot 53, which reaches 34 on 2156. The guardian's own cell in xancave
-/// stays shut until Crossing Over (2155) is done — the server refuses that move
-/// however often it is sent — and 5469 wants its drop.
+/// chain slot 53, which reaches 34 on 2156. The chain gates each quest on the
+/// one before it (`QFrameMC.as:203`): 2151 opens at 28 and every next quest at
+/// the previous one's value, so a quest the chain has not unlocked is never
+/// taken. The guardian's own cell in xancave stays shut until Crossing Over
+/// (2155) is done - the server refuses that move however often it is sent -
+/// and 5469 wants its drop.
 function openShurpu(): void {
-  if ((bot.questValue(53) as number) >= 34) return;
-  bot.questPlan(2151, { "12568": [{ gather: { id: 1220, map: "xancave" } }] });
-  bot.questPlan(2152, { "12569": [{ farm: { item: 12569, monster: "Lava Goblin", map: "xancave" } }] });
-  bot.questPlan(2153, { "12570": [{ gather: { id: 1221, map: "xancave" } }] });
-  bot.questPlan(2154, { "12571": [{ farm: { item: 12571, monster: "Lava Goblin", map: "xancave" } }] });
-  bot.questPlan(2155, {
-    "12572": [{ farm: { item: 12572, monster: "Lava Goblin", map: "xancave" } }],
-    "12573": [{ farm: { item: 12573, monster: "Lava Goblin", map: "xancave" } }],
-    "12574": [{ gather: { id: 1223, map: "xancave", qty: 8 } }],
-  });
+  const slot = (): number => bot.questValue(53) as number;
+  if (slot() >= 34) return;
+  if (slot() < 28) {
+    stopRun(
+      "archpaladin: the Shurpu cave chapter opens after The Xan With The Plan (1740): chain 53 is at " + slot()
+    );
+  }
+  if (slot() < 29) bot.questPlan(2151, { "12568": [{ gather: { id: 1220, map: "xancave" } }] });
+  if (slot() < 30) bot.questPlan(2152, { "12569": [{ farm: { item: 12569, monster: "Lava Goblin", map: "xancave" } }] });
+  if (slot() < 31) bot.questPlan(2153, { "12570": [{ gather: { id: 1221, map: "xancave" } }] });
+  if (slot() < 32) bot.questPlan(2154, { "12571": [{ farm: { item: 12571, monster: "Lava Goblin", map: "xancave" } }] });
+  if (slot() < 33) {
+    bot.questPlan(2155, {
+      "12572": [{ farm: { item: 12572, monster: "Lava Goblin", map: "xancave" } }],
+      "12573": [{ farm: { item: 12573, monster: "Lava Goblin", map: "xancave" } }],
+      "12574": [{ gather: { id: 1223, map: "xancave", qty: 8 } }],
+    });
+  }
   bot.questPlan(2156, { "12575": [{ farm: { item: 12575, monster: "Shurpu Ring Guardian", map: "xancave" } }] });
 }
 
