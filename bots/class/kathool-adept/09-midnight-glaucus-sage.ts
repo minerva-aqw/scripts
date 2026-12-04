@@ -14,12 +14,29 @@ const BIO = 79181;
 const BIO_QUEST = 9349;
 const BIO_NEED = 90;
 
+const VIGIL = 78994;
+const VIGIL_STOCK = 1000;
+
 const WATER_PEARL = 78651;
 const WATER_QUEST = 9302;
 
 const DARK = 79048;
 const DARK_NEED = 24;
 const DARK_QUEST = 9339;
+
+// The Voice's charge is survived with Vigil, a potion-slot item sold in this
+// map: the combat rule below drinks it, and the engine refuses a rule with
+// nothing equipped in slot 5. A spent stack also drops the equip, so the top-up
+// re-equips.
+const VIGIL_FLOOR = 100;
+
+function ensureVigil(): void {
+  if (heldQty(VIGIL) < VIGIL_FLOOR) {
+    buyStock(SHOP, MAP, VIGIL, "Vigil", VIGIL_STOCK - heldQty(VIGIL));
+  }
+  const equipped = bot.equip(VIGIL) as { ok: boolean; status: string };
+  if (!equipped.ok) stopRun("kathool adept: Vigil not equipped (" + equipped.status + ")");
+}
 
 if (heldQty(ITEM) > 0) {
   bot.notify("Kathool Adept: Midnight Glaucus Sage already held");
@@ -31,10 +48,13 @@ if (heldQty(ITEM) > 0) {
   // covers both, with the quest registered so the blooms are handed in as they
   // land.
   if (heldQty(MYSTIC) < 1 || heldQty(BIO) < BIO_NEED) {
+    ensureVigil();
+
     bot.quest.register(BIO_QUEST);
     try {
       while (heldQty(MYSTIC) < 1 || heldQty(BIO) < BIO_NEED) {
         bot.travel(MAP);
+        ensureVigil();
         bot.cell(findMonsterCell("Voice in the Sea", MAP));
         bot.kill({
           monster: "Voice in the Sea",
@@ -42,6 +62,9 @@ if (heldQty(ITEM) > 0) {
           timeout: 1800,
           rules: [{ when: { anim: "You will not resist" }, use: "potion", cooldownMs: 0 }],
         });
+        // The 9349 reward is a Resource and can land as a floor drop; the loop
+        // only counts the bag.
+        if (heldQty(BIO) < BIO_NEED) bot.pickupNow(BIO);
       }
     } finally {
       bot.quest.unregister(BIO_QUEST);

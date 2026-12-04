@@ -130,6 +130,10 @@ function farmQuestMaterial(
         for (const entry of swept) {
           if (entry.id === quest) did = entry.did || "";
         }
+        // A turn-in can pay the reward as a floor drop instead of adding it
+        // to the bag, and the loop only counts the bag: claim it before the
+        // next accept or the drop sits on the floor while the quest refills.
+        if (did === "turnin") bot.pickupNow(item);
         // A pass that took the quest or handed it in is the progress the kill
         // would have made; anything else is a refused or unreadable hand-in.
         idle = did === "accept" || did === "turnin" ? 0 : idle + 1;

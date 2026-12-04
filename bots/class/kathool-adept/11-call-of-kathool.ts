@@ -24,6 +24,8 @@ if (heldQty(CLASS_ITEM) > 0) {
     { choice: 0 }
   );
 
+  // The class is a turn-in reward and can land as a floor drop.
+  if (heldQty(CLASS_ITEM) < 1) bot.pickupNow(CLASS_ITEM);
   if (heldQty(CLASS_ITEM) < 1) stopRun("kathool adept: 10920 finished without the class in the bag");
   bot.notify("Kathool Adept unlocked");
 }

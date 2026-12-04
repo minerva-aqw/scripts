@@ -363,9 +363,9 @@
     "path": "bots/class/kathool-adept/07-ashray-elf-warden.ts",
     "kind": "bots",
     "name": "Kathool Adept - Ashray Elf Warden",
-    "desc": "Merge 67431 at 2304 in abyssalzone: 200 Water Elf Antlers and 10 Undine Base Scrips, twice when DeepWater Drow is still unmerged.",
+    "desc": "Merge 67431 at 2304 in abyssalzone: 200 Water Elf Antlers and 10 Undine Base Scrips. DeepWater Drow's recipe eats one, so run this again after it.",
     "autoload": null,
-    "sha256": "9f4e976c9d8ee2e8836d3a7a873423055697b5ebc2cd9706b58994e3f853ce71"
+    "sha256": "97ae1101cccc733a2b288bc8ec25061da36344963ffe9a33df4f8c9e9c99904c"
   },
   {
     "path": "bots/class/kathool-adept/08-deepwater-drow.ts",
@@ -381,7 +381,7 @@
     "name": "Kathool Adept - Midnight Glaucus Sage",
     "desc": "Merge 79161 at 2320 in seavoice, which needs the three Glaucus merges under it and 90 Bioluminessence.",
     "autoload": null,
-    "sha256": "2052f59daf61b70f4daee0e38f520cf7a51951cb8d1a64ed8ead82b63bca2830"
+    "sha256": "1597b0a27294e6523dafd2cf29b6d8143b961ae36ee13f5a35d0508d1ec15d0c"
   },
   {
     "path": "bots/class/kathool-adept/10-bottom-feeder.ts",
@@ -397,7 +397,7 @@
     "name": "Kathool Adept - Call of Kathool",
     "desc": "Quest 10920: one Mad Morsel for the class itself.",
     "autoload": null,
-    "sha256": "3321babf0d4ce2b7a1817258b57ac6a6cbd2743a0b9d57a7d7cea5605df51c83"
+    "sha256": "e1d5ae6f5f28ee4c5bfde454f6f364d62cea18fa713a70310a2478746f059a53"
   },
   {
     "path": "bots/class/kings-echo.ts",
@@ -1592,6 +1592,30 @@
     "sha256": "0e121f14f3111d98c87e3245414f7b22adf829227daff3d6cf585da57bfc7032"
   },
   {
+    "path": "bots/story/nulgath/01-temple-siege.ts",
+    "kind": "bots",
+    "name": "Temple Siege",
+    "desc": "Complete the Temple Siege chapter of Nulgath's birthday event.",
+    "autoload": null,
+    "sha256": "d6da088150b1f5f270d6766fc01ab5789232fc303ff54151f5465d96fb65aeee"
+  },
+  {
+    "path": "bots/story/nulgath/02-temple-delve.ts",
+    "kind": "bots",
+    "name": "Temple Delve",
+    "desc": "Complete the Temple Delve chapter of Nulgath's birthday event.",
+    "autoload": null,
+    "sha256": "507b942b8d6cc3b3b0a824cbb4a439f35cc71f18bfb3f94265c57f8b34723e5f"
+  },
+  {
+    "path": "bots/story/nulgath/03-siege-fortress.ts",
+    "kind": "bots",
+    "name": "Siege Fortress",
+    "desc": "Complete the Siege Fortress chapter of Nulgath's birthday event.",
+    "autoload": null,
+    "sha256": "09bf6ccc1b0b5062d32131ed41c6419c7d91841cae05ff2e1dedb69f7ebb7c00"
+  },
+  {
     "path": "bots/story/queen-of-monsters/01-celestial-realms.ts",
     "kind": "bots",
     "name": "Celestial Realm",
@@ -2189,7 +2213,7 @@
     "name": null,
     "desc": null,
     "autoload": null,
-    "sha256": "8ed40bc47f4909c864ac0e9658a9cec520055ece56ad162e3501cb51af162294"
+    "sha256": "fda3e4e95209f39a87f7474ab1e18f100e55937b5b905ef0db2584afc3324241"
   },
   {
     "path": "lib/monsters.ts",
