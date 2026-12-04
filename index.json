@@ -563,9 +563,9 @@
     "path": "bots/class/verus-doomknight/06-doom-spikes.ts",
     "kind": "bots",
     "name": "Verus DoomKnight - Doom Spikes",
-    "desc": "Quest 9418: molars, dentures and the Sea Voice fight; the two Void merge pieces must already be in the bag.",
+    "desc": "Quest 9418: molars, dentures and the Sea Voice fight; the two Void merge pieces are merged from Void Energy and vouchers.",
     "autoload": null,
-    "sha256": "73f4f6d5dbc89fb87c86787a7359661dacaae510129cb14101a2c1c5c475d022"
+    "sha256": "b7e4fa50f16480e3465dfa9e448c28ff0c5881bb8544e679b9d0642e92bb7333"
   },
   {
     "path": "bots/class/verus-doomknight/07-necrotic-blade.ts",
