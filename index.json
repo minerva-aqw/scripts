@@ -1824,6 +1824,14 @@
     "sha256": "2f0818e48fbb7c8e0f7ad7a597b8a6daf307d4c41f7612bba96eb722763b282b"
   },
   {
+    "path": "bots/story/xans-lair.ts",
+    "kind": "bots",
+    "name": "Xan's Lair",
+    "desc": "Complete the Xan's Lair saga: the volcano, Xan Town and the Shurpu cave, through Face Xan.",
+    "autoload": null,
+    "sha256": "722e918b6e273a9a1e329f59c54f9a488fac8015ab960d2e9668869b83caec70"
+  },
+  {
     "path": "bots/test.ts",
     "kind": "bots",
     "name": "Soak test",
