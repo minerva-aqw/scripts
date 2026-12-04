@@ -1269,7 +1269,7 @@
     "name": "Chaos Saga - Escherion",
     "desc": "Complete the Escherion chapter of the Chaos Saga.",
     "autoload": null,
-    "sha256": "2678eeb6050d8e3784769722b96622c95d0efc2af5d832d80d243014c5186213"
+    "sha256": "1300ef908013416d94fa2c2e944dd55559800fbb73b2f31e6ad3c65c1ac1066a"
   },
   {
     "path": "bots/story/chaos-lords/03-vath.ts",
@@ -1349,7 +1349,7 @@
     "name": "Chaos Saga - Xiang",
     "desc": "Complete the Xiang chapter of the Chaos Saga.",
     "autoload": null,
-    "sha256": "90b1ea51e3d16848610c73121ed88eb2a36db861f49737f083f5e4f31aa02d83"
+    "sha256": "6ae583c8e04b6052c78d6c05d7256323a0ca6dfc4c6e6222bba3ac2cf2c0bbbb"
   },
   {
     "path": "bots/story/chaos-lords/13-alteon.ts",
@@ -1365,7 +1365,7 @@
     "name": "Chaos Saga - Hero",
     "desc": "Complete the final Hero chapter of the Chaos Saga.",
     "autoload": null,
-    "sha256": "80dca411a3578bc925813b5f80026b9c88af47229a70093893cfd6f3568e9587"
+    "sha256": "9f1cb0af23fc9213b7f0ca38ebbc2bccf88bde99c20a7821a9e5ae008f6c63ce"
   },
   {
     "path": "bots/story/chaos-lords/15-khasaanda-troll.ts",

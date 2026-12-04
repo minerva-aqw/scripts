@@ -85,13 +85,13 @@ if (!bot.quest(LAST).done()) {
   bot.travel("confrontation");
   bot.questPlan(3875, {});
   bot.questPlan(3876, {
-    "26875": [{ farm: { item: 26875, monster: "Drakath", map: "finalbattle", cell: "r1", source: "temp" } }],
+    "26875": [{ farm: { item: 26875, monster: "Drakath", id: 1, map: "finalbattle", cell: "r1", source: "temp" } }],
   });
   bot.questPlan(3877, {
-    "26876": [{ farm: { item: 26876, monster: "Drakath", map: "finalbattle", cell: "r4", source: "temp" } }],
+    "26876": [{ farm: { item: 26876, monster: "Drakath", id: 14, map: "finalbattle", cell: "r4", source: "temp" } }],
   });
   bot.questPlan(3878, {
-    "26877": [{ farm: { item: 26877, monster: "Drakath", map: "finalbattle", cell: "r9", source: "temp" } }],
+    "26877": [{ farm: { item: 26877, monster: "Drakath", id: 23, map: "finalbattle", cell: "r9", source: "temp" } }],
   });
   bot.travel("whitemap");
   bot.questPlan(3879, {

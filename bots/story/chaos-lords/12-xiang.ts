@@ -121,6 +121,6 @@ if (!bot.quest(LAST).done()) {
   });
   bot.sellItemState("Shriekward Potion");
   bot.questPlan(3189, {
-    "20894": [{ farm: { item: 20894, monster: "Chaos Lord Xiang", map: "mirrorportal", source: "temp" } }],
+    "20894": [{ farm: { item: 20894, monster: "Chaos Lord Xiang", map: "mirrorportal", cell: "r4", pad: "Right", source: "temp" } }],
   });
 }

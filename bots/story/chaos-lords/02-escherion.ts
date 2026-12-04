@@ -82,6 +82,8 @@ if (!bot.quest(LAST).done()) {
     "1159": [{ gather: { id: 52, map: "hydra" } }],
   });
   bot.questPlan(272, {
-    "1178": [{ farm: { item: 1178, monster: "Escherion", map: "escherion", cell: "Boss", source: "temp" } }],
+    // Escherion is invulnerable while the Staff of Inversion stands; the
+    // reference attacks MonMapID 2 (staff) then 3 (Escherion).
+    "1178": [{ farm: { item: 1178, monster: "Escherion", id: 3, blockers: "Staff", map: "escherion", cell: "Boss", source: "temp" } }],
   });
 }
