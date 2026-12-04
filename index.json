@@ -1301,7 +1301,7 @@
     "name": "Chaos Saga - Wolfwing",
     "desc": "Complete the Wolfwing chapter of the Chaos Saga.",
     "autoload": null,
-    "sha256": "690864acfdc070d33247613e57a171b36898aa570c57b6c470c36a4c4aa9950a"
+    "sha256": "b5b5534a8cb2a67bf221b522ac8fe9ff83c1fa19741f8e31f398da120d10229c"
   },
   {
     "path": "bots/story/chaos-lords/06-kimberly.ts",

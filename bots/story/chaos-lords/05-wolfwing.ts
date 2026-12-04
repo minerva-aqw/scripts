@@ -38,6 +38,9 @@ if (!bot.quest(LAST).done()) {
     "2888": [{ farm: { item: 2888, monster: "Frogzard", map: "greenguardwest", source: "temp" } }],
     "2889": [{ farm: { item: 2889, monster: "Big Bad Boar", map: "greenguardwest", cell: "West12", source: "temp" } }],
   }, { choice: 0 });
+  // 515 pays the axe 514 hands in: settle the floor, then the bank and bag.
+  bot.pickupNow(2926);
+  bot.ensureItemState(2926, 1);
   bot.questPlan(514, {}, { choice: 0 });
   bot.questPlan(516, {
     "2890": [{ farm: { item: 2890, monster: "Dire Wolf", map: "darkoviaforest", source: "temp" } }],
