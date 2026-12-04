@@ -34,11 +34,18 @@ function ownedClass(name: string): boolean {
 }
 
 /// `buyItem(shop, map, item, name, qty)`: a shop answers only in its own map.
+/// A held item is not bought again, and a refusal names the buy limit and the
+/// gold, the two reads that tell a full stack from an empty purse.
 function buyItem(shop: number, map: string, item: number, name: string, qty: number): void {
+  if (held(item)) return;
   bot.travel(map);
-  const bought = bot.buyItemState(shop, item, qty) as { ok: boolean; status: string };
+  const bought = bot.buyItemState(shop, item, qty) as { ok: boolean; status: string; limit: number | null };
   if (!bought.ok) {
-    throw new Error("buy " + name + " at shop " + shop + " in " + map + ": " + bought.status);
+    const gold = (bot.me() as { gold: number }).gold;
+    throw new Error(
+      "buy " + name + " at shop " + shop + " in " + map + ": " + bought.status +
+        " (limit " + bought.limit + ", gold " + gold + ")"
+    );
   }
 }
 

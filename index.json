@@ -189,7 +189,7 @@
     "name": "ArchPaladin",
     "desc": "Unlock the ArchPaladin class: the eight class quests with the two unlocks they hide, and the class itself.",
     "autoload": null,
-    "sha256": "3e2423465e7413f315f56fb91d5d8b883f9b3415f1670942770cbc3aeb37a68b"
+    "sha256": "6948c060d4364839bde154c9f7d3bbf9ea446e55d6d6d1b957eac2423093cb51"
   },
   {
     "path": "bots/class/dragon-of-time/00-prerequisites.ts",
