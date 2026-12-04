@@ -296,6 +296,14 @@
     "sha256": "fb16e91b2b67e3f90198174c3e957a4abb16381b8bf6e496c54d84d7ecd56be8"
   },
   {
+    "path": "bots/class/dragonslayer-general.ts",
+    "kind": "bots",
+    "name": "Dragonslayer General",
+    "desc": "Unlock the Dragonslayer General class: the Dracolich materials, then the Dragontown shop.",
+    "autoload": null,
+    "sha256": "e91dfd67409d677914bc81d520b83ad234efbee2ad6f969f2afc3835dca5664b"
+  },
+  {
     "path": "bots/class/dragonslayer.ts",
     "kind": "bots",
     "name": "Dragonslayer",
