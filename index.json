@@ -736,6 +736,14 @@
     "sha256": "c9715a94ccfb87ba1ed6ff97122c3d79f3b3a5a90906217fb0e2908fb03f5680"
   },
   {
+    "path": "bots/farm/void-lodestone.ts",
+    "kind": "bots",
+    "name": "Void Lodestone",
+    "desc": "Buy the Void Lodestone in doomwood: the ??? off The Dark Box, the Ebony Chest keys into an Arcane Lodestone, and the Mercury Elixir.",
+    "autoload": null,
+    "sha256": "97191d1dd103257f51cac6ce776afdbca235d919b5c900978a50cc91e392e855"
+  },
+  {
     "path": "bots/forge/01-forge-cape.ts",
     "kind": "bots",
     "name": "Forge cape enhancement",
