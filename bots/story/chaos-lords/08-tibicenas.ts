@@ -89,4 +89,7 @@ if (!bot.quest(LAST).done()) {
   bot.questPlan(1005, {
     "7182": [{ farm: { item: 7182, monster: "Tibicenas", map: "djinn", source: "temp" } }],
   });
+  bot.notify("Chaos Saga - Tibicenas complete");
+} else {
+  bot.notify("Chaos Saga - Tibicenas already complete");
 }

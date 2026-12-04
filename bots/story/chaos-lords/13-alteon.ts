@@ -104,4 +104,7 @@ if (!bot.quest(LAST).done()) {
   bot.questPlan(3160, {
     "20661": [{ farm: { item: 20661, monster: "Chaos Lord Alteon", map: "swordhavenfalls", source: "temp" } }],
   });
+  bot.notify("Chaos Saga - Alteon complete");
+} else {
+  bot.notify("Chaos Saga - Alteon already complete");
 }

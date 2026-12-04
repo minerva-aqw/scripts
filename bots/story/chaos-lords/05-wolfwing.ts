@@ -93,5 +93,7 @@ if (!bot.quest(LAST).done()) {
   });
   bot.align("good");
   bot.questPlan(597, {});
+  bot.notify("Chaos Saga - Wolfwing complete");
+} else {
+  bot.notify("Chaos Saga - Wolfwing already complete");
 }
-

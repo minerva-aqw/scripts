@@ -86,4 +86,7 @@ if (!bot.quest(LAST).done()) {
   bot.questPlan(488, {
     "2770": [{ farm: { item: 2770, monster: "kitsune", map: "kitsune", source: "temp" } }],
   });
+  bot.notify("Chaos Saga - Kitsune complete");
+} else {
+  bot.notify("Chaos Saga - Kitsune already complete");
 }

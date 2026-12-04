@@ -37,4 +37,7 @@ if (!bot.quest(LAST).done()) {
   bot.questPlan(3824, {
     "26103": [{ farm: { item: 26103, monster: "Alteon", map: "falcontower", source: "temp" } }],
   });
+  bot.notify("Chaos Saga - Chaos Saga Extra complete");
+} else {
+  bot.notify("Chaos Saga - Chaos Saga Extra already complete");
 }

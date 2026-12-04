@@ -44,4 +44,7 @@ if (!bot.quest(LAST).done()) {
     "42996": [{ farm: { item: 42996, monster: "Chaorrupted Bear", map: "forestchaos", source: "temp" } }],
     "42995": [{ farm: { item: 42995, monster: "Chaorrupted Wolf", map: "forestchaos", source: "temp" } }],
   });
+  bot.notify("Chaos Saga - Prologue complete");
+} else {
+  bot.notify("Chaos Saga - Prologue already complete");
 }

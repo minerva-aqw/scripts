@@ -123,4 +123,7 @@ if (!bot.quest(LAST).done()) {
   bot.questPlan(3189, {
     "20894": [{ farm: { item: 20894, monster: "Chaos Lord Xiang", map: "mirrorportal", cell: "r4", pad: "Right", source: "temp" } }],
   });
+  bot.notify("Chaos Saga - Xiang complete");
+} else {
+  bot.notify("Chaos Saga - Xiang already complete");
 }

@@ -86,4 +86,7 @@ if (!bot.quest(LAST).done()) {
     // reference attacks MonMapID 2 (staff) then 3 (Escherion).
     "1178": [{ farm: { item: 1178, monster: "Escherion", id: 3, blockers: "Staff", map: "escherion", cell: "Boss", source: "temp" } }],
   });
+  bot.notify("Chaos Saga - Escherion complete");
+} else {
+  bot.notify("Chaos Saga - Escherion already complete");
 }

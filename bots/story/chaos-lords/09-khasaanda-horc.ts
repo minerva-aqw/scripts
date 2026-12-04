@@ -132,4 +132,7 @@ if (!bot.quest(LAST).done()) {
   bot.questPlan(1473, {
     "10175": [{ farm: { item: 10175, monster: "Khasaanda", map: "dreamnexus", cell: "r17a", source: "temp" } }],
   });
+  bot.notify("Chaos Saga - Khasaanda (Horc path) complete");
+} else {
+  bot.notify("Chaos Saga - Khasaanda (Horc path) already complete");
 }

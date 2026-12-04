@@ -112,4 +112,7 @@ if (!bot.quest(LAST).done()) {
   bot.questPlan(363, {
     "1758": [{ gather: { id: 63, map: "stalagbite" } }],
   });
+  bot.notify("Chaos Saga - Vath complete");
+} else {
+  bot.notify("Chaos Saga - Vath already complete");
 }

@@ -131,4 +131,7 @@ if (!bot.quest(LAST).done()) {
   bot.questPlan(1468, {
     "10175": [{ farm: { item: 10175, monster: "Khasaanda", map: "dreamnexus", source: "temp" } }],
   });
+  bot.notify("Chaos Saga - Khasaanda (Troll path) complete");
+} else {
+  bot.notify("Chaos Saga - Khasaanda (Troll path) already complete");
 }

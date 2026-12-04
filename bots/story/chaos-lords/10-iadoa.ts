@@ -187,4 +187,7 @@ if (!bot.quest(LAST).done()) {
   bot.questPlan(2519, {
     "15170": [{ farm: { item: 15170, monster: "Chaos Lord Iadoa", map: "timespace", source: "temp" } }],
   });
+  bot.notify("Chaos Saga - Iadoa complete");
+} else {
+  bot.notify("Chaos Saga - Iadoa already complete");
 }

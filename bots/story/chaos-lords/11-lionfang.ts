@@ -208,4 +208,7 @@ if (!bot.quest(LAST).done()) {
   bot.questPlan(2814, {
     "16791": [{ farm: { item: 16791, monster: "Chaos Lord Lionfang", map: "stormtemple", source: "temp" } }],
   });
+  bot.notify("Chaos Saga - Lionfang complete");
+} else {
+  bot.notify("Chaos Saga - Lionfang already complete");
 }

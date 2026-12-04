@@ -52,4 +52,7 @@ if (!bot.quest(LAST).done()) {
   bot.questPlan(710, {
     "35168": [{ farm: { item: 35168, monster: "Kimberly", map: "palooza", source: "temp" } }],
   });
+  bot.notify("Chaos Saga - Kimberly complete");
+} else {
+  bot.notify("Chaos Saga - Kimberly already complete");
 }

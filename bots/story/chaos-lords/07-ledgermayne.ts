@@ -126,4 +126,7 @@ if (!bot.quest(LAST).done()) {
   bot.questPlan(847, {
     "6239": [{ farm: { item: 6239, monster: "Ledgermayne", map: "ledgermayne", source: "temp" } }],
   });
+  bot.notify("Chaos Saga - Ledgermayne complete");
+} else {
+  bot.notify("Chaos Saga - Ledgermayne already complete");
 }

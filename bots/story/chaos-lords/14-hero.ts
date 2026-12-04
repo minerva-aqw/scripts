@@ -105,4 +105,7 @@ if (!bot.quest(LAST).done()) {
   bot.questPlan(3881, {
     "26881": [{ farm: { item: 26881, monster: "*", map: "finalshowdown", cell: "r2", source: "temp" } }],
   });
+  bot.notify("Chaos Saga - Hero complete");
+} else {
+  bot.notify("Chaos Saga - Hero already complete");
 }
