@@ -1096,6 +1096,14 @@
     "sha256": "6c58f6842a0fc8ce6f4e32fd3f9baaee2b80cb4d9687ec8f1d96cc1aeff4df5f"
   },
   {
+    "path": "bots/rep/spellcrafting.ts",
+    "kind": "bots",
+    "name": "SpellCrafting reputation",
+    "desc": "Farm SpellCrafting reputation to rank 10 with the ink scroll quests.",
+    "autoload": null,
+    "sha256": "4d3c2f5f10fb67a24a3ece87b99df81f13a383cd41e802daeffd79585c0229c9"
+  },
+  {
     "path": "bots/rep/swordhaven.ts",
     "kind": "bots",
     "name": "Swordhaven reputation",
