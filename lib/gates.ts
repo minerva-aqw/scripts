@@ -5,9 +5,11 @@
 // act on, not a step of the run.
 
 /// `stopRun(message)`: the one failure verb. Notifies, then throws, so a run
-/// that cannot continue says the same thing in the log and on the phone.
+/// that cannot continue says the same thing in the log and on the phone. The
+/// notification is capped at 200 chars by the host, so an overlong message is
+/// trimmed there while the thrown error keeps every word.
 function stopRun(message: string): never {
-  bot.notify(message);
+  bot.notify(message.length > 200 ? message.slice(0, 197) + "..." : message);
   throw new Error(message);
 }
 

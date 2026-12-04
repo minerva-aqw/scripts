@@ -2157,7 +2157,7 @@
     "name": null,
     "desc": null,
     "autoload": null,
-    "sha256": "515a961b992c80539c8e07681302023c8cf71f7c283d9074be16f1cb5c8b37c3"
+    "sha256": "d8a3924b2d9503581bed2a1c53524bc587296541d770cb1faca8ea63bcdc0ced"
   },
   {
     "path": "lib/gbot.ts",
