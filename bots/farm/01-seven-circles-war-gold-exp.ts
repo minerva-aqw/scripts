@@ -1,5 +1,5 @@
 /// name: Seven Circles War - Gold & EXP
-/// desc: Run the whole Seven Circles War chain to The Beast, then loop Guards of Wrath until level 100 and 100M gold.
+/// desc: Run the whole Seven Circles War chain to The Beast, then loop the Wrath Guard quests — Guards of Wrath, War Medals and Mega War Medals — until level 100 and 100M gold.
 
 const CIRCLES = "sevencircles";
 const WAR = "sevencircleswar";
@@ -16,9 +16,11 @@ const WAR_READY = 20;
 const LEVEL = 100;
 const GOLD = 100000000;
 
-// The grind is one quest: Guards of Wrath pays 15 000 exp and 300 gold for
-// twelve Wrath Guard kills, the most exp a war quest gives per kill.
-const GRIND_QUEST = 7979;
+// The grind is three quests fed by the same kills: Guards of Wrath pays 15 000
+// exp for twelve Wrath Guards, the most a war quest gives per kill, and War
+// Medals (5) and Mega War Medals (3) fill off those same guards for 3 500 and
+// 6 000 gold. One round of twelve kills turns all three in.
+const GRIND_QUESTS = [7979, 7980, 7981];
 const GRIND_MONSTER = "Wrath Guard";
 const GRIND_COUNT = 12;
 
@@ -128,22 +130,22 @@ if ((bot.questValue(SLOT) as number) < WAR_READY) {
   });
 }
 
-// The grind: Guards of Wrath is swept from the tick, so the quest turns itself
-// in the moment the twelfth guard fills the counter and takes itself again,
-// while the loop below counts levels. `interval: 0` sweeps before every call,
-// so a round never kills into a counter that is already full.
+// The grind: the three quests are swept from the tick, so each turns itself in
+// the moment its counter fills and takes itself again, while the loop below
+// counts levels. `interval: 0` sweeps before every call, so a round never kills
+// into a counter that is already full.
 let me = bot.me() as { level: number; gold: number };
 if (me.level < LEVEL || me.gold < GOLD) {
   bot.travel(WAR);
   bot.travel(WAR, findMonsterCell(GRIND_MONSTER, WAR));
-  bot.quest.register([GRIND_QUEST], { choice: 0, interval: 0 });
+  bot.quest.register(GRIND_QUESTS, { choice: 0, interval: 0 });
   try {
     while (!bot.ShouldExit && (me.level < LEVEL || me.gold < GOLD)) {
       bot.kill({ monster: GRIND_MONSTER, count: GRIND_COUNT });
       me = bot.me() as { level: number; gold: number };
     }
   } finally {
-    bot.quest.unregister([GRIND_QUEST]);
+    bot.quest.unregister(GRIND_QUESTS);
   }
 }
 
