@@ -1,5 +1,5 @@
 /// name: Seven Circles War - Gold & EXP
-/// desc: Run the whole Seven Circles War chain to The Beast, then grind the war map until level 100 and 100M gold.
+/// desc: Run the whole Seven Circles War chain to The Beast, then loop Guards of Wrath until level 100 and 100M gold.
 
 const CIRCLES = "sevencircles";
 const WAR = "sevencircleswar";
@@ -11,13 +11,16 @@ const WAR = "sevencircleswar";
 const SLOT = 395;
 const WAR_READY = 20;
 
-// The richest war-map cell, and the level/gold floor the run stops at. AQW
-// caps level at 100, so past that only the gold condition is still open.
-const GRIND_CELL = "r9";
+// The level/gold floor the run stops at. AQW caps level at 100, so past that
+// only the gold condition is still open.
 const LEVEL = 100;
 const GOLD = 100000000;
 
-const GRIND_QUESTS = [7980, 7981, 7985];
+// The grind is one quest: Guards of Wrath pays 15 000 exp and 300 gold for
+// twelve Wrath Guard kills, the most exp a war quest gives per kill.
+const GRIND_QUEST = 7979;
+const GRIND_MONSTER = "Wrath Guard";
+const GRIND_COUNT = 12;
 
 function chainQuest(
   value: number,
@@ -125,19 +128,22 @@ if ((bot.questValue(SLOT) as number) < WAR_READY) {
   });
 }
 
-// The grind: the three war quests are swept from the tick, so every guard kill
-// in the cell turns in for gold and exp while the loop below counts levels.
+// The grind: Guards of Wrath is swept from the tick, so the quest turns itself
+// in the moment the twelfth guard fills the counter and takes itself again,
+// while the loop below counts levels. `interval: 0` sweeps before every call,
+// so a round never kills into a counter that is already full.
 let me = bot.me() as { level: number; gold: number };
 if (me.level < LEVEL || me.gold < GOLD) {
-  bot.travel(WAR, GRIND_CELL, "Left");
-  bot.quest.register(GRIND_QUESTS, { choice: 0 });
+  bot.travel(WAR);
+  bot.travel(WAR, findMonsterCell(GRIND_MONSTER, WAR));
+  bot.quest.register([GRIND_QUEST], { choice: 0, interval: 0 });
   try {
-    while (me.level < LEVEL || me.gold < GOLD) {
-      bot.kill({ monster: "*", count: 10 });
+    while (!bot.ShouldExit && (me.level < LEVEL || me.gold < GOLD)) {
+      bot.kill({ monster: GRIND_MONSTER, count: GRIND_COUNT });
       me = bot.me() as { level: number; gold: number };
     }
   } finally {
-    bot.quest.unregister(GRIND_QUESTS);
+    bot.quest.unregister([GRIND_QUEST]);
   }
 }
 
