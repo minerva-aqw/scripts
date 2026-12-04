@@ -22,6 +22,11 @@ function held(id: number): boolean {
   return (bot.itemState(id) as { presence: string }).presence === "present";
 }
 
+/// `count(id)`: the backpack stack, for floors that need a number.
+function count(id: number): number {
+  return (bot.itemState(id) as { qty: number }).qty;
+}
+
 /// `ownedClass(name)`: the class is equipped or in the bag.
 function ownedClass(name: string): boolean {
   if ((bot.me() as { class: string }).class === name) return true;
@@ -49,10 +54,17 @@ function ensureSeal(): void {
   buyItem(SEAL_SHOP, HUB, SEAL, "Exalted Paladin Seal", 1);
 }
 
+const SPIRIT = 12184;
+const ESSENCE = 6697;
+const BONE_DUST = 598;
+const ORBS = 100;
+
 /// Undead Energy only drops once the Blinding Light of Destiny chain has opened
 /// it (quest 2084). 2066 and 2067 are shop hand-ins; 2082/2083 are repeatable
 /// and share slot 78 with the rest of that chain, so their own `done()` reads
-/// the chain instead of the quest and only the sweep can run them.
+/// the chain instead of the quest and only the sweep can run them. Spirit Orbs
+/// are their turn-in reward, not a drop: the farm fills Undead Essence (Bone
+/// Dust rides along in the pickup scope) and the sweep pays the orbs.
 function unlockUndeadEnergy(): void {
   if (!bot.quest(2066).done()) {
     buyItem(276, "doomwood", 8687, "Blinding Light of Destiny Handle", 1);
@@ -64,15 +76,22 @@ function unlockUndeadEnergy(): void {
   }
   if (bot.quest(2084).done()) return;
 
-  bot.quest.register([2082, 2083], { choice: 0 });
-  bot.farm({
-    item: 12184,
-    qty: 100,
-    monster: "*",
-    map: "battleunderb",
-    noProgressTimeout: 0,
-    notify: "spirit orb {held}/{qty}",
-  });
+  bot.quest.register([2082, 2083], { choice: 0, interval: 0 });
+  let rounds = 0;
+  while (count(SPIRIT) < ORBS) {
+    if (rounds >= ORBS) {
+      stopRun("archpaladin: Spirit Orbs stalled at " + count(SPIRIT) + "/" + ORBS);
+    }
+    bot.farm({
+      item: ESSENCE,
+      qty: 25,
+      monster: "*",
+      cell: "Enter",
+      map: "battleunderb",
+      pickup: [BONE_DUST],
+    });
+    rounds += 1;
+  }
   bot.quest.unregister([2082, 2083]);
 
   bot.questPlan(2084, {
