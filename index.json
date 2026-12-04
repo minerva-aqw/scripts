@@ -296,6 +296,14 @@
     "sha256": "fb16e91b2b67e3f90198174c3e957a4abb16381b8bf6e496c54d84d7ecd56be8"
   },
   {
+    "path": "bots/class/dragonslayer.ts",
+    "kind": "bots",
+    "name": "Dragonslayer",
+    "desc": "Unlock the Dragonslayer class: the Lair chain, then Galanoth's shop.",
+    "autoload": null,
+    "sha256": "0ad446f9fd0c7cfb4e732fc74ab97bf3c99827ff8858e8e96ca2b1b06d343d91"
+  },
+  {
     "path": "bots/class/kathool-adept/01-ka-prerequisites.ts",
     "kind": "bots",
     "name": "Kathool Adept - prerequisites",
