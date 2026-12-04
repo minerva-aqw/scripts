@@ -172,9 +172,10 @@ function craftScroll(): void {
   }
   bot.questPlan(2347, {}, { choice: 0 });
 
-  // The turn-in answer can beat the reward into the bag, and a full bag sends
-  // it to the bank: ensureItemState loads the bank, withdraws it when banked,
-  // and gives the grant its own window, where a single read sees neither.
+  // The turn-in answer can beat the reward into the bag, a full bag leaves it
+  // on the drop floor, and the bank is a third place it can land. Settle the
+  // floor first, then let ensureItemState settle the bank and the bag.
+  const picked = bot.pickupNow(SCROLL) as { ok: boolean; reason: string };
   const scroll = bot.ensureItemState(SCROLL, 1) as {
     ok: boolean;
     item: { presence: string; qty: number; banked: string };
@@ -182,7 +183,8 @@ function craftScroll(): void {
   if (!scroll.ok) {
     throw new Error(
       "archpaladin: quest 2347 finished without a Scroll of Ethereal Slumber (" +
-        scroll.item.presence + ", banked " + scroll.item.banked + ", qty " + scroll.item.qty + ")"
+        scroll.item.presence + ", banked " + scroll.item.banked + ", qty " + scroll.item.qty +
+        ", floor " + picked.reason + ")"
     );
   }
 }
