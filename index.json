@@ -1256,6 +1256,134 @@
     "sha256": "733f4ff88b5825d1aa026dcb62e4e9dc5c1f0e946ea8209e9ac3a5a92853935c"
   },
   {
+    "path": "bots/story/chaos-lords/01-prologue.ts",
+    "kind": "bots",
+    "name": "Chaos Saga - Prologue",
+    "desc": "Complete the Prologue chapter that opens the Chaos Saga.",
+    "autoload": null,
+    "sha256": "00b8ed37014fd303c8a01674ccf32b7c2962dd3e4c3a48d561b4c37ba6c29807"
+  },
+  {
+    "path": "bots/story/chaos-lords/02-escherion.ts",
+    "kind": "bots",
+    "name": "Chaos Saga - Escherion",
+    "desc": "Complete the Escherion chapter of the Chaos Saga.",
+    "autoload": null,
+    "sha256": "2678eeb6050d8e3784769722b96622c95d0efc2af5d832d80d243014c5186213"
+  },
+  {
+    "path": "bots/story/chaos-lords/03-vath.ts",
+    "kind": "bots",
+    "name": "Chaos Saga - Vath",
+    "desc": "Complete the Vath chapter of the Chaos Saga.",
+    "autoload": null,
+    "sha256": "a76a329a1e40a9f90756697320673925ad08e057b7341148f2bc2537d8616300"
+  },
+  {
+    "path": "bots/story/chaos-lords/04-kitsune.ts",
+    "kind": "bots",
+    "name": "Chaos Saga - Kitsune",
+    "desc": "Complete the Kitsune chapter of the Chaos Saga.",
+    "autoload": null,
+    "sha256": "9a8ebb75f8bbd4e1102b89ed4a481af7774f377d36a86bfa55f3f69ce289e209"
+  },
+  {
+    "path": "bots/story/chaos-lords/05-wolfwing.ts",
+    "kind": "bots",
+    "name": "Chaos Saga - Wolfwing",
+    "desc": "Complete the Wolfwing chapter of the Chaos Saga.",
+    "autoload": null,
+    "sha256": "81d4ade1af3ed67e746b52ed79cc4789c69a06a9a5c69368d2ae71c9513a99f9"
+  },
+  {
+    "path": "bots/story/chaos-lords/06-kimberly.ts",
+    "kind": "bots",
+    "name": "Chaos Saga - Kimberly",
+    "desc": "Complete the Kimberly chapter of the Chaos Saga.",
+    "autoload": null,
+    "sha256": "800cf96dcc68d0d8612075df159d74a8c4d9a6f08d7598f187ddc3212adbe9be"
+  },
+  {
+    "path": "bots/story/chaos-lords/07-ledgermayne.ts",
+    "kind": "bots",
+    "name": "Chaos Saga - Ledgermayne",
+    "desc": "Complete the Ledgermayne chapter of the Chaos Saga.",
+    "autoload": null,
+    "sha256": "76821d29954ad651fac77ea1b64d177b65cc4696eee65289f0816d42ba8e9778"
+  },
+  {
+    "path": "bots/story/chaos-lords/08-tibicenas.ts",
+    "kind": "bots",
+    "name": "Chaos Saga - Tibicenas",
+    "desc": "Complete the Tibicenas chapter of the Chaos Saga.",
+    "autoload": null,
+    "sha256": "4b2d7e8d212bced3b8d315ad272e4217287ea38455b8640e8748afc565fd57de"
+  },
+  {
+    "path": "bots/story/chaos-lords/09-khasaanda-horc.ts",
+    "kind": "bots",
+    "name": "Chaos Saga - Khasaanda (Horc path)",
+    "desc": "Complete the Khasaanda chapter of the Chaos Saga along the Horc path.",
+    "autoload": null,
+    "sha256": "ec3fecfc936fdcbe4f8502bbaf66704245a779ce03f8eaa89864c7cfdffde830"
+  },
+  {
+    "path": "bots/story/chaos-lords/10-iadoa.ts",
+    "kind": "bots",
+    "name": "Chaos Saga - Iadoa",
+    "desc": "Complete the Iadoa chapter of the Chaos Saga.",
+    "autoload": null,
+    "sha256": "8accfde149f13a5bfa3bf20c52a62e5812a34c34fdd2d9942d6877b088bdcabd"
+  },
+  {
+    "path": "bots/story/chaos-lords/11-lionfang.ts",
+    "kind": "bots",
+    "name": "Chaos Saga - Lionfang",
+    "desc": "Complete the Lionfang chapter of the Chaos Saga.",
+    "autoload": null,
+    "sha256": "a99bd2f2aa99a85643a20c3517245420c1b4a35a6e4a344bd05930348f5edbe1"
+  },
+  {
+    "path": "bots/story/chaos-lords/12-xiang.ts",
+    "kind": "bots",
+    "name": "Chaos Saga - Xiang",
+    "desc": "Complete the Xiang chapter of the Chaos Saga.",
+    "autoload": null,
+    "sha256": "90b1ea51e3d16848610c73121ed88eb2a36db861f49737f083f5e4f31aa02d83"
+  },
+  {
+    "path": "bots/story/chaos-lords/13-alteon.ts",
+    "kind": "bots",
+    "name": "Chaos Saga - Alteon",
+    "desc": "Complete the Alteon chapter of the Chaos Saga.",
+    "autoload": null,
+    "sha256": "d1bcba5ee80da9c3179c74c736ac5a32c5674bc566335a3ca552d3f6e63139fc"
+  },
+  {
+    "path": "bots/story/chaos-lords/14-hero.ts",
+    "kind": "bots",
+    "name": "Chaos Saga - Hero",
+    "desc": "Complete the final Hero chapter of the Chaos Saga.",
+    "autoload": null,
+    "sha256": "80dca411a3578bc925813b5f80026b9c88af47229a70093893cfd6f3568e9587"
+  },
+  {
+    "path": "bots/story/chaos-lords/15-khasaanda-troll.ts",
+    "kind": "bots",
+    "name": "Chaos Saga - Khasaanda (Troll path)",
+    "desc": "Complete the alternate Khasaanda path of the Chaos Saga, along the Troll side.",
+    "autoload": null,
+    "sha256": "a90e8b53e118e5fd6380c8e88802f8c33781aa708905022a9183e0fbe4164c8c"
+  },
+  {
+    "path": "bots/story/chaos-lords/16-extra.ts",
+    "kind": "bots",
+    "name": "Chaos Saga - Chaos Saga Extra",
+    "desc": "Complete the Falconreach Tower epilogue of the Chaos Saga.",
+    "autoload": null,
+    "sha256": "e24fcaaba9411eef9ddb4b6e3d41e5337b7f8bb079720eb70c875b7ab24ceef2"
+  },
+  {
     "path": "bots/story/doomwood/01-doomwood-story.ts",
     "kind": "bots",
     "name": "Doomwood - part one",
