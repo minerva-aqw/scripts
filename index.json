@@ -1888,6 +1888,14 @@
     "sha256": "6467128d734eb89acebc9ed28fcff94f8d856624ffaf54714e816d8b76733ec7"
   },
   {
+    "path": "classes/abyssal-angel/abyssal-angel.ts",
+    "kind": "classes",
+    "name": "Abyssal Angel solo",
+    "desc": "Flight upkeep for single-target focus, Overdrive stun on cooldown, Veil mitigation, Vice Bolt spam, Judgement heal.",
+    "autoload": "Abyssal Angel",
+    "sha256": "0400433192d6bbb3bac30e982999a5cd0d91f38db79bb7abdf2260095a999b39"
+  },
+  {
     "path": "classes/archfiend/farm.ts",
     "kind": "classes",
     "name": "ArchFiend farm",
@@ -2150,6 +2158,14 @@
     "desc": "Flaming Dragon upkeep, Shadow Kunai stacked to 10, foresight autos, Chi Heal on a hurt bar, Shadow Soul as the emergency.",
     "autoload": "Shadow Dragon Shinobi",
     "sha256": "75e662c0e9b414d3be3044ff0e2ce531f1a93a02f34d656b19548c6096eb4bc1"
+  },
+  {
+    "path": "classes/shadowscythe-general/shadowscythe-general.ts",
+    "kind": "classes",
+    "name": "ShadowScythe General farm",
+    "desc": "Blast and Picker stack Consuming Shadows across the pack, Void detonates at four plus, Rebirth heals, Slam fills.",
+    "autoload": "ShadowScythe General",
+    "sha256": "c755a8c370bd0c376a24e7603cb0c240f9bfb1953d65ad15d1dde6325ff7f05a"
   },
   {
     "path": "classes/shaman/farm.ts",
