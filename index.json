@@ -2096,6 +2096,14 @@
     "sha256": "79aff2323f20137711eef2d73987a4e16d48ffe0366ae40394d17eccb0f487d7"
   },
   {
+    "path": "classes/necrotic-chronomancer/farm.ts",
+    "kind": "classes",
+    "name": "Necrotic Chronomancer farm",
+    "desc": "Four Chaos Rifts into ShadowScythe's Past, Bleeding Time rebuilding them; ShadowScythe's Future is the heal, the debuff and the Passage of Time purge.",
+    "autoload": "Necrotic Chronomancer",
+    "sha256": "7a38e9987f37fdbe28d9229ffe3262af96ef797202085a85fd0c6788e9c30a8e"
+  },
+  {
     "path": "classes/ninja/ninja.ts",
     "kind": "classes",
     "name": "Ninja survival",
