@@ -56,6 +56,18 @@ const TOTEM_QUEST = 726;
 const MANSLAYER = 538;
 const TARO = "Taro Blademaster";
 
+// Swindle's Return Policy (7551): one Receipt of Swindle a turn-in, plus the
+// chosen reagent. Necrot, Chaoroot and Doomatter are receipt merges at 1951
+// (one receipt per ten), not gold rows.
+const SWINDLE = 7551;
+const RECEIPT = 57446;
+const RUNE = 15395;
+const UNI1 = 4700;
+const UNI6 = 4715;
+const UNI9 = 4718;
+const UNI16 = 4749;
+const UNI20 = 4767;
+
 // Nulgath's Approval and Archfiend's Favor drop together off the same room.
 const WARNUL = "evilwarnul";
 const WARNUL_CELL = "r9";
@@ -99,7 +111,42 @@ function spinFor(id: number, qty: number, name: string): void {
   }
 }
 
+function tempHeld(id: number): number {
+  return (bot.tempState(id) as { qty?: number }).qty || 0;
+}
+
+/// One Dark Makai Rune off Dark Makai: Skua banks it to temp and 7551 takes
+/// it from there, so the farm counts temp like the Slain in roents.
+function rune(): void {
+  if (tempHeld(RUNE) > 0) return;
+  bot.farm({ item: RUNE, monster: "Dark Makai", map: "tercessuinotlim", cell: "m1", source: "temp", pickup: [RUNE] });
+}
+
+/// Receipts to `want`: one 7551 turn-in each, runes plus the five wheel gems.
+/// The turn-in pays the receipt on top of the chosen row, so a lap that grows
+/// nothing is a missing auto-grant and not a farm to keep running.
+function receipts(want: number): void {
+  while (!bot.ShouldExit && held(RECEIPT) < want) {
+    rune();
+    spinFor(UNI6, 1, "Unidentified 6");
+    spinFor(UNI1, 1, "Unidentified 1");
+    spinFor(UNI16, 1, "Unidentified 16");
+    spinFor(UNI9, 1, "Unidentified 9");
+    spinFor(UNI20, 1, "Unidentified 20");
+
+    const before = held(RECEIPT);
+    bot.questPlan(SWINDLE, {}, { choice: 0 });
+    if (held(RECEIPT) <= before) {
+      stopRun(
+        "unidentified 34: quest " + SWINDLE + " turned in at " + held(RECEIPT) + "/" + want + " Receipts of Swindle without a receipt"
+      );
+    }
+  }
+}
+
 function goldParts(): void {
+  // One receipt per ten of each merge row, so a lap tops up three.
+  receipts(3);
   buy(LICH_SHOP, SHADOWFALL, LICH, 1, "Shadow Lich");
   buy(TERCESS_SHOP, TERCESS, NECROT, GOLD_PARTS, "Necrot");
   buy(TERCESS_SHOP, TERCESS, CHAOROOT, GOLD_PARTS, "Chaoroot");

@@ -57,6 +57,91 @@ const TOTEM_ROUTE = "run bots/farm/nation/totems.ts for Totem of Nulgath";
 const AURA_ROUTE = "run bots/farm/void-aura.ts for Void Aura";
 const FAVOR_ROUTE = "run bots/farm/nation/reagents-no-pets.ts for Archfiend's Favor";
 
+// Gold Star of Avarice (1951): Receipt of Swindle x16 plus Unmoulded Fiend
+// Essence x1, and the essence alone is a 15M gold row. The receipts come off
+// Swindle's Return Policy (7551): one a turn-in on top of the chosen reagent,
+// fed by a Dark Makai Rune and the five Supplies-wheel gems.
+const SWINDLE = 7551;
+const RECEIPT = 57446;
+const RECEIPT_NEED = 16;
+const RUNE = 15395;
+const WHEEL = 2857;
+const MAX_SPINS = 150;
+const RELIC = 67266;
+const ESCHERION = "escherion";
+const BOSS_CELL = "Boss";
+const ESSENCE_NAME = "Unmoulded Fiend Essence";
+const ESSENCE_COST = 15000000;
+
+function heldName(name: string): number {
+  return (bot.itemState(name) as { qty?: number }).qty || 0;
+}
+
+function tempHeld(id: number): number {
+  return (bot.tempState(id) as { qty?: number }).qty || 0;
+}
+
+/// One wheel spin loop until `id` is held `qty` times: the wheel is random, so
+/// a pass that pays something else is the next lap, not a stop.
+function spinFor(id: number, qty: number, name: string): void {
+  let spins = 0;
+  while (!bot.ShouldExit && held(id) < qty) {
+    if (spins >= MAX_SPINS) {
+      stopRun("archfiend: " + name + " " + held(id) + "/" + qty + " after " + spins + " spins of quest " + WHEEL);
+    }
+    spins += 1;
+    bot.questPlan(WHEEL, {
+      "67266": [
+        {
+          farm: {
+            item: RELIC,
+            monster: "Escherion",
+            map: ESCHERION,
+            cell: BOSS_CELL,
+            blockers: "Staff of Inversion",
+            pickup: RELIC,
+          },
+        },
+      ],
+    });
+  }
+}
+
+function receipts(): void {
+  while (!bot.ShouldExit && held(RECEIPT) < RECEIPT_NEED) {
+    if (tempHeld(RUNE) < 1) {
+      bot.farm({ item: RUNE, monster: "Dark Makai", map: HUB, cell: "m1", source: "temp", pickup: [RUNE] });
+    }
+    spinFor(4715, 1, "Unidentified 6");
+    spinFor(4700, 1, "Unidentified 1");
+    spinFor(4749, 1, "Unidentified 16");
+    spinFor(4718, 1, "Unidentified 9");
+    spinFor(4767, 1, "Unidentified 20");
+
+    const before = held(RECEIPT);
+    bot.questPlan(SWINDLE, {}, { choice: 0 });
+    if (held(RECEIPT) <= before) {
+      stopRun(
+        "archfiend: quest " + SWINDLE + " turned in at " + held(RECEIPT) + "/" + RECEIPT_NEED + " Receipts of Swindle without a receipt"
+      );
+    }
+  }
+}
+
+/// One merge row bought by name: the essence has no quest-data id, so the row
+/// is bought the way the client names it and read back from the bag.
+function mergeRow(shop: number, map: string, name: string): void {
+  if (heldName(name) > 0) return;
+  bot.travel(map);
+  const bought = bot.buyItemState(shop, name, 1) as { ok: boolean; status: string };
+  if (!bought.ok) {
+    throw new Error("buy " + name + " at shop " + shop + " in " + map + ": " + bought.status);
+  }
+  if (heldName(name) < 1) {
+    throw new Error("archfiend: shop " + shop + " took the " + name + " materials without granting it");
+  }
+}
+
 function held(id: number): number {
   return (bot.itemState(id) as { qty: number }).qty;
 }
@@ -107,8 +192,14 @@ if (held(CLASS_ITEM) > 0 || ownedClass(CLASS)) {
 } else {
   requireLevel("archfiend", 50);
 
-  // The two star-diamonds are plain shop buys in tercessuinotlim.
+  // The two star-diamonds: Pink is a plain gold row, Gold is a merge of 16
+  // receipts and the 15M essence at the same shop.
   buy(TERCESS_SHOP, HUB, PINK, 1, "Pink Star Diamond of Nulgath");
+  receipts();
+  if (heldName(ESSENCE_NAME) < 1) {
+    needGold("archfiend", ESSENCE_COST);
+    mergeRow(TERCESS_SHOP, HUB, ESSENCE_NAME);
+  }
   buy(TERCESS_SHOP, HUB, GOLD, 1, "Gold Star of Avarice");
 
   // Immortal Joe's Black Star off Mercutio, Dirtlicker Demoted off Dirtlicker.
