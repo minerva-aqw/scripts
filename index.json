@@ -1898,18 +1898,18 @@
   {
     "path": "classes/abyssal-angel/abyssal-angel-shadow.ts",
     "kind": "classes",
-    "name": "Abyssal Angel's Shadow solo",
-    "desc": "Shadowed Flight upkeep for single-target focus, Alacrity haste steal on cooldown, Shroud mitigation, Vice Bolt spam, Judgement heal.",
+    "name": "Abyssal Angel's Shadow farm",
+    "desc": "Alacrity and Vice Bolt splash the pack, Shroud mitigation on cooldown, Judgement heal. No Flight: Vantage would single-target the kit.",
     "autoload": "Abyssal Angel's Shadow",
-    "sha256": "b1ef5c72d2f1c7c175b573d03721d1a3224ad84ae79227c19a416cb489e13276"
+    "sha256": "3463491223792622d8633cfeeea3bc19c4c4263fbd3c53281ad920dd729c2ac3"
   },
   {
     "path": "classes/abyssal-angel/abyssal-angel.ts",
     "kind": "classes",
-    "name": "Abyssal Angel solo",
-    "desc": "Shadowed Flight upkeep for single-target focus, Alacrity haste steal on cooldown, Shroud mitigation, Vice Bolt spam, Judgement heal.",
+    "name": "Abyssal Angel farm",
+    "desc": "Alacrity and Vice Bolt splash the pack, Shroud mitigation on cooldown, Judgement heal. No Flight: Vantage would single-target the kit.",
     "autoload": "Abyssal Angel",
-    "sha256": "1dca3bd15d585ebdf1871d4aad85ed9c43028764c11ebbbab50f35a1a65ff9bb"
+    "sha256": "bdafcb434dcaca2d3d945e1789934f952e8316c7117accb8ef763978363ccb21"
   },
   {
     "path": "classes/archfiend/farm.ts",
