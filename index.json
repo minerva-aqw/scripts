@@ -192,6 +192,14 @@
     "sha256": "25c5fc79bd8fbfdba74018dfbcac876324fcb4d16f0c7e1d9657bac4ceb7f788"
   },
   {
+    "path": "bots/class/archmage.ts",
+    "kind": "bots",
+    "name": "ArchMage",
+    "desc": "Unlock the ArchMage class: the 8909-8911 setup chains, five Unbound Tomes, the five Books, 250 Elemental Bindings and the Ascension turn-in. Needs level 80, five rank-10 factions and about 20M gold across runestones, quills and insignia merges; boss-rate singletons make this a long run.",
+    "autoload": null,
+    "sha256": "c9b8c9ef69c21d74ad042d61e0f96fab63f44091165ca338460a9270918ce2f7"
+  },
+  {
     "path": "bots/class/archpaladin.ts",
     "kind": "bots",
     "name": "ArchPaladin",
