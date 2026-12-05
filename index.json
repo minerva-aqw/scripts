@@ -1891,9 +1891,9 @@
     "path": "classes/abyssal-angel/abyssal-angel.ts",
     "kind": "classes",
     "name": "Abyssal Angel solo",
-    "desc": "Flight upkeep for single-target focus, Overdrive stun on cooldown, Veil mitigation, Vice Bolt spam, Judgement heal.",
+    "desc": "Shadowed Flight upkeep for single-target focus, Alacrity haste steal on cooldown, Shroud mitigation, Vice Bolt spam, Judgement heal.",
     "autoload": "Abyssal Angel",
-    "sha256": "0400433192d6bbb3bac30e982999a5cd0d91f38db79bb7abdf2260095a999b39"
+    "sha256": "1dca3bd15d585ebdf1871d4aad85ed9c43028764c11ebbbab50f35a1a65ff9bb"
   },
   {
     "path": "classes/archfiend/farm.ts",

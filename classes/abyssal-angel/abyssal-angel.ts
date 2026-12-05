@@ -1,24 +1,24 @@
 /// name: Abyssal Angel solo
-/// desc: Flight upkeep for single-target focus, Overdrive stun on cooldown, Veil mitigation, Vice Bolt spam, Judgement heal.
+/// desc: Shadowed Flight upkeep for single-target focus, Alacrity haste steal on cooldown, Shroud mitigation, Vice Bolt spam, Judgement heal.
 /// autoload: Abyssal Angel
 
 // Abyssal Angel (Power Caster). Refs, costs, and cooldowns from
-// aqwwiki.wikidot.com/abyssal-angel-non-legend:
-// aa Auto Attack, a1 Vice Bolt (0/2s), a2 Flight (15/8s),
-// a3 Aphotic Overdrive (26/4s), a4 Fallen's Judgement (18/20s),
-// a5 Crystallis Veil (32/13s).
-// - Vice Bolt (a1): infinite-range hit to 3 targets plus a DoT that stacks
-//   to 6. The spam: every idle tick feeds the stacks.
-// - Flight (a2): applies Vantage Point (+15% hit and dodge, +DoT damage,
-//   6s) which focuses all fire on one target, plus Mana Refraction (-50%
-//   mana costs, 8s). The opener and the upkeep: nothing else in the kit
-//   matters until attacks stop splitting.
-// - Aphotic Overdrive (a3): with Vantage up, a 4-target hit plus a 3s
-//   stun; without it, a haste steal (self +50% haste 8s, foes -20%).
-//   Either mode is worth pressing on cooldown.
-// - Fallen's Judgement (a4): a strong HoT plus quadrupled Endurance for
+// aqwwiki.wikidot.com/abyssal-angel-s-shadow-ac — all four variants
+// (Legend, Non-Legend, Shadow 0 AC, Shadow AC) share this kit:
+// aa Auto Attack, a1 Vice Bolt (0/2s), a2 Shadowed Flight (15/8s),
+// a3 Abyssal Alacrity (26/4s), a4 Umbral Judgement (18/20s),
+// a5 Imprismed Shroud (32/13s).
+// - Vice Bolt (a1): infinite-range hit to 3 targets plus a DoT that
+//   stacks to 6. The spam: every idle tick feeds the stacks.
+// - Shadowed Flight (a2): applies Vantage Point (+15% hit and dodge,
+//   +DoT damage, 6s) which focuses all fire on one target, plus a 2s
+//   stun, plus Mana Refraction (-50% mana costs, 8s). The opener and the
+//   upkeep: nothing else in the kit matters until attacks stop splitting.
+// - Abyssal Alacrity (a3): 4-target hit plus a haste steal (self +50%
+//   haste 8s, foes -20%). Press on cooldown.
+// - Umbral Judgement (a4): a strong HoT plus quadrupled Endurance for
 //   10s. A heal first: at high health the buff is not worth the cast.
-// - Crystallis Veil (a5): +25% damage resistance for 8s plus +15% crit
+// - Imprismed Shroud (a5): +25% damage resistance for 8s plus +15% crit
 //   chance. The mitigation half is why it goes ahead of the spam.
 // - Passives: +12% DoT damage, +18% Wisdom and dodge, +10% hit and +15%
 //   crit damage at rank 10.
@@ -33,27 +33,27 @@ function policy(s) {
 
   if (!me || !me.alive) return null;
 
-  // Fallen's Judgement: 18 mana, 20s. A heal first: at low health the HoT
+  // Umbral Judgement: 18 mana, 20s. A heal first: at low health the HoT
   // plus quadrupled Endurance is worth it with or without a target.
-  if (me.hpPct < 60 && s.usable("Fallen's Judgement")) return "Fallen's Judgement";
+  if (me.hpPct < 60 && s.usable("Umbral Judgement")) return "Umbral Judgement";
 
   if (!target) return null;
 
-  // Flight: 15 mana, 8s. Vantage Point lasts 6s, so a recast as it fades
-  // keeps every attack single-target and the DoTs buffed with no gap.
-  // Mana Refraction rides along and halves everything below.
+  // Shadowed Flight: 15 mana, 8s. Vantage Point lasts 6s, so a recast as
+  // it fades keeps every attack single-target and the DoTs buffed with no
+  // gap. Mana Refraction rides along and halves everything below.
   const vantage = me.aura("Vantage Point");
-  if ((!vantage || vantage.remainingMs < 2000) && s.usable("Flight")) {
-    return "Flight";
+  if ((!vantage || vantage.remainingMs < 2000) && s.usable("Shadowed Flight")) {
+    return "Shadowed Flight";
   }
 
-  // Aphotic Overdrive: 26 mana, 4s. Into Vantage it is a stun on top of
-  // damage; outside it the haste steal still pays. Press on cooldown.
-  if (s.usable("Aphotic Overdrive")) return "Aphotic Overdrive";
+  // Abyssal Alacrity: 26 mana, 4s. Damage plus the haste steal, so it runs
+  // on cooldown into the Vantage window above.
+  if (s.usable("Abyssal Alacrity")) return "Abyssal Alacrity";
 
-  // Crystallis Veil: 32 mana, 13s. 8s of +25% resistance plus crit, so it
-  // runs on cooldown ahead of the spam, not held for emergencies.
-  if (s.usable("Crystallis Veil")) return "Crystallis Veil";
+  // Imprismed Shroud: 32 mana, 13s. 8s of +25% resistance plus crit, so
+  // it runs on cooldown ahead of the spam, not held for emergencies.
+  if (s.usable("Imprismed Shroud")) return "Imprismed Shroud";
 
   // Vice Bolt: 0 mana, 2s. The spam that stacks the DoT to 6 — everything
   // above is already waiting, so this fills every remaining tick.
