@@ -5,98 +5,84 @@ const NOXUS = "noxustower";
 const WAR = "lightguardwar";
 const LUMA = "lumafortress";
 
-const LAST = 6592;
+const SLOT = 283;
+const LAST = 30;
 
-let activeQuest = 0;
-
-function drop(item: number, monster: string, map: string, qty: number): void {
-  bot.farm({ item, monster, map, qty, source: "temp" });
+function runQuest(value: number, quest: number, handlers: QuestPlanHandlers, opts?: QuestPlanOpts): void {
+  if ((bot.questValue(SLOT) as number) >= value) return;
+  bot.questPlan(quest, handlers, opts);
 }
 
-function gather(item: number, map: string, qty: number): void {
-  const got = bot.gatherState(item, map, qty, activeQuest) as {
-    gathered: boolean;
-    held: number;
-  };
-  if (!got.gathered) {
-    throw new Error(
-      "gather " + item + " x" + qty + " in " + map + " stopped at " + got.held
-    );
+function drop(item: number, monster: string, map: string): QuestPlanHandlers {
+  const key = String(item);
+  const handlers: QuestPlanHandlers = {};
+  handlers[key] = [{ farm: { item, monster, map, source: "temp", pickup: item } }];
+  return handlers;
+}
+
+if ((bot.questValue(SLOT) as number) >= LAST) {
+  bot.notify("Shadowfall's Rise already complete");
+} else {
+  runQuest(1, 6539, drop(45261, "Slimeskull", NOXUS));
+  runQuest(2, 6540, drop(45262, "Doomwood Treeant", NOXUS));
+  runQuest(3, 6541, drop(45263, "Sanguine Souleater", NOXUS));
+  runQuest(4, 6542, drop(45264, "Lightguard Caster", NOXUS));
+  runQuest(5, 6543, drop(45265, "Lightguard Caster", NOXUS));
+
+  runQuest(6, 6544, {
+    "45266": [{ farm: { item: 45266, monster: "Lightguard Caster", map: NOXUS, source: "temp", pickup: 45266 } }],
+    "45267": [{ gather: { id: 6018, map: NOXUS, qty: 4 } }],
+  });
+
+  runQuest(7, 6545, drop(45268, "Lightguard Wolf", NOXUS));
+  runQuest(8, 6546, drop(45269, "Lightguard Paladin", NOXUS));
+
+  runQuest(9, 6547, {
+    "45272": [{ farm: { item: 45272, monster: "Slimeskull", map: NOXUS, source: "temp", pickup: 45272 } }],
+    "45270": [{ farm: { item: 45270, monster: "Lightguard Caster", map: NOXUS, source: "temp", pickup: 45270 } }],
+    "45271": [{ farm: { item: 45271, monster: "Doomwood Treeant", map: NOXUS, source: "temp", pickup: 45271 } }],
+  });
+
+  runQuest(10, 6548, { "45273": [{ gather: { id: 6019, map: NOXUS, qty: 1 } }] });
+  runQuest(11, 6549, { "45274": [{ gather: { id: 6020, map: NOXUS, qty: 1 } }] });
+  runQuest(12, 6550, drop(45275, "General Goldhammer", NOXUS));
+
+  runQuest(13, 6560, drop(45379, "Citadel Crusader", WAR), { choice: 0 });
+  runQuest(14, 6562, drop(45381, "Citadel Crusader", WAR), { choice: 0 });
+  runQuest(15, 6564, drop(45383, "Lightguard Engine", WAR), { choice: 0 });
+  runQuest(16, 6565, drop(45384, "Scorching Flame", WAR), { choice: 0 });
+  runQuest(17, 6566, drop(45385, "Citadel Crusader", WAR), { choice: 0 });
+  runQuest(18, 6567, drop(45386, "Sigrid Sunshield", WAR));
+
+  runQuest(19, 6581, {
+    "45722": [{ gather: { id: 6098, map: LUMA, qty: 8 } }],
+    "45723": [{ farm: { item: 45723, monster: "Invasive Shadow", map: LUMA, source: "temp", pickup: 45723 } }],
+  });
+
+  runQuest(20, 6582, {
+    "45724": [{ farm: { item: 45724, monster: "Light Treeant", map: LUMA, source: "temp", pickup: 45724 } }],
+    "45725": [{ gather: { id: 6099, map: LUMA, qty: 7 } }],
+  });
+
+  runQuest(21, 6583, drop(45726, "Light Elemental", LUMA));
+  runQuest(22, 6584, drop(45727, "Hapless Skeleton", LUMA));
+  runQuest(23, 6585, drop(45728, "Light Treeant", LUMA));
+
+  runQuest(24, 6586, {
+    "45729": [{ gather: { id: 6100, map: LUMA, qty: 1 } }],
+    "45730": [{ farm: { item: 45730, monster: "Lightwing", map: LUMA, source: "temp", pickup: 45730 } }],
+  });
+
+  runQuest(25, 6587, { "45731": [{ gather: { id: 6101, map: LUMA, qty: 1 } }] });
+  runQuest(26, 6588, drop(45732, "Light Elemental", LUMA));
+  runQuest(27, 6589, drop(45733, "Living Shadow", LUMA));
+  runQuest(28, 6590, drop(45734, "Skeleton Minion", LUMA));
+  runQuest(29, 6591, drop(45735, "Corrupted Luma", LUMA));
+  runQuest(30, 6592, drop(45736, "Light Elemental", LUMA), { choice: 0 });
+
+  if ((bot.questValue(SLOT) as number) >= LAST) {
+    bot.notify("Shadowfall's Rise complete");
+  } else {
+    stopRun("shadowfall's rise: chain 283 is at " + (bot.questValue(SLOT) as number) + "/" + LAST + " after the sweep");
   }
-}
-
-function complete(id: number, fill: () => void, choice?: number): void {
-  activeQuest = id;
-  const quest = bot.quest(id);
-  if (quest.done()) return;
-  if (!quest.active()) quest.accept();
-  fill();
-  quest.turnIn(choice);
-}
-
-if (!bot.quest(LAST).done()) {
-  bot.travel(NOXUS);
-
-  complete(6539, () => drop(45261, "Slimeskull", NOXUS, 8));
-  complete(6540, () => drop(45262, "Doomwood Treeant", NOXUS, 6));
-  complete(6541, () => drop(45263, "Sanguine Souleater", NOXUS, 1));
-  complete(6542, () => drop(45264, "Lightguard Caster", NOXUS, 10));
-  complete(6543, () => drop(45265, "Lightguard Caster", NOXUS, 6));
-
-  complete(6544, () => {
-    drop(45266, "Lightguard Caster", NOXUS, 4);
-    gather(6018, NOXUS, 4);
-  });
-
-  complete(6545, () => drop(45268, "Lightguard Wolf", NOXUS, 6));
-  complete(6546, () => drop(45269, "Lightguard Paladin", NOXUS, 3));
-
-  complete(6547, () => {
-    drop(45272, "Slimeskull", NOXUS, 3);
-    drop(45270, "Lightguard Caster", NOXUS, 4);
-    drop(45271, "Doomwood Treeant", NOXUS, 3);
-  });
-
-  complete(6548, () => gather(6019, NOXUS, 1));
-  complete(6549, () => gather(6020, NOXUS, 1));
-  complete(6550, () => drop(45275, "General Goldhammer", NOXUS, 1));
-
-  bot.travel(WAR);
-
-  complete(6560, () => drop(45379, "Citadel Crusader", WAR, 5), 0);
-  complete(6562, () => drop(45381, "Citadel Crusader", WAR, 3), 0);
-  complete(6564, () => drop(45383, "Lightguard Engine", WAR, 1), 0);
-  complete(6565, () => drop(45384, "Scorching Flame", WAR, 5), 0);
-  complete(6566, () => drop(45385, "Citadel Crusader", WAR, 3), 0);
-  complete(6567, () => drop(45386, "Sigrid Sunshield", WAR, 1));
-
-  bot.travel(LUMA);
-
-  complete(6581, () => {
-    gather(6098, LUMA, 8);
-    drop(45723, "Invasive Shadow", LUMA, 8);
-  });
-
-  complete(6582, () => {
-    drop(45724, "Light Treeant", LUMA, 6);
-    gather(6099, LUMA, 7);
-  });
-
-  complete(6583, () => drop(45726, "Light Elemental", LUMA, 6));
-  complete(6584, () => drop(45727, "Hapless Skeleton", LUMA, 1));
-  complete(6585, () => drop(45728, "Light Treeant", LUMA, 6));
-
-  complete(6586, () => {
-    gather(6100, LUMA, 1);
-    drop(45730, "Lightwing", LUMA, 1);
-  });
-
-  complete(6587, () => gather(6101, LUMA, 1));
-  complete(6588, () => drop(45732, "Light Elemental", LUMA, 10));
-  complete(6589, () => drop(45733, "Living Shadow", LUMA, 10));
-  complete(6590, () => drop(45734, "Skeleton Minion", LUMA, 10));
-  complete(6591, () => drop(45735, "Corrupted Luma", LUMA, 1));
-  complete(6592, () => drop(45736, "Light Elemental", LUMA, 5), 0);
-
-  bot.notify("Shadowfall's Rise complete");
 }

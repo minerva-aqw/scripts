@@ -1669,7 +1669,7 @@
     "name": "Shadowfall's Rise",
     "desc": "Complete the Shadowfall's Rise chapter, from Noxus Tower to Luma Fortress.",
     "autoload": null,
-    "sha256": "b342a35c9e7b794300a4e25ff4c64a901d360032054e7284608c4dcea7d986d8"
+    "sha256": "bfd544ecccb489f08e64ebaecc6019dd3ff8d673204f111625c4d34f05ebb46c"
   },
   {
     "path": "bots/story/shadows-of-chaos/01-dualplane.ts",
