@@ -133,7 +133,10 @@ if ((bot.questValue(SLOT) as number) < WAR_READY) {
 // The grind: the three quests are swept from the tick, so each turns itself in
 // the moment its counter fills and takes itself again, while the loop below
 // counts levels. `interval: 0` sweeps before every call, so a round never kills
-// into a counter that is already full.
+// into a counter that is already full. The medals are floor drops, not temp
+// counters, so the kill claims them or the 7980/7981 rows never fill.
+const WAR_MEDAL = 60043;
+const MEGA_WAR_MEDAL = 60044;
 let me = bot.me() as { level: number; gold: number };
 if (me.level < LEVEL || me.gold < GOLD) {
   bot.travel(WAR);
@@ -141,7 +144,7 @@ if (me.level < LEVEL || me.gold < GOLD) {
   bot.quest.register(GRIND_QUESTS, { choice: 0, interval: 0 });
   try {
     while (!bot.ShouldExit && (me.level < LEVEL || me.gold < GOLD)) {
-      bot.kill({ monster: GRIND_MONSTER, count: GRIND_COUNT });
+      bot.kill({ monster: GRIND_MONSTER, count: GRIND_COUNT, pickup: [WAR_MEDAL, MEGA_WAR_MEDAL] });
       me = bot.me() as { level: number; gold: number };
     }
   } finally {

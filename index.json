@@ -621,7 +621,7 @@
     "name": "Seven Circles War - Gold & EXP",
     "desc": "Run the whole Seven Circles War chain to The Beast, then loop the Wrath Guard quests \u2014 Guards of Wrath, War Medals and Mega War Medals \u2014 until level 100 and 100M gold.",
     "autoload": null,
-    "sha256": "13cad9a12851c994692affb488ba4b560c0ee384a2296f373932f66e3750982c"
+    "sha256": "4443eb852178ca26496a770a28e05532d0d0bbafb4fa8984f73eb785eb8c496c"
   },
   {
     "path": "bots/farm/02-battle-ground-e-gold.ts",
