@@ -664,6 +664,14 @@
     "sha256": "4aef6a0c0f509e4e1f7f815b8eddf9afda892aa1c40c9fcdb8e510ea64fe1f52"
   },
   {
+    "path": "bots/farm/nation/new-worlds-new-opportunities.ts",
+    "kind": "bots",
+    "name": "New Worlds, New Opportunities",
+    "desc": "Farm Slugfit/Cyclops/Makai/Imp/Wereboar turn-ins for New Worlds, New Opportunities (Bounty Hunter's Drone Pet or Nulgath's Birthday Gift).",
+    "autoload": null,
+    "sha256": "4d701982b31b36cf185d2b0474749f6f2d9010ec42f6eb7f5cacb2b9d912c01e"
+  },
+  {
     "path": "bots/farm/nation/nulgath-demands-work.ts",
     "kind": "bots",
     "name": "Nulgath Demands Work",
@@ -2059,9 +2067,9 @@
     "path": "classes/legion-revenant/legion-revenant.ts",
     "kind": "classes",
     "name": "Legion Revenant DPS",
-    "desc": "Buff-first caster rotation: Depravity upkeep, Purgatory/Shade on cooldown to seed Infinita Nox, Anathema nuke, Malevolent Burst battery.",
+    "desc": "Single-target rotation (4,3,2,5,3,2): Anathema nuke, Empowerment upkeep, Purgatory debuff, Malevolent Burst battery.",
     "autoload": "Legion Revenant",
-    "sha256": "8530df7682c48c1640c9f839eab0a4fbea64d8b5098dc410edbf29011cbf7aa3"
+    "sha256": "d07aa06ea6ef4f60d1127f39a9c59ac54767db3293418b405f769280680a2cf7"
   },
   {
     "path": "classes/lightcaster/lightcaster.ts",
