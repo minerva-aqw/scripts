@@ -1912,6 +1912,14 @@
     "sha256": "bdafcb434dcaca2d3d945e1789934f952e8316c7117accb8ef763978363ccb21"
   },
   {
+    "path": "classes/alpha-doommega/alpha-doommega.ts",
+    "kind": "classes",
+    "name": "Alpha DOOMmega solo",
+    "desc": "Medic heal upkeep, Maul stun on cooldown, Bunker Buster execute, Double Strike shred spam.",
+    "autoload": "Alpha DOOMmega",
+    "sha256": "a4c482fa5345b7a45906b36d83d9671b63ba8643765b1fb8c56ddd0d4306daf9"
+  },
+  {
     "path": "classes/archfiend/farm.ts",
     "kind": "classes",
     "name": "ArchFiend farm",
