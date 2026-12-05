@@ -760,6 +760,14 @@
     "sha256": "22fb737ef474f37aada01b62b355d094a564f5a641db75588e82637087ead891"
   },
   {
+    "path": "bots/farm/soul-searching.ts",
+    "kind": "bots",
+    "name": "Soul Searching",
+    "desc": "Turn Soul Searching (939) in for Undead Essence and spin Essential Essences (2082) and Bust some Dust (2083) until 100 Spirit Orbs are held.",
+    "autoload": null,
+    "sha256": "760cd0f96ec45520ba4e20fed8b265ad95f482ba995054e82bcd1fd33223cfd9"
+  },
+  {
     "path": "bots/farm/void-aura.ts",
     "kind": "bots",
     "name": "Void Aura",
