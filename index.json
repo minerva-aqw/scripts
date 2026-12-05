@@ -1024,6 +1024,14 @@
     "sha256": "98c79532d957d5b55843aa61e5a7df3278f8b994c920c439ad292372ef3f5d7a"
   },
   {
+    "path": "bots/items/necrotic-sword-of-doom.ts",
+    "kind": "bots",
+    "name": "Necrotic Sword of Doom",
+    "desc": "Farm the Necrotic Sword of Doom through the shadowfall merge chain.",
+    "autoload": null,
+    "sha256": "1d858b79e5a38d293b25a926102a8fc65c387fb8d9adffc4b747b1e38ff38c08"
+  },
+  {
     "path": "bots/items/radiant-goddess-of-war.ts",
     "kind": "bots",
     "name": "Radiant Goddess of War",
