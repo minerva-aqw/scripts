@@ -184,6 +184,14 @@
     "sha256": "a59d04f3f7ebfc0af00c6f55a5f8345f6f5c2cf9d6b513df0b4bf9a404ba520e"
   },
   {
+    "path": "bots/class/archfiend.ts",
+    "kind": "bots",
+    "name": "ArchFiend",
+    "desc": "Unlock the ArchFiend class: Void Promotion (8476) for the Abyssal Contract, then buy the class in tercessuinotlim.",
+    "autoload": null,
+    "sha256": "25c5fc79bd8fbfdba74018dfbcac876324fcb4d16f0c7e1d9657bac4ceb7f788"
+  },
+  {
     "path": "bots/class/archpaladin.ts",
     "kind": "bots",
     "name": "ArchPaladin",
