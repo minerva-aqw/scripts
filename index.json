@@ -600,6 +600,14 @@
     "sha256": "b893ab09279495be747e0398532471db444ceaf6cd644430a0e866eed3664573"
   },
   {
+    "path": "bots/class/void-highlord.ts",
+    "kind": "bots",
+    "name": "Void Highlord",
+    "desc": "Unlock the Void Highlord class: fifteen Void HighLord's Challenge (5660) turn-ins for Roentgenium of Nulgath, the Void Crystal A/B merges at shop 1355 in tercessuinotlim, and the class itself. Elders' Blood is one per reset so this is a seventeen-reset run; the reagent fronts are preconditions and each stop names the bot that fills them.",
+    "autoload": null,
+    "sha256": "988933f2da9ce962338b6be711dd88a20752a1d3372b878459a3b7a1edf936de"
+  },
+  {
     "path": "bots/farm/01-seven-circles-war-gold-exp.ts",
     "kind": "bots",
     "name": "Seven Circles War - Gold & EXP",
