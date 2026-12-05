@@ -1888,6 +1888,14 @@
     "sha256": "6467128d734eb89acebc9ed28fcff94f8d856624ffaf54714e816d8b76733ec7"
   },
   {
+    "path": "classes/abyssal-angel/abyssal-angel-shadow.ts",
+    "kind": "classes",
+    "name": "Abyssal Angel's Shadow solo",
+    "desc": "Shadowed Flight upkeep for single-target focus, Alacrity haste steal on cooldown, Shroud mitigation, Vice Bolt spam, Judgement heal.",
+    "autoload": "Abyssal Angel's Shadow",
+    "sha256": "b1ef5c72d2f1c7c175b573d03721d1a3224ad84ae79227c19a416cb489e13276"
+  },
+  {
     "path": "classes/abyssal-angel/abyssal-angel.ts",
     "kind": "classes",
     "name": "Abyssal Angel solo",
