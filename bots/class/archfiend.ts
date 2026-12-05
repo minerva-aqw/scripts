@@ -193,14 +193,17 @@ if (held(CLASS_ITEM) > 0 || ownedClass(CLASS)) {
   requireLevel("archfiend", 50);
 
   // The two star-diamonds: Pink is a plain gold row, Gold is a merge of 16
-  // receipts and the 15M essence at the same shop.
+  // receipts and the 15M essence at the same shop. The gold gate lands
+  // before the receipt farm so a short wallet stops in seconds, not hours.
   buy(TERCESS_SHOP, HUB, PINK, 1, "Pink Star Diamond of Nulgath");
-  receipts();
-  if (heldName(ESSENCE_NAME) < 1) {
-    needGold("archfiend", ESSENCE_COST);
+  if (held(GOLD) < 1) {
+    if (heldName(ESSENCE_NAME) < 1) {
+      needGold("archfiend", ESSENCE_COST);
+    }
+    receipts();
     mergeRow(TERCESS_SHOP, HUB, ESSENCE_NAME);
+    buy(TERCESS_SHOP, HUB, GOLD, 1, "Gold Star of Avarice");
   }
-  buy(TERCESS_SHOP, HUB, GOLD, 1, "Gold Star of Avarice");
 
   // Immortal Joe's Black Star off Mercutio, Dirtlicker Demoted off Dirtlicker.
   if (held(BLACK_STAR) < 1) {
