@@ -629,7 +629,7 @@
     "name": "Battle Ground E - Gold",
     "desc": "Sweep the Battle Ground E opponents while the two war quests turn in, until the gold floor is met.",
     "autoload": null,
-    "sha256": "fb9ae77d298fa99b718d084d23025109797d2cb04b8a3068f9b6ed02714afa55"
+    "sha256": "cd90bf740c8270f52509c2391662424484354ff6e4021f67ddef45475ad1cfaf"
   },
   {
     "path": "bots/farm/03-alchemy-ingredients.ts",
