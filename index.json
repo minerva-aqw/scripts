@@ -344,6 +344,14 @@
     "sha256": "0ad446f9fd0c7cfb4e732fc74ab97bf3c99827ff8858e8e96ca2b1b06d343d91"
   },
   {
+    "path": "bots/class/frost-spiritreaver.ts",
+    "kind": "bots",
+    "name": "Frost SpiritReaver",
+    "desc": "The Glaceran class end to end: the Frost Sigil, the Fallen Scythe, the Kyanos tokens, then Ice-Ninth x9 and Glaceran Attunement x15 into Ice See You.",
+    "autoload": null,
+    "sha256": "45a51de7c3f14a867eeb006762b2a6b7f81ce08d9fbbbb45ec7191f0434d5733"
+  },
+  {
     "path": "bots/class/kathool-adept/01-ka-prerequisites.ts",
     "kind": "bots",
     "name": "Kathool Adept - prerequisites",
