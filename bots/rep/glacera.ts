@@ -5,7 +5,6 @@ const MAP = "icewindwar";
 const CELL = "r5";
 const PAD = "Left";
 const QUESTS = [5597, 5598, 5599, 5600];
-const STORY = 5601;
 const TARGET = 10;
 
 // Small chunks keep each op short; the sweep turns the medals in mid-round, so
@@ -24,10 +23,21 @@ function progressed(now: { rank: number; toRank: number }, before: { rank: numbe
   return now.rank > before.rank || (now.rank === before.rank && now.toRank < before.toRank);
 }
 
-// The four war quests are the Glacera repeatables, and the war is opened by the
-// Icewind Pass chapter. Nothing else in the faction pays at this rate.
-if (!bot.quest(STORY).done()) {
-  stopRun("Glacera reputation: the Icewind War is not open yet — run bots/story/glacera/05-icewind-pass.ts");
+// The war is slot 225 rung 9 — the rung the four medal quests themselves sit
+// on. "What is THAT?" (5601) is rung 10, the rung *after* the war, so asking it
+// to be done refused a character standing in the war room with the medals open:
+// done() is `value >= 10`, one rung past the state this bot needs.
+const WAR_RUNG = 9;
+
+const rung = bot.questValue(225) as number;
+if (!(rung >= WAR_RUNG)) {
+  stopRun(
+    "Glacera reputation: the Icewind War is not open yet (slot 225 is rung " +
+      rung +
+      ", the war is rung " +
+      WAR_RUNG +
+      ") — run bots/story/glacera/05-icewind-pass.ts"
+  );
 }
 
 let rank = readRep().rank;
