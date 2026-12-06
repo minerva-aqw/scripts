@@ -845,7 +845,7 @@
     "name": "Vainglory",
     "desc": "Unlock the Vainglory Forge cape enhancement: the five Awe relics off the Armor of Awe fragment quests, then quest 8744.",
     "autoload": null,
-    "sha256": "12ff28617e8d03bc9581d76c85d87705cd7a3b68f6cd3fa033ea783423979ae9"
+    "sha256": "4c31703bdeac0967e494bd27c83440db3d5e5cc3b0280cf0287c59a8a39c1c24"
   },
   {
     "path": "bots/forge/03-helm-examen.ts",
@@ -981,7 +981,7 @@
     "name": "Armor of Awe",
     "desc": "Farm the five Awe relics off their fragment quests, then buy the Armor of Awe at shop 1129 in museum. Members take the Legendary tier, others the Armor of Awe tier; both need Blade of Awe rank 10.",
     "autoload": null,
-    "sha256": "ac88c1ab2a3f9839910361517df0d233fcd64d360e5da13f4a0194ddc771ef3f"
+    "sha256": "2c2b18f5762562432c23ad63da127f7236a905fd168145b618069b7b8a4f36f7"
   },
   {
     "path": "bots/items/awe-armor/cape-of-awe.ts",
@@ -989,7 +989,7 @@
     "name": "Cape of Awe",
     "desc": "Farm one Cape Fragment off Binky in doomvault and buy the Cape Relic and Cape of Awe at shop 1129 in museum. Members take the Legendary tier (4178), others the Armor of Awe tier (4180); both need Blade of Awe rank 10.",
     "autoload": null,
-    "sha256": "6a54c654f4003f4a9b96a1ea975427e54139d20d6a997596f57f8709aa4d1cdf"
+    "sha256": "12dedf1bc84db95cb88c6f16fab43e8ef303ba612e4794cb17cec277ba5cd228"
   },
   {
     "path": "bots/items/awe-armor/helm-of-awe.ts",
@@ -997,7 +997,7 @@
     "name": "Helm of Awe",
     "desc": "Farm ten Helm Fragments off Undead Raxgore in doomvaultb and buy the Helm Relic and Helm of Awe at shop 1129 in museum. Members take the Legendary tier (4175), others the Armor of Awe tier (4177); both need Blade of Awe rank 10.",
     "autoload": null,
-    "sha256": "5d5dfbf53adaf6ff72c9eef108b43348f105a770015fbe6da75887f3ebee668e"
+    "sha256": "1cecd1b19412451844bd02992b63273fc6d9fa7af1d5b7d5b782a4e15f8b1b31"
   },
   {
     "path": "bots/items/awescended.ts",

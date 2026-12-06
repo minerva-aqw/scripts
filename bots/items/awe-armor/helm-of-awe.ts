@@ -69,6 +69,8 @@ function takeFragments(): void {
   }
   let have = heldOf(FRAGMENT);
   while (!bot.ShouldExit && have < FRAGMENTS) {
+    // The fragment quest pays a single reward row, which the turn-in must
+    // select; without it the server refuses the hand-in.
     bot.questPlan(QUEST, {
       [String(SHARD)]: [
         {
@@ -81,7 +83,7 @@ function takeFragments(): void {
           },
         },
       ],
-    });
+    }, { choice: 0 });
     // The shards leave whether the fragment lands or not, so a turn-in that
     // grows nothing is a wrong tier and not a farm to keep running.
     const after = heldOf(FRAGMENT);

@@ -78,7 +78,7 @@ function takeFragment(): void {
         },
       },
     ],
-  });
+  }, { choice: 0 });
   if (heldOf(FRAGMENT) < 1) {
     stopRun(
       "cape of awe: quest " + QUEST + " turned in but no Cape Fragment landed — " + MONSTER + " in " + FARM_MAP + " may be the wrong source for it"

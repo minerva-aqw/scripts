@@ -157,6 +157,8 @@ function takeRelic(relic: Relic): void {
 
   let have = heldOf(relic.fragment);
   while (!bot.ShouldExit && have < relic.fragments) {
+    // Every fragment quest pays a single reward row, which the turn-in must
+    // select; without it the server refuses the hand-in.
     bot.questPlan(quest, {
       [String(relic.shard)]: [
         {
@@ -169,7 +171,7 @@ function takeRelic(relic: Relic): void {
           },
         },
       ],
-    });
+    }, { choice: 0 });
 
     // The shards leave whether the fragment lands or not, so a turn-in that
     // grows nothing is a wrong tier and not a farm to keep running.
