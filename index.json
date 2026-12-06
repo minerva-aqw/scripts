@@ -352,6 +352,14 @@
     "sha256": "45a51de7c3f14a867eeb006762b2a6b7f81ce08d9fbbbb45ec7191f0434d5733"
   },
   {
+    "path": "bots/class/frostval-barbarian.ts",
+    "kind": "bots",
+    "name": "Frostval Barbarian",
+    "desc": "The Frostvale class: six pieces into one quest, and the Crypto Token daily that gates the Infernal Ice Heart.",
+    "autoload": null,
+    "sha256": "590567019bcca03c295d439d20707d9068e4b5b14a9db2ec7167f05f60d00912"
+  },
+  {
     "path": "bots/class/kathool-adept/01-ka-prerequisites.ts",
     "kind": "bots",
     "name": "Kathool Adept - prerequisites",
@@ -558,6 +566,14 @@
     "desc": "Daily 10 of 10: quest 7165, Champion of Chaos in the raid room, and the class itself.",
     "autoload": null,
     "sha256": "bdfdbf4a136b8b267b9d03ac03b74363dbb2acb714c79c1c09e1c3ddffde11b4"
+  },
+  {
+    "path": "bots/class/northlands-monk.ts",
+    "kind": "bots",
+    "name": "Northlands Monk",
+    "desc": "The Frostvale class: one drop off the Frozensoul Queen in the seasonal frozensoul map, no quest and no rep.",
+    "autoload": null,
+    "sha256": "2b3cd1929e2b9785f8c4587bf55d38eec1a02280e30d24a46b2f7e2b487410a8"
   },
   {
     "path": "bots/class/verus-doomknight/01-body-soul-and-domination.ts",
