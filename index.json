@@ -1005,7 +1005,7 @@
     "name": "Awescended",
     "desc": "Farm 50 Bin Jett's Salvaged Armor Parts, turn in Awe-scention (8042, consuming the five pieces) and buy the Awescended set at shop 1994 in museum. Needs level 100 and quests 8035-8041 done.",
     "autoload": null,
-    "sha256": "5159dce1276362fe1e14b68cd905545e1b15933a6590a9643274798a217acee8"
+    "sha256": "699310474cf8719b321c305d3a4604b04226675f367c8de3aebc177bb56af581"
   },
   {
     "path": "bots/items/blade-of-awe.ts",
@@ -1056,6 +1056,14 @@
     "sha256": "4325a8c156cf59b9e6d9e91bbdc50254211842563f0c4cc6150b1b90f15d19ab"
   },
   {
+    "path": "bots/items/fortitude-hubris.ts",
+    "kind": "bots",
+    "name": "Fortitude and Hubris",
+    "desc": "Walk the SpellBlade saga 6593-6606 for the Fortitude + Hubris daggers. Needs level 45.",
+    "autoload": null,
+    "sha256": "81734a868cb9a38a670c1ea40d25b0eee2b3759114ea32f19b96d8c3c6d50e97"
+  },
+  {
     "path": "bots/items/higure.ts",
     "kind": "bots",
     "name": "Higure",
@@ -1096,12 +1104,44 @@
     "sha256": "696d906b0755d3538d2352ecbfe2a11e58c0cfd6565a9ef7047ef878910e9fd7"
   },
   {
+    "path": "bots/items/shadow-dragon-defender.ts",
+    "kind": "bots",
+    "name": "Shadow Dragon Defender",
+    "desc": "Buy Shadow Dragon Defender at shop 1728 in mysteriousegg. Needs the Manticore Cub Pet from the Mysterious Egg hatching chain, which has no bot yet.",
+    "autoload": null,
+    "sha256": "a104ddcfece4d637929bf7266a48404663bc5d128a2426d843dccc058ad4da91"
+  },
+  {
     "path": "bots/items/shadowreaper-of-doom.ts",
     "kind": "bots",
     "name": "ShadowReaper of Doom",
     "desc": "Merge 17488 at 618 from 300 Mirror Realm Tokens and one Undead Paladin Token.",
     "autoload": null,
     "sha256": "50c9b6649f451be9232106d7a07b663df1a12c40935f698b5213f0704a2e36e5"
+  },
+  {
+    "path": "bots/items/silver-exalted-paladin.ts",
+    "kind": "bots",
+    "name": "Silver Exalted Paladin",
+    "desc": "Walk the five scrolls 7580-7586 for the Silver Exalted Paladin armor.",
+    "autoload": null,
+    "sha256": "2d8ebd181bedafb91b9ec1aac44e9a7d73d5d51ed498c16caa434c2d664d3d29"
+  },
+  {
+    "path": "bots/items/vadens-helm.ts",
+    "kind": "bots",
+    "name": "Vaden's Helm",
+    "desc": "Farm 333 Vaden Helm Tokens off Vaden in bonecastlec and buy Vaden's Helm at shop 1242. The token has no quest id behind it, so the kill loop counts the token by name.",
+    "autoload": null,
+    "sha256": "55d81a44e2741bf1261495aec4ddb9e45d89d38210f46d6d41a8c1dff747ed28"
+  },
+  {
+    "path": "bots/items/valoths-cannon.ts",
+    "kind": "bots",
+    "name": "Valoth's Cannon of Doom",
+    "desc": "Trade four earthstorm chips for the Rainbow Moonstone (7291), turn in 7290 for the Floozer, buy the Broken Cannon and Peanut, and turn in Cannon Restoration (8043).",
+    "autoload": null,
+    "sha256": "32a59a3e0d280f2c462fba1e0527e3207e46ac46b40f6f004cd0a4c19dceeb7f"
   },
   {
     "path": "bots/join-the-legion.ts",
@@ -1510,6 +1550,30 @@
     "desc": "Complete the Falconreach Tower epilogue of the Chaos Saga.",
     "autoload": null,
     "sha256": "12ee37b1d5072ed7c25bcb341231c2779b53567edae8abb5c99c56f3c7302589"
+  },
+  {
+    "path": "bots/story/djinn-gate/01-recovery.ts",
+    "kind": "bots",
+    "name": "Djinn Gate - Recovery",
+    "desc": "Djinn Gate saga: recover the five relic sets, quests 6153-6157.",
+    "autoload": null,
+    "sha256": "fda9fedd5379a821d3b4f5e2d7bd72e788cefd4fa5a783bfedfb0baff32dd437"
+  },
+  {
+    "path": "bots/story/djinn-gate/02-seal-and-armor.ts",
+    "kind": "bots",
+    "name": "Djinn Gate - Seal and Armor",
+    "desc": "Djinn Gate saga: Potent Mana, Break the Seal and the Armor of Zular itself, quests 6158-6162.",
+    "autoload": null,
+    "sha256": "a6fb0a291875cee01a0f05ce8556451b2876024477a0a8bd63e77e76b9660442"
+  },
+  {
+    "path": "bots/story/djinn-gate/03-keys.ts",
+    "kind": "bots",
+    "name": "Djinn Gate - Keys",
+    "desc": "Djinn Gate saga: the twelve elemental keys, quests 7301-7312.",
+    "autoload": null,
+    "sha256": "9b3b1d98e1a0f31b47349bef42cea558447b3c574b20c1b1b382de2edfb68f08"
   },
   {
     "path": "bots/story/doomwood/01-doomwood-story.ts",

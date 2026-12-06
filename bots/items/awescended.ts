@@ -44,7 +44,7 @@ if (setHeld()) {
 } else {
   requireLevel("awescended", LEVEL);
   if (!bot.quest(PREV).done()) {
-    stopRun("awescended: quest 8041 is not done and its chain has no bots yet; finish 8035-8041 by hand, then run again");
+    stopRun("awescended: quest 8041 is not done; run bots/items/vadens-helm.ts, bots/items/valoths-cannon.ts, bots/story/djinn-gate/, bots/items/fortitude-hubris.ts, bots/items/shadow-dragon-defender.ts and bots/items/silver-exalted-paladin.ts first");
   }
 
   for (const piece of PIECES) {
