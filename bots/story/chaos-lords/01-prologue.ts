@@ -28,12 +28,15 @@ if (!bot.quest(LAST).done()) {
   bot.questPlan(196, {
     "900": [{ farm: { item: 900, monster: "Chaorrupted Armor", map: "chaoscrypt", source: "temp" } }],
   });
-  // Unlife Insurance
-  bot.quest(6216).accept();
-  bot.travel("prison");
-  bot.gatherState(39, "prison", 5, 6216);
-  bot.buyItemState(1559, 42993);
-  bot.questPlan(6216, {});
+  // Unlife Insurance. Once it is done the slot has already moved past it, so
+  // re-running the accept and the prison click only burns their timeouts.
+  if (!bot.quest(6216).done()) {
+    bot.quest(6216).accept();
+    bot.travel("prison");
+    bot.gatherState(39, "prison", 5, 6216);
+    bot.buyItemState(1559, 42993);
+    bot.questPlan(6216, {});
+  }
   bot.questPlan(6217, {
     "42994": [{ gather: { id: 5662, map: "chaoscrypt" } }],
   });

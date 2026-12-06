@@ -60,16 +60,20 @@ if (!bot.quest(LAST).done()) {
     "20026": [{ farm: { item: 20026, monster: "Chaos Invader", map: "ceremony", source: "temp" } }],
   });
   // Eight invitations across three maps: gather each against the live quest.
-  bot.quest(3121).accept();
-  bot.gatherState(2108, "yulgar", 1, 3121);
-  bot.gatherState(2109, "yulgar", 1, 3121);
-  bot.gatherState(2110, "yulgar", 1, 3121);
-  bot.gatherState(2111, "archives", 1, 3121);
-  bot.gatherState(2112, "swordhaven", 1, 3121);
-  bot.gatherState(2113, "swordhaven", 1, 3121);
-  bot.gatherState(2114, "swordhaven", 1, 3121);
-  bot.gatherState(2115, "swordhaven", 1, 3121);
-  bot.questPlan(3121, {});
+  // Only while the quest is still open — a finished one refuses the accept and
+  // eight map clicks then sit out their timeouts on a resumed run.
+  if (!bot.quest(3121).done()) {
+    bot.quest(3121).accept();
+    bot.gatherState(2108, "yulgar", 1, 3121);
+    bot.gatherState(2109, "yulgar", 1, 3121);
+    bot.gatherState(2110, "yulgar", 1, 3121);
+    bot.gatherState(2111, "archives", 1, 3121);
+    bot.gatherState(2112, "swordhaven", 1, 3121);
+    bot.gatherState(2113, "swordhaven", 1, 3121);
+    bot.gatherState(2114, "swordhaven", 1, 3121);
+    bot.gatherState(2115, "swordhaven", 1, 3121);
+    bot.questPlan(3121, {});
+  }
   bot.questPlan(3122, {
     "20035": [{ gather: { id: 2116, map: "swordhaven" } }],
   });

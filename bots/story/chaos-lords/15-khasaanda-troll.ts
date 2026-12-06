@@ -26,10 +26,14 @@ if (!bot.quest(LAST).done()) {
   });
   bot.questPlan(1230, {});
   // The two map items are gathered against the live quest so each grant lands
-  // on whichever requirement it fills.
-  bot.quest(1231).accept();
-  bot.gatherState(522, "crossroads", 5, 1231);
-  bot.gatherState(524, "crossroads", 10, 1231);
+  // on whichever requirement it fills. Only while the quest is still open: a
+  // finished one refuses the accept, the clicks then grant nothing, and the
+  // gathers sit out their full timeout on every resumed run.
+  if (!bot.quest(1231).done()) {
+    bot.quest(1231).accept();
+    bot.gatherState(522, "crossroads", 5, 1231);
+    bot.gatherState(524, "crossroads", 10, 1231);
+  }
   bot.questPlan(1231, {
     "8932": [{ farm: { item: 8932, monster: "Crystal-Rock", map: "bloodtusk", source: "temp" } }],
     "8934": [{ farm: { item: 8934, monster: "Koalion", map: "crossroads", source: "temp" } }],

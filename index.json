@@ -1429,7 +1429,7 @@
     "name": "Chaos Saga - Prologue",
     "desc": "Complete the Prologue chapter that opens the Chaos Saga.",
     "autoload": null,
-    "sha256": "6710c4a6c2faeee82f6dbef59f3d5c08ea387da80f20bb1dfd1bddac20e9f6e4"
+    "sha256": "0bbc16bd8ad33d7c190a7123c796b7b9cafa8eb5a715b27ba5e12ad4822b1440"
   },
   {
     "path": "bots/story/chaos-lords/02-escherion.ts",
@@ -1525,7 +1525,7 @@
     "name": "Chaos Saga - Alteon",
     "desc": "Complete the Alteon chapter of the Chaos Saga.",
     "autoload": null,
-    "sha256": "100c424bbcc44e6d032074b9432a5504d4f868cb7ca0838950610967b0a9d155"
+    "sha256": "e50f292ec719135294c599d419a996df6d6222baeb56de179a510de6fb8e3bd2"
   },
   {
     "path": "bots/story/chaos-lords/14-hero.ts",
@@ -1541,7 +1541,7 @@
     "name": "Chaos Saga - Khasaanda (Troll path)",
     "desc": "Complete the alternate Khasaanda path of the Chaos Saga, along the Troll side.",
     "autoload": null,
-    "sha256": "454d4e5abcaa991b5149756b0a4f1e02a221ca6ca2748c1ebfe6672d50c8a726"
+    "sha256": "f759fbd2cdae040f306993dc66282220c98fa72074e4054b5c5d83e4ae7ca64e"
   },
   {
     "path": "bots/story/chaos-lords/16-extra.ts",
