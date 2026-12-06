@@ -110,6 +110,14 @@ function farmQuestMaterial(
   bot.quest.register(quest, { choice });
   try {
     let idle = 0;
+    // A quest can read full on the client while the server refuses the hand-in
+    // — "Quest Complete Failed: Missing Quest Progress" is the temp counters
+    // being stale, not progress — and then every pass sends the same turn-in
+    // and the reward never lands. Spend the rounds on that too, so the run stops
+    // with the server's words instead of handing in once a second forever.
+    let dry = 0;
+    let have = heldQty(item);
+    let why = "";
     while (heldQty(item) < need) {
       // A leg farms a fixed count, so it cannot see that the quest already
       // holds what it wants. Read the requirements first: an inactive quest
@@ -123,12 +131,37 @@ function farmQuestMaterial(
       if (info.active !== true || !questWantsMore(info)) {
         // `{ swept: [{ id, did }] }`, an empty array when nothing is registered.
         const pass = bot.quest.sweep() as
-          | { swept?: Array<{ id?: number; did?: string }> }
-          | Array<{ id?: number; did?: string }>;
+          | { swept?: Array<{ id?: number; did?: string; why?: string }> }
+          | Array<{ id?: number; did?: string; why?: string }>;
         const swept = Array.isArray(pass) ? pass : pass && pass.swept ? pass.swept : [];
         let did = "";
         for (const entry of swept) {
-          if (entry.id === quest) did = entry.did || "";
+          if (entry.id === quest) {
+            did = entry.did || "";
+            if (entry.why) why = entry.why;
+          }
+        }
+        // The reward is the only proof the hand-in landed, so a pass that does
+        // not move it is a pass spent waiting.
+        const now = heldQty(item);
+        if (now > have) {
+          have = now;
+          dry = 0;
+        } else {
+          dry += 1;
+          if (dry > FARM_QUEST_IDLE_ROUNDS) {
+            stopRun(
+              "quest " +
+                quest +
+                ": the client reads " +
+                questHeld(info) +
+                " but the reward did not land in " +
+                dry +
+                " passes" +
+                (why ? " (" + why + ")" : "") +
+                " — abandon it in the quest log and run this again"
+            );
+          }
         }
         // A turn-in can pay the reward as a floor drop instead of adding it
         // to the bag, and the loop only counts the bag: claim it before the
