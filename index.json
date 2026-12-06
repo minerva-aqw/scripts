@@ -1728,6 +1728,54 @@
     "sha256": "1389e74fa0b66738ac986bd6db536cad013a1167111ffdfd2a635ed64a3bdea2"
   },
   {
+    "path": "bots/story/glacera/01-frozen-tower.ts",
+    "kind": "bots",
+    "name": "Glacera - Frozen Tower",
+    "desc": "Complete the Frozen Tower chapter of the Glacera saga: the ten Starstones, the refugees and the FrostSpawn at the gate (3907-3937).",
+    "autoload": null,
+    "sha256": "66fb1d27649fd006c885dbf890414328e583bee1b46db6fca2069ba4c7186ded"
+  },
+  {
+    "path": "bots/story/glacera/02-frozen-ruins.ts",
+    "kind": "bots",
+    "name": "Glacera - Frozen Ruins",
+    "desc": "Complete the Frozen Ruins chapter of the Glacera saga: the Fangbeasts, the Reapers and the lock on the gate (3941-3946).",
+    "autoload": null,
+    "sha256": "cce204dd05a42236e5526681f953097ea12fe271760f602a439d21fd44b8901b"
+  },
+  {
+    "path": "bots/story/glacera/03-glacera.ts",
+    "kind": "bots",
+    "name": "Glacera - the town",
+    "desc": "Complete the Glacera town chapter of the saga: the landing, the fortress key, the boulders and the Scythe of Vengeance (3947-3950).",
+    "autoload": null,
+    "sha256": "aa13491b4855db11e36835b63dea13a7665c7cc4f34f85f54ec66758217b1b97"
+  },
+  {
+    "path": "bots/story/glacera/04-northstar.ts",
+    "kind": "bots",
+    "name": "Glacera - Northstar",
+    "desc": "Complete the Northstar chapter of the Glacera saga: the Frozen Ruins encore, Syrrus' spirit and Karok the Fallen (3951-3971).",
+    "autoload": null,
+    "sha256": "aa254b64498a44bf9935e471d46078ff638215d00db85969a263d95e690eac38"
+  },
+  {
+    "path": "bots/story/glacera/05-icewind-pass.ts",
+    "kind": "bots",
+    "name": "Glacera - Icewind Pass",
+    "desc": "Complete the Icewind Pass chapter of the Glacera saga: the pass to Karok and the four Icewind War medal quests (5587-5601).",
+    "autoload": null,
+    "sha256": "7b6b509fe34b6198e5505f2f89add035ae29a9ae413b97e1920d40390b3edf37"
+  },
+  {
+    "path": "bots/story/glacera/06-ice-dungeon.ts",
+    "kind": "bots",
+    "name": "Glacera - Ice Dungeon",
+    "desc": "Complete the Ice Dungeon chapter of the Glacera saga: the three trials, the ingredient runs and Icing on the Cake (7832-7841).",
+    "autoload": null,
+    "sha256": "3bc8c2d116188a1c97bc2ed143083aaea3609170b6e65870c70b621f5cd09f88"
+  },
+  {
     "path": "bots/story/legion/seraphic-war.ts",
     "kind": "bots",
     "name": "Seraphic War",
