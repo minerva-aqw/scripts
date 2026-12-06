@@ -8,6 +8,9 @@ const LEVEL = 55;
 const FACTION = "Blade of Awe";
 const RANK = 10;
 
+// Rounds of five kills with no new fragment before the relic is called stuck.
+const STALL_ROUNDS = 40;
+
 const LEGEND_QUEST = 4175;
 const ARMOR_QUEST = 4177;
 const LEGEND_PASS = 29402;
@@ -67,32 +70,36 @@ function takeFragments(): void {
         " this bot buys"
     );
   }
+  // Registered rather than planned: the sweep re-reads the quest every tick,
+  // turns it in as the shards land and repairs a flag that outlived its own
+  // turn-in. A plan waits for the bag to agree with a turn-in it already sent,
+  // and when that read never arrives the run sits on it with no kills and no
+  // error. The single reward row is named on the registration, since a
+  // registered quest with a row to pick waits for the script to choose.
+  bot.quest.register([QUEST], { choice: 0, interval: 0 });
   let have = heldOf(FRAGMENT);
-  while (!bot.ShouldExit && have < FRAGMENTS) {
-    // The fragment quest pays a single reward row, which the turn-in must
-    // select; without it the server refuses the hand-in.
-    bot.questPlan(QUEST, {
-      [String(SHARD)]: [
-        {
-          farm: {
-            item: SHARD,
-            monster: MONSTER,
-            map: FARM_MAP,
-            cell: CELL,
-            pickup: [SHARD],
-          },
-        },
-      ],
-    }, { choice: 0 });
-    // The shards leave whether the fragment lands or not, so a turn-in that
-    // grows nothing is a wrong tier and not a farm to keep running.
-    const after = heldOf(FRAGMENT);
-    if (after <= have) {
-      stopRun(
-        "helm of awe: quest " + QUEST + " turned in at " + after + "/" + FRAGMENTS + " fragments — " + MONSTER + " in " + FARM_MAP + " may be the wrong source for it"
-      );
+  let stalled = 0;
+  try {
+    while (!bot.ShouldExit && have < FRAGMENTS) {
+      bot.kill({ monster: MONSTER, map: FARM_MAP, cell: CELL, count: 5, timeout: 900 });
+      // The shards leave whether the fragment lands or not, so a stretch of
+      // rounds that grows nothing is a wrong tier, not a farm to keep running.
+      const after = heldOf(FRAGMENT);
+      if (after > have) {
+        stalled = 0;
+        have = after;
+      } else {
+        stalled += 1;
+        if (stalled >= STALL_ROUNDS) {
+          stopRun(
+            "helm of awe: quest " + QUEST + " stalled at " + after + "/" + FRAGMENTS + " fragments after " + STALL_ROUNDS + " rounds of " + MONSTER + " in " + FARM_MAP + " — the tier or the source is wrong for it"
+          );
+        }
+      }
     }
-    have = after;
+  } finally {
+    bot.quest.unregister([QUEST]);
+  }
   }
 }
 

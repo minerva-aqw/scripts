@@ -8,6 +8,9 @@ const LEVEL = 55;
 const FACTION = "Blade of Awe";
 const RANK = 10;
 
+// Rounds of five kills with no new fragment before the relic is called stuck.
+const STALL_ROUNDS = 40;
+
 const LEGEND_PASS = 29402;
 const ARMOR_PASS = 29404;
 const LEGEND_PASS_NAME = "Legendary Awe Pass";
@@ -155,45 +158,65 @@ function takeRelic(relic: Relic): void {
     );
   }
 
+  // Registered rather than planned. A quest plan hands the turn-in to the
+  // client and then waits for the counts to agree with it: when the client
+  // clears its ready flag but never re-reads the shard stack, that wait has
+  // nothing left to do and the run sits there — no kills, no error, a restart
+  // the only way out. The registered sweep re-reads the quest every tick, takes
+  // the turn-in itself as shards arrive, and repairs a flag that outlived its
+  // turn-in, so the only thing left to do here is swing.
+  //
+  // Every fragment quest pays a single reward row; the choice goes on the
+  // registration, because a registered quest with a row to pick waits for the
+  // script to name one.
+  bot.quest.register([quest], { choice: 0, interval: 0 });
   let have = heldOf(relic.fragment);
-  while (!bot.ShouldExit && have < relic.fragments) {
-    // Every fragment quest pays a single reward row, which the turn-in must
-    // select; without it the server refuses the hand-in.
-    bot.questPlan(quest, {
-      [String(relic.shard)]: [
-        {
-          farm: {
-            item: relic.shard,
-            pickup: [relic.shard],
-            monster: relic.monster,
-            map: relic.map,
-            timeout: 1800,
-          },
-        },
-      ],
-    }, { choice: 0 });
+  let stalled = 0;
+  try {
+    while (!bot.ShouldExit && have < relic.fragments) {
+      // Five kills a round: the sweep turns the quest in mid-round as the
+      // shards land, so the round is a pace, not a count of turn-ins. The
+      // shards are a permanent drop, so killing is the whole farm.
+      bot.kill({
+        monster: relic.monster,
+        map: relic.map,
+        count: 5,
+        timeout: 1800,
+      });
 
-    // The shards leave whether the fragment lands or not, so a turn-in that
-    // grows nothing is a wrong tier and not a farm to keep running.
-    const after = heldOf(relic.fragment);
-    if (after <= have) {
-      stopRun(
-        "armor of awe: " +
-          relic.name +
-          " quest " +
-          quest +
-          " turned in at " +
-          after +
-          "/" +
-          relic.fragments +
-          " fragments — " +
-          relic.monster +
-          " in " +
-          relic.map +
-          " may be the wrong source for it"
-      );
+      const after = heldOf(relic.fragment);
+      if (after > have) {
+        stalled = 0;
+        have = after;
+        bot.notify("Armor of Awe: " + relic.name + " " + after + "/" + relic.fragments + " fragments");
+      } else {
+        // The shards leave whether the fragment lands or not, so a stretch of
+        // rounds that grows nothing is a wrong tier or a refused turn-in, not
+        // a farm to keep running.
+        stalled += 1;
+        if (stalled >= STALL_ROUNDS) {
+          stopRun(
+            "armor of awe: " +
+              relic.name +
+              " quest " +
+              quest +
+              " stalled at " +
+              after +
+              "/" +
+              relic.fragments +
+              " fragments after " +
+              STALL_ROUNDS +
+              " rounds of " +
+              relic.monster +
+              " in " +
+              relic.map +
+              " — the tier or the source is wrong for it"
+          );
+        }
+      }
     }
-    have = after;
+  } finally {
+    bot.quest.unregister([quest]);
   }
 
   buyStock(RELIC_SHOP, MUSEUM, relic.id, relic.name + " Relic", 1);

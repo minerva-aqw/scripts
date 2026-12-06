@@ -8,6 +8,9 @@ const LEVEL = 55;
 const FACTION = "Blade of Awe";
 const RANK = 10;
 
+// Rounds of five kills before one Cape Fragment is called stuck.
+const STALL_ROUNDS = 40;
+
 const LEGEND_QUEST = 4178;
 const ARMOR_QUEST = 4180;
 const LEGEND_PASS = 29402;
@@ -66,23 +69,26 @@ function takeFragment(): void {
         " this bot buys"
     );
   }
-  bot.questPlan(QUEST, {
-    [String(SHARD)]: [
-      {
-        farm: {
-          item: SHARD,
-          monster: MONSTER,
-          map: FARM_MAP,
-          cell: CELL,
-          pickup: [SHARD],
-        },
-      },
-    ],
-  }, { choice: 0 });
-  if (heldOf(FRAGMENT) < 1) {
-    stopRun(
-      "cape of awe: quest " + QUEST + " turned in but no Cape Fragment landed — " + MONSTER + " in " + FARM_MAP + " may be the wrong source for it"
-    );
+  // Registered rather than planned: the sweep re-reads the quest every tick,
+  // turns it in as the shards land and repairs a flag that outlived its own
+  // turn-in. A plan waits for the bag to agree with a turn-in it already sent,
+  // and when that read never arrives the run sits on it with no kills and no
+  // error. The single reward row is named on the registration, since a
+  // registered quest with a row to pick waits for the script to choose.
+  bot.quest.register([QUEST], { choice: 0, interval: 0 });
+  let rounds = 0;
+  try {
+    while (!bot.ShouldExit && heldOf(FRAGMENT) < 1) {
+      bot.kill({ monster: MONSTER, map: FARM_MAP, cell: CELL, count: 5, timeout: 900 });
+      rounds += 1;
+      if (rounds >= STALL_ROUNDS) {
+        stopRun(
+          "cape of awe: quest " + QUEST + " turned in nothing after " + STALL_ROUNDS + " rounds of " + MONSTER + " in " + FARM_MAP + " — the tier or the source is wrong for it"
+        );
+      }
+    }
+  } finally {
+    bot.quest.unregister([QUEST]);
   }
 }
 
