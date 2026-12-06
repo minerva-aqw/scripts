@@ -14,13 +14,16 @@ const STALL_ROUNDS = 30;
 
 // A faction the character has never gained is absent from the table until its
 // first turn-in, so absence is rank 0 in the bot that earns it.
-function readRep(): { rank: number; toRank: number } {
-  const record = bot.rep("Arcangrove") as { found: boolean; rank: number; repToRank: number };
-  return record.found ? { rank: record.rank, toRank: record.repToRank } : { rank: 0, toRank: 0 };
+// `repToRank` is the rank's own threshold, not what is left of it: it only moves
+// when the rank does, so a run between two rank-ups reads it standing still.
+// The cumulative `rep` is what every turn-in moves.
+function readRep(): { rank: number; rep: number } {
+  const record = bot.rep("Arcangrove") as { found: boolean; rank: number; rep: number };
+  return record.found ? { rank: record.rank, rep: record.rep } : { rank: 0, rep: 0 };
 }
 
-function progressed(now: { rank: number; toRank: number }, before: { rank: number; toRank: number }): boolean {
-  return now.rank > before.rank || (now.rank === before.rank && now.toRank < before.toRank);
+function progressed(now: { rank: number; rep: number }, before: { rank: number; rep: number }): boolean {
+  return now.rank > before.rank || now.rep > before.rep;
 }
 
 let rank = readRep().rank;
@@ -45,7 +48,7 @@ if (rank < TARGET) {
         stalled += 1;
         if (stalled >= STALL_ROUNDS) {
           throw new Error(
-            "Arcangrove reputation stuck at rank " + now.rank + ", " + now.toRank + " rep to rank, after " + STALL_ROUNDS + " rounds"
+            "Arcangrove reputation stuck at rank " + now.rank + ", " + now.rep + " rep, after " + STALL_ROUNDS + " rounds"
           );
         }
       }

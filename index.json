@@ -1213,7 +1213,7 @@
     "name": "Arcangrove reputation",
     "desc": "Farm the Arcangrove repeatable quests until the faction reaches rank 10.",
     "autoload": null,
-    "sha256": "521af9879b3107298d51a3d400739f43461621867e953f9020921274062f65c9"
+    "sha256": "b40c05987acc22d50d9d868fafafdb33179729a757e86cae77eb205c67a5f866"
   },
   {
     "path": "bots/rep/blacksmithing.ts",
@@ -1229,7 +1229,7 @@
     "name": "Chaos reputation",
     "desc": "Farm the repeatable Embrace Your Chaos quest in mountdoomskull until the faction reaches rank 10.",
     "autoload": null,
-    "sha256": "d0de72f4c4a03f570a5c49d63b6168a297ae69a44d7b31e6538d0468ee972e1d"
+    "sha256": "7756c9804c56a5dfa7008d610ae8cdc61d56308dba1a6623a280bcefdcb20d33"
   },
   {
     "path": "bots/rep/evil.ts",
@@ -1253,7 +1253,7 @@
     "name": "Glacera reputation",
     "desc": "Farm the four Icewind War medal quests in the war room until the Glacera faction reaches rank 10, the rank the Ice Dungeon gate and the Frost SpiritReaver quests ask for.",
     "autoload": null,
-    "sha256": "b09ee7d2804c4d2822096f5d32f3e3dd87ae27165c00e05a81088cedb33709ca"
+    "sha256": "57de975a5b5426de2670b5da0f3a1150848822bb5c06020b821ecee8efea983c"
   },
   {
     "path": "bots/rep/good.ts",
@@ -1309,7 +1309,7 @@
     "name": "Sandsea reputation",
     "desc": "Farm the five Sandsea repeatables until the faction reaches rank 10.",
     "autoload": null,
-    "sha256": "b0afac1611bf2cc60aedb8b3ec70888fe4d0012cbc37f0647d3e3389cff7008b"
+    "sha256": "5730c4f5a83b97a6ae65fd62e1942aa717385e2ff753f88d9ff757ef7d791830"
   },
   {
     "path": "bots/rep/somnia.ts",
