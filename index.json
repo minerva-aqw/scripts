@@ -2208,6 +2208,14 @@
     "sha256": "7a423cf1b5085535d5527e0ad26a8a9d4dbd2be50420c8ebf85e1848e38a4f62"
   },
   {
+    "path": "classes/elemental-warrior/solo.ts",
+    "kind": "classes",
+    "name": "Elemental Warrior solo",
+    "desc": "Elemental Power kept up, Voltaic Overload on a high mana bar, and the Fire/Earth/Energy fusions spent on Molten Armor, Critical Mass and Incandescent.",
+    "autoload": "Mythic Elemental Warrior",
+    "sha256": "4ffe8bea1fee0e2d9bfa48c44eb15669b9cf28ccb2dc7d53f3ddcccab6c506ff"
+  },
+  {
     "path": "classes/evolved-shaman/farm.ts",
     "kind": "classes",
     "name": "Evolved Shaman farm",
