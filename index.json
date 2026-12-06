@@ -1200,6 +1200,14 @@
     "sha256": "fab6b23f9bc7ac463b29cf23ea5e5ed4d36dd77197363b1b20da077c19312559"
   },
   {
+    "path": "bots/rep/yokai.ts",
+    "kind": "bots",
+    "name": "Yokai reputation",
+    "desc": "Farm the repeatable Pockey Challenge quest until the faction reaches rank 10.",
+    "autoload": null,
+    "sha256": "52e178f324c88afb7ce711157d5d5b4dad1fda463d4c5b5b0a9ec3c2609825b7"
+  },
+  {
     "path": "bots/story/age-of-ruin/01-termina-temple.ts",
     "kind": "bots",
     "name": "Termina Temple",
