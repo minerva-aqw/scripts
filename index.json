@@ -1432,6 +1432,14 @@
     "sha256": "733f4ff88b5825d1aa026dcb62e4e9dc5c1f0e946ea8209e9ac3a5a92853935c"
   },
   {
+    "path": "bots/story/brightoak.ts",
+    "kind": "bots",
+    "name": "Brightoak",
+    "desc": "Complete the Brightoak arc of the Queen of Monsters saga: Rivensylth, the Brightoak Grove, Elfhame, Darkheart and Gaiazor, through the four Guardian runes and the Ravinos and Lapis token chains.",
+    "autoload": null,
+    "sha256": "62816396aca080959f14f6eafe22699c4437b73c8ff00c5bf63ae09d2b7915af"
+  },
+  {
     "path": "bots/story/chaos-lords/01-prologue.ts",
     "kind": "bots",
     "name": "Chaos Saga - Prologue",
