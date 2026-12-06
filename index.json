@@ -2336,6 +2336,14 @@
     "sha256": "48bfd2aecaf8cdeac1c3cdce995e8e48d0e6225e8a5f455f43a77770d49ea0f5"
   },
   {
+    "path": "classes/frostval-barbarian/farm.ts",
+    "kind": "classes",
+    "name": "Frostval Barbarian farm",
+    "desc": "Silver Thaw/Maw/Jaw for the free mana and crit stacks, Enrage to turn the kit into damage, Winter's Depress on the targets, Frostval Gifts when hurt.",
+    "autoload": "Frostval Barbarian",
+    "sha256": "a2b95736bb1994ea5dfb0a4e3df42363f2dd4658502e16f1c844f2fb6f6c5431"
+  },
+  {
     "path": "classes/glacial-berserker/glacial-berserker.ts",
     "kind": "classes",
     "name": "Glacial Berserker combo",
@@ -2454,6 +2462,14 @@
     "desc": "Vanish upkeep for +100% dodge, Smoke Bomb hit-down on target, Sharpened Edge for crit mana economy, Shuriken filler.",
     "autoload": "Ninja",
     "sha256": "e73c8624efe29f4a50317c6216bcbe54d4ee361e7a2566251753f7e0223dad28"
+  },
+  {
+    "path": "classes/northlands-monk/farm.ts",
+    "kind": "classes",
+    "name": "Northlands Monk farm",
+    "desc": "Winter Wind's damage-taken debuff first, Northland Lights for the Frostval Spirit stack, the Spirit Bomb on that stack, Present on cooldown.",
+    "autoload": "Northlands Monk",
+    "sha256": "c181f69e53abcb42542ab20173f501b3b9b5f9e71ef1515ecbcbfceb35f829f0"
   },
   {
     "path": "classes/pyromancer/pyromancer.ts",
