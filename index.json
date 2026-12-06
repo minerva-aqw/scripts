@@ -1219,9 +1219,9 @@
     "path": "bots/rep/blacksmithing.ts",
     "kind": "bots",
     "name": "Blacksmithing reputation",
-    "desc": "Farm Blacksmithing reputation to rank 10 with Monster Machining.",
+    "desc": "Rank 10 Blacksmithing: the lost-sock quest to rank 4, then Monster Machining's hydra scales, Dread Klunk trophies and a Creature Shard per turn-in.",
     "autoload": null,
-    "sha256": "0939881dce9f831e17b5bcc52960b50f21433740174e521b701729b8f830ba92"
+    "sha256": "57791b14d5e75ed424b5c95b5c6198d383ceebeadf3dd722f03c94384e8ed7a5"
   },
   {
     "path": "bots/rep/chaos.ts",
