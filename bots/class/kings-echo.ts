@@ -281,7 +281,7 @@ function reforged(): void {
   bot.questPlan(
     10441,
     {
-      "94980": [{ farm: { item: 94980, monster: "*", cell: "r5", map: "thelimacity" } }],
+      "94980": [{ farm: { item: 94980, monster: "*", cell: "r5", map: "thelimacity", timeout: 600 } }],
       "96124": [
         {
           farm: {
@@ -289,6 +289,7 @@ function reforged(): void {
             monster: "*",
             cell: "r9",
             map: "liatarahill",
+            timeout: 600,
             notify: "King's Echo: Skye Gold {held}/{qty}",
           },
         },
@@ -303,11 +304,12 @@ function reforged(): void {
             monster: "*",
             cell: "r2",
             map: "atlaskingdom",
+            timeout: 600,
             notify: "King's Echo: Atlas Gold {held}/{qty}",
           },
         },
       ],
-      "96125": [{ farm: { item: 96125, monster: "*", cell: "r9", map: "camlan" } }],
+      "96125": [{ farm: { item: 96125, monster: "*", cell: "r9", map: "camlan", timeout: 600 } }],
     },
     { choice: 0 }
   );
@@ -324,7 +326,7 @@ function dragonSword(): void {
   bot.questPlan(
     10442,
     {
-      "96129": [{ farm: { item: 96129, monster: "*", cell: "r9", map: "chaoswar" } }],
+      "96129": [{ farm: { item: 96129, monster: "*", cell: "r9", map: "chaoswar", timeout: 600 } }],
       "96128": [
         { farm: { item: 96128, monster: "Sepulchure", map: "falcontower", timeout: 1200 } },
       ],
