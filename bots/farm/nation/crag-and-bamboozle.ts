@@ -35,6 +35,17 @@ function held(item: number): number {
   return (bot.itemState(item) as { qty: number }).qty;
 }
 
+/// Stock of one item, a banked stack pulled in when the bag alone reads short: a
+/// banked Diamond is still a Diamond, and a stop condition that misses it farms
+/// past the point the run was asked for. Shared with the other Nation bots so
+/// they all read a target the same way.
+function stock(item: number, want: number): number {
+  const bag = held(item);
+  if (bag >= want) return bag;
+  const pulled = bot.ensureItemState(item, want) as { item?: { qty: number } };
+  return pulled.item && pulled.item.qty > bag ? pulled.item.qty : bag;
+}
+
 /// One requirement, one handler: the pattern is a single key too often to spell
 /// out every time.
 function one(req: number, steps: PlanStep[]): QuestPlanHandlers {
@@ -56,23 +67,23 @@ if (pet.presence !== "present" && pet.banked !== "present") {
 // the Supplies wheel takes this turn-in for the relic instead of killing
 // Escherion for it. Tainted Cores drop in the same marsh field as the Tainted
 // Elementals that carry them.
-while (held(RELIC) < RELIC_TARGET) {
+while (stock(RELIC, RELIC_TARGET) < RELIC_TARGET) {
   bot.questPlan(
     DRUDGEN,
     one(CORE, [{ farm: { item: CORE, monster: "Tainted Elemental", map: EVILMARSH, cell: CORE_CELL } }]),
     { choice: RELIC }
   );
-  bot.notify("Crag & Bamboozle: " + held(RELIC) + "/" + RELIC_TARGET + " Relic of Chaos");
+  bot.notify("Crag & Bamboozle: " + stock(RELIC, RELIC_TARGET) + "/" + RELIC_TARGET + " Relic of Chaos");
 }
 
 // Crag's free turn-in, which is the floor the rest stands on: no requirements,
 // 30 Diamonds a time. The count is re-read after every turn-in and a flat line
 // ends the run — the quest repeats for the pet's owner, and a character that
 // gets nothing from it is not this bot's problem to guess at.
-let lastDiamonds = held(DIAMOND);
-while (held(DIAMOND) < DIAMOND_TARGET) {
+let lastDiamonds = stock(DIAMOND, DIAMOND_TARGET);
+while (stock(DIAMOND, DIAMOND_TARGET) < DIAMOND_TARGET) {
   bot.questPlan(GRUMBLE, {}, { choice: DIAMOND });
-  const now = held(DIAMOND);
+  const now = stock(DIAMOND, DIAMOND_TARGET);
   if (now <= lastDiamonds) {
     stopRun(
       "Crag & Bamboozle: quest " +
@@ -88,9 +99,9 @@ while (held(DIAMOND) < DIAMOND_TARGET) {
 
 // Diamond Exchange: fifteen Diamonds and a sigil off the Dark Makai. The sigil
 // is a temp item, so the farm is counted in the temp inventory.
-while (held(UNI13) < UNI13_TARGET) {
-  if (held(DIAMOND) < EXCHANGE_COST) {
-    bot.notify("Crag & Bamboozle: Uni 13 stopped at " + held(UNI13) + ", not enough Diamonds left to exchange");
+while (stock(UNI13, UNI13_TARGET) < UNI13_TARGET) {
+  if (stock(DIAMOND, EXCHANGE_COST) < EXCHANGE_COST) {
+    bot.notify("Crag & Bamboozle: Uni 13 stopped at " + stock(UNI13, UNI13_TARGET) + ", not enough Diamonds left to exchange");
     break;
   }
   bot.questPlan(
@@ -100,7 +111,7 @@ while (held(UNI13) < UNI13_TARGET) {
     ]),
     { choice: UNI13 }
   );
-  bot.notify("Crag & Bamboozle: " + held(UNI13) + "/" + UNI13_TARGET + " Unidentified 13");
+  bot.notify("Crag & Bamboozle: " + stock(UNI13, UNI13_TARGET) + "/" + UNI13_TARGET + " Unidentified 13");
 }
 
 // Crag's Thirst, only when the Unidentified 10 is already in the bag: that is
@@ -115,7 +126,7 @@ if (held(U10) >= 100) {
       { choice: DIAMOND }
     );
   }
-  bot.notify("Crag & Bamboozle: Thirst turned in for " + held(DIAMOND) + " Diamonds");
+  bot.notify("Crag & Bamboozle: Thirst turned in for " + stock(DIAMOND, DIAMOND_TARGET) + " Diamonds");
 } else {
   bot.notify(
     "Crag & Bamboozle: Crag's Thirst skipped at " +
@@ -126,10 +137,10 @@ if (held(U10) >= 100) {
 
 bot.notify(
   "Crag & Bamboozle done: " +
-    held(RELIC) +
+    stock(RELIC, RELIC_TARGET) +
     " Relic of Chaos, " +
-    held(DIAMOND) +
+    stock(DIAMOND, DIAMOND_TARGET) +
     " Diamonds, " +
-    held(UNI13) +
+    stock(UNI13, UNI13_TARGET) +
     " Uni 13"
 );

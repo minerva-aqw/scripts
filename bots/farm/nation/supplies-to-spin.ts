@@ -6,31 +6,48 @@ const RELIC = 67266;
 const ESCHERION = "escherion";
 const BOSS_CELL = "Boss";
 
-type Drop = { name: string; qty: number };
+type Drop = { item: number; name: string; qty: number };
 
 // Each target is the item's own max stack. This is the free source of Essence of
 // Nulgath and Diamond of Nulgath — Proof of Recruitment pays neither.
 const WANT: Drop[] = [
-  { name: "Unidentified 13", qty: 13 },
-  { name: "Gem of Nulgath", qty: 1000 },
-  { name: "Tainted Gem", qty: 1000 },
-  { name: "Dark Crystal Shard", qty: 1000 },
-  { name: "Diamond of Nulgath", qty: 1000 },
-  { name: "Essence of Nulgath", qty: 100 },
-  { name: "Voucher of Nulgath", qty: 1 },
-  { name: "Voucher of Nulgath (non-mem)", qty: 1 },
+  { item: 4762, name: "Unidentified 13", qty: 13 },
+  { item: 6136, name: "Gem of Nulgath", qty: 1000 },
+  { item: 4769, name: "Tainted Gem", qty: 1000 },
+  { item: 4770, name: "Dark Crystal Shard", qty: 1000 },
+  { item: 4771, name: "Diamond of Nulgath", qty: 1000 },
+  { item: 5356, name: "Essence of Nulgath", qty: 100 },
+  { item: 4861, name: "Voucher of Nulgath", qty: 1 },
+  { item: 4862, name: "Voucher of Nulgath (non-mem)", qty: 1 },
 ];
 
-function held(name: string): number {
-  return (bot.itemState(name) as { qty: number }).qty;
+/// Stock of one item in the bag, a banked stack pulled in when the bag alone
+/// reads short: a banked Diamond is still a Diamond, and the wheel pays into the
+/// bag. Shared with the other Nation bots so they all read a target the same way.
+function stock(item: number, want: number): number {
+  const bag = (bot.itemState(item) as { qty: number }).qty;
+  if (bag >= want) return bag;
+  const pulled = bot.ensureItemState(item, want) as { item?: { qty: number } };
+  return pulled.item && pulled.item.qty > bag ? pulled.item.qty : bag;
 }
 
 function short(): Drop[] {
   const out: Drop[] = [];
   for (const drop of WANT) {
-    if (held(drop.name) < drop.qty) out.push(drop);
+    if (stock(drop.item, drop.qty) < drop.qty) out.push(drop);
   }
   return out;
+}
+
+/// Total units still missing, so a turn-in that moves a stack without emptying
+/// it is still progress.
+function shortfall(): number {
+  let total = 0;
+  for (const drop of WANT) {
+    const have = stock(drop.item, drop.qty);
+    if (have < drop.qty) total += drop.qty - have;
+  }
+  return total;
 }
 
 requireLevel("Nation supplies", 10);
@@ -49,7 +66,9 @@ if (missing.length === 0) {
 } else {
   // Escherion is invulnerable while the Staff of Inversion stands, so the staff
   // is a blocker: it gets engaged and killed first, and never counts as the kill.
+  // The fight also runs past the default ceiling, so it names its own.
   while (missing.length > 0) {
+    const before = shortfall();
     bot.questPlan(
       SUPPLIES,
       {
@@ -61,13 +80,21 @@ if (missing.length === 0) {
               map: ESCHERION,
               cell: BOSS_CELL,
               blockers: "Staff of Inversion",
+              timeout: 1800,
             },
           },
         ],
       },
       { choice: SUPPLIES_CHOICE }
     );
-    missing = short();
+    const now = short();
+    if (shortfall() >= before) {
+      // The turn-in landed and the whitelist did not move: the wheel is paying
+      // rows this run does not count, and spinning harder will not help.
+      const names = now.map((drop) => drop.name).join(", ");
+      stopRun("Nation supplies: a turn-in moved nothing on the whitelist, still short of " + names);
+    }
+    missing = now;
   }
   bot.notify("Nation supplies: whitelist held");
 }

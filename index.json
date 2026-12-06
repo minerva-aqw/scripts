@@ -701,7 +701,7 @@
     "name": "Assisting Crag and Bamboozle",
     "desc": "Turn the member quest 5817 in for the Nulgath reagent row of your choice: one Sparrow's Blood a day from daily 803, and the reagent front the stop names.",
     "autoload": null,
-    "sha256": "9c86e263d5661fa08a87120c088373cc2f139edffa3d4d5270666fb5638454a5"
+    "sha256": "42539264a5d79399aa9257748bcc51947c6fae7480dd525c8431d908859bef57"
   },
   {
     "path": "bots/farm/nation/bloody-chaos.ts",
@@ -717,7 +717,7 @@
     "name": "Crag & Bamboozle",
     "desc": "Run the Crag & Bamboozle pet's own quests: Relic of Chaos off Tainted Cores, Diamonds off Crag's free turn-in, Uni 13 off fifteen Diamonds and a Dark Makai Sigil, and Crag's Thirst off Unidentified 10.",
     "autoload": null,
-    "sha256": "8864d47c5954eb8c6363e0a9dece42e99ae383c786cc2fea83777e9619e31070"
+    "sha256": "4004f4401d10724209340bc8199d1bfa27d0260a8ffba14617fedf4e437195f3"
   },
   {
     "path": "bots/farm/nation/new-worlds-new-opportunities.ts",
@@ -765,7 +765,7 @@
     "name": "Nation supplies (Swindle)",
     "desc": "Kill Escherion for Relic of Chaos and spin Supplies to the Wheel of Chance until the reagents are full.",
     "autoload": null,
-    "sha256": "49e31b20e41b75036492874aecc9f639fa8bd4961b928dd43800c152610fa026"
+    "sha256": "c714b39100b91ebe602eb1cd34c4a1a0cfdb7cd3d8565d97a9bfe2c52dc8b88a"
   },
   {
     "path": "bots/farm/nation/swindles-return-policy.ts",

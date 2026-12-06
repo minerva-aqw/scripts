@@ -31,6 +31,17 @@ function held(item: number): number {
   return (bot.itemState(item) as { qty: number }).qty;
 }
 
+/// Stock of one target, a banked stack pulled in when the bag alone reads short:
+/// a banked Diamond is still a Diamond, and a stop condition that misses it
+/// farms past the point the run was asked for. Shared with the other Nation
+/// bots so all of them read a target the same way.
+function stock(item: number, want: number): number {
+  const bag = held(item);
+  if (bag >= want) return bag;
+  const pulled = bot.ensureItemState(item, want) as { item?: { qty: number } };
+  return pulled.item && pulled.item.qty > bag ? pulled.item.qty : bag;
+}
+
 // One turn-in takes one of each; none of them is this bot's job, and a false
 // answer is a real front, so the stop names the bot that fills it. `ok` means
 // the quantity is in the bag, a banked stack withdrawn.
@@ -59,7 +70,7 @@ function requireFronts(): void {
 // The next row this run wants, `null` once every row is at its target.
 function nextTarget(): { item: number; name: string; qty: number } | null {
   for (const target of TARGETS) {
-    if (held(target.item) < target.qty) return target;
+    if (stock(target.item, target.qty) < target.qty) return target;
   }
   return null;
 }
@@ -100,9 +111,9 @@ for (;;) {
     break;
   }
 
-  const before = held(target.item);
+  const before = stock(target.item, target.qty);
   bot.questPlan(QUEST, {}, { choice: target.item });
-  if (held(target.item) <= before) {
+  if (stock(target.item, target.qty) <= before) {
     stopRun(
       "Assisting Crag and Bamboozle: the turn-in paid no " +
         target.name +
@@ -112,5 +123,5 @@ for (;;) {
     );
   }
   turnIns += 1;
-  bot.notify(target.name + " " + held(target.item) + "/" + target.qty + " <- " + QUEST);
+  bot.notify(target.name + " " + stock(target.item, target.qty) + "/" + target.qty + " <- " + QUEST);
 }
