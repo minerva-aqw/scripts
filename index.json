@@ -216,6 +216,14 @@
     "sha256": "6b896146f19b610ffa723f2889ea1ff9dc9654ff959937be6e9c9c15ba9b5bf2"
   },
   {
+    "path": "bots/class/cryomancer.ts",
+    "kind": "bots",
+    "name": "Cryomancer",
+    "desc": "Buy the Cryomancer class (27525) with 84 Glacera Ice Tokens: the two daily turn-ins pay 12 and 18 off one Dark Ice each, so it is a seven-reset run.",
+    "autoload": null,
+    "sha256": "02bd625318a3b9f9c2e32337501e65e0b338f89809b01266004d75911a16bfc3"
+  },
+  {
     "path": "bots/class/dragon-of-time/00-prerequisites.ts",
     "kind": "bots",
     "name": "Dragon of Time - prerequisites",
