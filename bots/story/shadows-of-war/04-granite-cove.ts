@@ -30,10 +30,12 @@ if (!bot.quest(LAST).done()) {
     { choice: 0 }
   );
 
+  // Read live: 6434 grants 48510, 6435 grants 48511 and 6436 grants 48512, so
+  // the pairing runs one place round from the row order.
   bot.questPlan(6875, {
-    "48512": [{ gather: { id: 6434, map: COVE } }],
-    "48510": [{ gather: { id: 6435, map: COVE } }],
-    "48511": [{ gather: { id: 6436, map: COVE } }],
+    "48510": [{ gather: { id: 6434, map: COVE } }],
+    "48511": [{ gather: { id: 6435, map: COVE } }],
+    "48512": [{ gather: { id: 6436, map: COVE } }],
   });
 
   bot.questPlan(6876, {

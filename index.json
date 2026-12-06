@@ -1549,7 +1549,7 @@
     "name": "Chaos Saga - Iadoa",
     "desc": "Complete the Iadoa chapter of the Chaos Saga.",
     "autoload": null,
-    "sha256": "ced0787a1b413ef7c29c1f08403734e1530bf8b4a0271440daafab8ade0adfb5"
+    "sha256": "e21dcbf4135fe51cb814e089e6ed255d88185d358f674b005b910f9abe1bc82d"
   },
   {
     "path": "bots/story/chaos-lords/11-lionfang.ts",
@@ -1557,7 +1557,7 @@
     "name": "Chaos Saga - Lionfang",
     "desc": "Complete the Lionfang chapter of the Chaos Saga.",
     "autoload": null,
-    "sha256": "3521ffd7908271d18468eeded2955acbd73e5e26391267c782891d972587d8ab"
+    "sha256": "98914525f7d16c65099582c33a87af81304d98c832940731a2e89ec8f9e94ddf"
   },
   {
     "path": "bots/story/chaos-lords/12-xiang.ts",
@@ -1645,7 +1645,7 @@
     "name": "Doomwood - part three",
     "desc": "The whole of Doomwood part three in one run: Thornsgarde, Stonewood, the Tech Dungeon, Stonewood Deep and the Tech Fortress, quests 7589-7653.",
     "autoload": null,
-    "sha256": "dfc9e254fdfc7d5d6eb4ecf55a6244ad682f0e1890fe048a0af8504cc8b4da7a"
+    "sha256": "e59b7fe6754ddc5159ee8709047f8539b3c79bf8e10dfffe1d2ac0baef6b9ca6"
   },
   {
     "path": "bots/story/dragon-of-yokai/01-yokai-pirate.ts",
@@ -1701,7 +1701,7 @@
     "name": "Elegy of Madness - 02 Astravia",
     "desc": "Complete the Astravia chapter of the Elegy of Madness saga.",
     "autoload": null,
-    "sha256": "7abbff988863691200808de5d1e710b5c5915610cbc364d8b8175afe2aa70d35"
+    "sha256": "463e2923a2e8f8d5259b4e3c4361046fff89ff494ac9184a0efeb1b07ebb3b7b"
   },
   {
     "path": "bots/story/elegy-of-madness/03-astravia-castle.ts",
@@ -2037,7 +2037,7 @@
     "name": "Granite Cove",
     "desc": "Complete Granite Cove, the fourth chapter of the Shadows of War saga: the disguise, the scavenger hunt and Pirate Queen Teja.",
     "autoload": null,
-    "sha256": "73895d83848ec1f857a639675854ba438fbc59b3478a08cc4d95cdd99a6c9768"
+    "sha256": "e168f75bf7a8bfb80490c9e8446ec42b2ea27278abcbf4d6c447bb79cb505642"
   },
   {
     "path": "bots/story/shadows-of-war/05-blacksea-keep.ts",

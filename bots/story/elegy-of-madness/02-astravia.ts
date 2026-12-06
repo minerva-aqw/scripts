@@ -22,14 +22,17 @@ if (!bot.quest(LAST).done()) {
     ],
   });
 
+  // The three whispers are one map item each, and which item grants which is
+  // not the order the reference lists them in: read live, 8264 grants 60189,
+  // 8265 grants 60199 and 8266 grants 60200.
   bot.questPlan(7995, {
-    "60200": [
+    "60189": [
       { gather: { id: 8264, map: "astravia", qty: 1 } },
     ],
-    "60189": [
+    "60199": [
       { gather: { id: 8265, map: "astravia", qty: 1 } },
     ],
-    "60199": [
+    "60200": [
       { gather: { id: 8266, map: "astravia", qty: 1 } },
     ],
     "60190": [

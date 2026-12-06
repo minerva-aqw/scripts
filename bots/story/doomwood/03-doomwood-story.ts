@@ -63,31 +63,25 @@ function thornsgarde(): void {
     "55668": [{ gather: { id: 7486, map: THORNS } }],
   });
 
-  // 7595 Find my Stuff: the bunny is the drone drop the reference names. The
-  // other two objects are both one-of and the reference does not say which pays
-  // which, so each requirement gathers both rows instead of guessing a pairing.
+  // 7595 Find my Stuff: read live, 7487 is Kyger's Journal and 7488 is Dad's
+  // Medallion, one apiece, and the bunny is the drone drop. Gathering both rows
+  // for both requirements would spend a 34s timeout on the row already paid.
   bot.questPlan(7595, {
     "55671": [{ farm: { item: 55671, monster: "NecroDrone", map: THORNS, source: "temp", pickup: 55671 } }],
-    "55669": [{ gather: { id: 7487, map: THORNS } }, { gather: { id: 7488, map: THORNS } }],
-    "55670": [{ gather: { id: 7487, map: THORNS } }, { gather: { id: 7488, map: THORNS } }],
+    "55669": [{ gather: { id: 7487, map: THORNS } }],
+    "55670": [{ gather: { id: 7488, map: THORNS } }],
   });
 
-  // 7596 Save my Friends: same shape for the three freed prisoners.
+  // 7596 Save my Friends: the three prisoners are one object each, in order.
   bot.questPlan(7596, {
     "55675": [{ farm: { item: 55675, monster: "NecroMech", map: THORNS, source: "temp", pickup: 55675 } }],
     "55672": [
       { gather: { id: 7489, map: THORNS } },
-      { gather: { id: 7490, map: THORNS } },
-      { gather: { id: 7491, map: THORNS } },
     ],
     "55673": [
-      { gather: { id: 7489, map: THORNS } },
       { gather: { id: 7490, map: THORNS } },
-      { gather: { id: 7491, map: THORNS } },
     ],
     "55674": [
-      { gather: { id: 7489, map: THORNS } },
-      { gather: { id: 7490, map: THORNS } },
       { gather: { id: 7491, map: THORNS } },
     ],
   });

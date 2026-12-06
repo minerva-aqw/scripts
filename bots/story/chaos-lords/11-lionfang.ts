@@ -37,10 +37,12 @@ if (!bot.quest(LAST).done()) {
     "15718": [{ gather: { id: 1619, map: "blackhorn" } }],
   });
   bot.questPlan(2622, {
-    "15752": [{ gather: { id: 1620, map: "onslaughttower" } }],
-    "15753": [{ gather: { id: 1621, map: "onslaughttower" } }],
-    "15754": [{ gather: { id: 1622, map: "onslaughttower" } }],
-    "15751": [{ gather: { id: 1623, map: "onslaughttower" } }],
+    // Read live: the first item grants the last row, so the pairing runs one
+    // place round - 1620 grants 15751, 1621 grants 15752, and so on.
+    "15752": [{ gather: { id: 1621, map: "onslaughttower" } }],
+    "15753": [{ gather: { id: 1622, map: "onslaughttower" } }],
+    "15754": [{ gather: { id: 1623, map: "onslaughttower" } }],
+    "15751": [{ gather: { id: 1620, map: "onslaughttower" } }],
   });
   bot.questPlan(2623, {
     "15755": [{ farm: { item: 15755, monster: "Golden Caster", map: "onslaughttower", source: "temp" } }],

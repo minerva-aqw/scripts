@@ -88,8 +88,10 @@ if (!bot.quest(LAST).done()) {
   bot.questPlan(2380, {
     "13697": [{ farm: { item: 13697, monster: "Ice Elemental", map: "aqlesson", source: "temp" } }],
     "13698": [{ farm: { item: 13698, monster: "Fire Elemental", map: "aqlesson", source: "temp" } }],
-    "13699": [{ gather: { id: 1473, map: "aqlesson" } }],
-    "13700": [{ gather: { id: 1472, map: "aqlesson" } }],
+    // Read live: 1472 grants 13699 and 1473 grants 13700, the other way round
+    // from the ids' order.
+    "13699": [{ gather: { id: 1472, map: "aqlesson" } }],
+    "13700": [{ gather: { id: 1473, map: "aqlesson" } }],
   });
   bot.questPlan(2381, {
     "13701": [{ farm: { item: 13701, monster: "Void Dragon", map: "aqlesson", source: "temp" } }],
