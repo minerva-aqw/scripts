@@ -968,6 +968,14 @@
     "sha256": "7b2bd1a8740658341eeeff859c854f7b73528fface5e737f6b22449a5b9f73e3"
   },
   {
+    "path": "bots/items/awe-armor/cape-of-awe.ts",
+    "kind": "bots",
+    "name": "Cape of Awe",
+    "desc": "Farm one Cape Fragment off Binky in doomvault and buy the Cape Relic and Cape of Awe at shop 1129 in museum. Members take the Legendary tier (4178), others the Armor of Awe tier (4180); both need Blade of Awe rank 10.",
+    "autoload": null,
+    "sha256": "6a54c654f4003f4a9b96a1ea975427e54139d20d6a997596f57f8709aa4d1cdf"
+  },
+  {
     "path": "bots/items/blade-of-awe.ts",
     "kind": "bots",
     "name": "Blade of Awe",
