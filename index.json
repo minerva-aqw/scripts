@@ -968,12 +968,28 @@
     "sha256": "7b2bd1a8740658341eeeff859c854f7b73528fface5e737f6b22449a5b9f73e3"
   },
   {
+    "path": "bots/items/awe-armor/armor-of-awe.ts",
+    "kind": "bots",
+    "name": "Armor of Awe",
+    "desc": "Farm the five Awe relics off their fragment quests, then buy the Armor of Awe at shop 1129 in museum. Members take the Legendary tier, others the Armor of Awe tier; both need Blade of Awe rank 10.",
+    "autoload": null,
+    "sha256": "ac88c1ab2a3f9839910361517df0d233fcd64d360e5da13f4a0194ddc771ef3f"
+  },
+  {
     "path": "bots/items/awe-armor/cape-of-awe.ts",
     "kind": "bots",
     "name": "Cape of Awe",
     "desc": "Farm one Cape Fragment off Binky in doomvault and buy the Cape Relic and Cape of Awe at shop 1129 in museum. Members take the Legendary tier (4178), others the Armor of Awe tier (4180); both need Blade of Awe rank 10.",
     "autoload": null,
     "sha256": "6a54c654f4003f4a9b96a1ea975427e54139d20d6a997596f57f8709aa4d1cdf"
+  },
+  {
+    "path": "bots/items/awe-armor/helm-of-awe.ts",
+    "kind": "bots",
+    "name": "Helm of Awe",
+    "desc": "Farm ten Helm Fragments off Undead Raxgore in doomvaultb and buy the Helm Relic and Helm of Awe at shop 1129 in museum. Members take the Legendary tier (4175), others the Armor of Awe tier (4177); both need Blade of Awe rank 10.",
+    "autoload": null,
+    "sha256": "5d5dfbf53adaf6ff72c9eef108b43348f105a770015fbe6da75887f3ebee668e"
   },
   {
     "path": "bots/items/blade-of-awe.ts",
