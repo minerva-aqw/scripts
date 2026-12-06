@@ -421,7 +421,7 @@
     "name": "Kathool Adept - Midnight Glaucus Sage",
     "desc": "Merge 79161 at 2320 in seavoice, which needs the three Glaucus merges under it and 90 Bioluminessence.",
     "autoload": null,
-    "sha256": "1597b0a27294e6523dafd2cf29b6d8143b961ae36ee13f5a35d0508d1ec15d0c"
+    "sha256": "8e80a88d3d53985597c445cd6ff0b9bcc64b02e019cd9b201e30deeb96769b87"
   },
   {
     "path": "bots/class/kathool-adept/10-bottom-feeder.ts",

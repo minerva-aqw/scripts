@@ -51,6 +51,13 @@ if (heldQty(ITEM) > 0) {
     ensureVigil();
 
     bot.quest.register(BIO_QUEST);
+    // Rounds of kills with neither the drop nor a bloom moving: the hand-in is
+    // being refused (a stale temp counter answers "Missing Quest Progress" and
+    // never turns), and killing harder does not clear it. Ten kills pay one
+    // bloom, so the budget has to cover a turn-in's worth.
+    const DRY_ROUNDS = 40;
+    let dry = 0;
+    let have = heldQty(BIO) + heldQty(MYSTIC);
     try {
       while (heldQty(MYSTIC) < 1 || heldQty(BIO) < BIO_NEED) {
         bot.travel(MAP);
@@ -65,6 +72,24 @@ if (heldQty(ITEM) > 0) {
         // The 9349 reward is a Resource and can land as a floor drop; the loop
         // only counts the bag.
         if (heldQty(BIO) < BIO_NEED) bot.pickupNow(BIO);
+        const now = heldQty(BIO) + heldQty(MYSTIC);
+        if (now > have) {
+          have = now;
+          dry = 0;
+        } else {
+          dry += 1;
+          if (dry >= DRY_ROUNDS) {
+            stopRun(
+              "kathool adept midnight glaucus sage: " +
+                dry +
+                " rounds of the Voice in the Sea moved nothing on 9349 (" +
+                heldQty(BIO) +
+                "/" +
+                BIO_NEED +
+                " Bioluminessence) — if the quest reads complete, abandon it in the quest log and run this again"
+            );
+          }
+        }
       }
     } finally {
       bot.quest.unregister(BIO_QUEST);
