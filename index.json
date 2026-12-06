@@ -1200,6 +1200,14 @@
     "sha256": "5312961c7c69b67f31d044bee63d96b07570aa4f9a489c6b8ba207f636497859"
   },
   {
+    "path": "bots/rep/glacera.ts",
+    "kind": "bots",
+    "name": "Glacera reputation",
+    "desc": "Farm the four Icewind War medal quests in the war room until the Glacera faction reaches rank 10, the rank the Ice Dungeon gate and the Frost SpiritReaver quests ask for.",
+    "autoload": null,
+    "sha256": "a14f09d7dbb5eafe777d12c9252b84ddbe3fd18134e27f9b785897edc54f8ed8"
+  },
+  {
     "path": "bots/rep/good.ts",
     "kind": "bots",
     "name": "Good reputation",
