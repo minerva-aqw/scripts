@@ -135,12 +135,12 @@ const ADVANCED_HANDLERS: QuestPlanHandlers = {
 };
 
 const ULTIMATE_HANDLERS: QuestPlanHandlers = {
-  "12641": [{ farm: { item: 12641, monster: "Kitsune", cell: "Boss", map: "kitsune", source: "temp" } }],
+  "12641": [{ farm: { item: 12641, monster: "Kitsune", cell: "Boss", map: "kitsune", source: "temp", timeout: 900 } }],
   "12642": [{ farm: { item: 12642, monster: "Greenguard Dragon", cell: "Boss", map: "greendragon", source: "temp" } }],
-  "12643": [{ farm: { item: 12643, monster: "Chaos Sphinx", cell: "r7", map: "sandcastle", source: "temp" } }],
+  "12643": [{ farm: { item: 12643, monster: "Chaos Sphinx", cell: "r7", map: "sandcastle", source: "temp", timeout: 900 } }],
   "12644": [{ farm: { item: 12644, monster: "Rock Roc", cell: "Enter", map: "roc", source: "temp" } }],
-  "12645": [{ farm: { item: 12645, monster: "Grand Inquisitor", cell: "m14", map: "citadel", source: "temp" } }],
-  "12646": [{ farm: { item: 12646, monster: "ProtoSartorium", cell: "Boss", map: "crashsite", source: "temp" } }],
+  "12645": [{ farm: { item: 12645, monster: "Grand Inquisitor", cell: "m14", map: "citadel", source: "temp", timeout: 900 } }],
+  "12646": [{ farm: { item: 12646, monster: "ProtoSartorium", cell: "Boss", map: "crashsite", source: "temp", timeout: 900 } }],
   "12647": [{ farm: { item: 12647, monster: "Harpy", map: "djinn", source: "temp" } }],
   "5752": [{ farm: { item: 5752, monster: "Earth Elemental", cell: "r2", map: "dragonplane" } }],
 };
@@ -212,7 +212,7 @@ function ensureEnergy(n: number): void {
 
 function ensureSpirit(n: number): void {
   if (held(SPIRIT) >= n) return;
-  if (held(BLADE.blindingWeapon) >= 1) {
+  if (owns(BLADE.blindingWeapon)) {
     repeatQuest(BLADE.fragment, FRAGMENTS, SPIRIT, n, 40, 0);
     return;
   }
@@ -230,7 +230,7 @@ function ensureSpirit(n: number): void {
 
 function ensureLoyal(n: number): void {
   if (held(LOYAL) >= n) return;
-  if (held(BLADE.blindingWeapon) >= 1) {
+  if (owns(BLADE.blindingWeapon)) {
     repeatQuest(BLADE.fragment, FRAGMENTS, LOYAL, n, 40, 0);
     return;
   }
@@ -240,12 +240,14 @@ function ensureLoyal(n: number): void {
 
 function ensureBright(n: number): void {
   if (held(AURA_BRIGHT) >= n) return;
-  if (held(BOW.blindingWeapon) >= 1) {
+  if (owns(BOW.blindingWeapon)) {
     repeatQuest(BOW.fragment, FRAGMENTS, AURA_BRIGHT, n, 60, 0);
     return;
   }
-  if (bot.quest(2163).done()) {
-    repeatQuest(2163, ULTIMATE_HANDLERS, AURA_BRIGHT, n, 80, 0);
+  // The kit quest pays 3 Bright Aura one turn in four, so its loop needs room
+  // for roughly 1.3 turn-ins an aura; 80 could not pay a 125 target.
+  if ((bot.questValue(SLOT) as number) >= 10) {
+    repeatQuest(2163, ULTIMATE_HANDLERS, AURA_BRIGHT, n, n * 2 + 10, 0);
     return;
   }
   ensureLoyal(held(LOYAL) + (n - held(AURA_BRIGHT)) * 50);
@@ -254,7 +256,7 @@ function ensureBright(n: number): void {
 
 function ensureBrilliant(n: number): void {
   if (held(AURA_BRILLIANT) >= n) return;
-  if (held(MACE.blindingWeapon) < 1) {
+  if (!owns(MACE.blindingWeapon)) {
     stopRun("blod: " + n + " Brilliant Aura are due before the Mace exists, and only its fragment quest pays them");
   }
   repeatQuest(MACE.fragment, FRAGMENTS, AURA_BRILLIANT, n, n + 20, 0);
@@ -357,12 +359,12 @@ function openKits(): void {
 }
 
 function buildWeapon(weapon: Weapon): void {
-  if (held(weapon.blindingWeapon) >= 1) return;
-  if (held(weapon.base) < 1) {
+  if (owns(weapon.blindingWeapon)) return;
+  if (!owns(weapon.base)) {
     stock(weapon.baseCost);
     acquire(LIGHT_SHOP, weapon.base, 1, NECRO);
   }
-  if (held(weapon.brightWeapon) < 1) {
+  if (!owns(weapon.brightWeapon)) {
     stock(weapon.brightCost);
     acquire(LIGHT_SHOP, weapon.brightWeapon, 1, NECRO);
   }
@@ -372,7 +374,7 @@ function buildWeapon(weapon: Weapon): void {
 
 function ensureBlinding(): void {
   if (held(AURA_BLINDING) >= 1) return;
-  if (held(MACE.blindingWeapon) < 1) {
+  if (!owns(MACE.blindingWeapon)) {
     stopRun("blod: Blinding Aura is a fragment reward and no Blinding weapon is owned");
   }
   repeatQuest(MACE.fragment, FRAGMENTS, AURA_BLINDING, 1, 400, 0);
