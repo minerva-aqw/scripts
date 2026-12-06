@@ -185,15 +185,22 @@ function repeatQuest(
   item: number,
   target: number,
   ceiling: number,
-  choice?: number
+  choice: number
 ): void {
-  const opts: QuestPlanOpts = { choice: choice === undefined ? 0 : choice };
+  // `choice` is the reward row's own item id, not its index: this chain pays a
+  // choose-one of two to four rows in six of its quests, and 0 always means the
+  // first row. Passing 0 at a quest whose first row is something else buys the
+  // wrong thing, and the loop then grinds out turn-ins that pay nothing it is
+  // counting.
+  const opts: QuestPlanOpts = { choice };
   let rounds = 0;
   while (held(item) < target) {
     if (rounds >= ceiling) {
       stopRun(
         "blod: quest " +
           quest +
+          " asking for row " +
+          choice +
           " paid " +
           held(item) +
           "/" +
@@ -220,10 +227,10 @@ function ensureEnergy(n: number): void {
 function ensureSpirit(n: number): void {
   if (inBag(SPIRIT, n)) return;
   if (owns(BLADE.blindingWeapon)) {
-    repeatQuest(BLADE.fragment, FRAGMENTS, SPIRIT, n, 40, 0);
+    repeatQuest(BLADE.fragment, FRAGMENTS, SPIRIT, n, 40, SPIRIT);
     return;
   }
-  bot.quest.register([2082, 2083], { choice: 0, interval: 0 });
+  bot.quest.register([2082, 2083], { choice: SPIRIT, interval: 0 });
   let rounds = 0;
   while (held(SPIRIT) < n) {
     if (rounds >= n) {
@@ -238,7 +245,7 @@ function ensureSpirit(n: number): void {
 function ensureLoyal(n: number): void {
   if (inBag(LOYAL, n)) return;
   if (owns(BLADE.blindingWeapon)) {
-    repeatQuest(BLADE.fragment, FRAGMENTS, LOYAL, n, 40, 0);
+    repeatQuest(BLADE.fragment, FRAGMENTS, LOYAL, n, 40, LOYAL);
     return;
   }
   ensureSpirit(held(SPIRIT) + (n - held(LOYAL)) * 100);
@@ -248,13 +255,14 @@ function ensureLoyal(n: number): void {
 function ensureBright(n: number): void {
   if (inBag(AURA_BRIGHT, n)) return;
   if (owns(BOW.blindingWeapon)) {
-    repeatQuest(BOW.fragment, FRAGMENTS, AURA_BRIGHT, n, 60, 0);
+    repeatQuest(BOW.fragment, FRAGMENTS, AURA_BRIGHT, n, 60, AURA_BRIGHT);
     return;
   }
-  // The kit quest pays 3 Bright Aura one turn in four, so its loop needs room
-  // for roughly 1.3 turn-ins an aura; 80 could not pay a 125 target.
+  // 2163 pays one row of four and the aura row is the second, so it is asked for
+  // by id: three auras a turn-in is enough for the mace's two, and asking with 0
+  // would buy the kit row instead and never pay an aura at all.
   if ((bot.questValue(SLOT) as number) >= 10) {
-    repeatQuest(2163, ULTIMATE_HANDLERS, AURA_BRIGHT, n, n * 2 + 10, 0);
+    repeatQuest(2163, ULTIMATE_HANDLERS, AURA_BRIGHT, n, Math.ceil(n / 3) + 2, AURA_BRIGHT);
     return;
   }
   ensureLoyal(held(LOYAL) + (n - held(AURA_BRIGHT)) * 50);
@@ -266,12 +274,13 @@ function ensureBrilliant(n: number): void {
   if (!owns(MACE.blindingWeapon)) {
     stopRun("blod: " + n + " Brilliant Aura are due before the Mace exists, and only its fragment quest pays them");
   }
-  repeatQuest(MACE.fragment, FRAGMENTS, AURA_BRILLIANT, n, n + 20, 0);
+  repeatQuest(MACE.fragment, FRAGMENTS, AURA_BRILLIANT, n, n + 20, AURA_BRILLIANT);
 }
 
 function ensureKits(quest: number, item: number, handlers: QuestPlanHandlers, n: number): void {
   if (inBag(item, n)) return;
-  repeatQuest(quest, handlers, item, n, n + 4, 0);
+  // The kit row is the quest's own item, so its id is the choice.
+  repeatQuest(quest, handlers, item, n, n + 4, item);
 }
 
 function stock(cost: Cost): void {
@@ -304,6 +313,7 @@ function passLadder(): void {
     {
       "18350": [{ farm: { item: 18350, monster: "Ephemerite", map: "timevoid", source: "temp" } }],
     },
+    // One row, the Loyal Spirit Orb itself, so the index is the whole choice.
     { choice: 0 }
   );
 }
@@ -343,6 +353,7 @@ function forgeMetal(weapon: Weapon): void {
       "12417": [{ farm: { item: 12417, monster: "Seed Spitter", map: "arcangrove", source: "temp" } }],
       "11285": [{ farm: { item: 11285, monster: "*", cell: "Enter", map: UNDERB } }],
     },
+    // One row, the enchantment metal, so the index is the whole choice.
     { choice: 0 }
   );
   ensureLoyal(5);
@@ -357,6 +368,7 @@ function proveMetal(weapon: Weapon): void {
     {
       "18351": [{ farm: { item: FORGE_KEY, monster: "Albino Bat", map: DWARF } }],
     },
+    // One row, Spirit Orb x100, so the index is the whole choice.
     { choice: 0 }
   );
 }
@@ -393,12 +405,12 @@ function ensureBlinding(): void {
   if (!owns(MACE.blindingWeapon)) {
     stopRun("blod: Blinding Aura is a fragment reward and no Blinding weapon is owned");
   }
-  repeatQuest(MACE.fragment, FRAGMENTS, AURA_BLINDING, 1, 400, 0);
+  repeatQuest(MACE.fragment, FRAGMENTS, AURA_BLINDING, 1, 400, AURA_BLINDING);
 }
 
 function takeToken(quest: number): void {
   if (inBag(TOKEN)) return;
-  bot.questPlan(quest, {}, { choice: 0 });
+  bot.questPlan(quest, {}, { choice: 0 }); // one row, the token itself
   const ready = bot.ensureItemState(TOKEN, 1) as { ok: boolean };
   if (!ready.ok && !(bot.pickupNow(TOKEN) as { ok: boolean }).ok) {
     stopRun("blod: quest " + quest + " paid no token " + TOKEN);
