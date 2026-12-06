@@ -88,6 +88,10 @@ if (missing.length === 0) {
         blockers: "Staff of Inversion",
         count: 5,
         timeout: 1800,
+        // The relic is a floor drop and nothing claims it for you: without this
+        // the fights pass, the bag stays empty and the sweep has no requirement
+        // to hand in. A bare kill() kills, it does not loot.
+        pickup: RELIC,
       });
       const now = shortfall();
       if (now < before) {

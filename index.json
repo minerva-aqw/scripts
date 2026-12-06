@@ -773,7 +773,7 @@
     "name": "Nation supplies (Swindle)",
     "desc": "Kill Escherion for Relic of Chaos and spin Supplies to the Wheel of Chance until the reagents are full.",
     "autoload": null,
-    "sha256": "46fd6b8194d828b48651d015c1a5fd3be23ee5ddac1a7c3b392c7aced912b93f"
+    "sha256": "34967c743e6fccfa0bb8ba4f0e790826756fd47ca6454955757f97b2a972fccd"
   },
   {
     "path": "bots/farm/nation/swindles-return-policy.ts",
