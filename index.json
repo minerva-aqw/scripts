@@ -712,6 +712,14 @@
     "sha256": "4aef6a0c0f509e4e1f7f815b8eddf9afda892aa1c40c9fcdb8e510ea64fe1f52"
   },
   {
+    "path": "bots/farm/nation/crag-and-bamboozle.ts",
+    "kind": "bots",
+    "name": "Crag & Bamboozle",
+    "desc": "Run the Crag & Bamboozle pet's own quests: Relic of Chaos off Tainted Cores, Diamonds off Crag's free turn-in, Uni 13 off fifteen Diamonds and a Dark Makai Sigil, and Crag's Thirst off Unidentified 10.",
+    "autoload": null,
+    "sha256": "8864d47c5954eb8c6363e0a9dece42e99ae383c786cc2fea83777e9619e31070"
+  },
+  {
     "path": "bots/farm/nation/new-worlds-new-opportunities.ts",
     "kind": "bots",
     "name": "New Worlds, New Opportunities",
