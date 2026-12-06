@@ -2136,6 +2136,14 @@
     "sha256": "bd9abbe682d510841efeb86bc4f7a10f63941316ff129362c418a8ec3ba96799"
   },
   {
+    "path": "classes/infinite-legion-dark-caster/infinite-legion-dark-caster.ts",
+    "kind": "classes",
+    "name": "Infinite Legion Dark Caster farm",
+    "desc": "Pact cash-in on cooldown, Scourge guaranteed-crit nuke, Combustion shred, Overshadowed debuff, Pulse filler.",
+    "autoload": "Infinite Legion Dark Caster",
+    "sha256": "7aec30857f2ea21d5c7eb11159f9954cdcefa9901827b77d1fd4a92a0c199bf4"
+  },
+  {
     "path": "classes/kathool-adept/farm.ts",
     "kind": "classes",
     "name": "Kathool Adept farm",
