@@ -69,29 +69,26 @@ function requireMaterial(id: number, qty: number, name: string, route: string): 
 /// off Escherion, whose Staff of Inversion is a blocker — it is engaged and
 /// killed first and never counts as the kill.
 function spinFor(id: number, qty: number, name: string): void {
+  bot.quest.register([SUPPLIES], { interval: 0 });
   let spins = 0;
-  while (!bot.ShouldExit && held(id) < qty) {
-    if (spins >= MAX_SPINS) {
-      stopRun(
-        "nulgath demands work: " + name + " " + held(id) + "/" + qty + " after " + spins + " spins of quest " + SUPPLIES
-      );
+  try {
+    while (!bot.ShouldExit && held(id) < qty) {
+      if (spins >= MAX_SPINS) {
+        stopRun("nulgath demands work: " + name + " " + held(id) + "/" + qty + " after " + spins + " spins of quest " + SUPPLIES);
+      }
+      spins += 1;
+      bot.notify("Nulgath Demands Work: " + name + " " + held(id) + "/" + qty);
+      bot.kill({
+        monster: "Escherion",
+        map: ESCHERION,
+        cell: BOSS_CELL,
+        blockers: "Staff of Inversion",
+        pickup: RELIC,
+        count: 1,
+      });
     }
-    spins += 1;
-    bot.notify("Nulgath Demands Work: " + name + " " + held(id) + "/" + qty);
-    bot.questPlan(SUPPLIES, {
-      "67266": [
-        {
-          farm: {
-            item: RELIC,
-            monster: "Escherion",
-            map: ESCHERION,
-            cell: BOSS_CELL,
-            blockers: "Staff of Inversion",
-            pickup: RELIC,
-          },
-        },
-      ],
-    });
+  } finally {
+    bot.quest.unregister([SUPPLIES]);
   }
 }
 

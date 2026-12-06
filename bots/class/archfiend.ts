@@ -84,26 +84,26 @@ function tempHeld(id: number): number {
 /// One wheel spin loop until `id` is held `qty` times: the wheel is random, so
 /// a pass that pays something else is the next lap, not a stop.
 function spinFor(id: number, qty: number, name: string): void {
+  bot.quest.register([WHEEL], { interval: 0 });
   let spins = 0;
-  while (!bot.ShouldExit && held(id) < qty) {
-    if (spins >= MAX_SPINS) {
-      stopRun("archfiend: " + name + " " + held(id) + "/" + qty + " after " + spins + " spins of quest " + WHEEL);
+  try {
+    while (!bot.ShouldExit && held(id) < qty) {
+      if (spins >= MAX_SPINS) {
+        stopRun("archfiend: " + name + " " + held(id) + "/" + qty + " after " + spins + " spins of quest " + WHEEL);
+      }
+      spins += 1;
+      bot.notify("Archfiend: " + name + " " + held(id) + "/" + qty);
+      bot.kill({
+        monster: "Escherion",
+        map: ESCHERION,
+        cell: BOSS_CELL,
+        blockers: "Staff of Inversion",
+        pickup: RELIC,
+        count: 1,
+      });
     }
-    spins += 1;
-    bot.questPlan(WHEEL, {
-      "67266": [
-        {
-          farm: {
-            item: RELIC,
-            monster: "Escherion",
-            map: ESCHERION,
-            cell: BOSS_CELL,
-            blockers: "Staff of Inversion",
-            pickup: RELIC,
-          },
-        },
-      ],
-    });
+  } finally {
+    bot.quest.unregister([WHEEL]);
   }
 }
 

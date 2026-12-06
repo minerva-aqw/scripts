@@ -10,6 +10,9 @@ type Drop = { item: number; name: string; qty: number };
 
 // Each target is the item's own max stack. This is the free source of Essence of
 // Nulgath and Diamond of Nulgath — Proof of Recruitment pays neither.
+// Rounds of fighting with nothing on the whitelist moving before the run stops.
+const STALL_ROUNDS = 40;
+
 const WANT: Drop[] = [
   { item: 4762, name: "Unidentified 13", qty: 13 },
   { item: 6136, name: "Gem of Nulgath", qty: 1000 },
@@ -67,34 +70,46 @@ if (missing.length === 0) {
   // Escherion is invulnerable while the Staff of Inversion stands, so the staff
   // is a blocker: it gets engaged and killed first, and never counts as the kill.
   // The fight also runs past the default ceiling, so it names its own.
-  while (missing.length > 0) {
-    const before = shortfall();
-    bot.questPlan(
-      SUPPLIES,
-      {
-        "67266": [
-          {
-            farm: {
-              item: RELIC,
-              monster: "Escherion",
-              map: ESCHERION,
-              cell: BOSS_CELL,
-              blockers: "Staff of Inversion",
-              timeout: 1800,
-            },
-          },
-        ],
-      },
-      { choice: SUPPLIES_CHOICE }
-    );
-    const now = short();
-    if (shortfall() >= before) {
-      // The turn-in landed and the whitelist did not move: the wheel is paying
-      // rows this run does not count, and spinning harder will not help.
-      const names = now.map((drop) => drop.name).join(", ");
-      stopRun("Nation supplies: a turn-in moved nothing on the whitelist, still short of " + names);
+  //
+  // Fought in rounds under a registered sweep, not a plan per turn-in: a plan
+  // parks on its own turn-in until the next read, and when the client is slow to
+  // clear the quest flag that park never ends — this worker was caught sitting
+  // on `wait tick` right after a relic turn-in. The sweep re-reads every tick
+  // and hands each relic in as it lands.
+  bot.quest.register([SUPPLIES], { choice: SUPPLIES_CHOICE, interval: 0 });
+  let before = shortfall();
+  let stalled = 0;
+  try {
+    while (missing.length > 0) {
+      bot.kill({
+        monster: "Escherion",
+        map: ESCHERION,
+        cell: BOSS_CELL,
+        blockers: "Staff of Inversion",
+        count: 5,
+        timeout: 1800,
+      });
+      const now = shortfall();
+      if (now < before) {
+        stalled = 0;
+        before = now;
+      } else {
+        stalled += 1;
+        if (stalled >= STALL_ROUNDS) {
+          // The turn-ins are landing and the whitelist is not moving: the wheel
+          // is paying rows this run does not count, and spinning harder will not
+          // help.
+          const names: string[] = [];
+          for (const drop of short()) names.push(drop.name);
+          stopRun(
+            "Nation supplies: " + STALL_ROUNDS + " rounds on Escherion and nothing moved, still short of " + names.join(", ")
+          );
+        }
+      }
+      missing = short();
     }
-    missing = now;
+  } finally {
+    bot.quest.unregister([SUPPLIES]);
   }
   bot.notify("Nation supplies: whitelist held");
 }
