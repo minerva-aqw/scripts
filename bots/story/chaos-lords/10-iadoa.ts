@@ -4,13 +4,18 @@
 const LAST = 2519;
 
 if (!bot.quest(LAST).done()) {
+  // The six notes are not in the order the reference script lists its map ids:
+  // each map item grants a fixed requirement of its own, so the pairing was
+  // read live, one getMapItem at a time (see the note under this plan). Getting
+  // it from the ids' order instead cost the run a 34s timeout per attempt, with
+  // the wrong requirement filling and the bound one never moving.
   bot.questPlan(2239, {
-    "13232": [{ gather: { id: 1358, map: "thespan" } }],
-    "13233": [{ gather: { id: 1359, map: "thespan" } }],
+    "13232": [{ gather: { id: 1359, map: "thespan" } }],
+    "13233": [{ gather: { id: 1362, map: "thespan" } }],
     "13234": [{ gather: { id: 1360, map: "thespan" } }],
     "13235": [{ gather: { id: 1361, map: "thespan" } }],
-    "13230": [{ gather: { id: 1362, map: "thespan" } }],
-    "13231": [{ gather: { id: 1363, map: "thespan" } }],
+    "13230": [{ gather: { id: 1363, map: "thespan" } }],
+    "13231": [{ gather: { id: 1358, map: "thespan" } }],
   });
   bot.questPlan(2240, {
     "13236": [{ farm: { item: 13236, monster: "Sneak", map: "timelibrary", source: "temp" } }],

@@ -1549,7 +1549,7 @@
     "name": "Chaos Saga - Iadoa",
     "desc": "Complete the Iadoa chapter of the Chaos Saga.",
     "autoload": null,
-    "sha256": "cf99e8bea02dbd030a2bdab05a85a9217dab6418e86aca1b05555c6c9c309333"
+    "sha256": "ced0787a1b413ef7c29c1f08403734e1530bf8b4a0271440daafab8ade0adfb5"
   },
   {
     "path": "bots/story/chaos-lords/11-lionfang.ts",
