@@ -1493,7 +1493,7 @@
     "name": "Chaos Saga - Khasaanda (Horc path)",
     "desc": "Complete the Khasaanda chapter of the Chaos Saga along the Horc path.",
     "autoload": null,
-    "sha256": "6ee472b3f00e01e4982f25357b2038fae49e17d31ed2a24ffa2cd90261253e32"
+    "sha256": "057cb15fa0b0f36ee75e21d84eceb3e0ff5ed86ec2d66c34dba63f9b473427e5"
   },
   {
     "path": "bots/story/chaos-lords/10-iadoa.ts",
