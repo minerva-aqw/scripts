@@ -1157,7 +1157,7 @@
     "name": "Arcangrove reputation",
     "desc": "Farm the Arcangrove repeatable quests until the faction reaches rank 10.",
     "autoload": null,
-    "sha256": "e9972443c9be90d619e031cbdef9fd6d6cc0e22b73c01469e87deb8e94d69877"
+    "sha256": "521af9879b3107298d51a3d400739f43461621867e953f9020921274062f65c9"
   },
   {
     "path": "bots/rep/blacksmithing.ts",
