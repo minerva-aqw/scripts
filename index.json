@@ -688,6 +688,14 @@
     "sha256": "42d721be18516433daffc68ac35bec2e2310607f49bda520b2d4acb5786b59cf"
   },
   {
+    "path": "bots/farm/nation/assisting-crag-and-bamboozle.ts",
+    "kind": "bots",
+    "name": "Assisting Crag and Bamboozle",
+    "desc": "Turn the member quest 5817 in for the Nulgath reagent row of your choice: one Sparrow's Blood a day from daily 803, and the reagent front the stop names.",
+    "autoload": null,
+    "sha256": "9c86e263d5661fa08a87120c088373cc2f139edffa3d4d5270666fb5638454a5"
+  },
+  {
     "path": "bots/farm/nation/bloody-chaos.ts",
     "kind": "bots",
     "name": "Bloody Chaos",
