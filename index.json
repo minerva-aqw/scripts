@@ -768,6 +768,14 @@
     "sha256": "49e31b20e41b75036492874aecc9f639fa8bd4961b928dd43800c152610fa026"
   },
   {
+    "path": "bots/farm/nation/swindles-return-policy.ts",
+    "kind": "bots",
+    "name": "Swindle's Return Policy",
+    "desc": "Spin the wheel for Unidentified stones, then turn them into Swindle's Return Policy: the Nation reagent rows and Receipts of Swindle, one row a turn-in.",
+    "autoload": null,
+    "sha256": "40a72bfb70af0c666a85bc67acd018616e98efadfef257d6b090ac60ba3b11c4"
+  },
+  {
     "path": "bots/farm/nation/the-assistant.ts",
     "kind": "bots",
     "name": "The Assistant",
