@@ -445,7 +445,7 @@
     "name": "Legion Revenant - Fealty 1",
     "desc": "Twenty Revenant's Spellscrolls: quest 6897's four Legion kills, twenty times over.",
     "autoload": null,
-    "sha256": "72309991ac0c7c38e38ba8946db52fa3a8e3dd3f5488968b12047c1617bf8215"
+    "sha256": "90cc47397a264ee6e374e99cdb481f7fad00a68efa6d568c4cf050fd7ef565dc"
   },
   {
     "path": "bots/class/legion-revenant/02-fealty-2.ts",

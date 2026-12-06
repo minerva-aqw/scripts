@@ -17,9 +17,24 @@ const JUDGEMENT_VALUE = 17;
 // The four requirements are real items (bTemp 0), so their handlers count the
 // bag and take the default source. `Ultra Aeacus` is an ultra: if it is absent
 // from the room, the private-room switch in the AUTOMATION tab has to be off
-// before the run, because the reference joins the public instance for it.
+// before the run, because the reference joins the public instance for it. It
+// also gets its own fight ceiling — a 180s default cut the fight off mid-swing
+// and the run spent nineteen minutes retrying a kill it never finished — and it
+// is the one leg the reference equips a *solo* class for, so run this with a
+// solo class rather than a farm lane.
 const HANDLERS: QuestPlanHandlers = {
-  "48554": [{ farm: { item: 48554, monster: "Ultra Aeacus", map: "judgement", cell: "r10a", pad: "Left" } }],
+  "48554": [
+    {
+      farm: {
+        item: 48554,
+        monster: "Ultra Aeacus",
+        map: "judgement",
+        cell: "r10a",
+        pad: "Left",
+        timeout: 1800,
+      },
+    },
+  ],
   "48555": [{ farm: { item: 48555, monster: "*", map: "revenant", cell: "r2", pad: "Left" } }],
   "48556": [{ farm: { item: 48556, monster: "*", map: "shadowrealmpast", cell: "Enter", pad: "Spawn" } }],
   "48557": [{ farm: { item: 48557, monster: "*", map: "necrodungeon", cell: "r22", pad: "Down" } }],
