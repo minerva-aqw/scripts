@@ -2232,6 +2232,14 @@
     "sha256": "bd9abbe682d510841efeb86bc4f7a10f63941316ff129362c418a8ec3ba96799"
   },
   {
+    "path": "classes/imperial-chunin/imperial-chunin.ts",
+    "kind": "classes",
+    "name": "Imperial Chunin farm",
+    "desc": "Chi Blast nuke on cooldown, Spinning Dragon shield, Wind blind, Tsunami slow, Chi Strike filler.",
+    "autoload": "Imperial Chunin",
+    "sha256": "b6572fd8263ed28abef2a2c712cc55c046744a2d71ac02f11d6d23da67f90ff6"
+  },
+  {
     "path": "classes/infinite-legion-dark-caster/infinite-legion-dark-caster.ts",
     "kind": "classes",
     "name": "Infinite Legion Dark Caster farm",
