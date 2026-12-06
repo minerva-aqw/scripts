@@ -2283,9 +2283,9 @@
     "path": "classes/elemental-warrior/solo.ts",
     "kind": "classes",
     "name": "Elemental Warrior solo",
-    "desc": "Elemental Power kept up, Voltaic Overload on a high mana bar, and the Fire/Earth/Energy fusions spent on Molten Armor, Critical Mass and Incandescent.",
+    "desc": "Elemental Axe under every window, Elemental Power kept up, Voltaic Overload on a high mana bar, and the Fire/Earth/Energy fusions spent on Molten Armor, Critical Mass and Incandescent.",
     "autoload": "Mythic Elemental Warrior",
-    "sha256": "4ffe8bea1fee0e2d9bfa48c44eb15669b9cf28ccb2dc7d53f3ddcccab6c506ff"
+    "sha256": "7a7a7dcc09ddb2501489366c55180f06e9871134f98e955b6f4ca107c31e4051"
   },
   {
     "path": "classes/evolved-shaman/farm.ts",

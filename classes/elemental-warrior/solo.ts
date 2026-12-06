@@ -1,5 +1,5 @@
 /// name: Elemental Warrior solo
-/// desc: Elemental Power kept up, Voltaic Overload on a high mana bar, and the Fire/Earth/Energy fusions spent on Molten Armor, Critical Mass and Incandescent.
+/// desc: Elemental Axe under every window, Elemental Power kept up, Voltaic Overload on a high mana bar, and the Fire/Earth/Energy fusions spent on Molten Armor, Critical Mass and Incandescent.
 /// autoload: Mythic Elemental Warrior
 
 // Mythic Elemental Warrior; skills, icons and animations are shared with Ultra
@@ -8,6 +8,12 @@
 // aa Elemental Axe (0/2s), a1 Elemental Invocation (6/4s), a2 Blaze (10/4s),
 // a3 Stoneskin (12/4s), a5 Voltaic Overload (12/6s). Full hybrid, 80% weapon
 // damage, and mana on striking (more on crits) and on being struck.
+// Two names that look alike are not the same thing: Elemental Axe is the
+// rank-0 auto attack the bar keeps in slot 1 (0 mana, 2s, physical, medium
+// range), while Elemental Power is the 5s buff Elemental Invocation puts on
+// you. Aura reads below want Elemental Power. Slot 1 is asked for as
+// "Auto Attack": a candidate literally named "aa"/"auto" is never cast as a
+// skill, the engine resolves it through the client's own getAutoAttack.
 // - Elemental Invocation: Elemental Power on you for 5s (-15% mana cost and
 //   damage taken) and Mana Rift on the target for 10s (-15% dodge and crit).
 //   Every Magic state in the kit is a conversion of Elemental Power, so this is
@@ -30,9 +36,11 @@
 // Aura names are the wiki's; check the aura tracker if a window ever looks off.
 //
 // Contract: the engine calls `policy(s)` every tick with the live snapshot and
-// fires the one skill it names (or holds on null, which leaves the auto attack
-// running). Readiness and mana are the snapshot's own answers (`s.usable`), so
-// this decides by aura state and the mana bar only.
+// fires the one skill it names. An empty decision (null) *holds* the avatar
+// rather than falling through to auto attacking, so the rotation asks for slot
+// 1 explicitly at the end instead of returning null while a skill is cooling.
+// Readiness and mana are the snapshot's own answers (`s.usable`), so this
+// decides by aura state and the mana bar only.
 function policy(s) {
   const me = s.self;
   if (!me || !me.alive) return null;
@@ -97,5 +105,9 @@ function policy(s) {
   // is up, and it keeps Energy Magic coming for the next Critical Mass.
   if (!earth && !energy && s.usable("Voltaic Overload")) return "Voltaic Overload";
 
-  return null;
+  // Elemental Axe, the class's own slot-1 auto attack. It is also the mana
+  // engine — Elemental Warriors gain mana on striking — so leaving it out
+  // starves the whole bar, not just the damage. This is the last word: an
+  // empty decision would hold the avatar until a cooldown came back.
+  return s.usable("Auto Attack") ? "Auto Attack" : null;
 }
