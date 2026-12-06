@@ -154,8 +154,15 @@ function owns(item: number): boolean {
   return record.qty > 0 || record.banked === "present";
 }
 
+// A merge spends its materials out of the bag, and a stack sitting in the bank
+// is not missing — it is a withdrawal. This is that read, so a banked piece is
+// pulled in instead of being treated as absent and farmed or stopped on.
+function inBag(item: number, qty?: number): boolean {
+  return (bot.ensureItemState(item, qty === undefined ? 1 : qty) as { ok: boolean }).ok;
+}
+
 function acquire(shop: number, item: number, qty: number, map?: string): void {
-  if (held(item) >= qty) return;
+  if (inBag(item, qty)) return;
   if (map) bot.travel(map);
   while (held(item) < qty) {
     const before = held(item);
@@ -206,12 +213,12 @@ function repeatQuest(
 }
 
 function ensureEnergy(n: number): void {
-  if (held(ENERGY) >= n) return;
+  if (inBag(ENERGY, n)) return;
   bot.farm({ item: ENERGY, qty: n, monster: "*", cell: "Enter", map: UNDERB });
 }
 
 function ensureSpirit(n: number): void {
-  if (held(SPIRIT) >= n) return;
+  if (inBag(SPIRIT, n)) return;
   if (owns(BLADE.blindingWeapon)) {
     repeatQuest(BLADE.fragment, FRAGMENTS, SPIRIT, n, 40, 0);
     return;
@@ -229,7 +236,7 @@ function ensureSpirit(n: number): void {
 }
 
 function ensureLoyal(n: number): void {
-  if (held(LOYAL) >= n) return;
+  if (inBag(LOYAL, n)) return;
   if (owns(BLADE.blindingWeapon)) {
     repeatQuest(BLADE.fragment, FRAGMENTS, LOYAL, n, 40, 0);
     return;
@@ -239,7 +246,7 @@ function ensureLoyal(n: number): void {
 }
 
 function ensureBright(n: number): void {
-  if (held(AURA_BRIGHT) >= n) return;
+  if (inBag(AURA_BRIGHT, n)) return;
   if (owns(BOW.blindingWeapon)) {
     repeatQuest(BOW.fragment, FRAGMENTS, AURA_BRIGHT, n, 60, 0);
     return;
@@ -255,7 +262,7 @@ function ensureBright(n: number): void {
 }
 
 function ensureBrilliant(n: number): void {
-  if (held(AURA_BRILLIANT) >= n) return;
+  if (inBag(AURA_BRILLIANT, n)) return;
   if (!owns(MACE.blindingWeapon)) {
     stopRun("blod: " + n + " Brilliant Aura are due before the Mace exists, and only its fragment quest pays them");
   }
@@ -263,7 +270,7 @@ function ensureBrilliant(n: number): void {
 }
 
 function ensureKits(quest: number, item: number, handlers: QuestPlanHandlers, n: number): void {
-  if (held(item) >= n) return;
+  if (inBag(item, n)) return;
   repeatQuest(quest, handlers, item, n, n + 4, 0);
 }
 
@@ -302,7 +309,7 @@ function passLadder(): void {
 }
 
 function mineOre(weapon: Weapon): void {
-  if (held(weapon.ore) >= 1) return;
+  if (inBag(weapon.ore)) return;
   if (bot.quest(MINE).dailyComplete()) {
     stopRun(
       "blod: Mine Crafting is spent today and the " +
@@ -318,13 +325,16 @@ function mineOre(weapon: Weapon): void {
     },
     { choice: weapon.ore }
   );
-  if (held(weapon.ore) < 1) {
+  if (!inBag(weapon.ore)) {
     stopRun("blod: Mine Crafting answered with no " + weapon.label + " ore (choice " + weapon.ore + ")");
   }
 }
 
 function forgeMetal(weapon: Weapon): void {
-  if (held(weapon.destiny) >= 1) return;
+  // The metal is spent forging the base weapon, so an owned base is a row that
+  // is already forged and whose daily ore is already gone.
+  if (owns(weapon.base)) return;
+  if (inBag(weapon.destiny)) return;
   mineOre(weapon);
   ensureSpirit(5);
   bot.questPlan(
@@ -360,11 +370,17 @@ function openKits(): void {
 
 function buildWeapon(weapon: Weapon): void {
   if (owns(weapon.blindingWeapon)) return;
-  if (!owns(weapon.base)) {
+  // A merge takes its ingredient out of the bag, so an owned piece is withdrawn
+  // rather than read as missing and merged a second time.
+  if (owns(weapon.base)) {
+    inBag(weapon.base);
+  } else {
     stock(weapon.baseCost);
     acquire(LIGHT_SHOP, weapon.base, 1, NECRO);
   }
-  if (!owns(weapon.brightWeapon)) {
+  if (owns(weapon.brightWeapon)) {
+    inBag(weapon.brightWeapon);
+  } else {
     stock(weapon.brightCost);
     acquire(LIGHT_SHOP, weapon.brightWeapon, 1, NECRO);
   }
@@ -373,7 +389,7 @@ function buildWeapon(weapon: Weapon): void {
 }
 
 function ensureBlinding(): void {
-  if (held(AURA_BLINDING) >= 1) return;
+  if (inBag(AURA_BLINDING)) return;
   if (!owns(MACE.blindingWeapon)) {
     stopRun("blod: Blinding Aura is a fragment reward and no Blinding weapon is owned");
   }
@@ -381,7 +397,7 @@ function ensureBlinding(): void {
 }
 
 function takeToken(quest: number): void {
-  if (held(TOKEN) >= 1) return;
+  if (inBag(TOKEN)) return;
   bot.questPlan(quest, {}, { choice: 0 });
   const ready = bot.ensureItemState(TOKEN, 1) as { ok: boolean };
   if (!ready.ok && !(bot.pickupNow(TOKEN) as { ok: boolean }).ok) {
