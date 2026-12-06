@@ -184,6 +184,14 @@
     "sha256": "a59d04f3f7ebfc0af00c6f55a5f8345f6f5c2cf9d6b513df0b4bf9a404ba520e"
   },
   {
+    "path": "bots/class/arch-doomknight.ts",
+    "kind": "bots",
+    "name": "Arch DoomKnight",
+    "desc": "Quest 6798 once more for the Arch DoomKnight class itself: fills the seven requirements and turns in on the first reward row. Run bots/items/arch-doomknight-helm.ts first; each 6798 reward costs its own run of the list.",
+    "autoload": null,
+    "sha256": "94784b460db6633c9907c2e2c4c1cf5ab45a5438f331541b36612c8af2a0718d"
+  },
+  {
     "path": "bots/class/archfiend.ts",
     "kind": "bots",
     "name": "ArchFiend",
@@ -992,6 +1000,14 @@
     "sha256": "5d5dfbf53adaf6ff72c9eef108b43348f105a770015fbe6da75887f3ebee668e"
   },
   {
+    "path": "bots/items/awescended.ts",
+    "kind": "bots",
+    "name": "Awescended",
+    "desc": "Farm 50 Bin Jett's Salvaged Armor Parts, turn in Awe-scention (8042, consuming the five pieces) and buy the Awescended set at shop 1994 in museum. Needs level 100 and quests 8035-8041 done.",
+    "autoload": null,
+    "sha256": "5159dce1276362fe1e14b68cd905545e1b15933a6590a9643274798a217acee8"
+  },
+  {
     "path": "bots/items/blade-of-awe.ts",
     "kind": "bots",
     "name": "Blade of Awe",
@@ -1030,6 +1046,14 @@
     "desc": "Merge 77407 at 2259 in terminatemple from 60 Termina Sigils, 60 Void Auras and 100k of vouchers.",
     "autoload": null,
     "sha256": "d6c09dd528493b201789486aaaab914def765fc94033bd6d73f2e702198e418d"
+  },
+  {
+    "path": "bots/items/drakaths-armor.ts",
+    "kind": "bots",
+    "name": "Drakath's Armor",
+    "desc": "Turn in Build Drakath's Armor (3882) and buy both Original Drakath Armor and Drakath Armor at shop 994 in confrontation. Consumes one Blade of Awe; needs Chaos rank 10, BLoD, 3 Unidentified 13, Le Chocolat, 100 Treasure Chests, the Face of Chaos and 13 Dage's Scroll Fragments (one a day off quest 3596).",
+    "autoload": null,
+    "sha256": "4325a8c156cf59b9e6d9e91bbdc50254211842563f0c4cc6150b1b90f15d19ab"
   },
   {
     "path": "bots/items/higure.ts",
@@ -1102,6 +1126,14 @@
     "desc": "Farm Blacksmithing reputation to rank 10 with Monster Machining.",
     "autoload": null,
     "sha256": "0939881dce9f831e17b5bcc52960b50f21433740174e521b701729b8f830ba92"
+  },
+  {
+    "path": "bots/rep/chaos.ts",
+    "kind": "bots",
+    "name": "Chaos reputation",
+    "desc": "Farm the repeatable Embrace Your Chaos quest in mountdoomskull until the faction reaches rank 10.",
+    "autoload": null,
+    "sha256": "d0de72f4c4a03f570a5c49d63b6168a297ae69a44d7b31e6538d0468ee972e1d"
   },
   {
     "path": "bots/rep/evil.ts",
