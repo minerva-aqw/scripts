@@ -885,7 +885,7 @@
     "name": "Vim",
     "desc": "Unlock the Vim Forge helm enhancement.",
     "autoload": null,
-    "sha256": "d5e0cbd635eaa7523cd7c6d8a06884c94f7278a9bf99876a338e8d9a8fa2d5cf"
+    "sha256": "66ac596653ff8617221701353b688fcf9461e6af7ab246c619b2dbac78fe3a2b"
   },
   {
     "path": "bots/forge/02-weapon-lacerate.ts",
@@ -909,7 +909,7 @@
     "name": "Examen",
     "desc": "Unlock the Examen Forge helm enhancement.",
     "autoload": null,
-    "sha256": "e4408e1196877b7e133fd13713e837d50ba9c29d47ee2d1a2ae22102e6e4eca9"
+    "sha256": "d7acc58c8c041a7c1592ee4c402f00c79964ec3053384c77b9b959f48dad88fc"
   },
   {
     "path": "bots/forge/03-weapon-smite.ts",
@@ -933,7 +933,7 @@
     "name": "Anima",
     "desc": "Unlock the Anima Forge helm enhancement: the Warrior class from Classhalla and 650 Ethereal Essence from the Tower of Doom's floor 8.",
     "autoload": null,
-    "sha256": "f18419133b1944937ba2cdd4ef62256143e8a27b72dc5dc5d2d9523e43b75dc6"
+    "sha256": "a0a7e47e5e18795a63f582df0f007a333770a52e1f41ac33174ee4bd251ff915"
   },
   {
     "path": "bots/forge/04-weapon-praxis.ts",
@@ -957,7 +957,7 @@
     "name": "Pneuma",
     "desc": "Unlock the Pneuma Forge helm enhancement: the Mage class from Classhalla and 650 Ethereal Essence from the Tower of Doom's floor 8.",
     "autoload": null,
-    "sha256": "e5f18d8ea6b8fb236f1f98837aa79878e3f80f081f1d5467db2b7ae2b9d9cae8"
+    "sha256": "fa555450874c3bd9b1b7e9490d362bd925ea7dd157e55be6df1503818bcdc3bd"
   },
   {
     "path": "bots/forge/05-weapon-heros-valiance.ts",

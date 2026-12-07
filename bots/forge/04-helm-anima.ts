@@ -52,7 +52,13 @@ function unlock(): void {
           item: ESSENCE,
           monster: "*",
           cell: "r8",
+          pad: "Left",
           map: "towerofdoom10",
+          // One fight is the whole room: the mission counts every monster the
+          // cell lists and holds them to a single kill ceiling. Floor 8 is a
+          // many-monster wave, so the default 180s trips mid-wave and reports
+          // "farm * timed out" with the essence still short.
+          timeout: 900,
         },
       },
     ],
