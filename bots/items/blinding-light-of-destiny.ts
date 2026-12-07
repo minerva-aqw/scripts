@@ -48,6 +48,8 @@ type Cost = {
 type Weapon = {
   label: string;
   ore: number;
+  oreLabel: string;
+  metal: number;
   enchant: number;
   destiny: number;
   proof: number;
@@ -64,6 +66,8 @@ type Weapon = {
 const MACE: Weapon = {
   label: "Celestial Copper",
   ore: 12297,
+  oreLabel: "Copper",
+  metal: 12407,
   enchant: 2107,
   destiny: 12473,
   proof: 2133,
@@ -80,6 +84,8 @@ const MACE: Weapon = {
 const BOW: Weapon = {
   label: "Sanctified Silver",
   ore: 12308,
+  oreLabel: "Silver",
+  metal: 12408,
   enchant: 2108,
   destiny: 12474,
   proof: 2134,
@@ -96,6 +102,8 @@ const BOW: Weapon = {
 const BLADE: Weapon = {
   label: "Blessed Barium",
   ore: 11932,
+  oreLabel: "Barium",
+  metal: 12404,
   enchant: 2104,
   destiny: 12470,
   proof: 2130,
@@ -351,8 +359,10 @@ function mineOre(weapon: Weapon): void {
   if (bot.quest(MINE).dailyComplete()) {
     stopRun(
       "blod: Mine Crafting is spent today and the " +
+        weapon.oreLabel +
+        " ore for the " +
         weapon.label +
-        " ore is still missing; run again after the daily reset"
+        " is still missing; run again after the daily reset"
     );
   }
   bot.questPlan(
@@ -364,7 +374,9 @@ function mineOre(weapon: Weapon): void {
     { choice: weapon.ore }
   );
   if (!inBag(weapon.ore)) {
-    stopRun("blod: Mine Crafting answered with no " + weapon.label + " ore (choice " + weapon.ore + ")");
+    stopRun(
+      "blod: Mine Crafting answered with no " + weapon.oreLabel + " ore (choice " + weapon.ore + ")"
+    );
   }
 }
 
@@ -373,17 +385,23 @@ function forgeMetal(weapon: Weapon): void {
   // is already forged and whose daily ore is already gone.
   if (owns(weapon.base)) return;
   if (inBag(weapon.destiny)) return;
-  mineOre(weapon);
-  ensureSpirit(5);
-  bot.questPlan(
-    weapon.enchant,
-    {
-      "12417": [{ farm: { item: 12417, monster: "Seed Spitter", map: "arcangrove", source: "temp" } }],
-      "11285": freshFarm(ENERGY, needOf(weapon.enchant, ENERGY, 25), "*", UNDERB, "Enter"),
-    },
-    // One row, the enchantment metal, so the index is the whole choice.
-    { choice: 0 }
-  );
+  // The enchantment metal is the daily quest's *output*: the ore is its input.
+  // Holding the metal already means that quest is behind us, so neither the ore
+  // nor the spent daily is a gate - a character carrying three Celestial Copper
+  // was told the ore was missing and sent away until the reset.
+  if (!inBag(weapon.metal)) {
+    mineOre(weapon);
+    ensureSpirit(5);
+    bot.questPlan(
+      weapon.enchant,
+      {
+        "12417": [{ farm: { item: 12417, monster: "Seed Spitter", map: "arcangrove", source: "temp" } }],
+        "11285": freshFarm(ENERGY, needOf(weapon.enchant, ENERGY, 25), "*", UNDERB, "Enter"),
+      },
+      // One row, the enchantment metal, so the index is the whole choice.
+      { choice: 0 }
+    );
+  }
   ensureLoyal(5);
   ensureBright(2);
   acquire(METAL_SHOP, weapon.destiny, 1, DWARF);
