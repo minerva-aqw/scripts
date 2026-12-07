@@ -1933,7 +1933,7 @@
     "name": "Celestial Realm",
     "desc": "Complete A Theft of Light, the opening chapter of the Queen of Monsters saga: rungs 1 to 29 of slot 11.",
     "autoload": null,
-    "sha256": "d28b99cc3a0ea6c556eba2ba810849793e1558785164e5ca63de4de427e1646f"
+    "sha256": "100e7e044426c89fcbcabbf047f2ec5e3a9d85c591e3993dccaba2fcc837b90b"
   },
   {
     "path": "bots/story/queen-of-monsters/02-infernal-arena.ts",

@@ -48,8 +48,7 @@ if (behind(LAST_RUNG)) {
         "30992": [{ farm: { item: 30992, monster: "Celestial Bird of Paradise", map: CR, source: "temp" } }],
         "30990": [{ gather: { id: 3698, map: CR } }],
         "30991": [{ farm: { item: 30991, monster: "Fallen Knight", map: CR, source: "temp" } }],
-      },
-      { choice: 0 }
+      }
     );
   }
 
@@ -60,8 +59,7 @@ if (behind(LAST_RUNG)) {
       {
         "30993": [{ farm: { item: 30993, monster: "Celestial Bird of Paradise", map: CR, source: "temp" } }],
         "30994": [{ farm: { item: 30994, monster: "Fallen Knight", map: CR, source: "temp" } }],
-      },
-      { choice: 0 }
+      }
     );
   }
 
