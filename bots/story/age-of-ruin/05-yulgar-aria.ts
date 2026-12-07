@@ -7,7 +7,7 @@ const LAST = 9274;
 
 if (!bot.quest(LAST).done()) {
 
-  bot.questPlan(
+  if (!bot.quest(9270).done()) bot.questPlan(
     9270,
     {
       "78261": [
@@ -17,7 +17,7 @@ if (!bot.quest(LAST).done()) {
     { choice: 0 }
   );
 
-  bot.questPlan(
+  if (!bot.quest(9271).done()) bot.questPlan(
     9271,
     {
       "78262": [
@@ -27,7 +27,7 @@ if (!bot.quest(LAST).done()) {
     { choice: 0 }
   );
 
-  bot.questPlan(
+  if (!bot.quest(9272).done()) bot.questPlan(
     9272,
     {
       "78264": [
@@ -40,7 +40,7 @@ if (!bot.quest(LAST).done()) {
     { choice: 0 }
   );
 
-  bot.questPlan(
+  if (!bot.quest(9273).done()) bot.questPlan(
     9273,
     {
       "78265": [
@@ -50,7 +50,7 @@ if (!bot.quest(LAST).done()) {
     { choice: 0 }
   );
 
-  bot.questPlan(
+  if (!bot.quest(9274).done()) bot.questPlan(
     9274,
     {
       "78266": [

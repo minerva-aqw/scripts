@@ -7,22 +7,22 @@ const LAST = 7688;
 
 if (!bot.quest(LAST).done()) {
   // Shadow Medals
-  bot.questPlan(7685, {
+  if (!bot.quest(7685).done()) bot.questPlan(7685, {
     "56344": [{ farm: { item: 56344, monster: "Shadowflame Scout", map: MAP, source: "temp", pickup: 56344 } }],
   }, { choice: 0 });
 
   // Mega Shadow Medals
-  bot.questPlan(7686, {
+  if (!bot.quest(7686).done()) bot.questPlan(7686, {
     "56343": [{ farm: { item: 56343, monster: "Shadowflame Scout", map: MAP, source: "temp", pickup: 56343 } }],
   }, { choice: 0 });
 
   // Defeat Goldun
-  bot.questPlan(7687, {
+  if (!bot.quest(7687).done()) bot.questPlan(7687, {
     "56345": [{ farm: { item: 56345, monster: "Goldun", map: MAP, source: "temp", pickup: 56345 } }],
   });
 
   // Goldun Wants Revenge
-  bot.questPlan(7688, {
+  if (!bot.quest(7688).done()) bot.questPlan(7688, {
     "56345": [{ farm: { item: 56345, monster: "Goldun", map: MAP, source: "temp", pickup: 56345 } }],
     "56346": [{ farm: { item: 56346, monster: "Shadowflame Berserker", map: MAP, source: "temp", pickup: 56346 } }],
   }, { choice: 0 });

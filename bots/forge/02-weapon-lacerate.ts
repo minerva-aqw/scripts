@@ -130,7 +130,7 @@ function hitJob(): void {
 }
 
 function horcCleaver(): void {
-  bot.questPlan(
+  if (!bot.quest(279).done()) bot.questPlan(
     279,
     {
       "1204": [
@@ -152,7 +152,7 @@ function horcCleaver(): void {
 }
 
 function swordInStone(): void {
-  bot.questPlan(
+  if (!bot.quest(316).done()) bot.questPlan(
     316,
     {
 
@@ -175,7 +175,7 @@ function swordInStone(): void {
 }
 
 function blackKnightOrb(): void {
-  bot.questPlan(
+  if (!bot.quest(318).done()) bot.questPlan(
     318,
     {
       "1577": [
@@ -229,7 +229,7 @@ function blackKnightOrb(): void {
 }
 
 function forestAxe(): void {
-  bot.questPlan(
+  if (!bot.quest(301).done()) bot.questPlan(
     301,
     {
 

@@ -14,7 +14,7 @@ const MALGOR = 48274;
 // Slot 304 1-7. Three of the quests pay equipment rows rather than a fixed
 // reward, so the turn-in names the first one.
 if (!bot.quest(LAST).done()) {
-  bot.questPlan(
+  if (!bot.quest(6846).done()) bot.questPlan(
     6846,
     {
       "48269": [
@@ -24,7 +24,7 @@ if (!bot.quest(LAST).done()) {
     { choice: 0 }
   );
 
-  bot.questPlan(
+  if (!bot.quest(6847).done()) bot.questPlan(
     6847,
     {
       "48270": [{ farm: { item: OIL, monster: "Seed Spitter", map: WAR, source: "temp", pickup: OIL } }],
@@ -32,7 +32,7 @@ if (!bot.quest(LAST).done()) {
     { choice: 0 }
   );
 
-  bot.questPlan(
+  if (!bot.quest(6848).done()) bot.questPlan(
     6848,
     {
       "48271": [
@@ -42,7 +42,7 @@ if (!bot.quest(LAST).done()) {
     { choice: 0 }
   );
 
-  bot.questPlan(
+  if (!bot.quest(6849).done()) bot.questPlan(
     6849,
     {
       "48272": [{ farm: { item: SAMPLES, monster: "Umbral Goo", map: WAR, source: "temp", pickup: SAMPLES } }],
@@ -51,7 +51,7 @@ if (!bot.quest(LAST).done()) {
   );
 
   // Same medal as 6846, off whatever stands in the village's second room.
-  bot.questPlan(
+  if (!bot.quest(6850).done()) bot.questPlan(
     6850,
     {
       "48269": [
@@ -61,7 +61,7 @@ if (!bot.quest(LAST).done()) {
     { choice: 0 }
   );
 
-  bot.questPlan(
+  if (!bot.quest(6851).done()) bot.questPlan(
     6851,
     {
       "48273": [
@@ -74,7 +74,7 @@ if (!bot.quest(LAST).done()) {
   // Malgor is fought without a target lock and the cutscene that follows drops
   // the avatar into a jail cell, so the fight is one long manual kill and a
   // `no_target` report here is the room, not a broken route.
-  bot.questPlan(6852, {
+  if (!bot.quest(6852).done()) bot.questPlan(6852, {
     "48274": [
       {
         farm: {

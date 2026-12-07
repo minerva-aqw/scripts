@@ -17,48 +17,48 @@ const GUARD = 48354;
 // Slot 304 8-16. The chapter's map objects are its own gates (the cave-in, the
 // fuse, the field, the portal), so each is a gather step on this chapter's map.
 if (!bot.quest(LAST).done()) {
-  bot.questPlan(6856, {
+  if (!bot.quest(6856).done()) bot.questPlan(6856, {
     "48344": [
       { farm: { item: MINION, monster: "Shadow Gunner", map: KEEP, source: "temp", pickup: MINION } },
     ],
     "48345": [{ gather: { id: 6390, map: KEEP } }],
   });
 
-  bot.questPlan(6857, {
+  if (!bot.quest(6857).done()) bot.questPlan(6857, {
     "48346": [
       { farm: { item: GUNPOWDER, monster: "Shadow Gunner", map: KEEP, source: "temp", pickup: GUNPOWDER } },
     ],
   });
 
-  bot.questPlan(6858, {
+  if (!bot.quest(6858).done()) bot.questPlan(6858, {
     "48348": [{ farm: { item: CLOTH, monster: "Shadow Mage", map: KEEP, source: "temp", pickup: CLOTH } }],
     "48347": [{ farm: { item: TORCH, monster: "Shadow Mage", map: KEEP, source: "temp", pickup: TORCH } }],
   });
 
-  bot.questPlan(6859, {
+  if (!bot.quest(6859).done()) bot.questPlan(6859, {
     "48349": [{ gather: { id: 6391, map: KEEP } }],
   });
 
-  bot.questPlan(6860, {
+  if (!bot.quest(6860).done()) bot.questPlan(6860, {
     "48350": [
       { farm: { item: CREATURES, monster: "Shadow Imp", map: KEEP, source: "temp", pickup: CREATURES } },
     ],
   });
 
-  bot.questPlan(6861, {
+  if (!bot.quest(6861).done()) bot.questPlan(6861, {
     "48351": [
       { farm: { item: POTION, monster: "Shadow Mage", map: KEEP, source: "temp", pickup: POTION } },
     ],
   });
 
-  bot.questPlan(6862, {
+  if (!bot.quest(6862).done()) bot.questPlan(6862, {
     "48352": [
       { farm: { item: STRAY, monster: "Stray Energy", map: KEEP, source: "temp", pickup: STRAY } },
     ],
     "48353": [{ gather: { id: 6392, map: KEEP } }],
   });
 
-  bot.questPlan(6863, {
+  if (!bot.quest(6863).done()) bot.questPlan(6863, {
     "48354": [
       { farm: { item: GUARD, monster: "Portal Guard", map: KEEP, source: "temp", pickup: GUARD } },
     ],
@@ -66,7 +66,7 @@ if (!bot.quest(LAST).done()) {
 
   // The portal itself is in the Timestream room, which is why the chapter's
   // last step travels out of the keep.
-  bot.questPlan(6864, {
+  if (!bot.quest(6864).done()) bot.questPlan(6864, {
     "48355": [{ gather: { id: 6393, map: STREAM } }],
   });
 

@@ -143,7 +143,7 @@ function necroU(): void {
     "8390": [{ gather: { id: 449, map: NECROU } }],
   });
 
-  bot.questPlan(
+  if (!bot.quest(1116).done()) bot.questPlan(
     1116,
     {
       "8392": [{ farm: { item: 8392, monster: "Doomwood Soldier", map: NECROU, source: "temp", pickup: 8392 } }],
@@ -166,7 +166,7 @@ function necroU(): void {
     "8398": [{ gather: { id: 453, map: NECROU } }],
   });
 
-  bot.questPlan(
+  if (!bot.quest(1120).done()) bot.questPlan(
     1120,
     {
       "8399": [{ farm: { item: 8399, monster: "Doomwood Soldier", map: NECROU, source: "temp", pickup: 8399 } }],
@@ -174,7 +174,7 @@ function necroU(): void {
     { choice: 0 }
   );
 
-  bot.questPlan(
+  if (!bot.quest(1121).done()) bot.questPlan(
     1121,
     {
       "8400": [{ gather: { id: 455, map: NECROU } }],

@@ -253,7 +253,7 @@
     "name": "Dragon of Time - Golden Blade of Fate",
     "desc": "The eleven-quest forge chain that pays the Golden Blade of Fate, 7718's first blade turn-in.",
     "autoload": null,
-    "sha256": "481a84fcc1775eacdc44b24c33fee7272b2bf7ee861d108faa20c69473b0824e"
+    "sha256": "28a8e329aa80fbb4c17e63cfef5e6c7d3950a88e56b73bbbe20124a450cd871e"
   },
   {
     "path": "bots/class/dragon-of-time/04-pink-blade-of-destruction.ts",
@@ -901,7 +901,7 @@
     "name": "Lacerate",
     "desc": "Unlock the Lacerate Forge weapon enhancement.",
     "autoload": null,
-    "sha256": "9bb5fbdb10bcf0178b88d24afde7212b9fc6fb8085fb38d90b555faf20a550b6"
+    "sha256": "7ad8d959d2275f3fdda9d565da02e332bd06cb5b6cb9b70726e4e2c300eafab0"
   },
   {
     "path": "bots/forge/03-cape-vainglory.ts",
@@ -1389,7 +1389,7 @@
     "name": "Yulgar Aria",
     "desc": "Complete the Yulgar Aria chapter of the Age of Ruin saga.",
     "autoload": null,
-    "sha256": "b02a9ac6ae215db7ba0564096c2c4cd9c11f7eb246d48ebc7df632a8344299c5"
+    "sha256": "c2ceb6a17fb41e6ec3b0265cd1685883fbf64295e12437e82b5e178919d9936a"
   },
   {
     "path": "bots/story/age-of-ruin/06-midnight-zone.ts",
@@ -1517,7 +1517,7 @@
     "name": "Chaos Saga - Escherion",
     "desc": "Complete the Escherion chapter of the Chaos Saga.",
     "autoload": null,
-    "sha256": "b8c3bf16bfa2ffdeaf969cc62417fbc6db7be976e7deb3f463b3060129dda8a5"
+    "sha256": "33b704c99a7714e27441348a8bf86cb6fdcec0b9530d0982a0316e33a5832e90"
   },
   {
     "path": "bots/story/chaos-lords/03-vath.ts",
@@ -1525,7 +1525,7 @@
     "name": "Chaos Saga - Vath",
     "desc": "Complete the Vath chapter of the Chaos Saga.",
     "autoload": null,
-    "sha256": "9bca8ec396a35fb7a35ef853b2f5ea8b7874999d04a333d98008b79667058c38"
+    "sha256": "c72c0ec60020484bd7918671cec3b0ba244a5c68be9a000ba0cf5eef1ddff8a5"
   },
   {
     "path": "bots/story/chaos-lords/04-kitsune.ts",
@@ -1541,7 +1541,7 @@
     "name": "Chaos Saga - Wolfwing",
     "desc": "Complete the Wolfwing chapter of the Chaos Saga.",
     "autoload": null,
-    "sha256": "b5b5534a8cb2a67bf221b522ac8fe9ff83c1fa19741f8e31f398da120d10229c"
+    "sha256": "8a3f54926e769b520ea7eec88437c3342534e6da899d2b51f52ce5c152134f8b"
   },
   {
     "path": "bots/story/chaos-lords/06-kimberly.ts",
@@ -1597,7 +1597,7 @@
     "name": "Chaos Saga - Xiang",
     "desc": "Complete the Xiang chapter of the Chaos Saga.",
     "autoload": null,
-    "sha256": "2cee20e365239e81d3b7a0c2b2a3b64cddb0f43e609979f8a0b41f4f8f7500d0"
+    "sha256": "9b82628b9af02110ca4ecd2c6c08366c83df0b02dcbe7f883580ff837d63cf34"
   },
   {
     "path": "bots/story/chaos-lords/13-alteon.ts",
@@ -1661,7 +1661,7 @@
     "name": "Doomwood - part one",
     "desc": "The whole of Doomwood part one in one run: Forest, Chopping Maul, Necro Tower, Necro U, Temple of the Light and the Mad Scientist's Lab, quests 1064-1170.",
     "autoload": null,
-    "sha256": "f1aa5ba7d72777da72d1c53863837040ae2a6dd70184770a1168bfe2387250c8"
+    "sha256": "72f3003642111bf219f7f4524cf3eb5c6149d665591538a304baa2406e82693a"
   },
   {
     "path": "bots/story/doomwood/02-doomwood-story.ts",
@@ -1709,7 +1709,7 @@
     "name": "Haku War",
     "desc": "Complete the Haku War chapter of the Dragons of Yokai saga.",
     "autoload": null,
-    "sha256": "98d38f92d83b16e82510e438400562ecb53325d0b992c82833b577bda07fed59"
+    "sha256": "5f8a43fc6c1e1dfc561376be49689dd55284785b4c692006b3899a39c8b3b2d6"
   },
   {
     "path": "bots/story/dragonfable-origins.ts",
@@ -1973,7 +1973,7 @@
     "name": "Shadows of Chaos - Chaos Amulet",
     "desc": "Complete the Chaos Amulet chapter: the Shadow Medals and Goldun.",
     "autoload": null,
-    "sha256": "1872f00413580a8511f965f8d8e00519c94d4a20494a28d8629069e32155e4b5"
+    "sha256": "3b832a33bb4f8ff3f058c3b8e534404afae51192f3e4daf7bfd118d190b4e08a"
   },
   {
     "path": "bots/story/shadows-of-chaos/03-laguna-beach.ts",
@@ -2045,7 +2045,7 @@
     "name": "Shadow War",
     "desc": "Complete Shadow War, the opening chapter of the Shadows of War saga: seven quests from the village defence to Malgor.",
     "autoload": null,
-    "sha256": "dfc4b6ce25eb4cc2c7b99731dcbb320552dd6411ffb5d158ae12c495b3b0584a"
+    "sha256": "0254683a54ed9f4ab496e47fa4d869ea5e37ccacf9620826c4bf9aa74fa3439d"
   },
   {
     "path": "bots/story/shadows-of-war/02-shadowlord-keep.ts",
@@ -2053,7 +2053,7 @@
     "name": "Shadowlord Keep",
     "desc": "Complete Shadowlord Keep, the second chapter of the Shadows of War saga: nine quests through the keep and out the portal.",
     "autoload": null,
-    "sha256": "ee56698e10af9fbc5943fb74333bbad2a4f70ad936fa2398731e99ee9612583c"
+    "sha256": "6fd4f0bb686fce1cd963c298945d407751ce66c8f0f2f6044863f9da5ace26a9"
   },
   {
     "path": "bots/story/shadows-of-war/03-timestream.ts",
@@ -2069,7 +2069,7 @@
     "name": "Granite Cove",
     "desc": "Complete Granite Cove, the fourth chapter of the Shadows of War saga: the disguise, the scavenger hunt and Pirate Queen Teja.",
     "autoload": null,
-    "sha256": "e168f75bf7a8bfb80490c9e8446ec42b2ea27278abcbf4d6c447bb79cb505642"
+    "sha256": "8f326b7c9476ad120a5b3d9f5f41ef018380d1944b5b38928f7172e6d588b528"
   },
   {
     "path": "bots/story/shadows-of-war/05-blacksea-keep.ts",
@@ -2077,7 +2077,7 @@
     "name": "Blacksea Keep",
     "desc": "Complete Blacksea Keep, the fifth chapter of the Shadows of War saga: keys, chests, the spell and First Mate Bloodbone.",
     "autoload": null,
-    "sha256": "e4b6043775ebedc93207b9c5f6abf5381ccb81ee5c6cc6100a1fab6e38a16a34"
+    "sha256": "1718ff0105e0c65591db841495acd097ecc550b7b9711ece69be206e69274d89"
   },
   {
     "path": "bots/story/shadows-of-war/06-junkhoard.ts",
@@ -2085,7 +2085,7 @@
     "name": "Junkhoard",
     "desc": "Complete Junkhoard, the sixth chapter of the Shadows of War saga: magpies, junk golems, the forge and Magpie Junk Heap.",
     "autoload": null,
-    "sha256": "3c7177c113765a6e52cff89a92f7277d6ddf07e5c900ec8d16f84575eac7402e"
+    "sha256": "196f56ca244ca131a77a741529aaf40bc36684d033383ec14caae9e07672e550"
   },
   {
     "path": "bots/story/shadows-of-war/07-junkheap.ts",
@@ -2093,7 +2093,7 @@
     "name": "Junkheap",
     "desc": "Complete Junkheap, the seventh chapter of the Shadows of War saga: the rifts, Niknak's rescue, the wounded and the portal home.",
     "autoload": null,
-    "sha256": "a2e71f2adfa063258fed96711bf5644b8f744ce0c96da2efa6fde836fab7fdc7"
+    "sha256": "a715d46e6331eac3bf8f44a7128eef265fb1370e2b22d066952bf7795ce13e28"
   },
   {
     "path": "bots/story/shadows-of-war/08-dark-ally.ts",

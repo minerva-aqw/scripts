@@ -30,21 +30,21 @@ function owned(id: number): boolean {
 if (owned(BLADE)) {
   bot.notify("Dragon of Time: Golden Blade of Fate already held");
 } else {
-  bot.questPlan(5669, {
+  if (!bot.quest(5669).done()) bot.questPlan(5669, {
     [String(FRAGMENTS)]: [
       { farm: { item: FRAGMENTS, monster: "Horc Tutor Trainer", map: "tutor", source: "temp" } },
     ],
   });
 
-  bot.questPlan(5670, {
+  if (!bot.quest(5670).done()) bot.questPlan(5670, {
     [String(COIN)]: [{ farm: { item: COIN, monster: "Piggy Drake", map: "prison", source: "temp" } }],
   });
 
-  bot.questPlan(5671, {
+  if (!bot.quest(5671).done()) bot.questPlan(5671, {
     [String(FEATHER)]: [{ farm: { item: FEATHER, monster: "Phedra", map: "lavarun", source: "temp" } }],
   });
 
-  bot.questPlan(5672, {
+  if (!bot.quest(5672).done()) bot.questPlan(5672, {
     [String(ARMOR_FRAGMENT)]: [
       {
         farm: {
@@ -57,27 +57,27 @@ if (owned(BLADE)) {
     ],
   });
 
-  bot.questPlan(5673, {
+  if (!bot.quest(5673).done()) bot.questPlan(5673, {
     [String(SCALES)]: [{ farm: { item: SCALES, monster: "Sketchy Frogzard", map: "j6" } }],
   });
 
-  bot.questPlan(5674, {
+  if (!bot.quest(5674).done()) bot.questPlan(5674, {
     [String(SCENT)]: [{ gather: { id: ORCPATH_OBJECT, map: "orcpath" } }],
   });
 
-  bot.questPlan(5675, {
+  if (!bot.quest(5675).done()) bot.questPlan(5675, {
     [String(SHARD)]: [{ farm: { item: SHARD, monster: "Red Dragon", map: "lair", source: "temp" } }],
   });
 
-  bot.questPlan(5676, {
+  if (!bot.quest(5676).done()) bot.questPlan(5676, {
     [String(SKULL)]: [{ gather: { id: WELL_OBJECT, map: "well" } }],
   });
 
-  bot.questPlan(5677, {
+  if (!bot.quest(5677).done()) bot.questPlan(5677, {
     [String(DUST)]: [{ farm: { item: DUST, monster: "GreenRat", map: "cellar" } }],
   });
 
-  bot.questPlan(5678, {
+  if (!bot.quest(5678).done()) bot.questPlan(5678, {
     [String(DARK_SPIRIT)]: [
       {
         farm: {
