@@ -1,0 +1,157 @@
+/// name: Throne of Darkness - ShatterGlass Maze
+/// desc: Scarletta's maze half: slot 211 rungs 1-16 in hedgemaze, the reflections, the goblins and the minotaur.
+
+const SLOT = 211;
+const MAP = "hedgemaze";
+const LAST = 16;
+
+// What one requirement wants and where it comes from. `item` is the requirement,
+// `mapItem` is a floor click, `monster` a name and `id` a map-instance id (the
+// reference's HuntMonsterMapID rooms, where the name alone picks the wrong
+// instance). Requirements are temp counters, so the registered sweep is what
+// hands the quest in.
+type Leg = {
+  item: number;
+  monster?: string;
+  id?: number;
+  mapItem?: number;
+  cell?: string;
+  timeout?: number;
+};
+type Rung = { quest: number; rung: number; legs: Leg[] };
+
+// Rungs in slot order, legs in requirement order (Story.PreLoad order in
+// CoreToD.ShatterGlassMaze).
+const RUNGS: Rung[] = [
+  {
+    quest: 5298,
+    rung: 1,
+    legs: [
+      { item: 36136, mapItem: 4678 },
+      { item: 36137, monster: "Knight's Reflection" },
+    ],
+  },
+  {
+    quest: 5299,
+    rung: 2,
+    legs: [
+      { item: 36138, mapItem: 4679 },
+      { item: 36139, monster: "Mirrored Shard" },
+      { item: 36140, id: 48 },
+      { item: 36141, id: 20 },
+    ],
+  },
+  { quest: 5300, rung: 3, legs: [{ item: 36142, monster: "Knight's Reflection" }] },
+  { quest: 5301, rung: 4, legs: [{ item: 36143, mapItem: 4680 }] },
+  { quest: 5302, rung: 5, legs: [{ item: 36144, monster: "Hedge Goblin" }] },
+  { quest: 5303, rung: 6, legs: [{ item: 36145, mapItem: 4681 }] },
+  { quest: 5304, rung: 7, legs: [{ item: 36146, monster: "Mirrored Shard" }] },
+  { quest: 5305, rung: 8, legs: [{ item: 36147, mapItem: 4682 }] },
+  { quest: 5306, rung: 9, legs: [{ item: 36148, monster: "Minotaur Prime", timeout: 900 }] },
+  { quest: 5307, rung: 10, legs: [{ item: 36149, mapItem: 4683 }] },
+  { quest: 5308, rung: 11, legs: [{ item: 36150, mapItem: 4684 }] },
+  { quest: 5309, rung: 12, legs: [{ item: 36151, mapItem: 4685 }] },
+  // Every monster of the maze's own room, not a named one.
+  { quest: 5310, rung: 13, legs: [{ item: 36152, monster: "*", cell: "r21" }] },
+  { quest: 5311, rung: 14, legs: [{ item: 36153, mapItem: 4686 }] },
+  { quest: 5312, rung: 15, legs: [{ item: 36154, monster: "Shattered Knight", timeout: 900 }] },
+  { quest: 5313, rung: 16, legs: [{ item: 36155, monster: "Resurrected Minotaur", timeout: 900 }] },
+];
+
+// Click rounds or farms one leg may take before it is called stuck.
+const ROUNDS = 25;
+
+function behind(rung: number): boolean {
+  return (bot.questValue(SLOT) as number) >= rung;
+}
+
+function requirement(quest: number, item: number): { have: number; need: number } {
+  const info = bot.quest(quest).info() as {
+    turnin?: Array<{ id?: number; need?: number; have?: number }>;
+  };
+  for (const entry of info.turnin || []) {
+    if (entry.id === item) {
+      const held = entry.have === undefined || entry.have < 0 ? 0 : entry.have;
+      return { have: held, need: entry.need || 1 };
+    }
+  }
+  return { have: 0, need: 1 };
+}
+
+function unsatisfied(quest: number): number {
+  const info = bot.quest(quest).info() as {
+    turnin?: Array<{ need?: number; have?: number }>;
+  };
+  let short = 0;
+  for (const entry of info.turnin || []) {
+    const held = entry.have === undefined || entry.have < 0 ? 0 : entry.have;
+    if (held < (entry.need || 1)) short += 1;
+  }
+  return short;
+}
+
+function fill(rung: Rung): void {
+  bot.travel(MAP);
+  bot.quest(rung.quest).accept();
+  for (const leg of rung.legs) {
+    const want = requirement(rung.quest, leg.item);
+    if (want.have >= want.need) continue;
+
+    if (leg.mapItem !== undefined) {
+      // A click fills whichever requirement its map item is bound to, so the
+      // quest's own count is what decides when to stop clicking.
+      let rounds = 0;
+      while (rounds < ROUNDS) {
+        const now = requirement(rung.quest, leg.item);
+        if (now.have >= now.need) break;
+        bot.mapItem(leg.mapItem);
+        rounds += 1;
+      }
+    } else {
+      bot.farm({
+        item: leg.item,
+        monster: leg.monster,
+        id: leg.id,
+        map: MAP,
+        cell: leg.cell,
+        source: "temp",
+        timeout: leg.timeout ?? 900,
+        noProgressTimeout: 0,
+      });
+    }
+
+    const after = requirement(rung.quest, leg.item);
+    if (after.have < after.need) {
+      stopRun(
+        "shatterglass maze: quest " +
+          rung.quest +
+          " still wants " +
+          leg.item +
+          " at " +
+          after.have +
+          "/" +
+          after.need +
+          (leg.mapItem !== undefined ? " from map item " + leg.mapItem : " from " + (leg.monster || "#" + leg.id))
+      );
+    }
+  }
+  if (unsatisfied(rung.quest) > 0) {
+    stopRun("shatterglass maze: quest " + rung.quest + " is handed in with requirements still short");
+  }
+  bot.quest(rung.quest).turnIn(0);
+}
+
+if (behind(LAST)) {
+  bot.notify("ShatterGlass Maze: already done (slot " + SLOT + " rung " + (bot.questValue(SLOT) as number) + ")");
+} else {
+  bot.notify("ShatterGlass Maze: from rung " + (bot.questValue(SLOT) as number) + " to " + LAST);
+  for (const rung of RUNGS) {
+    if (behind(rung.rung)) continue;
+    fill(rung);
+    if (!behind(rung.rung)) {
+      stopRun("shatterglass maze: rung " + rung.rung + " (quest " + rung.quest + ") did not advance the slot");
+    }
+    bot.notify("ShatterGlass Maze: rung " + rung.rung + " done");
+  }
+  bot.notify("ShatterGlass Maze: done — run 03-tower-of-mirrors.ts next");
+}

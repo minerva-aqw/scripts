@@ -576,6 +576,14 @@
     "sha256": "2b3cd1929e2b9785f8c4587bf55d38eec1a02280e30d24a46b2f7e2b487410a8"
   },
   {
+    "path": "bots/class/scarlet-sorceress.ts",
+    "kind": "bots",
+    "name": "Scarlet Sorceress",
+    "desc": "The Blood Sorceress drop in the Tower of Mirrors, ranked to 10, then quest 6236 to turn it into the Scarlet Sorceress.",
+    "autoload": null,
+    "sha256": "d141fae3264e11a7a325194416e5c56fd6d9776cb6b2c5a3e60a1d4be2cac160"
+  },
+  {
     "path": "bots/class/verus-doomknight/01-body-soul-and-domination.ts",
     "kind": "bots",
     "name": "Verus DoomKnight - Body, Soul and Domination",
@@ -2158,6 +2166,22 @@
     "desc": "Walk the ThirdSpell chain from Breakfast With... Brains? through Mother Knows The Sun for the Heart of the Sun. The two links after it are not walked: they spend the heart again.",
     "autoload": null,
     "sha256": "2f02f321ed7cfa5abbb318ccf9b2e331f1db9e8115bfac7a8c80cba042bdfef7"
+  },
+  {
+    "path": "bots/story/throne-of-darkness/02-shatterglass-maze.ts",
+    "kind": "bots",
+    "name": "Throne of Darkness - ShatterGlass Maze",
+    "desc": "Scarletta's maze half: slot 211 rungs 1-16 in hedgemaze, the reflections, the goblins and the minotaur.",
+    "autoload": null,
+    "sha256": "91fca743ae325e7e0215b71301dd58a4b91689bd891cd3c1f2b09a56b0a6ce9e"
+  },
+  {
+    "path": "bots/story/throne-of-darkness/03-tower-of-mirrors.ts",
+    "kind": "bots",
+    "name": "Throne of Darkness - Tower of Mirrors",
+    "desc": "Scarletta's tower half: slot 211 rungs 17-35 in towerofmirrors, the mirrors, the runway and the Groglurk that drops the Blood Sorceress.",
+    "autoload": null,
+    "sha256": "c203f8b41ebf37bc18b3fbdc1bbbcdd67848b0db959280e4f2710aae1815781a"
   },
   {
     "path": "bots/story/throne-of-darkness/castle-of-bones.ts",
