@@ -1931,9 +1931,9 @@
     "path": "bots/story/queen-of-monsters/01-celestial-realms.ts",
     "kind": "bots",
     "name": "Celestial Realm",
-    "desc": "Complete A Theft of Light, the opening chapter of the Queen of Monsters saga.",
+    "desc": "Complete A Theft of Light, the opening chapter of the Queen of Monsters saga: rungs 1 to 29 of slot 11.",
     "autoload": null,
-    "sha256": "b76e23869e4ed350789276f8c37e545fd5ac8605e1c7126b27a1429532af2b57"
+    "sha256": "d28b99cc3a0ea6c556eba2ba810849793e1558785164e5ca63de4de427e1646f"
   },
   {
     "path": "bots/story/queen-of-monsters/02-infernal-arena.ts",
@@ -1941,7 +1941,7 @@
     "name": "Infernal Arena",
     "desc": "Walk the Infernal Arena chain through Na'al, which unlocks the arena's merge shop; Deadly Duo is fought as ArchPaladin and the chain comes back as SwordMaster, or as the run's own class when either is not owned.",
     "autoload": null,
-    "sha256": "b64544f9c718c79a563f9a88fb2ab07bd5509e75022ff06a5c4b205d66e8886d"
+    "sha256": "1e9e4a7221df18210beea1fed63ce01b38f99c15cd8ba9e65f3b140570f25d35"
   },
   {
     "path": "bots/story/queen-of-monsters/03-celestial-arena.ts",
@@ -1949,7 +1949,7 @@
     "name": "Celestial Arena",
     "desc": "Walk the Celestial Arena chain through its arena B, C and D floors to Aranx, which unlocks the Celestial Challenger and Celestial Champion merge shops.",
     "autoload": null,
-    "sha256": "e1515a3654db7f81904922dc8e36ca72af1249bdeef27b177a929b9a118e32d6"
+    "sha256": "a8610022600dddc21778ddd0249ce4e337ba3d4882e336cb8498e56091550869"
   },
   {
     "path": "bots/story/shadowfalls-rise.ts",

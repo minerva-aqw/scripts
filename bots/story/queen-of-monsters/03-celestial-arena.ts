@@ -48,6 +48,11 @@ const STEPS: Step[] = [
 // The merge shops stay locked until the last link is done, so that is the guard.
 if (!bot.quest(LAST).done()) {
   for (const step of STEPS) {
+    // Slot 249 is one ladder of repeatables: no link ever reads as completed,
+    // so without this guard a second run restarts the story from 6013. `done()`
+    // is the ladder check — slot value at or past this link's rung.
+    if (bot.quest(step.quest).done()) continue;
+
     bot.questPlan(step.quest, {
       [String(step.item)]: [
         {

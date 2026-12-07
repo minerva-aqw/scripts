@@ -66,6 +66,12 @@ if (!bot.quest(LAST).done()) {
   const previous = (bot.me() as { class?: string }).class || "";
 
   for (const step of STEPS) {
+    // Every link is a repeatable on one slot ladder (519), so none of them ever
+    // reads as completed and a second run would walk the character back through
+    // the story from the first link. `done()` is the ladder itself - slot value
+    // at or past this quest's own rung - so a finished link is skipped.
+    if (bot.quest(step.quest).done()) continue;
+
     const duo = step.quest === DUO && !bot.quest(DUO).done();
     if (duo) equipClass(DUO_CLASS, previous);
 
