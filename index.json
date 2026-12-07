@@ -1240,6 +1240,14 @@
     "sha256": "995016d63937d1087b86e614e912987447be063be50309116e8e3599e22e5e82"
   },
   {
+    "path": "bots/rep/blade-of-awe.ts",
+    "kind": "bots",
+    "name": "Blade of Awe reputation",
+    "desc": "Farm the Blade of Awe faction to rank 10 by re-turning in Find the Hilt! on the Skeletal Vikings in the Castle Undead, after opening the quest chain.",
+    "autoload": null,
+    "sha256": "ecb44c3a4e10b2902138cd5a5d4d3ae83943d3b1fea3e16c387866191f7d9d47"
+  },
+  {
     "path": "bots/rep/chaos.ts",
     "kind": "bots",
     "name": "Chaos reputation",
