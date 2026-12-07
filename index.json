@@ -2275,9 +2275,9 @@
     "path": "classes/chaos-avenger/solo.ts",
     "kind": "classes",
     "name": "Chaos Avenger solo",
-    "desc": "Keep Siphon and Bulwark up, Flux on cooldown, and spend Fury Unleashed on a Ravaged target.",
+    "desc": "The 2-1-3-2-4-1-5-1 combo: Siphon, Greatsword, Flux, Siphon, Bulwark, Greatsword, Fury Unleashed, Greatsword, on repeat.",
     "autoload": "Chaos Avenger",
-    "sha256": "b81da91bc8c3dd0a9439232329110e6857cebe62b0947f1846de17e759aa7f37"
+    "sha256": "da3fc06537f6e6e436f33bfeb08dcefe46493f7e28950614d220e895245ebd9e"
   },
   {
     "path": "classes/chaos-slayer/berserker.ts",
