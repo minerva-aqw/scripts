@@ -19,6 +19,11 @@ const FLOORS = [
 
 for (const stage of FLOORS) {
   openQuestSlot("tower of doom", SLOT, TOP);
+  // Every floor is a rung of slot 159 and a repeatable, so none of them ever
+  // reads as completed: without this guard a restart walks back down the tower
+  // from Dread Klunk. `done()` is the ladder itself — slot value at or past this
+  // floor's own rung.
+  if (bot.quest(stage.quest).done()) continue;
   bot.questPlan(stage.quest, {
     [String(stage.item)]: [{
       farm: {

@@ -2197,7 +2197,7 @@
     "name": "Tower of Doom",
     "desc": "Climb the ten floors of the Tower of Doom story, one boss per floor.",
     "autoload": null,
-    "sha256": "2f0818e48fbb7c8e0f7ad7a597b8a6daf307d4c41f7612bba96eb722763b282b"
+    "sha256": "d9caf132e75b3b3e14ff0cdfd8fe7130fa76bee7f40bf1a13defd024e6b5107d"
   },
   {
     "path": "bots/story/xans-lair.ts",
