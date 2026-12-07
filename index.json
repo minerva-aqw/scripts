@@ -517,7 +517,7 @@
     "name": "Lord of Order - Steadfast Will",
     "desc": "Daily 4 of 10: quest 7159, four boss pieces from four maps.",
     "autoload": null,
-    "sha256": "c72d3d43ba3290689b6a3b98af6d28cbf8a8439801cc4297e226ba35b24a7937"
+    "sha256": "1c9c47e09eba4654aa19894324f75880081b2ed14b9abcd6578e8dd89bf371ce"
   },
   {
     "path": "bots/class/lord-of-order/05-strike-of-order.ts",
