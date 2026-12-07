@@ -1128,6 +1128,14 @@
     "sha256": "4325a8c156cf59b9e6d9e91bbdc50254211842563f0c4cc6150b1b90f15d19ab"
   },
   {
+    "path": "bots/items/envoy-of-kyanos.ts",
+    "kind": "bots",
+    "name": "Envoy of Kyanos",
+    "desc": "Farm the four icedungeon token tables and buy the Favored of Kyanos and Envoy of Kyanos armours from the Ice Dungeon shop.",
+    "autoload": null,
+    "sha256": "a7d4b2d4d1d245c107c1fbc6e2d3f9d11a54618728f59d4b7bb9b33bdafdeefc"
+  },
+  {
     "path": "bots/items/fortitude-hubris.ts",
     "kind": "bots",
     "name": "Fortitude and Hubris",
