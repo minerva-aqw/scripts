@@ -174,8 +174,14 @@ function fill(rung: Rung): void {
         rounds += 1;
       }
     } else {
+      // The gap is named, not implied: a farm with no `qty` learns its target from
+      // a *registered* quest's turn-in list, and these rungs are accepted by hand,
+      // so the engine had nothing to read and stopped after one kill — "still
+      // wants 36140 at 2/4" with the farm already reported done.
+      const gap = requirement(rung.quest, leg.item);
       bot.farm({
         item: leg.item,
+        qty: gap.need - gap.have,
         monster: leg.monster,
         id: leg.id,
         map: MAP,

@@ -2149,7 +2149,7 @@
     "name": "Summer 2015 - Terrarium",
     "desc": "The Terrarium half of the Collector saga: slot 54 rungs 1-10, from the desktop globe to the catapult climb, all in the one map.",
     "autoload": null,
-    "sha256": "eb28d69c85647f4c7806b2b181325f1dba464b585a89c1cc596c0a1825ae23cd"
+    "sha256": "ba7c08f5de657ad68cae6abd3f9f063e01579923e371b69413720bf97da83ed9"
   },
   {
     "path": "bots/story/summer/02-prehistoric-and-future.ts",
@@ -2157,7 +2157,7 @@
     "name": "Summer 2015 - Prehistoric and Future",
     "desc": "The second half of the Collector saga: slot 54 rungs 11-20, the dinosaurs in prehistoric and the aliens and the Collector in future.",
     "autoload": null,
-    "sha256": "18df7b00450f5dd4cf4ac553a4a41c22489fcd7a1d9c1e45a1e05a41fa895750"
+    "sha256": "dcd867e667d4cbb151b80c1f1ad25d5fd53ff419ca63b64a1e598072eda7ca9f"
   },
   {
     "path": "bots/story/thirdspell.ts",
@@ -2173,7 +2173,7 @@
     "name": "Throne of Darkness - ShatterGlass Maze",
     "desc": "Scarletta's maze half: slot 211 rungs 1-16 in hedgemaze, the reflections, the goblins and the minotaur.",
     "autoload": null,
-    "sha256": "91fca743ae325e7e0215b71301dd58a4b91689bd891cd3c1f2b09a56b0a6ce9e"
+    "sha256": "11b7a9573eb556adfe5dea3747d30c113d811f3e4f3a48771bb382b98cf84545"
   },
   {
     "path": "bots/story/throne-of-darkness/03-tower-of-mirrors.ts",
@@ -2181,7 +2181,7 @@
     "name": "Throne of Darkness - Tower of Mirrors",
     "desc": "Scarletta's tower half: slot 211 rungs 17-35 in towerofmirrors, the mirrors, the runway and the Groglurk that drops the Blood Sorceress.",
     "autoload": null,
-    "sha256": "c203f8b41ebf37bc18b3fbdc1bbbcdd67848b0db959280e4f2710aae1815781a"
+    "sha256": "bd816d13aa2fd3fb84b614ac9e2969c3cd880d848e23bf96c6a2ce14c403c486"
   },
   {
     "path": "bots/story/throne-of-darkness/castle-of-bones.ts",
