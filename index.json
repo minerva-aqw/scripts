@@ -469,7 +469,7 @@
     "name": "Legion Revenant - Fealty 2",
     "desc": "Six Conquest Wreaths: quest 6898's ten cohort kills, four hundred of each, six times over.",
     "autoload": null,
-    "sha256": "5fbbe4e73593bbb42356879037d3afbb05a1d62b1f3d32bc3dacbe1085603036"
+    "sha256": "0b8a0cdd02ffb5a51a6c69ea5e5b1fc403f1cea8be418303a1e39247fe19ae85"
   },
   {
     "path": "bots/class/legion-revenant/03-fealty-3.ts",
