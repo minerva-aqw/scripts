@@ -1142,6 +1142,20 @@ const GBOT_STATEMENTS: Record<string, GbotStep> = {
     gbotItem(gbotValue(step.Value1, "")).banked !== "present",
     pc,
   ),
+  // Grimoire's `Player.House.ContainsItem`. The house is one of the scopes the
+  // client's own lookup walks (`items` -> `houseitems` -> `tempitems` -> bank),
+  // so a house item reads as `present` here — the build has no house-only
+  // query. That makes this "owned, house included": it can fire the skip on an
+  // item sitting in the bag, and it never misses one standing in the house,
+  // which is the direction a guard like this is asked to be wrong in.
+  CmdInHouse: (step, pc) => gbotGuard(
+    gbotHolds(gbotItem(gbotValue(step.Value1, "")), step.Value2),
+    pc,
+  ),
+  CmdNotInHouse: (step, pc) => gbotGuard(
+    !gbotHolds(gbotItem(gbotValue(step.Value1, "")), step.Value2),
+    pc,
+  ),
   CmdQuestInProgress: (step, pc) => gbotGuard(
     gbotQuest(gbotQuestId(step)).active() === true,
     pc,
