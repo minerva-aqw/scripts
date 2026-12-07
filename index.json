@@ -2136,6 +2136,14 @@
     "sha256": "a8a2cc8b7a54260c937f9ef5ce267441f25aee4e5353bc515ebd68b3cd9a30e2"
   },
   {
+    "path": "bots/story/summer/01-terrarium.ts",
+    "kind": "bots",
+    "name": "Summer 2015 - Terrarium",
+    "desc": "The Terrarium half of the Collector saga: slot 54 rungs 1-10, from the desktop globe to the catapult climb, all in the one map.",
+    "autoload": null,
+    "sha256": "eb28d69c85647f4c7806b2b181325f1dba464b585a89c1cc596c0a1825ae23cd"
+  },
+  {
     "path": "bots/story/thirdspell.ts",
     "kind": "bots",
     "name": "ThirdSpell",
