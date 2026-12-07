@@ -13,6 +13,9 @@
 //   `.forEach(…)`, …): the engine suspends the script's own frame, and a
 //   callback frame cannot be suspended, so such a call throws
 //   `this call cannot be suspended` after the run has started
+// - every file parses: the engine parses the shipped text with its own JS
+//   parser and a file that does not parse is a bot that cannot start at all
+//   (the phone reports it as `INTERNAL · expecting '{'` at file:line:col)
 // - every classes/ file defines `function policy(s)`
 // - index.json matches the tree (same bytes gen-index would write)
 
@@ -447,6 +450,25 @@ function main(): void {
 
   const libEntry = entries.find((entry) => entry.path === "lib/bot.ts");
   const table = libEntry ? botTable(libEntry.src) : new Map();
+
+  // A syntax error is fatal in a way no later rule can be: the run dies at load
+  // with `INTERNAL · expecting '{'` and nothing in the file ever runs. Bun's own
+  // parser is the cheapest gate that sees it, and it sees the shapes a hand scan
+  // does not - `String(id): [...]` as an object key parses as far as a reader
+  // is concerned and is not JavaScript.
+  const transpiler = new Bun.Transpiler({ loader: "ts" });
+  for (const entry of entries) {
+    try {
+      transpiler.transformSync(entry.src);
+    } catch (error) {
+      const message = String((error as Error).message).split("\n")[0];
+      failures.push({
+        path: entry.path,
+        line: null,
+        message: `does not parse (${message}) - the bot would stop at load`,
+      });
+    }
+  }
 
   // Every lib file is loaded before the entry and shares its scope.
   const libNames = new Map<string, string>();

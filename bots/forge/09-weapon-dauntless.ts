@@ -18,8 +18,9 @@ const MALGOR_INSIGNIA = 77089;
 const TYNDARIUS_INSIGNIA = 62880;
 const MALGOR_BUY = 20;
 const TYNDARIUS_BUY = 20;
-const MALGOR_QUEST = 5;
-const TYNDARIUS_QUEST = 10;
+// What one tetra merge row asks for, in insignias.
+const MALGOR_INSIGNIA_NEED = 5;
+const TYNDARIUS_INSIGNIA_NEED = 10;
 
 // The blade: twenty Elemental Cores first, then the sword the shadowgrove Titan
 // drops. Quest 9126 pays one core a turn-in off three manacradle monsters.
@@ -222,8 +223,8 @@ if (bot.quest(QUEST).done()) {
   // The hand-in's own two requirements, on top of the two rows the buys above
   // already paid.
   for (const insignia of [
-    { item: MALGOR_INSIGNIA, name: "Malgor Insignia", need: MALGOR_QUEST },
-    { item: TYNDARIUS_INSIGNIA, name: "Avatar Tyndarius Insignia", need: TYNDARIUS_QUEST },
+    { item: MALGOR_INSIGNIA, name: "Malgor Insignia", need: MALGOR_INSIGNIA_NEED },
+    { item: TYNDARIUS_INSIGNIA, name: "Avatar Tyndarius Insignia", need: TYNDARIUS_INSIGNIA_NEED },
   ]) {
     const ready = bot.ensureItemState(insignia.item, insignia.need) as {
       ok: boolean;

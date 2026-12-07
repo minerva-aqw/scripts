@@ -171,8 +171,8 @@ if (owns(CLASS)) {
     bot.questPlan(
       HOLLY_QUEST,
       {
-        String(ELEMENTAL_ICE): [{ farm: { item: ELEMENTAL_ICE, monster: "Snow Golem", map: HOLLY_MAP, source: "temp" } }],
-        String(FROSTVALE_HOLLY): [{ gather: { id: HOLLY_MAP_ITEM, map: HOLLY_MAP } }],
+        [String(ELEMENTAL_ICE)]: [{ farm: { item: ELEMENTAL_ICE, monster: "Snow Golem", map: HOLLY_MAP, source: "temp" } }],
+        [String(FROSTVALE_HOLLY)]: [{ gather: { id: HOLLY_MAP_ITEM, map: HOLLY_MAP } }],
       },
       { choice: 0 }
     );

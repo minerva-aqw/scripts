@@ -100,7 +100,6 @@ function takeFragments(): void {
   } finally {
     bot.quest.unregister([QUEST]);
   }
-  }
 }
 
 function buyRelic(): void {

@@ -357,7 +357,7 @@
     "name": "Frostval Barbarian",
     "desc": "The Frostvale class: six pieces into one quest, and the Crypto Token daily that gates the Infernal Ice Heart.",
     "autoload": null,
-    "sha256": "590567019bcca03c295d439d20707d9068e4b5b14a9db2ec7167f05f60d00912"
+    "sha256": "795c46fd4f06f83fadda10cef6e1a31d84acf93800d0d227629907f2fd666a6d"
   },
   {
     "path": "bots/class/kathool-adept/01-ka-prerequisites.ts",
@@ -1021,7 +1021,7 @@
     "name": "Dauntless",
     "desc": "Unlock the Dauntless forge weapon enhancement: the Malgor set quest 9172 accepts only when owned, the ShadowFlame blade built off twenty elemental cores, and the thirty-five ultra insignias the set and the hand-in spend.",
     "autoload": null,
-    "sha256": "14480cb29785bb735e1bd091d4ef1b5ba004ce771fdfc7309460ed9107d87294"
+    "sha256": "67876b6d53ae516f4c1a88f3f94745adc56cd494a625bc7383a83eba006119ff"
   },
   {
     "path": "bots/forge/10-weapon-ravenous.ts",
@@ -1069,7 +1069,7 @@
     "name": "Helm of Awe",
     "desc": "Farm ten Helm Fragments off Undead Raxgore in doomvaultb and buy the Helm Relic and Helm of Awe at shop 1129 in museum. Members take the Legendary tier (4175), others the Armor of Awe tier (4177); both need Blade of Awe rank 10.",
     "autoload": null,
-    "sha256": "c97981b534c9c96a2da7d4b6c62aa460c1f28fc29454e528b7f326433029937c"
+    "sha256": "9d8f5545b07876b76f55ba392d48455fbd18616832fc7815fc6708f89f283194"
   },
   {
     "path": "bots/items/awescended.ts",
