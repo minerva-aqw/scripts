@@ -2144,6 +2144,14 @@
     "sha256": "eb28d69c85647f4c7806b2b181325f1dba464b585a89c1cc596c0a1825ae23cd"
   },
   {
+    "path": "bots/story/summer/02-prehistoric.ts",
+    "kind": "bots",
+    "name": "Summer 2015 - Prehistoric and Future",
+    "desc": "The second half of the Collector saga: slot 54 rungs 11-20, the dinosaurs in prehistoric and the aliens and the Collector in future.",
+    "autoload": null,
+    "sha256": "18df7b00450f5dd4cf4ac553a4a41c22489fcd7a1d9c1e45a1e05a41fa895750"
+  },
+  {
     "path": "bots/story/thirdspell.ts",
     "kind": "bots",
     "name": "ThirdSpell",
