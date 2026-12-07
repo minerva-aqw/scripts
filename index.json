@@ -2520,6 +2520,14 @@
     "sha256": "c181f69e53abcb42542ab20173f501b3b9b5f9e71ef1515ecbcbfceb35f829f0"
   },
   {
+    "path": "classes/oracle/farm.ts",
+    "kind": "classes",
+    "name": "Oracle farm",
+    "desc": "Foresight's crit window and Foretell's Shared Link kept up, Edited Timeline on cooldown, and Group Divination only when the bar is low \u2014 its random judgment can be a debuff.",
+    "autoload": "Oracle",
+    "sha256": "07e09e462a310d885b836b88e663f48995bdf4d575c4342a74a76df6de0155fa"
+  },
+  {
     "path": "classes/pyromancer/pyromancer.ts",
     "kind": "classes",
     "name": "Pyromancer farm",
