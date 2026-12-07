@@ -10,67 +10,67 @@ if (!bot.quest(8687).done()) {
 }
 
 if (!bot.quest(LAST).done()) {
-  bot.questPlan(8723, {
+  if (!bot.quest(8723).done()) bot.questPlan(8723, {
     "70946": [
       { gather: { id: 10289, map: "theworld", qty: 1 } },
     ],
   });
 
-  bot.questPlan(8724, {
+  if (!bot.quest(8724).done()) bot.questPlan(8724, {
     "70947": [
       { farm: { item: 70947, monster: "Nothingness", map: "theworld", source: "temp" } },
     ],
   });
 
-  bot.questPlan(8725, {
+  if (!bot.quest(8725).done()) bot.questPlan(8725, {
     "70948": [
       { farm: { item: 70948, monster: "Re", map: "theworld", timeout: 1800, source: "temp" } },
     ],
   });
 
-  bot.questPlan(8726, {
+  if (!bot.quest(8726).done()) bot.questPlan(8726, {
     "70949": [
       { farm: { item: 70949, monster: "Fa", map: "theworld", timeout: 1800, source: "temp" } },
     ],
   });
 
-  bot.questPlan(8727, {
+  if (!bot.quest(8727).done()) bot.questPlan(8727, {
     "70950": [
       { farm: { item: 70950, monster: "Ti", map: "theworld", timeout: 1800, source: "temp" } },
     ],
   });
 
-  bot.questPlan(8728, {
+  if (!bot.quest(8728).done()) bot.questPlan(8728, {
     "70951": [
       { farm: { item: 70951, monster: "So", map: "theworld", timeout: 1800, source: "temp" } },
     ],
   });
 
-  bot.questPlan(8729, {
+  if (!bot.quest(8729).done()) bot.questPlan(8729, {
     "70952": [
       { farm: { item: 70952, monster: "Nothingness", map: "theworld", source: "temp" } },
     ],
   });
 
-  bot.questPlan(8730, {
+  if (!bot.quest(8730).done()) bot.questPlan(8730, {
     "70953": [
       { farm: { item: 70953, monster: "So", map: "theworld", timeout: 1800, source: "temp" } },
     ],
   });
 
-  bot.questPlan(8731, {
+  if (!bot.quest(8731).done()) bot.questPlan(8731, {
     "70954": [
       { farm: { item: 70954, monster: "So", map: "theworld", timeout: 1800, source: "temp" } },
     ],
   });
 
-  bot.questPlan(8732, {
+  if (!bot.quest(8732).done()) bot.questPlan(8732, {
     "70955": [
       { farm: { item: 70955, monster: "Darkon", map: "theworld", timeout: 1800, source: "temp" } },
     ],
   });
 
-  bot.questPlan(8733, {
+  if (!bot.quest(8733).done()) bot.questPlan(8733, {
     "70956": [
       { farm: { item: 70956, monster: "Encore Darkon", map: "theworld", timeout: 1800, source: "temp" } },
     ],

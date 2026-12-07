@@ -94,8 +94,7 @@ if (owned(BLADE)) {
   // The last step is one yulgar map object, and the blade is the quest's reward.
   // 5679 is repeatable and its slot reads the chain rather than the blade, so it
   // runs whenever the bag is short instead of trusting done().
-  bot.questPlan(
-    LAST,
+  if (!bot.quest(LAST).done()) bot.questPlan(LAST,
     { [String(STRANGER)]: [{ gather: { id: YULGAR_OBJECT, map: "yulgar" } }] },
     { choice: 0 }
   );

@@ -14,8 +14,7 @@ const MALGOR = 48274;
 // Slot 304 1-7. Three of the quests pay equipment rows rather than a fixed
 // reward, so the turn-in names the first one.
 if (!bot.quest(LAST).done()) {
-  if (!bot.quest(6846).done()) bot.questPlan(
-    6846,
+  if (!bot.quest(6846).done()) bot.questPlan(6846,
     {
       "48269": [
         { farm: { item: MEDAL, monster: "Shadowflame Slasher", map: WAR, source: "temp", pickup: MEDAL } },
@@ -24,16 +23,14 @@ if (!bot.quest(LAST).done()) {
     { choice: 0 }
   );
 
-  if (!bot.quest(6847).done()) bot.questPlan(
-    6847,
+  if (!bot.quest(6847).done()) bot.questPlan(6847,
     {
       "48270": [{ farm: { item: OIL, monster: "Seed Spitter", map: WAR, source: "temp", pickup: OIL } }],
     },
     { choice: 0 }
   );
 
-  if (!bot.quest(6848).done()) bot.questPlan(
-    6848,
+  if (!bot.quest(6848).done()) bot.questPlan(6848,
     {
       "48271": [
         { farm: { item: MEGA, monster: "Shadowflame Slasher", map: WAR, source: "temp", pickup: MEGA } },
@@ -42,8 +39,7 @@ if (!bot.quest(LAST).done()) {
     { choice: 0 }
   );
 
-  if (!bot.quest(6849).done()) bot.questPlan(
-    6849,
+  if (!bot.quest(6849).done()) bot.questPlan(6849,
     {
       "48272": [{ farm: { item: SAMPLES, monster: "Umbral Goo", map: WAR, source: "temp", pickup: SAMPLES } }],
     },
@@ -51,8 +47,7 @@ if (!bot.quest(LAST).done()) {
   );
 
   // Same medal as 6846, off whatever stands in the village's second room.
-  if (!bot.quest(6850).done()) bot.questPlan(
-    6850,
+  if (!bot.quest(6850).done()) bot.questPlan(6850,
     {
       "48269": [
         { farm: { item: MEDAL, monster: "*", cell: "r2", map: WAR, source: "temp", pickup: MEDAL } },
@@ -61,8 +56,7 @@ if (!bot.quest(LAST).done()) {
     { choice: 0 }
   );
 
-  if (!bot.quest(6851).done()) bot.questPlan(
-    6851,
+  if (!bot.quest(6851).done()) bot.questPlan(6851,
     {
       "48273": [
         { farm: { item: CLUE, monster: "Shadowflame Scout", map: WAR, source: "temp", pickup: CLUE } },

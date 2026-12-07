@@ -181,7 +181,7 @@
     "name": "Arcana Invoker - The Class",
     "desc": "The five Arcana Particle quests 9693-9697 and the class at shop 2436 in arcana. Needs every card merged first.",
     "autoload": null,
-    "sha256": "a59d04f3f7ebfc0af00c6f55a5f8345f6f5c2cf9d6b513df0b4bf9a404ba520e"
+    "sha256": "cf662e5c5a80a64625f4dbd7662c5bcba39b190b9affa197776f42edf8d17661"
   },
   {
     "path": "bots/class/arch-doomknight.ts",
@@ -253,7 +253,7 @@
     "name": "Dragon of Time - Golden Blade of Fate",
     "desc": "The eleven-quest forge chain that pays the Golden Blade of Fate, 7718's first blade turn-in.",
     "autoload": null,
-    "sha256": "28a8e329aa80fbb4c17e63cfef5e6c7d3950a88e56b73bbbe20124a450cd871e"
+    "sha256": "8098bab5d5f04d6264758368cccd253a074f9e34bb3ab7be9a081d8205b01d84"
   },
   {
     "path": "bots/class/dragon-of-time/04-pink-blade-of-destruction.ts",
@@ -1373,7 +1373,7 @@
     "name": "Ashray Village",
     "desc": "Complete the Ashray Village chapter of the Age of Ruin saga.",
     "autoload": null,
-    "sha256": "c12378ee35d2a68bfef5383190ae086fa7e770845fea6bf22a74d37e7b669d12"
+    "sha256": "543f5b52ece9090b86ee2bdea82ae7e7b60823238ea2478002849c1a65f00b00"
   },
   {
     "path": "bots/story/age-of-ruin/03-sunlight-zone.ts",
@@ -1381,7 +1381,7 @@
     "name": "Sunlight Zone",
     "desc": "Complete the Sunlight Zone chapter of the Age of Ruin saga.",
     "autoload": null,
-    "sha256": "f05f3f2ceb868411c0f2ef321ff4c0168c7e015abea0abe9d0a8aedabb8762b4"
+    "sha256": "60da5c25eae620b95cea1e12b553ec1dbbd363fffa9fee8969c9772cd0efed4f"
   },
   {
     "path": "bots/story/age-of-ruin/04-twilight-zone.ts",
@@ -1389,7 +1389,7 @@
     "name": "Twilight Zone",
     "desc": "Complete the Twilight Zone chapter of the Age of Ruin saga.",
     "autoload": null,
-    "sha256": "8a03cb9d5e2aee3a1a7737e3ca0255818a26dcf94ebd0e30f49703bf334aa8f3"
+    "sha256": "15ee235aab2036432f7bdc76ef08c527283794062026ade95910977e094b0767"
   },
   {
     "path": "bots/story/age-of-ruin/05-yulgar-aria.ts",
@@ -1397,7 +1397,7 @@
     "name": "Yulgar Aria",
     "desc": "Complete the Yulgar Aria chapter of the Age of Ruin saga.",
     "autoload": null,
-    "sha256": "c2ceb6a17fb41e6ec3b0265cd1685883fbf64295e12437e82b5e178919d9936a"
+    "sha256": "3ead53d5ceaefc906ff7368bd787d16307ec4fe6dc96ba17b8efedf1a6bf9a18"
   },
   {
     "path": "bots/story/age-of-ruin/06-midnight-zone.ts",
@@ -1405,7 +1405,7 @@
     "name": "Midnight Zone",
     "desc": "Complete the Midnight Zone chapter of the Age of Ruin saga.",
     "autoload": null,
-    "sha256": "6ea50b4c369032ddd895de821c8d84a15f759a467665505bb75cd05f0ce282bd"
+    "sha256": "0239732d04d6ca3be0fa0e3c2287dc579c3d922118cf3743f87b2d47c1c1bc07"
   },
   {
     "path": "bots/story/age-of-ruin/07-abyssal-zone.ts",
@@ -1413,7 +1413,7 @@
     "name": "Abyssal Zone",
     "desc": "Complete the Abyssal Zone chapter of the Age of Ruin saga.",
     "autoload": null,
-    "sha256": "9e5c0c1b93dca7ed53f0738be19e77e3144e9f6d098e6482fdc67449e2867004"
+    "sha256": "51a4fc62a936cef789bd269b15ecf6fed2594c0e889e22c5c312a4b79dd996d5"
   },
   {
     "path": "bots/story/age-of-ruin/08-deep-water.ts",
@@ -1421,7 +1421,7 @@
     "name": "Deep Water",
     "desc": "Complete the Deep Water chapter of the Age of Ruin saga.",
     "autoload": null,
-    "sha256": "f49f70333db90e0315aef872bf24cadd585b0137a22de862a93ab048c0d68596"
+    "sha256": "0cb7cd865ff39556e06e891daae7470030c5c065231ba2f47ce8d35f350bc032"
   },
   {
     "path": "bots/story/age-of-ruin/09-sea-voice.ts",
@@ -1437,7 +1437,7 @@
     "name": "Balemorale",
     "desc": "Complete the Balemorale chapter of the Age of Ruin saga.",
     "autoload": null,
-    "sha256": "55c5d5a7adedc301f2996a681ac0d9369981227d2702707bdf658796ceae3844"
+    "sha256": "ae1bf1c70d035a4192bc4080036b0514279769ba4220d508e85bbb2628f2ea05"
   },
   {
     "path": "bots/story/age-of-ruin/11-castle-eblana.ts",
@@ -1445,7 +1445,7 @@
     "name": "Castle Eblana",
     "desc": "Complete the Castle Eblana chapter of the Age of Ruin saga.",
     "autoload": null,
-    "sha256": "1dd5b07aefe76ec55cc26a2799229e1a533f16069a616e354bd511fb0e0f4d45"
+    "sha256": "01350c5ea7c369ac560407bf152de9a1b573c0108abfda91deee6dc9958b9714"
   },
   {
     "path": "bots/story/age-of-ruin/12-loughshine.ts",
@@ -1453,7 +1453,7 @@
     "name": "Loughshine",
     "desc": "Complete the Loughshine chapter of the Age of Ruin saga.",
     "autoload": null,
-    "sha256": "85a53eb245f5279e545c39caa5b4ac7dc6a651187f727c824d146ba536b82750"
+    "sha256": "cb0044406b434467dcec0ef491a9f1f2b570bcf8633f76b97312df7eee3d3a3e"
   },
   {
     "path": "bots/story/age-of-ruin/13-naoise-grave.ts",
@@ -1461,7 +1461,7 @@
     "name": "Naoise Grave",
     "desc": "Complete the Naoise Grave chapter of the Age of Ruin saga.",
     "autoload": null,
-    "sha256": "fdcd6ab8729641cf088fb4a8648fef9046dd0c9c8670027e1615c53379d1d261"
+    "sha256": "fab7f7dbc42060119802a80251f4d582d9b550064f630fdace231ac990a231a4"
   },
   {
     "path": "bots/story/age-of-ruin/14-lia-tara-hill.ts",
@@ -1469,7 +1469,7 @@
     "name": "Lia Tara Hill",
     "desc": "Complete the Lia Tara Hill chapter of the Age of Ruin saga.",
     "autoload": null,
-    "sha256": "44e66caa8cc084f5860cc91278f527e33cfd74bf8e36b7465151d61733536626"
+    "sha256": "f7ddc78d1cd22908ac492ce4c6445d282045d83f2279e0adffa6edee6b1691db"
   },
   {
     "path": "bots/story/age-of-ruin/15-castle-gaheris.ts",
@@ -1477,7 +1477,7 @@
     "name": "Castle Gaheris",
     "desc": "Complete the Castle Gaheris chapter of the Age of Ruin saga.",
     "autoload": null,
-    "sha256": "3d8564f95e238a35e9313864f4206c7d90384035e36ec7fabd6d8a8e2831ba72"
+    "sha256": "744cebd8542fe320a0958ee3f1d9ea0bf045f93743efeb8719ec5d00024bd42d"
   },
   {
     "path": "bots/story/age-of-ruin/16-cold-thunder.ts",
@@ -1541,7 +1541,7 @@
     "name": "Chaos Saga - Kitsune",
     "desc": "Complete the Kitsune chapter of the Chaos Saga.",
     "autoload": null,
-    "sha256": "91895ae136ea89edecabfd46e1526c19c9f0be808774fdface95bffb28774c46"
+    "sha256": "c152d3d1cca8318ac836f0cae630da19ec8d9d7714b4ca2cc0bd2186e5ef0d13"
   },
   {
     "path": "bots/story/chaos-lords/05-wolfwing.ts",
@@ -1565,7 +1565,7 @@
     "name": "Chaos Saga - Ledgermayne",
     "desc": "Complete the Ledgermayne chapter of the Chaos Saga.",
     "autoload": null,
-    "sha256": "6c164c05c591c6c6559e620d7274995a9000d32ac75bc13e9afbd9e71a48bd70"
+    "sha256": "ad9782269122e965ce6bea3cce687b8fb97763a62bd59a2c6e97a8b1a40028cd"
   },
   {
     "path": "bots/story/chaos-lords/08-tibicenas.ts",
@@ -1573,7 +1573,7 @@
     "name": "Chaos Saga - Tibicenas",
     "desc": "Complete the Tibicenas chapter of the Chaos Saga.",
     "autoload": null,
-    "sha256": "4280c18c12e12f6fb156850fcb10a6c4ac32f96ba629524553be8c39051af00c"
+    "sha256": "906d9820324a6c31950fb252aa64ed36d2adef5133d66e0ea93bcd89bc795149"
   },
   {
     "path": "bots/story/chaos-lords/09-khasaanda-horc.ts",
@@ -1581,7 +1581,7 @@
     "name": "Chaos Saga - Khasaanda (Horc path)",
     "desc": "Complete the Khasaanda chapter of the Chaos Saga along the Horc path.",
     "autoload": null,
-    "sha256": "057cb15fa0b0f36ee75e21d84eceb3e0ff5ed86ec2d66c34dba63f9b473427e5"
+    "sha256": "ac6a3834cad622fd227ec65a221384a43a7bae88811192eceda3fa76177a9011"
   },
   {
     "path": "bots/story/chaos-lords/10-iadoa.ts",
@@ -1629,7 +1629,7 @@
     "name": "Chaos Saga - Khasaanda (Troll path)",
     "desc": "Complete the alternate Khasaanda path of the Chaos Saga, along the Troll side.",
     "autoload": null,
-    "sha256": "f759fbd2cdae040f306993dc66282220c98fa72074e4054b5c5d83e4ae7ca64e"
+    "sha256": "dfb574f4b5d9e730cf89e1df9fba34c8df49aca6e8ff97c6530dba54202dcaff"
   },
   {
     "path": "bots/story/chaos-lords/16-extra.ts",
@@ -1637,7 +1637,7 @@
     "name": "Chaos Saga - Chaos Saga Extra",
     "desc": "Complete the Falconreach Tower epilogue of the Chaos Saga.",
     "autoload": null,
-    "sha256": "12ee37b1d5072ed7c25bcb341231c2779b53567edae8abb5c99c56f3c7302589"
+    "sha256": "bc71c06244ff83019486dea0c84df5ce44f4d31a32cd9f0bca4d1ddc4f7bd701"
   },
   {
     "path": "bots/story/djinn-gate/01-recovery.ts",
@@ -1677,7 +1677,7 @@
     "name": "Doomwood - part two",
     "desc": "The whole of Doomwood part two in one run: the Necropolis Dungeon descent and the Necropolis Cavern, quests 2044-2077.",
     "autoload": null,
-    "sha256": "d91c42b683a2e6db54c230e372e60b994ef2d8bc41c4d88999b5fec87d6ba4f6"
+    "sha256": "84d851c1e1e7e5e582d2038646e4f8032fc055dfcb9379d2791a8c15c852e9ae"
   },
   {
     "path": "bots/story/doomwood/03-doomwood-story.ts",
@@ -1693,7 +1693,7 @@
     "name": "Yokai Pirate",
     "desc": "Complete the Yokai Pirate chapter of the Dragons of Yokai saga.",
     "autoload": null,
-    "sha256": "c1e5071a9e19f9df1d5410d0ae62d3b889bbfa42df1c79433687f3e86aaeec5d"
+    "sha256": "48162f529d448b50293e2243b81cbfb89917f106c8dcc0ae2951162a30773114"
   },
   {
     "path": "bots/story/dragon-of-yokai/02-yokai-treasure.ts",
@@ -1701,7 +1701,7 @@
     "name": "Yokai Treasure",
     "desc": "Complete the Yokai Treasure chapter of the Dragons of Yokai saga.",
     "autoload": null,
-    "sha256": "bb6e473f9b114f9704d81eb994ae41d1957c74f90fd6f964bf64cc334dbe896e"
+    "sha256": "b9e0f216ec21a034e0412544c5c441c09444bc985b13ad7abca32b85ca84aeec"
   },
   {
     "path": "bots/story/dragon-of-yokai/03-haku-village.ts",
@@ -1709,7 +1709,7 @@
     "name": "Haku Village",
     "desc": "Complete the Haku Village chapter of the Dragons of Yokai saga.",
     "autoload": null,
-    "sha256": "de2629b0fb6ccdec68eae1fb9671a20e372f39bdf27b913cf118e27638eaff78"
+    "sha256": "12f2249af4dee9abae02597a8ef0d1ab543f4347d2c0d2ef5eed099f27a6a100"
   },
   {
     "path": "bots/story/dragon-of-yokai/04-haku-war.ts",
@@ -1717,7 +1717,7 @@
     "name": "Haku War",
     "desc": "Complete the Haku War chapter of the Dragons of Yokai saga.",
     "autoload": null,
-    "sha256": "5f8a43fc6c1e1dfc561376be49689dd55284785b4c692006b3899a39c8b3b2d6"
+    "sha256": "97203813f3e11672f83f704488d369d4cac512bf66f34f66f02cf542117c24ff"
   },
   {
     "path": "bots/story/dragonfable-origins.ts",
@@ -1733,7 +1733,7 @@
     "name": "Elegy of Madness - 01 Eridani",
     "desc": "Complete the Eridani chapter of the Elegy of Madness saga.",
     "autoload": null,
-    "sha256": "7b209d6d608278863c8f247a72cbb3294fdd1302ce586e71700249dc647e9d67"
+    "sha256": "04470e59f40a67e126b7fb98dfd9356a05bbad26bcfb877e4480f7b525521db9"
   },
   {
     "path": "bots/story/elegy-of-madness/02-astravia.ts",
@@ -1741,7 +1741,7 @@
     "name": "Elegy of Madness - 02 Astravia",
     "desc": "Complete the Astravia chapter of the Elegy of Madness saga.",
     "autoload": null,
-    "sha256": "463e2923a2e8f8d5259b4e3c4361046fff89ff494ac9184a0efeb1b07ebb3b7b"
+    "sha256": "6c36785fc26bd1a5ff3f3a19beebd0a402b2215aacbc41af0c0b627b7160bd54"
   },
   {
     "path": "bots/story/elegy-of-madness/03-astravia-castle.ts",
@@ -1749,7 +1749,7 @@
     "name": "Elegy of Madness - 03 Astravia Castle",
     "desc": "Complete the Astravia Castle chapter of the Elegy of Madness saga.",
     "autoload": null,
-    "sha256": "3e6472ebbd5237a0c152743ae5dfab8496fac376e1537c7d4e360b0ae4013af2"
+    "sha256": "6bca0e33d824952c6a7da197272e09af4ed217239d01850b493e05f51b3e4161"
   },
   {
     "path": "bots/story/elegy-of-madness/04-astravia-judgement.ts",
@@ -1757,7 +1757,7 @@
     "name": "Elegy of Madness - 04 Astravia Judgement",
     "desc": "Complete the Astravia Judgement chapter of the Elegy of Madness saga.",
     "autoload": null,
-    "sha256": "859d580eebfc6aa054248951781c30d3f7972ee89205ebfaa5d0ab31b0a5d483"
+    "sha256": "6d037493a57194dcbe0c7989d2ef60cdd6b1ea4f29197c62110d03a9e8442568"
   },
   {
     "path": "bots/story/elegy-of-madness/05-eridani-past.ts",
@@ -1765,7 +1765,7 @@
     "name": "Elegy of Madness - 05 Eridani Past",
     "desc": "Complete the Eridani Past chapter of the Elegy of Madness saga.",
     "autoload": null,
-    "sha256": "ce468fe52743be5dbe7aef48752f1f4b82d7ba0cb3583d56641c20ae5448115a"
+    "sha256": "d4cba7a8cd6371264f2b8f7a51f0bf1ddb2f5e70fcea544d1dd5f208da5c7ca4"
   },
   {
     "path": "bots/story/elegy-of-madness/06-astravia-past.ts",
@@ -1773,7 +1773,7 @@
     "name": "Elegy of Madness - 06 Astravia Past",
     "desc": "Complete the Astravia Past chapter of the Elegy of Madness saga.",
     "autoload": null,
-    "sha256": "c31425d368e166c1003c94c3ddaf32994db83c06868770ed634fddd76d4c1c47"
+    "sha256": "aa8ac85f390286aa5a96f6eea21435cb5d8c4b543f9513bc00620645a9fc8a31"
   },
   {
     "path": "bots/story/elegy-of-madness/07-first-observatory.ts",
@@ -1781,7 +1781,7 @@
     "name": "Elegy of Madness - 07 First Observatory",
     "desc": "Complete the First Observatory chapter of the Elegy of Madness saga.",
     "autoload": null,
-    "sha256": "83d28fa3c70c1a408f9b6b8653db0ec04c583f1b01967c614262eaeec100c630"
+    "sha256": "4c0fac646b31a51619602407ec4d7eed666d9397d64431ff985a405ee3e3c571"
   },
   {
     "path": "bots/story/elegy-of-madness/08-genesis-garden.ts",
@@ -1789,7 +1789,7 @@
     "name": "Elegy of Madness - 08 Genesis Garden",
     "desc": "Complete the Genesis Garden chapter of the Elegy of Madness saga.",
     "autoload": null,
-    "sha256": "867b3a50fe2654aa104ac6b4cc9ba73c760f49ed4b51eab8e55a43bd44f27d76"
+    "sha256": "71762401d5ecd72d7b8df385cf8d3edcb7612c35bd882242a97c4b2b76d29368"
   },
   {
     "path": "bots/story/elegy-of-madness/09-the-world.ts",
@@ -1797,7 +1797,7 @@
     "name": "Elegy of Madness - 09 The World",
     "desc": "Complete The World, the final chapter of the Elegy of Madness saga.",
     "autoload": null,
-    "sha256": "1389e74fa0b66738ac986bd6db536cad013a1167111ffdfd2a635ed64a3bdea2"
+    "sha256": "d7b66e626940f6839e29d4a2aa059df3c30a06ef9a2054edd4fc16465f620be9"
   },
   {
     "path": "bots/story/glacera/01-frozen-tower.ts",
@@ -1893,7 +1893,7 @@
     "name": "Citadel Ruins",
     "desc": "Slot 15 end to end: Murry's eight quests in citadel and Polish's eleven in citadelruins, up to Mage's Gratitude.",
     "autoload": null,
-    "sha256": "43ca0963aa57655745fe9042d99d6933de202142d03667572f88fc20fbfe76f7"
+    "sha256": "018e49a3f4ded235caa4f4b8373bcdda47b68ee1cef24a6fd26db7e064ae3c53"
   },
   {
     "path": "bots/story/nation/fiend-shard.ts",
@@ -1917,7 +1917,7 @@
     "name": "Temple Siege",
     "desc": "Complete the Temple Siege chapter of Nulgath's birthday event.",
     "autoload": null,
-    "sha256": "d6da088150b1f5f270d6766fc01ab5789232fc303ff54151f5465d96fb65aeee"
+    "sha256": "b397b7715a5ed4b2e7c03865b2b7ebd60522bcb734aed8d8b774eb6c1d58f09d"
   },
   {
     "path": "bots/story/nulgath/02-temple-delve.ts",
@@ -1925,7 +1925,7 @@
     "name": "Temple Delve",
     "desc": "Complete the Temple Delve chapter of Nulgath's birthday event.",
     "autoload": null,
-    "sha256": "507b942b8d6cc3b3b0a824cbb4a439f35cc71f18bfb3f94265c57f8b34723e5f"
+    "sha256": "a2edcc13f62057f1ccb3e42fbc753b442e413509b616a550b89f9ab15be1c785"
   },
   {
     "path": "bots/story/nulgath/03-siege-fortress.ts",
@@ -1933,7 +1933,7 @@
     "name": "Siege Fortress",
     "desc": "Complete the Siege Fortress chapter of Nulgath's birthday event.",
     "autoload": null,
-    "sha256": "09bf6ccc1b0b5062d32131ed41c6419c7d91841cae05ff2e1dedb69f7ebb7c00"
+    "sha256": "08a48a664e65ec8d93d3abe95134fa249310f3439eb3b811d3e47887d2d03bec"
   },
   {
     "path": "bots/story/queen-of-monsters/01-celestial-realms.ts",
@@ -1973,7 +1973,7 @@
     "name": "Shadows of Chaos - Dualplane",
     "desc": "Complete the Dualplane chapter that opens the Shadows of Chaos saga.",
     "autoload": null,
-    "sha256": "940905bee3a7601d313f0d01d21206d0a6b162ff12e571bbec5de58b7d43d835"
+    "sha256": "0b4ada60ec9565ebfd69a9f07cd5537a554e0dac7a80a727f324eb546f9cb05f"
   },
   {
     "path": "bots/story/shadows-of-chaos/02-chaos-amulet.ts",
@@ -2005,7 +2005,7 @@
     "name": "Shadows of Chaos - Shadowoff",
     "desc": "Complete the Shadowoff chapter, where the Shadowflame invasion lands.",
     "autoload": null,
-    "sha256": "058e231146d02c4d8640df41167b5a36b771780f1296bbab3db9a21b433ea7eb"
+    "sha256": "5728a8c7b0553ecadd1a7abd72e7e29f990b80cc90eaa6e6757e5315f5d2f4eb"
   },
   {
     "path": "bots/story/shadows-of-chaos/06-brightshadow.ts",
@@ -2037,7 +2037,7 @@
     "name": "Shadows of Chaos - Brightforest Past",
     "desc": "Complete the Brightforest Past chapter, up to Iadoa.",
     "autoload": null,
-    "sha256": "15d8ea5363e8a897c82a89824b72a18f127cd983ccbe18564f9b578119017d7e"
+    "sha256": "9de1ecc9a648c546cd81c7a2bc958ba5b114e0fa75cca4d9986dc836eae5f28d"
   },
   {
     "path": "bots/story/shadows-of-chaos/10-brightforest-extra.ts",
@@ -2053,7 +2053,7 @@
     "name": "Shadow War",
     "desc": "Complete Shadow War, the opening chapter of the Shadows of War saga: seven quests from the village defence to Malgor.",
     "autoload": null,
-    "sha256": "0254683a54ed9f4ab496e47fa4d869ea5e37ccacf9620826c4bf9aa74fa3439d"
+    "sha256": "f0d9a15ed2a3ce4565935fcbaffd5ada30be1d1cc6b6ff88e154435fc476473a"
   },
   {
     "path": "bots/story/shadows-of-war/02-shadowlord-keep.ts",
@@ -2077,7 +2077,7 @@
     "name": "Granite Cove",
     "desc": "Complete Granite Cove, the fourth chapter of the Shadows of War saga: the disguise, the scavenger hunt and Pirate Queen Teja.",
     "autoload": null,
-    "sha256": "8f326b7c9476ad120a5b3d9f5f41ef018380d1944b5b38928f7172e6d588b528"
+    "sha256": "420ba699242529e52ab797c6f5fafa2651676a93ec93d9b49733e44864dc497d"
   },
   {
     "path": "bots/story/shadows-of-war/05-blacksea-keep.ts",

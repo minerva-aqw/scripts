@@ -10,31 +10,31 @@ if (!bot.quest(8256).done()) {
 }
 
 if (!bot.quest(LAST).done()) {
-  bot.questPlan(8386, {
+  if (!bot.quest(8386).done()) bot.questPlan(8386, {
     "65357": [
       { gather: { id: 9275, map: "astraviajudge", qty: 6 } },
     ],
   });
 
-  bot.questPlan(8387, {
+  if (!bot.quest(8387).done()) bot.questPlan(8387, {
     "65358": [
       { farm: { item: 65358, monster: "Hand", map: "astraviajudge", source: "temp" } },
     ],
   });
 
-  bot.questPlan(8388, {
+  if (!bot.quest(8388).done()) bot.questPlan(8388, {
     "65359": [
       { farm: { item: 65359, monster: "Trumpeter", map: "astraviajudge", source: "temp" } },
     ],
   });
 
-  bot.questPlan(8389, {
+  if (!bot.quest(8389).done()) bot.questPlan(8389, {
     "65360": [
       { farm: { item: 65360, monster: "Juror", map: "astraviajudge", cell: "r4", source: "temp" } },
     ],
   });
 
-  bot.questPlan(8390, {
+  if (!bot.quest(8390).done()) bot.questPlan(8390, {
     "65362": [
       { gather: { id: 9276, map: "astraviajudge", qty: 1 } },
     ],
@@ -43,7 +43,7 @@ if (!bot.quest(LAST).done()) {
     ],
   });
 
-  bot.questPlan(8391, {
+  if (!bot.quest(8391).done()) bot.questPlan(8391, {
     "65363": [
       { gather: { id: 9277, map: "astraviajudge", qty: 8 } },
     ],
@@ -52,19 +52,19 @@ if (!bot.quest(LAST).done()) {
     ],
   });
 
-  bot.questPlan(8392, {
+  if (!bot.quest(8392).done()) bot.questPlan(8392, {
     "65365": [
       { farm: { item: 65365, monster: "Trumpeter", map: "astraviajudge", source: "temp" } },
     ],
   });
 
-  bot.questPlan(8393, {
+  if (!bot.quest(8393).done()) bot.questPlan(8393, {
     "65366": [
       { farm: { item: 65366, monster: "Juror", map: "astraviajudge", cell: "r4", source: "temp" } },
     ],
   });
 
-  bot.questPlan(8394, {
+  if (!bot.quest(8394).done()) bot.questPlan(8394, {
     "65368": [
       { gather: { id: 9278, map: "astraviajudge", qty: 1 } },
     ],
@@ -73,7 +73,7 @@ if (!bot.quest(LAST).done()) {
     ],
   });
 
-  bot.questPlan(8395, {
+  if (!bot.quest(8395).done()) bot.questPlan(8395, {
     "65369": [
       { farm: { item: 65369, monster: "La", map: "astraviajudge", timeout: 1800, source: "temp" } },
     ],

@@ -10,7 +10,7 @@ if (!bot.quest(8530).done()) {
 }
 
 if (!bot.quest(LAST).done()) {
-  bot.questPlan(8592, {
+  if (!bot.quest(8592).done()) bot.questPlan(8592, {
     "69228": [
       { gather: { id: 10017, map: "astraviapast", qty: 1 } },
     ],
@@ -19,25 +19,25 @@ if (!bot.quest(LAST).done()) {
     ],
   });
 
-  bot.questPlan(8593, {
+  if (!bot.quest(8593).done()) bot.questPlan(8593, {
     "69230": [
       { farm: { item: 69230, monster: "Astravian Soldier", map: "astraviapast", source: "temp" } },
     ],
   });
 
-  bot.questPlan(8594, {
+  if (!bot.quest(8594).done()) bot.questPlan(8594, {
     "69231": [
       { gather: { id: 10019, map: "astraviapast", qty: 7 } },
     ],
   });
 
-  bot.questPlan(8595, {
+  if (!bot.quest(8595).done()) bot.questPlan(8595, {
     "69232": [
       { farm: { item: 69232, monster: "Panicked Citizen", map: "astraviapast", source: "temp" } },
     ],
   });
 
-  bot.questPlan(8596, {
+  if (!bot.quest(8596).done()) bot.questPlan(8596, {
     "69233": [
       { gather: { id: 10020, map: "astraviapast", qty: 1 } },
     ],
@@ -46,31 +46,31 @@ if (!bot.quest(LAST).done()) {
     ],
   });
 
-  bot.questPlan(8597, {
+  if (!bot.quest(8597).done()) bot.questPlan(8597, {
     "69235": [
       { farm: { item: 69235, monster: "Regulus", map: "astraviapast", timeout: 1800, source: "temp" } },
     ],
   });
 
-  bot.questPlan(8598, {
+  if (!bot.quest(8598).done()) bot.questPlan(8598, {
     "69236": [
       { farm: { item: 69236, monster: "Titania", map: "astraviapast", timeout: 1800, source: "temp" } },
     ],
   });
 
-  bot.questPlan(8599, {
+  if (!bot.quest(8599).done()) bot.questPlan(8599, {
     "69237": [
       { farm: { item: 69237, monster: "Aurola", map: "astraviapast", timeout: 1800, source: "temp" } },
     ],
   });
 
-  bot.questPlan(8600, {
+  if (!bot.quest(8600).done()) bot.questPlan(8600, {
     "69238": [
       { gather: { id: 10021, map: "astraviapast", qty: 1 } },
     ],
   });
 
-  bot.questPlan(8601, {
+  if (!bot.quest(8601).done()) bot.questPlan(8601, {
     "69239": [
       { farm: { item: 69239, monster: "Forsaken Husk", map: "astraviapast", timeout: 1800, source: "temp" } },
     ],

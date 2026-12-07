@@ -6,20 +6,20 @@ const LAST = 9301;
 
 if (!bot.quest(LAST).done()) {
 
-  bot.questPlan(9292, {
+  if (!bot.quest(9292).done()) bot.questPlan(9292, {
     "78628": [{ gather: { id: 11842, map: MAP } }],
     "78629": [{ gather: { id: 11843, map: MAP } }],
     "78630": [{ gather: { id: 11844, map: MAP } }],
   });
 
-  bot.questPlan(9293, {
+  if (!bot.quest(9293).done()) bot.questPlan(9293, {
     "78632": [{ gather: { id: 11845, map: MAP } }],
     "78631": [
       { farm: { item: 78631, monster: "Polymelia Lamprey", map: MAP, source: "temp" } },
     ],
   });
 
-  bot.questPlan(9294, {
+  if (!bot.quest(9294).done()) bot.questPlan(9294, {
     "78633": [
       { farm: { item: 78633, monster: "Vowed Shadowslayer", map: MAP, source: "temp" } },
     ],
@@ -28,14 +28,14 @@ if (!bot.quest(LAST).done()) {
     ],
   });
 
-  bot.questPlan(9295, {
+  if (!bot.quest(9295).done()) bot.questPlan(9295, {
     "78636": [{ gather: { id: 11846, map: MAP } }],
     "78635": [
       { farm: { item: 78635, monster: "Undead Prisoner", map: MAP, source: "temp" } },
     ],
   });
 
-  bot.questPlan(9296, {
+  if (!bot.quest(9296).done()) bot.questPlan(9296, {
     "78637": [
       { farm: { item: 78637, monster: "Undead Prisoner", map: MAP, source: "temp" } },
     ],
@@ -45,20 +45,20 @@ if (!bot.quest(LAST).done()) {
     "78639": [{ gather: { id: 11847, map: MAP } }],
   });
 
-  bot.questPlan(9297, {
+  if (!bot.quest(9297).done()) bot.questPlan(9297, {
     "78640": [{ gather: { id: 11848, map: MAP, qty: 3 } }],
     "78641": [
       { farm: { item: 78641, monster: "Shadow Viscera", map: MAP, source: "temp" } },
     ],
   });
 
-  bot.questPlan(9298, {
+  if (!bot.quest(9298).done()) bot.questPlan(9298, {
     "78642": [
       { farm: { item: 78642, monster: "Venerated Wraith", map: MAP, source: "temp" } },
     ],
   });
 
-  bot.questPlan(9299, {
+  if (!bot.quest(9299).done()) bot.questPlan(9299, {
     "78644": [
       { farm: { item: 78644, monster: "Shadow Viscera", map: MAP, source: "temp" } },
     ],
@@ -67,12 +67,12 @@ if (!bot.quest(LAST).done()) {
     ],
   });
 
-  bot.questPlan(9300, {
+  if (!bot.quest(9300).done()) bot.questPlan(9300, {
     "78645": [{ gather: { id: 11849, map: MAP, qty: 4 } }],
     "78646": [{ gather: { id: 11850, map: MAP } }],
   });
 
-  bot.questPlan(9301, {
+  if (!bot.quest(9301).done()) bot.questPlan(9301, {
     "78647": [
       { farm: { item: 78647, monster: "Sparagmos", map: MAP, source: "temp" } },
     ],

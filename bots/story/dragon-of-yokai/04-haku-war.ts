@@ -10,8 +10,7 @@ const ZAKH = "Zakhvatchik";
 
 if (!bot.quest(9607).done()) {
 
-  bot.questPlan(
-    9601,
+  if (!bot.quest(9601).done()) bot.questPlan(9601,
     {
       "84069": [{ farm: { item: 84069, monster: DARK_ZMEY, map: MAP, source: "temp" } }],
     },

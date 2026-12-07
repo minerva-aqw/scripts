@@ -10,19 +10,19 @@ if (!bot.quest(8640).done()) {
 }
 
 if (!bot.quest(LAST).done()) {
-  bot.questPlan(8678, {
+  if (!bot.quest(8678).done()) bot.questPlan(8678, {
     "70394": [
       { gather: { id: 10196, map: "genesisgarden", qty: 6 } },
     ],
   });
 
-  bot.questPlan(8679, {
+  if (!bot.quest(8679).done()) bot.questPlan(8679, {
     "70395": [
       { farm: { item: 70395, monster: "Drago's Soldier", map: "genesisgarden", source: "temp" } },
     ],
   });
 
-  bot.questPlan(8680, {
+  if (!bot.quest(8680).done()) bot.questPlan(8680, {
     "70396": [
       { gather: { id: 10197, map: "genesisgarden", qty: 1 } },
     ],
@@ -34,13 +34,13 @@ if (!bot.quest(LAST).done()) {
     ],
   });
 
-  bot.questPlan(8681, {
+  if (!bot.quest(8681).done()) bot.questPlan(8681, {
     "70399": [
       { farm: { item: 70399, monster: "Drago's Soldier", map: "genesisgarden", source: "temp" } },
     ],
   });
 
-  bot.questPlan(8682, {
+  if (!bot.quest(8682).done()) bot.questPlan(8682, {
     "70400": [
       { gather: { id: 10200, map: "genesisgarden", qty: 1 } },
     ],
@@ -49,13 +49,13 @@ if (!bot.quest(LAST).done()) {
     ],
   });
 
-  bot.questPlan(8683, {
+  if (!bot.quest(8683).done()) bot.questPlan(8683, {
     "70402": [
       { gather: { id: 10202, map: "genesisgarden", qty: 5 } },
     ],
   });
 
-  bot.questPlan(8684, {
+  if (!bot.quest(8684).done()) bot.questPlan(8684, {
     "70404": [
       { farm: { item: 70404, monster: "Ancient Creature", map: "genesisgarden", source: "temp" } },
     ],
@@ -64,7 +64,7 @@ if (!bot.quest(LAST).done()) {
     ],
   });
 
-  bot.questPlan(8685, {
+  if (!bot.quest(8685).done()) bot.questPlan(8685, {
     "70405": [
       { farm: { item: 70405, monster: "Ancient Turret", map: "genesisgarden", source: "temp" } },
     ],
@@ -73,13 +73,13 @@ if (!bot.quest(LAST).done()) {
     ],
   });
 
-  bot.questPlan(8686, {
+  if (!bot.quest(8686).done()) bot.questPlan(8686, {
     "70407": [
       { farm: { item: 70407, monster: "Undead Humanoid", map: "genesisgarden", source: "temp" } },
     ],
   });
 
-  bot.questPlan(8687, {
+  if (!bot.quest(8687).done()) bot.questPlan(8687, {
     "70408": [
       { farm: { item: 70408, monster: "Ancient Mecha", map: "genesisgarden", timeout: 1800, source: "temp" } },
     ],

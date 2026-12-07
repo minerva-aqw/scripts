@@ -23,32 +23,32 @@ function necropolisDungeon(): void {
   if (bot.quest(DUNGEON_LAST).done() as boolean) return;
 
   // 2044 Descent into Darkness: ten floors, then the same row twice more.
-  bot.questPlan(2044, {
+  if (!bot.quest(2044).done()) bot.questPlan(2044, {
     "12186": [
       { farm: { item: 12186, monster: "*", cell: "r6", pad: "Down", map: DUNGEON, source: "temp", pickup: 12186 } },
     ],
   });
 
   // 2045 Retrieve the Past, Room 1
-  bot.questPlan(2045, {
+  if (!bot.quest(2045).done()) bot.questPlan(2045, {
     "12188": [{ gather: { id: 1001, map: DUNGEON } }],
     "12187": [{ farm: { item: 12187, monster: "Necropolis Soldier", map: DUNGEON, source: "temp", pickup: 12187 } }],
   });
 
   // 2046 Retrieve the Past, Room 2
-  bot.questPlan(2046, {
+  if (!bot.quest(2046).done()) bot.questPlan(2046, {
     "12189": [{ gather: { id: 1015, map: DUNGEON } }],
     "12191": [{ gather: { id: 1002, map: DUNGEON } }],
   });
 
   // 2047 Retrieve the Past, Room 3
-  bot.questPlan(2047, {
+  if (!bot.quest(2047).done()) bot.questPlan(2047, {
     "12193": [{ gather: { id: 1003, map: DUNGEON } }],
     "12192": [{ farm: { item: 12192, monster: "Slimeskull", map: DUNGEON, source: "temp", pickup: 12192 } }],
   });
 
   // 2048 Retrieve the Past, Room 4
-  bot.questPlan(2048, {
+  if (!bot.quest(2048).done()) bot.questPlan(2048, {
     "12195": [{ gather: { id: 1004, map: DUNGEON } }],
     "12194": [
       { farm: { item: 12194, monster: "Necropolis Soldier", map: DUNGEON, source: "temp", pickup: 12194 } },
@@ -57,14 +57,14 @@ function necropolisDungeon(): void {
   });
 
   // 2049 Deeper into Darkness
-  bot.questPlan(2049, {
+  if (!bot.quest(2049).done()) bot.questPlan(2049, {
     "12186": [
       { farm: { item: 12186, monster: "*", cell: "r11", pad: "Down", map: DUNGEON, source: "temp", pickup: 12186 } },
     ],
   });
 
   // 2050 Retrieve the Past, Room 5
-  bot.questPlan(2050, {
+  if (!bot.quest(2050).done()) bot.questPlan(2050, {
     "12199": [{ gather: { id: 1005, map: DUNGEON } }],
     "12198": [{ gather: { id: 1016, map: DUNGEON } }],
     "12196": [{ farm: { item: 12196, monster: "Slimeskull", map: DUNGEON, source: "temp", pickup: 12196 } }],
@@ -74,32 +74,32 @@ function necropolisDungeon(): void {
   });
 
   // 2051 Retrieve the Past, Room 6
-  bot.questPlan(2051, {
+  if (!bot.quest(2051).done()) bot.questPlan(2051, {
     "12200": [{ gather: { id: 1017, map: DUNGEON } }],
     "12201": [{ gather: { id: 1006, map: DUNGEON } }],
   });
 
   // 2052 Retrieve the Past, Room 7
-  bot.questPlan(2052, {
+  if (!bot.quest(2052).done()) bot.questPlan(2052, {
     "12203": [{ gather: { id: 1007, map: DUNGEON } }],
     "12202": [{ farm: { item: 12202, monster: "Slimeskull", map: DUNGEON, source: "temp", pickup: 12202 } }],
   });
 
   // 2053 Monster Subway Ahead!
-  bot.questPlan(2053, {
+  if (!bot.quest(2053).done()) bot.questPlan(2053, {
     "12205": [{ gather: { id: 1008, map: DUNGEON } }],
     "12204": [{ farm: { item: 12204, monster: "Doom Crawler", map: DUNGEON, source: "temp", pickup: 12204 } }],
   });
 
   // 2054 Underground RailRoad... to DOOM!
-  bot.questPlan(2054, {
+  if (!bot.quest(2054).done()) bot.questPlan(2054, {
     "12208": [{ gather: { id: 1009, map: DUNGEON } }],
     "12207": [{ gather: { id: 1018, map: DUNGEON } }],
     "12206": [{ farm: { item: 12206, monster: "Ghoul", map: DUNGEON, source: "temp", pickup: 12206 } }],
   });
 
   // 2055 Retrieve the Past, Room 10
-  bot.questPlan(2055, {
+  if (!bot.quest(2055).done()) bot.questPlan(2055, {
     "12209": [{ gather: { id: 1010, map: DUNGEON } }],
     "12222": [
       { farm: { item: 12222, monster: "Necropolis Soldier", map: DUNGEON, source: "temp", pickup: 12222 } },
@@ -107,20 +107,20 @@ function necropolisDungeon(): void {
   });
 
   // 2056 The Deepest Descent
-  bot.questPlan(2056, {
+  if (!bot.quest(2056).done()) bot.questPlan(2056, {
     "12186": [
       { farm: { item: 12186, monster: "*", cell: "r18", pad: "Down", map: DUNGEON, source: "temp", pickup: 12186 } },
     ],
   });
 
   // 2057 Retrieve the Past, Room 11
-  bot.questPlan(2057, {
+  if (!bot.quest(2057).done()) bot.questPlan(2057, {
     "12198": [{ gather: { id: 1016, map: DUNGEON } }],
     "12210": [{ gather: { id: 1011, map: DUNGEON } }],
   });
 
   // 2058 Retrieve the Past, Room 12
-  bot.questPlan(2058, {
+  if (!bot.quest(2058).done()) bot.questPlan(2058, {
     "12212": [{ gather: { id: 1012, map: DUNGEON } }],
     "12211": [
       { farm: { item: 12211, monster: "Necropolis Soldier", map: DUNGEON, source: "temp", pickup: 12211 } },
@@ -128,7 +128,7 @@ function necropolisDungeon(): void {
   });
 
   // 2059 Retrieve the Past, Room 13
-  bot.questPlan(2059, {
+  if (!bot.quest(2059).done()) bot.questPlan(2059, {
     "12215": [{ gather: { id: 1013, map: DUNGEON } }],
     "12214": [{ gather: { id: 1019, map: DUNGEON } }],
   });
@@ -150,11 +150,11 @@ function necropolisDungeon(): void {
         },
       ];
     }
-    bot.questPlan(2060, handlers);
+    if (!bot.quest(2060).done()) bot.questPlan(2060, handlers);
   }
 
   // 2061 The Past Will Haunt You
-  bot.questPlan(2061, {
+  if (!bot.quest(2061).done()) bot.questPlan(2061, {
     "12217": [{ gather: { id: 1020, map: DUNGEON } }],
   });
 
@@ -165,20 +165,20 @@ function necropolisCavern(): void {
   if (bot.quest(CAVERN_LAST).done() as boolean) return;
 
   // 2070 Thou Shalt Not Pass
-  bot.questPlan(2070, {
+  if (!bot.quest(2070).done()) bot.questPlan(2070, {
     "12251": [
       { farm: { item: 12251, monster: "Shadowstone Elemental", map: CAVERN, source: "temp", pickup: 12251 } },
     ],
   });
 
   // 2071 Blinded by the Darkness
-  bot.questPlan(2071, {
+  if (!bot.quest(2071).done()) bot.questPlan(2071, {
     "12265": [{ gather: { id: 1042, map: CAVERN } }],
     "12264": [{ farm: { item: 12264, monster: "Shadow Imp", map: CAVERN, source: "temp", pickup: 12264 } }],
   });
 
   // 2072 The Tale Never Dies
-  bot.questPlan(2072, {
+  if (!bot.quest(2072).done()) bot.questPlan(2072, {
     "12268": [{ gather: { id: 1044, map: CAVERN } }],
     "12269": [{ gather: { id: 1045, map: CAVERN } }],
     "12266": [{ farm: { item: 12266, monster: "Shadow Imp", map: CAVERN, source: "temp", pickup: 12266 } }],
@@ -188,14 +188,14 @@ function necropolisCavern(): void {
   });
 
   // 2073 Doom Outside the Dome
-  bot.questPlan(2073, {
+  if (!bot.quest(2073).done()) bot.questPlan(2073, {
     "12270": [
       { farm: { item: 12270, monster: "Shadowstone Elemental", map: CAVERN, source: "temp", pickup: 12270 } },
     ],
   });
 
   // 2074 Last Bastion of Light
-  bot.questPlan(2074, {
+  if (!bot.quest(2074).done()) bot.questPlan(2074, {
     "12272": [
       { farm: { item: 12272, monster: "Shadowstone Elemental", map: CAVERN, source: "temp", pickup: 12272 } },
     ],
@@ -203,12 +203,12 @@ function necropolisCavern(): void {
   });
 
   // 2075 Shadowy Corruption
-  bot.questPlan(2075, {
+  if (!bot.quest(2075).done()) bot.questPlan(2075, {
     "12273": [{ gather: { id: 1043, map: CAVERN } }],
   });
 
   // 2076 Strength of the Darkness
-  bot.questPlan(2076, {
+  if (!bot.quest(2076).done()) bot.questPlan(2076, {
     "12296": [
       {
         farm: {
@@ -224,7 +224,7 @@ function necropolisCavern(): void {
   });
 
   // 2077 Bring Down the Necropolis
-  bot.questPlan(2077, {
+  if (!bot.quest(2077).done()) bot.questPlan(2077, {
     "12298": [
       { farm: { item: 12298, monster: "Shadowstone Support", map: CAVERN, source: "temp", pickup: 12298 } },
     ],

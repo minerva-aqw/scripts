@@ -22,8 +22,7 @@ if (!bot.quest(LAST).done()) {
     ],
   });
 
-  bot.questPlan(
-    6874,
+  if (!bot.quest(6874).done()) bot.questPlan(6874,
     {
       "48509": [{ gather: { id: 6433, map: COVE } }],
     },

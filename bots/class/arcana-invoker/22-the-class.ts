@@ -46,13 +46,13 @@ if ((bot.itemState(CLASS) as { presence: string }).presence === "present") {
       stopRun("arcana invoker: " + short.length + " cards are not merged yet: " + short.join(", "));
     }
 
-    bot.questPlan(9693, {
+    if (!bot.quest(9693).done()) bot.questPlan(9693, {
       [String(FOOL)]: [{ farm: { item: FOOL, monster: "Undead Infantry", map: "oaklore", cell: "r1" } }],
     });
-    bot.questPlan(9694, {});
-    bot.questPlan(9695, {});
-    bot.questPlan(9696, {});
-    bot.questPlan(9697, {});
+    if (!bot.quest(9694).done()) bot.questPlan(9694, {});
+    if (!bot.quest(9695).done()) bot.questPlan(9695, {});
+    if (!bot.quest(9696).done()) bot.questPlan(9696, {});
+    if (!bot.quest(9697).done()) bot.questPlan(9697, {});
   }
 
   if (!bot.quest(9697).done()) stopRun("arcana invoker: quest 9697 is not finished, the shop has nothing to sell");
