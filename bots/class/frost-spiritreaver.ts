@@ -34,43 +34,63 @@ const SIGIL_SHOP = 2295; // the row Cryomancer opens
 const SCYTHE_SHOP = 1055;
 const KYANOS_SHOP = 1948;
 
-// The icedungeon tables, and what one turn-in of each pays.
-const TOKENS: Array<{ quest: number; token: number; each: number; need: number; monsters: string[] }> = [
+// The icedungeon tables, and what one turn-in of each pays. Each leg is one
+// "Defeated" counter and the monster that pays it.
+//
+// Legs are farmed by *requirement*, not by `kill`: a kill fights whatever stands
+// in the cell the character is already in, and the arrival cell of the icedungeon
+// is `Enter`, where no token monster stands — that is what stopped the first run
+// with "no Frosted Banshee in cell Enter". A farm names the requirement, so the
+// engine walks to the room that holds the monster and counts the counter.
+type TokenQuest = {
+  quest: number;
+  token: number;
+  need: number;
+  legs: Array<{ item: number; monster: string }>;
+};
+
+const TOKENS: TokenQuest[] = [
   {
     quest: 7838,
     token: 58238,
-    each: 5,
     need: 75,
-    monsters: ["Frosted Banshee", "Frozen Undead", "Ice Symbiote"],
+    legs: [
+      { item: 58226, monster: "Frosted Banshee" },
+      { item: 58227, monster: "Frozen Undead" },
+      { item: 58228, monster: "Ice Symbiote" },
+    ],
   },
   {
     quest: 7839,
     token: 58239,
-    each: 3,
     need: 45,
-    monsters: ["Spirit of Ice", "Ice Crystal", "Frigid Spirit"],
+    legs: [
+      { item: 58229, monster: "Spirit of Ice" },
+      { item: 58230, monster: "Ice Crystal" },
+      { item: 58231, monster: "Frigid Spirit" },
+    ],
   },
   {
     quest: 7840,
     token: 58240,
-    each: 2,
     need: 30,
-    monsters: ["Living Ice", "Crystallized Elemental", "Frozen Demon"],
+    legs: [
+      { item: 58232, monster: "Living Ice" },
+      { item: 58233, monster: "Crystallized Elemental" },
+      { item: 58234, monster: "Frozen Demon" },
+    ],
   },
   {
     quest: 7841,
     token: 58241,
-    each: 1,
     need: 15,
-    monsters: ["Image of Glace", "Abel", "Shade of Kyanos"],
+    legs: [
+      { item: 58235, monster: "Image of Glace" },
+      { item: 58236, monster: "Abel" },
+      { item: 58237, monster: "Shade of Kyanos" },
+    ],
   },
 ];
-
-// The reward row each turn-in must name. Cold Hearted pays three cosmetics and
-// then Ice-Ninth, Cold Blooded three and then Glaceran Attunement; `choice` is
-// the row's place in that list, so 0 would hand in the work for a costume.
-const NINTH_ROW = 3;
-const ATTUNEMENT_ROW = 2;
 
 const WANT_NINTH = 9;
 const WANT_ATTUNEMENT = 15;
@@ -178,8 +198,14 @@ if (owns(CLASS)) {
           for (const token of short) {
             if (count(token.token) >= token.need) continue;
             filled = false;
-            for (const monster of token.monsters) {
-              bot.kill({ monster: monster, map: ICEDUNGEON, count: 5, timeout: 900 });
+            for (const leg of token.legs) {
+              bot.farm({
+                item: leg.item,
+                monster: leg.monster,
+                map: ICEDUNGEON,
+                source: "temp",
+                timeout: 900,
+              });
             }
           }
           let total = 0;

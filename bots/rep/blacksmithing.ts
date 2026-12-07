@@ -52,9 +52,16 @@ if (rank >= TARGET) {
     let before = readRep();
     let stalled = 0;
     try {
+      // A kill only fights what stands in the current cell, so each room is
+      // located first: the sock monsters are not in either map's arrival cell,
+      // and a bare kill there fails as "no Wolf in cell Enter".
       while (rank < LOW_RANK) {
-        bot.kill({ monster: "Wolf", map: "greenguardeast", count: 5 });
-        bot.kill({ monster: "Slime", map: "greenguardwest", count: 5 });
+        bot.travel("greenguardeast");
+        const wolfRoom = findMonsterCell("Wolf", "greenguardeast");
+        bot.kill({ monster: "Wolf", map: "greenguardeast", cell: wolfRoom, count: 5 });
+        bot.travel("greenguardwest");
+        const slimeRoom = findMonsterCell("Slime", "greenguardwest");
+        bot.kill({ monster: "Slime", map: "greenguardwest", cell: slimeRoom, count: 5 });
         const now = readRep();
         if (gained(now, before)) {
           stalled = 0;

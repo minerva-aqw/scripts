@@ -349,7 +349,7 @@
     "name": "Frost SpiritReaver",
     "desc": "The Glaceran class end to end: the Frost Sigil, the Fallen Scythe, the Kyanos tokens, then Ice-Ninth x9 and Glaceran Attunement x15 into Ice See You.",
     "autoload": null,
-    "sha256": "45a51de7c3f14a867eeb006762b2a6b7f81ce08d9fbbbb45ec7191f0434d5733"
+    "sha256": "8c72bdc2d300fe14418f8bb135e63916666a823c6721e33c50b8e51f41ad0606"
   },
   {
     "path": "bots/class/frostval-barbarian.ts",
@@ -1045,7 +1045,7 @@
     "name": "Armor of Awe",
     "desc": "Farm the five Awe relics off their fragment quests, then buy the Armor of Awe at shop 1129 in museum. Members take the Legendary tier, others the Armor of Awe tier; both need Blade of Awe rank 10.",
     "autoload": null,
-    "sha256": "04cbb2695d2c9f475bc7278a7acb13d79ccef697b8542d669d5e32497fa67a00"
+    "sha256": "154af55cc71730211e11db1f4e8deb0bddc7a90c818496ade05b3275161a6c34"
   },
   {
     "path": "bots/items/awe-armor/cape-of-awe.ts",
@@ -1229,7 +1229,7 @@
     "name": "Blacksmithing reputation",
     "desc": "Rank 10 Blacksmithing: the lost-sock quest to rank 4, then Monster Machining's hydra scales, Dread Klunk trophies and a Creature Shard per turn-in.",
     "autoload": null,
-    "sha256": "57791b14d5e75ed424b5c95b5c6198d383ceebeadf3dd722f03c94384e8ed7a5"
+    "sha256": "995016d63937d1087b86e614e912987447be063be50309116e8e3599e22e5e82"
   },
   {
     "path": "bots/rep/chaos.ts",

@@ -177,9 +177,17 @@ function takeRelic(relic: Relic): void {
       // Five kills a round: the sweep turns the quest in mid-round as the
       // shards land, so the round is a pace, not a count of turn-ins. The
       // shards are a permanent drop, so killing is the whole farm.
+      //
+      // A kill only looks in the cell the character is standing in — it never
+      // hunts the room — so the relic's own room is established first, the way
+      // the rep bots do it. Without this the round dies on "no <monster> in cell
+      // Enter", which is how the Frost SpiritReaver run stopped.
+      const room = findMonsterCell(relic.monster, relic.map);
+      bot.cell(room, "Left");
       bot.kill({
         monster: relic.monster,
         map: relic.map,
+        cell: room,
         count: 5,
         timeout: 1800,
       });
