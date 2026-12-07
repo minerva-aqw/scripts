@@ -109,9 +109,37 @@ const BLADE: Weapon = {
   target: 500,
 };
 
-const FRAGMENTS: QuestPlanHandlers = {
-  "12704": [{ farm: { item: FRAGMENT, monster: "*", cell: "Enter", map: UNDERB } }],
-};
+/// What a quest wants of one requirement, read from its own projection. The
+/// requirement list is there before the quest is accepted, and the fallback is
+/// the value this chain has used since it was written.
+function needOf(quest: number, item: number, fallback: number): number {
+  const info = bot.quest(quest).info() as {
+    turnin?: Array<{ id?: number; need?: number }>;
+  };
+  for (const entry of info.turnin || []) {
+    if (entry.id === item) return entry.need || fallback;
+  }
+  return fallback;
+}
+
+/// A farm for a requirement the bag may already satisfy. Undead Energy and the
+/// Blinding Light Fragments are permanent, and a permanent item sitting in the
+/// bag does not fill the quest's own counter: that counter only moves on a gain
+/// while the quest is open. A plain farm reads the bag, sees enough, returns at
+/// once, and the plan then dies on "handler finished but the requirement still
+/// reads 0/25" — which is exactly how the Celestial Copper run failed. Asking for
+/// the bag's count *plus* the want forces the kills to be fresh.
+function freshFarm(item: number, want: number, monster: string, map: string, cell?: string): PlanStep[] {
+  const have = (bot.itemState(item) as { qty: number }).qty || 0;
+  return [{ farm: { item: item, qty: have + want, monster: monster, map: map, cell: cell } }];
+}
+
+/// The fragment quests all want ten Blinding Light Fragments off the same room,
+/// so the handler is built per quest rather than shared: the bag count it starts
+/// from has to be this run's, not load time's.
+function fragmentsFor(quest: number): QuestPlanHandlers {
+  return { "12704": freshFarm(FRAGMENT, needOf(quest, FRAGMENT, 10), "*", UNDERB, "Enter") };
+}
 
 const BASIC_HANDLERS: QuestPlanHandlers = {
   "54": [{ farm: { item: 54, monster: "*", cell: "Forest3", map: "forest" } }],
@@ -227,7 +255,7 @@ function ensureEnergy(n: number): void {
 function ensureSpirit(n: number): void {
   if (inBag(SPIRIT, n)) return;
   if (owns(BLADE.blindingWeapon)) {
-    repeatQuest(BLADE.fragment, FRAGMENTS, SPIRIT, n, 40, SPIRIT);
+    repeatQuest(BLADE.fragment, fragmentsFor(BLADE.fragment), SPIRIT, n, 40, SPIRIT);
     return;
   }
   bot.quest.register([2082, 2083], { choice: SPIRIT, interval: 0 });
@@ -245,7 +273,7 @@ function ensureSpirit(n: number): void {
 function ensureLoyal(n: number): void {
   if (inBag(LOYAL, n)) return;
   if (owns(BLADE.blindingWeapon)) {
-    repeatQuest(BLADE.fragment, FRAGMENTS, LOYAL, n, 40, LOYAL);
+    repeatQuest(BLADE.fragment, fragmentsFor(BLADE.fragment), LOYAL, n, 40, LOYAL);
     return;
   }
   ensureSpirit(held(SPIRIT) + (n - held(LOYAL)) * 100);
@@ -255,7 +283,7 @@ function ensureLoyal(n: number): void {
 function ensureBright(n: number): void {
   if (inBag(AURA_BRIGHT, n)) return;
   if (owns(BOW.blindingWeapon)) {
-    repeatQuest(BOW.fragment, FRAGMENTS, AURA_BRIGHT, n, 60, AURA_BRIGHT);
+    repeatQuest(BOW.fragment, fragmentsFor(BOW.fragment), AURA_BRIGHT, n, 60, AURA_BRIGHT);
     return;
   }
   // 2163 pays one row of four and the aura row is the second, so it is asked for
@@ -274,7 +302,7 @@ function ensureBrilliant(n: number): void {
   if (!owns(MACE.blindingWeapon)) {
     stopRun("blod: " + n + " Brilliant Aura are due before the Mace exists, and only its fragment quest pays them");
   }
-  repeatQuest(MACE.fragment, FRAGMENTS, AURA_BRILLIANT, n, n + 20, AURA_BRILLIANT);
+  repeatQuest(MACE.fragment, fragmentsFor(MACE.fragment), AURA_BRILLIANT, n, n + 20, AURA_BRILLIANT);
 }
 
 function ensureKits(quest: number, item: number, handlers: QuestPlanHandlers, n: number): void {
@@ -351,7 +379,7 @@ function forgeMetal(weapon: Weapon): void {
     weapon.enchant,
     {
       "12417": [{ farm: { item: 12417, monster: "Seed Spitter", map: "arcangrove", source: "temp" } }],
-      "11285": [{ farm: { item: 11285, monster: "*", cell: "Enter", map: UNDERB } }],
+      "11285": freshFarm(ENERGY, needOf(weapon.enchant, ENERGY, 25), "*", UNDERB, "Enter"),
     },
     // One row, the enchantment metal, so the index is the whole choice.
     { choice: 0 }
@@ -405,7 +433,7 @@ function ensureBlinding(): void {
   if (!owns(MACE.blindingWeapon)) {
     stopRun("blod: Blinding Aura is a fragment reward and no Blinding weapon is owned");
   }
-  repeatQuest(MACE.fragment, FRAGMENTS, AURA_BLINDING, 1, 400, AURA_BLINDING);
+  repeatQuest(MACE.fragment, fragmentsFor(MACE.fragment), AURA_BLINDING, 1, 400, AURA_BLINDING);
 }
 
 function takeToken(quest: number): void {
