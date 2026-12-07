@@ -95,12 +95,11 @@ function finishKillRung(rung: KillRung): void {
   bot.quest(rung.quest).accept();
   const before = requirement(rung.quest, rung.item);
   if (before.have < before.need) {
-    // The gap is named: a farm with no `qty` takes its target from a registered
-    // quest's turn-in list, and these rungs are accepted by hand, so the engine
-    // would stop after a single kill and leave the counter short.
+    // `qty` is the absolute target, not the gap: the farm stops as soon as the
+    // counter reads at or past it, so a hand-accepted rung names the total.
     bot.farm({
       item: rung.item,
-      qty: before.need - before.have,
+      qty: before.need,
       monster: rung.monster,
       map: MAP,
       source: "temp",

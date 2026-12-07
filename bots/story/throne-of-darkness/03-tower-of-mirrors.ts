@@ -178,10 +178,12 @@ function fill(rung: Rung): void {
       // a *registered* quest's turn-in list, and these rungs are accepted by hand,
       // so the engine had nothing to read and stopped after one kill — "still
       // wants 36140 at 2/4" with the farm already reported done.
+      // `qty` is the absolute target, not the gap: the farm finishes when the
+      // counter reads at or past it.
       const gap = requirement(rung.quest, leg.item);
       bot.farm({
         item: leg.item,
-        qty: gap.need - gap.have,
+        qty: gap.need,
         monster: leg.monster,
         id: leg.id,
         map: MAP,
