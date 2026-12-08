@@ -267,15 +267,35 @@ function ensureSpirit(n: number): void {
     return;
   }
   bot.quest.register([2082, 2083], { choice: SPIRIT, interval: 0 });
-  let rounds = 0;
-  while (held(SPIRIT) < n) {
-    if (rounds >= n) {
-      stopRun("blod: Spirit Orbs stalled at " + held(SPIRIT) + "/" + n);
+  try {
+    // The loop asks the bank-aware question every round, not the bag one: the
+    // orbs a character has banked are orbs they already farmed, and a stack the
+    // withdrawal has not moved yet used to read as "none" and send the bot back
+    // to farming essence for an hour with 12,500 of them in the bank.
+    let before = held(SPIRIT);
+    let stalled = 0;
+    while (!inBag(SPIRIT, n)) {
+      bot.farm({ item: ESSENCE, qty: 25, monster: "*", cell: "Enter", map: UNDERB, pickup: [BONE_DUST] });
+      const now = held(SPIRIT);
+      if (now > before) {
+        stalled = 0;
+        before = now;
+      } else {
+        stalled += 1;
+        if (stalled >= 25) {
+          stopRun(
+            "blod: Spirit Orbs are " +
+              now +
+              "/" +
+              n +
+              " in the bag after 25 rounds of essence — either a banked stack the withdrawal is not moving (free a bag slot, or withdraw them by hand) or the orb counter is not filling"
+          );
+        }
+      }
     }
-    bot.farm({ item: ESSENCE, qty: 25, monster: "*", cell: "Enter", map: UNDERB, pickup: [BONE_DUST] });
-    rounds += 1;
+  } finally {
+    bot.quest.unregister([2082, 2083]);
   }
-  bot.quest.unregister([2082, 2083]);
 }
 
 function ensureLoyal(n: number): void {

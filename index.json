@@ -1101,7 +1101,7 @@
     "name": "Blinding Light of Destiny",
     "desc": "Build the Blinding Light of Destiny through the Doomwood forge chain.",
     "autoload": null,
-    "sha256": "f11a108a92ff8c4f3bb712a1036d497ac58703a9e51f1743ce608f571ea2df7c"
+    "sha256": "dfa6763df29dbc3dfcc626c800ff5b32460b1cf1373edf5c94b74b326e649986"
   },
   {
     "path": "bots/items/burning-blade-of-abezeth.ts",
