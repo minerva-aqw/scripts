@@ -380,16 +380,30 @@ if (owned(CLASS, "King's Echo") < 1) {
 
   const shadowfall = bot.questValue(283) as number;
   if (shadowfall < 29) {
-    fail("Shadowfall's Rise is not finished (slot 283 = " + shadowfall + ")");
+    fail(
+      "Shadowfall's Rise is not finished (slot 283 = " +
+        shadowfall +
+        " of 29) — run bots/story/shadowfalls-rise.ts first"
+    );
   }
   if (!finished(9851, 557, 33)) {
     fail(
       "Age of Ruin is not finished (quest 9851 not completed, slot 557 = " +
         (bot.questValue(557) as number) +
-        ")"
+        ") — run bots/story/age-of-ruin/01-termina-temple.ts through 16-cold-thunder.ts first"
     );
   }
-  if (!finished(3881, 182, 7)) fail("13 Lords of Chaos is not finished (quest 3881 and slot 182)");
+  // The class is gated on all thirteen Chaos Lords, and this is not a formality:
+  // the crown quest (10440) spends thirteen Trace of Chaos, one per lord. The
+  // reference walks the same saga before anything else (Core13LoC.Complete13LOC).
+  if (!finished(3881, 182, 7)) {
+    fail(
+      "13 Lords of Chaos is not finished (quest 3881 The Final Showdown!, slot 182 = " +
+        (bot.questValue(182) as number) +
+        " of 7) — run bots/story/chaos-lords/01-prologue.ts through 15-khasaanda-troll.ts first; " +
+        "the crown quest 10440 spends 13 Trace of Chaos, one a lord"
+    );
+  }
 
   const finale = bot.quest(10439);
   if (!finale.done()) {
