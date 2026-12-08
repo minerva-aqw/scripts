@@ -59,6 +59,19 @@ function requirement(quest: number, item: number): { have: number; need: number 
   return { have: 0, need: 1 };
 }
 
+function shortfall(quest: number): number {
+  const info = bot.quest(quest).info() as {
+    turnin?: Array<{ need?: number; have?: number }>;
+  };
+  let short = 0;
+  for (const requirement of info.turnin || []) {
+    const held = requirement.have === undefined || requirement.have < 0 ? 0 : requirement.have;
+    const need = requirement.need || 1;
+    if (held < need) short += need - held;
+  }
+  return short;
+}
+
 function unsatisfied(quest: number): number {
   const info = bot.quest(quest).info() as {
     turnin?: Array<{ need?: number; have?: number }>;
@@ -75,14 +88,39 @@ function finishMapRung(rung: MapRung): void {
   bot.travel(rung.map);
   bot.quest(rung.quest).accept();
   let rounds = 0;
+  let last = shortfall(rung.quest);
   while (rounds < ROUNDS) {
     if (unsatisfied(rung.quest) === 0) break;
-    for (const id of rung.items) bot.mapItem(id);
+    // `gatherState` is the click that waits for the grant; the client gates
+    // `getMapItem` on its own one-second cooldown and drops a click inside it, so
+    // a round of bare clicks mostly sends nothing (the terrarium rung that "never
+    // filled"). One id means one call asking for every grant still missing; a
+    // multi-id rung clicks each candidate once.
+    if (rung.items.length === 1) {
+      bot.gatherState(rung.items[0], rung.map, shortfall(rung.quest), rung.quest);
+    } else {
+      for (const id of rung.items) {
+        bot.gatherState(id, rung.map, 1, rung.quest);
+        if (unsatisfied(rung.quest) === 0) break;
+      }
+    }
+    const now = shortfall(rung.quest);
+    if (now === last && rounds >= 4) break;
+    last = now;
     rounds += 1;
   }
   if (unsatisfied(rung.quest) > 0) {
     stopRun(
-      "summer prehistoric: quest " + rung.quest + " never filled from map items " + rung.items.join(", ") + " in " + rung.map
+      "summer prehistoric: quest " +
+        rung.quest +
+        " is still " +
+        shortfall(rung.quest) +
+        " grants short after " +
+        rounds +
+        " click rounds on map items " +
+        rung.items.join(", ") +
+        " in " +
+        rung.map
     );
   }
   bot.quest(rung.quest).turnIn(0);

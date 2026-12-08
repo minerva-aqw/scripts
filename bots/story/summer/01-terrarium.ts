@@ -62,6 +62,20 @@ function requirement(quest: number, item: number): { have: number; need: number 
   return { have: 0, need: 1 };
 }
 
+/// How many grants are still missing, summed across the quest's requirements.
+function shortfall(quest: number): number {
+  const info = bot.quest(quest).info() as {
+    turnin?: Array<{ need?: number; have?: number }>;
+  };
+  let short = 0;
+  for (const requirement of info.turnin || []) {
+    const held = requirement.have === undefined || requirement.have < 0 ? 0 : requirement.have;
+    const need = requirement.need || 1;
+    if (held < need) short += need - held;
+  }
+  return short;
+}
+
 function unsatisfied(quest: number): number {
   const info = bot.quest(quest).info() as {
     turnin?: Array<{ need?: number; have?: number }>;
@@ -78,14 +92,38 @@ function finishMapRung(rung: MapRung): void {
   bot.travel(MAP);
   bot.quest(rung.quest).accept();
   let rounds = 0;
+  let last = shortfall(rung.quest);
   while (rounds < ROUNDS) {
     if (unsatisfied(rung.quest) === 0) break;
-    for (const id of rung.items) bot.mapItem(id);
+    // `gatherState` is the click that waits: the client gates `getMapItem` on its
+    // own one-second cooldown and silently drops a click inside it, so twenty bare
+    // clicks in a second land two - which is exactly the rung that "never filled".
+    // A single-item rung asks for every grant it still needs in one call; a
+    // multi-item rung (the five pins, the three litter finds) clicks each
+    // candidate once and lets the quest's own counts decide.
+    if (rung.items.length === 1) {
+      bot.gatherState(rung.items[0], MAP, shortfall(rung.quest), rung.quest);
+    } else {
+      for (const id of rung.items) {
+        bot.gatherState(id, MAP, 1, rung.quest);
+        if (unsatisfied(rung.quest) === 0) break;
+      }
+    }
+    const now = shortfall(rung.quest);
+    if (now === last && rounds >= 4) break;
+    last = now;
     rounds += 1;
   }
   if (unsatisfied(rung.quest) > 0) {
     stopRun(
-      "summer terrarium: quest " + rung.quest + " never filled from map items " + rung.items.join(", ")
+      "summer terrarium: quest " +
+        rung.quest +
+        " is still " +
+        shortfall(rung.quest) +
+        " grants short after " +
+        rounds +
+        " click rounds on map items " +
+        rung.items.join(", ")
     );
   }
   bot.quest(rung.quest).turnIn(0);
