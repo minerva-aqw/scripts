@@ -6,7 +6,8 @@ const LAST = 9559;
 const ESSENCE = 5356;
 const ESSENCE_MAP = "tercessuinotlim";
 const ESSENCE_MONSTER = "Dark Makai";
-const ESSENCE_CELL = "m2";
+// The essence farm is not pinned to a cell: the census finds Dark Makai's own room,
+// and a wrong pin parks the avatar in an empty one.
 
 // Every link is once-only and shares slot 544, values 1–5, so `done()` reads
 // the chain slot and a stopped run resumes at the first unfinished link.
@@ -122,7 +123,6 @@ function farmEssence(qty: number): void {
     pickup: [ESSENCE],
     monster: ESSENCE_MONSTER,
     map: ESSENCE_MAP,
-    cell: ESSENCE_CELL,
     notify: "essence of nulgath {held}/{qty}",
   });
 }

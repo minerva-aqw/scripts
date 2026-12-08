@@ -2037,7 +2037,7 @@
     "name": "Fiend Shard 3 - Evolve the Fiend Shard",
     "desc": "Finishes quest 9557 in one run: the Void Soul, Blood Ranger, Envenomed Edge, ArchFiend Enchanted Orbs and the sixty Essence of Nulgath.",
     "autoload": null,
-    "sha256": "f10525824d22ff4f0a056bb12137aef6813c4ee71945a6d93dbf9a5be520a124"
+    "sha256": "678c4905cfca7b759eb617d7c3bc41c7e4fe927bd37db4f805d9643dc085bc89"
   },
   {
     "path": "bots/story/nation/fiend-shard.ts",
@@ -2045,7 +2045,7 @@
     "name": "Fiend Shard",
     "desc": "Walk the Fiend Shard chain (9555 through 9559) that opens the Prime Fiend Shard's own shop: farms Essence of Nulgath here and stops naming the merge and resource fronts each link still needs.",
     "autoload": null,
-    "sha256": "d91e845e42d243adeadb57c6ed7f94f8a57d70862e04edb9b22f14a3aefaace5"
+    "sha256": "e1fe44c0bee59c7f9be6d04d027d178ebf965011334b2f20e797b5f1d9424188"
   },
   {
     "path": "bots/story/nation/tercessuinotlim.ts",

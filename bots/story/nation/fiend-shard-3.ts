@@ -21,7 +21,10 @@ const ESSENCE = 5356;
 const ESSENCE_WANT = 60;
 const ESSENCE_MAP = "tercessuinotlim";
 const ESSENCE_MONSTER = "Dark Makai";
-const ESSENCE_CELL = "m2";
+// No cell pin on the essence: the farm's own census finds the room Dark Makai
+// stands in and travels there. A pin that names the wrong room is worse than no
+// pin at all — the avatar sits in the cell it was told to enter and kills nothing,
+// which reads exactly like "it never goes to Dark Makai".
 
 // Void Soul of Nulgath, off quest 7899's eighth reward row.
 const VOID_QUEST = 7899;
@@ -226,7 +229,6 @@ function essence(): void {
     pickup: [ESSENCE],
     monster: ESSENCE_MONSTER,
     map: ESSENCE_MAP,
-    cell: ESSENCE_CELL,
     notify: "essence of nulgath {held}/{qty}",
   });
   if (bag(ESSENCE) < ESSENCE_WANT) {
