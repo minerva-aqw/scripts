@@ -48,10 +48,9 @@ if (have >= WANT) {
           {
             farm: {
               item: HELM,
-              monster: "Escherion",
+              monster: "*",
               map: ESCHERION,
               cell: BOSS_CELL,
-              blockers: "Staff of Inversion",
               pickup: HELM,
             },
           },

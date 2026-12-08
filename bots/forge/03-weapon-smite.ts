@@ -65,16 +65,17 @@ if (bot.quest(QUEST).done()) {
   if (!bot.quest(STORY_LAST).done()) stopRun("smite: Shadowfall's Rise is not done — " + STORY_ROUTE);
   requireRank("smite", "Blacksmithing", REP_RANK);
 
-  // Escherion is invulnerable until the staff is down, so the staff is the
-  // mission's blocker and the fight runs past the default ceiling.
+  // Escherion takes no damage until the staff is down, and the staff comes back
+  // twelve seconds after it dies — so a blocker declaration would hand the fight
+  // to a spawn that always returns. The room is the target: the staff dies first
+  // as the weakest thing in it and Escherion is open while it is down.
   bot.farm({
     item: CHAOTIC,
     qty: CHAOTIC_NEED,
     pickup: [CHAOTIC],
-    monster: "Escherion",
+    monster: "*",
     map: ESCHERION,
     cell: ESCHERION_CELL,
-    blockers: "Staff of Inversion",
     timeout: 1800,
     notify: "chaotic power {held}/{qty}",
   });

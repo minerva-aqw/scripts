@@ -88,15 +88,16 @@ function spin(): void {
     let short = shortfall();
     let stalled = 0;
     while (short > 0) {
-      // Escherion is invulnerable while the Staff of Inversion stands, so the
-      // staff is a blocker that never counts as the kill, and the fight runs
-      // past the default ceiling.
+      // Escherion takes no damage while the Staff of Inversion stands, and that
+      // staff respawns twelve seconds after it dies — so a blocker declaration
+      // hands the fight to a spawn that always comes back and Escherion is never
+      // hit. The room is the target instead: the staff dies as the weakest thing
+      // in it, Escherion takes the window, repeat.
       bot.kill({
-        monster: "Escherion",
+        monster: "*",
         map: ESCHERION,
         cell: BOSS_CELL,
         count: ROUND,
-        blockers: "Staff of Inversion",
         timeout: 1800,
       });
       const now = shortfall();

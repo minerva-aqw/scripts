@@ -66,8 +66,9 @@ function requireMaterial(id: number, qty: number, name: string, route: string): 
 
 /// One spin a pass, until `id` is held `qty` times: the wheel is random, so a
 /// pass that pays something else is the next lap, not a stop. The relic comes
-/// off Escherion, whose Staff of Inversion is a blocker — it is engaged and
-/// killed first and never counts as the kill.
+/// off Escherion, whose Staff of Inversion respawns every twelve seconds, so the
+/// room is the target: the staff is killed as the weakest thing in it and
+/// Escherion is open while it is down.
 function spinFor(id: number, qty: number, name: string): void {
   bot.quest.register([SUPPLIES], { interval: 0 });
   let spins = 0;
@@ -79,10 +80,9 @@ function spinFor(id: number, qty: number, name: string): void {
       spins += 1;
       bot.notify("Nulgath Demands Work: " + name + " " + held(id) + "/" + qty);
       bot.kill({
-        monster: "Escherion",
+        monster: "*",
         map: ESCHERION,
         cell: BOSS_CELL,
-        blockers: "Staff of Inversion",
         pickup: RELIC,
         count: 1,
       });

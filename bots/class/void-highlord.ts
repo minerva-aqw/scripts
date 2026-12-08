@@ -180,10 +180,9 @@ function uni10(): void {
   if (heldOf(PICK) < 1) {
     bot.farm({
       item: PICK,
-      monster: "Escherion",
+      monster: "*",
       map: ESCHERION,
       cell: BOSS_CELL,
-      blockers: "Staff of Inversion",
       pickup: [PICK],
     });
   }

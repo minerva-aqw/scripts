@@ -31,18 +31,21 @@ const HILT_FILL: QuestPlanHandlers = {
 const BLADE_FILL: QuestPlanHandlers = {
   "17486": [{ farm: { item: 17486, monster: "Hydra Head", map: "hydra" } }],
 };
-// Escherion is invulnerable until the Staff of Inversion is down, and the fight
-// runs past the default ceiling.
+// Escherion takes no damage while the Staff of Inversion stands, and the staff
+// respawns twelve seconds after it dies. Declaring it a blocker therefore hands
+// the fight to a spawn that always comes back: the mission keeps preempting to
+// the staff and never lands a hit on Escherion. Targeting the room instead is
+// what the reference does (`AggroMonsters` on) — the staff is killed as the
+// weakest thing in the cell, Escherion is open for the window, repeat.
 const RUNES_FILL: QuestPlanHandlers = {
   "17487": [
     {
       farm: {
         item: 17487,
-        monster: "Escherion",
+        monster: "*",
         cell: "Boss",
         map: "escherion",
-        blockers: "Staff of Inversion",
-        timeout: 1800,
+        timeout: 600,
       },
     },
   ],

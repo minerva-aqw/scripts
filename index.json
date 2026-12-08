@@ -197,7 +197,7 @@
     "name": "ArchFiend",
     "desc": "Unlock the ArchFiend class: Void Promotion (8476) for the Abyssal Contract, then buy the class in tercessuinotlim.",
     "autoload": null,
-    "sha256": "e08b2df0f106d51896b7aed3a3ad72dcfb932f780e325d20fb059ad038fb37c7"
+    "sha256": "7e69332175dc9a85da5d50ef9bf27d397d8a50c0e9d89363f6478ebf1ca67c59"
   },
   {
     "path": "bots/class/archmage.ts",
@@ -661,7 +661,7 @@
     "name": "Void Highlord",
     "desc": "Unlock the Void Highlord class: fifteen Void HighLord's Challenge (5660) turn-ins for Roentgenium of Nulgath, the Void Crystal A/B merges at shop 1355 in tercessuinotlim, and the class itself. Elders' Blood is one per reset so this is a seventeen-reset run; the reagent fronts are preconditions and each stop names the bot that fills them.",
     "autoload": null,
-    "sha256": "988933f2da9ce962338b6be711dd88a20752a1d3372b878459a3b7a1edf936de"
+    "sha256": "cf841ed1ce4b918437e3cecb77f15f18f499b7d24bd54e7725efa5cc55b93f3c"
   },
   {
     "path": "bots/farm/01-seven-circles-war-gold-exp.ts",
@@ -757,7 +757,7 @@
     "name": "Bloody Chaos",
     "desc": "Farm Bloody Chaos (7816) for Blood Gem of the Archfiend: Escherion's Helm, Vath's sword and two hundred Hydra scales a turn-in.",
     "autoload": null,
-    "sha256": "4aef6a0c0f509e4e1f7f815b8eddf9afda892aa1c40c9fcdb8e510ea64fe1f52"
+    "sha256": "a3d64172eae8af862481330d731d4b48381ce0503f9607e5cbc7fdb536ff61f7"
   },
   {
     "path": "bots/farm/nation/crag-and-bamboozle.ts",
@@ -781,7 +781,7 @@
     "name": "Nulgath Demands Work",
     "desc": "Turn Nulgath Demands Work (5259) in for Archfiend Essence Fragments: farms the wheel and Proof of Recruitment materials here, and stops naming the Uni 34, Blood Gem and Golden Hanzo Void legs it cannot.",
     "autoload": null,
-    "sha256": "da5ef40e3ff51209cbfe17cef156e03aee640fda2696850debedb7c432d13e07"
+    "sha256": "00c2bf6834434b7773dcfb956515dfc6b9a153869f2e1a00ff7f2d880a385c53"
   },
   {
     "path": "bots/farm/nation/power-of-darkness.ts",
@@ -813,7 +813,7 @@
     "name": "Nation supplies (Swindle)",
     "desc": "Kill Escherion for Relic of Chaos and spin Supplies to the Wheel of Chance until the reagents are full.",
     "autoload": null,
-    "sha256": "34967c743e6fccfa0bb8ba4f0e790826756fd47ca6454955757f97b2a972fccd"
+    "sha256": "1711caf2380b23200c81bffdbd18a644799b0348e620949b60c32627ab4825d2"
   },
   {
     "path": "bots/farm/nation/swindles-return-policy.ts",
@@ -821,7 +821,7 @@
     "name": "Swindle's Return Policy",
     "desc": "Spin the wheel for Unidentified stones, then turn them into Swindle's Return Policy: the Nation reagent rows and Receipts of Swindle, one row a turn-in.",
     "autoload": null,
-    "sha256": "40a72bfb70af0c666a85bc67acd018616e98efadfef257d6b090ac60ba3b11c4"
+    "sha256": "3684737bc2bf2c57a0a8c896797dec5598ef7980c0095c90c4b550594f69ad56"
   },
   {
     "path": "bots/farm/nation/the-assistant.ts",
@@ -845,7 +845,7 @@
     "name": "Unidentified 34",
     "desc": "Farm Willpower Extraction (5258) for Unidentified 34: the Nulgath gold shops, the wheel, and the Facebreakers and Totem chains behind it.",
     "autoload": null,
-    "sha256": "f6069f1bad6653a1b718a149573d25e969ab859acd996bef8b223d5b5b1f1b37"
+    "sha256": "9e22b9a7f512ab1096d76fcbe082622e9ddf0d1c3f236876a78d9bf6dbf03766"
   },
   {
     "path": "bots/farm/soul-searching.ts",
@@ -885,7 +885,7 @@
     "name": "Forge helmet enhancement",
     "desc": "Unlock the Forge helmet enhancement with the four Chaos Lord weapons.",
     "autoload": null,
-    "sha256": "17a475159fd7ab2c046c35329e7e4a8e5b21e1b153f6e26e310aee65b89677c1"
+    "sha256": "3913e1d9e35d4b9c405599142be0036e3f59a619cc56eb3673ae2621ac0c1df4"
   },
   {
     "path": "bots/forge/01-forge-weapon.ts",
@@ -893,7 +893,7 @@
     "name": "Forge weapon enhancement",
     "desc": "Unlock the Forge weapon enhancement with the four Chaos Lord helms.",
     "autoload": null,
-    "sha256": "2b44c8c2d40055cdd1caa6777c37b8c2c2631d15e2c0989910828108a29d1c4e"
+    "sha256": "78191f2dbecadf8eeb701ff5d0b94a1b6ef478f1eec317b72a6504758b715333"
   },
   {
     "path": "bots/forge/02-cape-absolution.ts",
@@ -941,7 +941,7 @@
     "name": "Smite",
     "desc": "Unlock the Smite Forge weapon enhancement (quest 8740): Escherion's Chaotic Power, the Ultra Battle Gem's Gem Power, the Pure Shadowscythes' Empowered Essence, Death's Power and ten Power Tonics.",
     "autoload": null,
-    "sha256": "cecf061aa96ff6c85d9479ea01b046e3536107d7905ef5201bcaaec8d37eaa93"
+    "sha256": "f7b158bf943a2f48c84a62ec600cc55c96a4ee74cdc9395e7fdd3bb5e4f0611c"
   },
   {
     "path": "bots/forge/04-cape-avarice.ts",
@@ -1093,7 +1093,7 @@
     "name": "Blade of Awe",
     "desc": "Find the five Blade pieces, farm the Blade of Awe faction, then buy the Blade from the museum.",
     "autoload": null,
-    "sha256": "e6c61aeb57f0d56b4b13442ee2eeebb75b1ae4ca117b9cb4ca8560223fdb0e2f"
+    "sha256": "df85ed39b421a1ebac0de3b4429dffe6ef8bfc47f5b266d6dadcec26198642b7"
   },
   {
     "path": "bots/items/blinding-light-of-destiny.ts",
@@ -1269,7 +1269,7 @@
     "name": "Blade of Awe reputation",
     "desc": "Farm the Blade of Awe faction to rank 10 by re-turning in Find the Hilt! on the Skeletal Vikings in the Castle Undead, after opening the quest chain.",
     "autoload": null,
-    "sha256": "ecb44c3a4e10b2902138cd5a5d4d3ae83943d3b1fea3e16c387866191f7d9d47"
+    "sha256": "58de4bff51a3ed6656c60d3492ae44e6d8db8289be8d7929cb0cccf39fd6b5af"
   },
   {
     "path": "bots/rep/chaos.ts",

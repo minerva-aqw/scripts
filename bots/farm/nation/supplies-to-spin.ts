@@ -67,8 +67,9 @@ let missing = short();
 if (missing.length === 0) {
   bot.notify("Nation supplies: whitelist already held");
 } else {
-  // Escherion is invulnerable while the Staff of Inversion stands, so the staff
-  // is a blocker: it gets engaged and killed first, and never counts as the kill.
+  // Escherion takes no damage while the Staff of Inversion stands, and the staff
+  // respawns twelve seconds after it dies, so a blocker declaration hands the
+  // fight to a spawn that always comes back. The room is the target instead.
   // The fight also runs past the default ceiling, so it names its own.
   //
   // Fought in rounds under a registered sweep, not a plan per turn-in: a plan
@@ -82,10 +83,9 @@ if (missing.length === 0) {
   try {
     while (missing.length > 0) {
       bot.kill({
-        monster: "Escherion",
+        monster: "*",
         map: ESCHERION,
         cell: BOSS_CELL,
-        blockers: "Staff of Inversion",
         count: 5,
         timeout: 1800,
         // The relic is a floor drop and nothing claims it for you: without this

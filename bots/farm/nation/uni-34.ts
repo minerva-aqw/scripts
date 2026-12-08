@@ -97,10 +97,9 @@ function spinFor(id: number, qty: number, name: string): void {
       spins += 1;
       bot.notify("Unidentified 34: " + name + " " + held(id) + "/" + qty);
       bot.kill({
-        monster: "Escherion",
+        monster: "*",
         map: ESCHERION,
         cell: BOSS_CELL,
-        blockers: "Staff of Inversion",
         pickup: RELIC,
         count: 1,
       });
