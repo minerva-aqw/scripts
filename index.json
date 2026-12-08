@@ -1704,6 +1704,22 @@
     "sha256": "9b3b1d98e1a0f31b47349bef42cea558447b3c574b20c1b1b382de2edfb68f08"
   },
   {
+    "path": "bots/story/doomvault/01-doom-vault-a.ts",
+    "kind": "bots",
+    "name": "Doom Vault (A)",
+    "desc": "The eighteen links of Doom Vault A \u2014 slot 126 rungs 1 to 18 \u2014 through the Grim Underdungeon to the King himself.",
+    "autoload": null,
+    "sha256": "797522e7bfe98b39d73bfc33ca9a23630ab817a0b19e961d12f483850c49a7de"
+  },
+  {
+    "path": "bots/story/doomvault/02-doom-vault-b.ts",
+    "kind": "bots",
+    "name": "Doom Vault (B)",
+    "desc": "The twenty-six links of Doom Vault B \u2014 slot 127 rungs 1 to 26 \u2014 the Grimmer Underdungeon crawl through to Undead Raxgore.",
+    "autoload": null,
+    "sha256": "6a642f5c9f22093f7c840d24cd352a6db2bbd8905f78b4174483b1f10c66872a"
+  },
+  {
     "path": "bots/story/doomwood/01-doomwood-story.ts",
     "kind": "bots",
     "name": "Doomwood - part one",
