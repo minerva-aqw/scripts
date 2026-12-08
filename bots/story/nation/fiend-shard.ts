@@ -157,6 +157,13 @@ if (!bot.quest(LAST).done()) {
   for (const link of LINKS) {
     if (bot.quest(link.quest).done()) continue;
 
+    // Rung three has a whole bot of its own — the four merge pieces it needs are
+    // hours of work and nobody wants to run five scripts to close one link, so
+    // this one points there instead of stopping on the first missing material.
+    if (link.quest === 9557) {
+      stopRun("fiend shard: run bots/story/nation/fiend-shard-3.ts for link 9557 — it gathers the Void Soul, Blood Ranger, Envenomed Edge, the Orbs and the essence in one pass");
+    }
+
     requireLevel("fiend shard", link.level);
     requireNeeds(link);
     farmEssence(link.essence);
