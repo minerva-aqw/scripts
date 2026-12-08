@@ -79,10 +79,33 @@ function takeLink(link: Link): void {
   bot.questPlan(link.quest, handlers);
 }
 
+/// The map the client says it is on, lowercase — a join the server refuses
+/// answers by putting the character somewhere else entirely.
+function where(): string {
+  return String((bot.me() as { map?: string }).map || "").toLowerCase();
+}
+
 if (!bot.quest(LAST).done()) {
   if (!bot.quest(PARENT).done()) {
     stopRun(
       "doom vault b: Doom Vault A is not finished (quest " + PARENT + ") — run " + PARENT_ROUTE + " first"
+    );
+  }
+
+  // Doom Vault B is a locked map and A's chapter quests do not open it. The
+  // server's gate is the Endless Bridge To Nowhere — the screens past 36 of
+  // Doom Vault A, walked to the Death Screen once — and a join without it is not
+  // refused with an error: it is answered by dropping the character in Battleon.
+  // Left alone, every rung below pays for that round trip. Ask once and say it.
+  bot.travel(MAP);
+  const landed = where();
+  if (landed !== MAP) {
+    stopRun(
+      "doom vault b: the join was answered by " +
+        (landed === "" ? "an empty map" : landed) +
+        " instead of " +
+        MAP +
+        " — Doom Vault B stays locked until the Endless Bridge To Nowhere (the screens past 36 of Doom Vault A) is taken to its Death Screen once by hand. No Skua script covers that walk, so it is not a bug in this bot."
     );
   }
 

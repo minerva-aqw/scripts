@@ -1741,7 +1741,7 @@
     "name": "Doom Vault (B)",
     "desc": "The twenty-six links of Doom Vault B \u2014 slot 127 rungs 1 to 26 \u2014 the Grimmer Underdungeon crawl through to Undead Raxgore.",
     "autoload": null,
-    "sha256": "6a642f5c9f22093f7c840d24cd352a6db2bbd8905f78b4174483b1f10c66872a"
+    "sha256": "7fd108bfbbd699a817cc52df63e0efe0ad08ccc9d7d0c8303afb76890b2931ce"
   },
   {
     "path": "bots/story/doomwood/01-doomwood-story.ts",
