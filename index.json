@@ -2408,6 +2408,14 @@
     "sha256": "48bfd2aecaf8cdeac1c3cdce995e8e48d0e6225e8a5f455f43a77770d49ea0f5"
   },
   {
+    "path": "classes/frost-spiritreaver/solo.ts",
+    "kind": "classes",
+    "name": "Frost SpiritReaver solo",
+    "desc": "Synchronize, gather Frozen Essence with the cheap hits, then cash the stacks in \u2014 Spirit Synchronization at both ends of the 5-2-1-3-4-5 cycle.",
+    "autoload": "Frost SpiritReaver",
+    "sha256": "28766cfc16dfb0127fbbfb6de193fa12f9c70af975ed79741e598c6c0ab43905"
+  },
+  {
     "path": "classes/frostval-barbarian/farm.ts",
     "kind": "classes",
     "name": "Frostval Barbarian farm",
