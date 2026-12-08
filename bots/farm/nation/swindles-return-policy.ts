@@ -10,6 +10,11 @@ const RUNE = 15395;
 const UNIS = [4700, 4715, 4718, 4749, 4767]; // Unidentified 1, 6, 9, 16, 20
 const BATCH = 5;
 
+// What a spin round claims: the relic it fights for, then every stone the wheel
+// can hand back. Without this the kills pass and the bag stays empty.
+const RELIC = 67266;
+const CLAIM: number[] = [RELIC, 4700, 4715, 4718, 4749, 4767];
+
 const ESCHERION = "escherion";
 const BOSS_CELL = "Boss";
 const TERCESS = "tercessuinotlim";
@@ -99,7 +104,14 @@ function spin(): void {
         cell: BOSS_CELL,
         count: ROUND,
         timeout: 1800,
+        // A bare kill loots nothing. The relic that pays for the spin is a floor
+        // drop, and so are several of the rows the wheel can pay back.
+        pickup: CLAIM,
       });
+      // A turn-in can pay its row onto the floor instead of into the bag, and this
+      // loop counts the bag: claim before reading, or it spins while the stones it
+      // wants sit under the avatar.
+      bot.pickupNow("*");
       const now = shortfall();
       if (now < short) {
         stalled = 0;

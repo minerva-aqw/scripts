@@ -66,6 +66,14 @@ function nationSpin(needs: NationNeed[], who: string): void {
   let short = nationShort(needs);
   if (short.length === 0) return;
 
+  // The mission's own pickup list: the relic it kills for, plus every row this run
+  // is waiting on. The wheel pays some rows to the floor rather than the bag, and a
+  // bare kill claims neither.
+  const claim: number[] = [NATION_RELIC];
+  for (const need of needs) {
+    if (claim.indexOf(need.item) < 0) claim.push(need.item);
+  }
+
   bot.quest.register([NATION_WHEEL], { choice, interval: 0 });
   let before = short.length;
   let stalled = 0;
@@ -78,8 +86,12 @@ function nationSpin(needs: NationNeed[], who: string): void {
         count: 5,
         timeout: 1800,
         // The relic is a floor drop and a bare kill does not loot it.
-        pickup: NATION_RELIC,
+        pickup: claim,
       });
+      // A turn-in can pay its row onto the floor instead of into the bag, and this
+      // loop counts the bag: claim before reading, or the run spins while the
+      // reagents it wants sit under the avatar.
+      bot.pickupNow("*");
       short = nationShort(needs);
       if (short.length < before) {
         stalled = 0;

@@ -13,6 +13,20 @@ type Drop = { item: number; name: string; qty: number };
 // Rounds of fighting with nothing on the whitelist moving before the run stops.
 const STALL_ROUNDS = 40;
 
+// What a round claims: the relic it fights for, then every row this bot counts,
+// because the wheel pays some of them to the floor rather than the bag.
+const CLAIM: number[] = [
+  RELIC,
+  4762,
+  6136,
+  4769,
+  4770,
+  4771,
+  5356,
+  4861,
+  4862,
+];
+
 const WANT: Drop[] = [
   { item: 4762, name: "Unidentified 13", qty: 13 },
   { item: 6136, name: "Gem of Nulgath", qty: 1000 },
@@ -116,9 +130,13 @@ if (missing.length === 0) {
         timeout: 1800,
         // The relic is a floor drop and nothing claims it for you: without this
         // the fights pass, the bag stays empty and the sweep has no requirement
-        // to hand in. A bare kill() kills, it does not loot.
-        pickup: RELIC,
+        // to hand in. A bare kill() kills, it does not loot. The wheel's own rows
+        // are named too, because several of them land on the floor as well.
+        pickup: CLAIM,
       });
+      // A turn-in can pay its row onto the floor instead of into the bag, and this
+      // loop counts the bag: claim before reading.
+      bot.pickupNow("*");
       const now = shortfall();
       if (now < before) {
         stalled = 0;
