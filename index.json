@@ -2496,6 +2496,14 @@
     "sha256": "5934ff1cdf3ff03e470550cfe1ba31dca62583eb2a7c1bd07569e18d64b8d19b"
   },
   {
+    "path": "classes/lycan/solo.ts",
+    "kind": "classes",
+    "name": "Lycan solo",
+    "desc": "The Howl \u2192 Pounce \u2192 Thrill \u2192 Savagery chain: Howl's Keystone Predator and stun into Pouncing Strike, then the free Thrill, then Savagery on repeat.",
+    "autoload": "Lycan",
+    "sha256": "1404b613c5b45ca6e83379d2c299a65463db30674e6e63ae3a3e7daf245ae0de"
+  },
+  {
     "path": "classes/mage/mage.ts",
     "kind": "classes",
     "name": "Mage starter",
