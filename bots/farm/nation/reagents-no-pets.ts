@@ -49,8 +49,21 @@ function farmProof(drop: Drop): void {
   }
 }
 
-if (!bot.quest(PROOF_QUEST).available()) {
-  stopRun("Nation reagents: quest " + PROOF_QUEST + " is not available on this character");
+// Ask the server, not the client's availability replica: the replica answers
+// "no" without a reason and reads closed on quests the server accepts.
+if (bot.quest(PROOF_QUEST).active() !== true) {
+  try {
+    bot.quest(PROOF_QUEST).accept();
+  } catch (error) {
+    stopRun(
+      "Nation reagents: the game refused quest " + PROOF_QUEST + " — " + String(error)
+    );
+  }
+  if (bot.quest(PROOF_QUEST).active() !== true) {
+    stopRun(
+      "Nation reagents: quest " + PROOF_QUEST + " accepted without an error but is not in the tracker"
+    );
+  }
 }
 
 for (const drop of WANT) {

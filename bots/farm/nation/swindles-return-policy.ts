@@ -126,8 +126,20 @@ function spin(): void {
 }
 
 requireLevel("Swindle's Return Policy", 10);
-if (!bot.quest(WHEEL).available() || !bot.quest(SWINDLE).available()) {
-  stopRun("Swindle's Return Policy: quest " + SWINDLE + " is not available on this character");
+// Both quests are asked of the server rather than the client's availability
+// replica: the replica answers "no" with no reason, and on the wheel quest it
+// says no for characters the server accepts. An accept attempt replies in words.
+for (const id of [WHEEL, SWINDLE]) {
+  const handle = bot.quest(id);
+  if (handle.active() === true) continue;
+  try {
+    handle.accept();
+  } catch (error) {
+    stopRun("Swindle's Return Policy: the game refused quest " + id + " — " + String(error));
+  }
+  if (bot.quest(id).active() !== true) {
+    stopRun("Swindle's Return Policy: quest " + id + " accepted without an error but is not in the tracker");
+  }
 }
 
 let turns = 0;

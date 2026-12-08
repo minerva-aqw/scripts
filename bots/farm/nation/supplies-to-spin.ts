@@ -54,8 +54,34 @@ function shortfall(): number {
 }
 
 requireLevel("Nation supplies", 10);
-if (!bot.quest(SUPPLIES).available()) {
-  stopRun("Nation supplies: quest " + SUPPLIES + " is not available on this character");
+
+// `available()` is the client's own replica of the accept conditions and it says
+// "no" without a reason. On 2857 that replica reads closed for characters the
+// server takes happily — the quest's own gates are level 10 and a faction record
+// asking for zero rep, which is not a gate at all. Ask the server instead: an
+// accept attempt answers in its own words, and those words are what a stop prints.
+const supplies = bot.quest(SUPPLIES);
+if (supplies.active() !== true) {
+  try {
+    supplies.accept();
+  } catch (error) {
+    stopRun(
+      "Nation supplies: the game refused quest " +
+        SUPPLIES +
+        " — " +
+        String(error) +
+        " (level " +
+        (bot.me() as { level: number }).level +
+        ", " +
+        ((bot.itemState(RELIC) as { qty?: number }).qty || 0) +
+        " relics held)"
+    );
+  }
+  if (supplies.active() !== true) {
+    stopRun(
+      "Nation supplies: quest " + SUPPLIES + " accepted without an error but the tracker does not list it"
+    );
+  }
 }
 
 // The wheel pays a guaranteed reward plus a random group, so the client reports

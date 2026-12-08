@@ -797,7 +797,7 @@
     "name": "Nation reagents (no pets)",
     "desc": "Farm Nulgath reagents from Proof of Recruitment, the one source that needs no pet, house item or gold.",
     "autoload": null,
-    "sha256": "0a7d0378adc2c1b65e0c367debdc303cee12b6afacb74676eac63ba761f28bf6"
+    "sha256": "a52653da2710194c1bbf6fb07efc391b873a1d7af7001bb13691d61dd015ae90"
   },
   {
     "path": "bots/farm/nation/roents.ts",
@@ -813,7 +813,7 @@
     "name": "Nation supplies (Swindle)",
     "desc": "Kill Escherion for Relic of Chaos and spin Supplies to the Wheel of Chance until the reagents are full.",
     "autoload": null,
-    "sha256": "1711caf2380b23200c81bffdbd18a644799b0348e620949b60c32627ab4825d2"
+    "sha256": "67e6fb0f6cc26fc25558e193dc439f0869c17b620364c374bbb8a068392d9a5c"
   },
   {
     "path": "bots/farm/nation/swindles-return-policy.ts",
@@ -821,7 +821,7 @@
     "name": "Swindle's Return Policy",
     "desc": "Spin the wheel for Unidentified stones, then turn them into Swindle's Return Policy: the Nation reagent rows and Receipts of Swindle, one row a turn-in.",
     "autoload": null,
-    "sha256": "3684737bc2bf2c57a0a8c896797dec5598ef7980c0095c90c4b550594f69ad56"
+    "sha256": "c3ef76f0acb7548233e3672227cd3e2bfeaa347e9143db0ec5576afc1659db6a"
   },
   {
     "path": "bots/farm/nation/the-assistant.ts",
