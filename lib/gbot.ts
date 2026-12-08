@@ -72,6 +72,41 @@ function gbotQuest(id: number): any {
   return bot.quest(id);
 }
 
+/**
+ * What the quest is still short of, as one readable line. `wants()` is the
+ * client's own turn-in gate - the same list that refuses the hand-in - so a stop
+ * can name the item instead of saying "not ready" and leaving the player to guess
+ * which of five counters is the one.
+ */
+function gbotShortfall(id: number): string {
+  const short = gbotQuest(id).wants();
+  if (!short || short.length === 0) return "";
+  let text = "";
+  for (const req of short) {
+    text += (text === "" ? "" : ", ") + req.name + " " + req.have + "/" + req.need;
+  }
+  return text;
+}
+
+/// Grimoire's accept does not read the answer. `Player.AcceptQuest` sends the
+/// packet and the engine moves on, so a quest that will not take - the five
+/// permanent items are missing, the action lock is closed, it was already done -
+/// costs a log line and no more, and the statements after it decide what to
+/// farm. Failing the run here broke every bot of the "try it, farm what is
+/// short, loop back" shape at its first step. The refusal is now one notify that
+/// names what the quest is short of.
+function gbotAccept(id: number): void {
+  try {
+    gbotQuest(id).accept();
+  } catch (error: any) {
+    const short = gbotShortfall(id);
+    const why = error && error.message ? error.message : String(error);
+    bot.notify(
+      "quest " + id + " did not accept: " + why + (short === "" ? "" : " (short: " + short + ")")
+    );
+  }
+}
+
 function gbotLocate(name: string): any {
   return bot.locate(name);
 }
@@ -810,34 +845,43 @@ const GBOT_STEPS: Record<string, GbotStep> = {
     bot.rest(step.Full === true);
   },
 
+  // Grimoire logs a refused accept and moves on; here the refusal is what the
+  // dialog shows, so it carries the requirement list with it.
   CmdAcceptQuest: (step) => {
-    gbotQuest(gbotQuestId(step)).accept();
+    gbotAccept(gbotQuestId(step));
   },
   CmdAcceptQuest2: (step) => {
-    gbotQuest(gbotQuestId(step)).accept();
+    gbotAccept(gbotQuestId(step));
   },
   // Grimoire checks `CanComplete` first and, when the client says no, logs a
   // line and moves to the next step — the run does not end there. `ready()`
   // is that same client gate (`canTurnInQuest`).
   CmdCompleteQuest: (step) => {
-    const quest = gbotQuest(gbotQuestId(step));
-    if (quest.ready() !== true) {
-      bot.notify("quest " + gbotQuestId(step) + " is not ready to turn in");
+    const id = gbotQuestId(step);
+    if (gbotQuest(id).ready() !== true) {
+      const short = gbotShortfall(id);
+      bot.notify("quest " + id + " is not ready to turn in" + (short === "" ? "" : " (short: " + short + ")"));
       return;
     }
     gbotBeforeTurnIn();
-    quest.turnIn();
+    gbotQuest(id).turnIn();
   },
   CmdCompleteQuest2: (step) => {
     const id = gbotQuestId(step);
     if (gbotQuest(id).ready() !== true) {
-      bot.notify("quest " + id + " is not ready to turn in");
+      const short = gbotShortfall(id);
+      bot.notify("quest " + id + " is not ready to turn in" + (short === "" ? "" : " (short: " + short + ")"));
       return;
     }
     gbotBeforeTurnIn();
-    const choice = step.ItemID === undefined || step.ItemID === null
-      ? -1
-      : gbotNumber(step.ItemID, -1);
+    // Grimoire passes the reward as `null` when the field is blank, which is the
+    // client's "no choice" - not row zero. An empty string here used to turn
+    // every such hand-in into a row-0 pick.
+    const raw = step.ItemID;
+    const choice =
+      raw === undefined || raw === null || String(raw).trim() === ""
+        ? -1
+        : gbotNumber(raw, -1);
     gbotQuest(id).turnIn(choice);
   },
   CmdQuestlist: (step) => {
