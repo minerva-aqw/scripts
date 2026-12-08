@@ -2029,7 +2029,7 @@
     "name": "Fiend Shard 3 - Evolve the Fiend Shard",
     "desc": "Finishes quest 9557 in one run: the Void Soul, Blood Ranger, Envenomed Edge, ArchFiend Enchanted Orbs and the sixty Essence of Nulgath.",
     "autoload": null,
-    "sha256": "89da9bb33b0f69d37247c3cd2e77944e438d4a5b438f26716abb175093555ec9"
+    "sha256": "f10525824d22ff4f0a056bb12137aef6813c4ee71945a6d93dbf9a5be520a124"
   },
   {
     "path": "bots/story/nation/fiend-shard.ts",

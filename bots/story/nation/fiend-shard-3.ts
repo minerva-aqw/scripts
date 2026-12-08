@@ -2,9 +2,17 @@
 /// desc: Finishes quest 9557 in one run: the Void Soul, Blood Ranger, Envenomed Edge, ArchFiend Enchanted Orbs and the sixty Essence of Nulgath.
 ///
 /// The four merge pieces each have their own bot, and running five bots to close
-/// one rung is not a thing anyone wants to do. This one is 9557 alone: every
-/// material is gathered here, in the order that spends the fewest turns, and then
-/// the link is handed in. The rest of the chain stays in bots/story/nation/fiend-shard.ts.
+/// one rung is not a thing anyone wants to do. This one is 9557 alone.
+///
+/// The shape is the imported gbot's, with our own sourcing: accept the quest,
+/// then loop from the top of a step list — take the *first* material still
+/// missing, go and get it, come back to the top. The gbot wrote that as
+/// `Is not in inventory X → goto Start`, once per material; this is the same
+/// ladder as a table, so a step that is already held is skipped instead of
+/// re-farmed, and the loop ends when nothing is left rather than when a count
+/// happens to line up.
+///
+/// The rest of the chain stays in bots/story/nation/fiend-shard.ts.
 
 const QUEST = 9557;
 const LEVEL = 75;
@@ -202,37 +210,90 @@ function enchantedOrbs(): void {
 
 // `done()` alone reads the chain slot, which a later rung also raises; the quest's
 // own completion is the record that says this link is finished.
+/// One rung of the ladder: what it is called, whether it is already held, and how
+/// it is gathered. The order is the gbot's, which is the order that spends the
+/// fewest turns — the essence last, directly before the hand-in.
+type Step = { name: string; held: () => boolean; take: () => void };
+
+function essence(): void {
+  if (bag(ESSENCE) >= ESSENCE_WANT) return;
+  bot.notify("Fiend Shard 3: Essence of Nulgath " + bag(ESSENCE) + "/" + ESSENCE_WANT);
+  // A permanent requirement, so holding sixty is already enough — this is a gap,
+  // not a fresh-count run.
+  bot.farm({
+    item: ESSENCE,
+    qty: ESSENCE_WANT,
+    pickup: [ESSENCE],
+    monster: ESSENCE_MONSTER,
+    map: ESSENCE_MAP,
+    cell: ESSENCE_CELL,
+    notify: "essence of nulgath {held}/{qty}",
+  });
+  if (bag(ESSENCE) < ESSENCE_WANT) {
+    stopRun("fiend shard 3: Essence of Nulgath " + bag(ESSENCE) + "/" + ESSENCE_WANT + " after the farm");
+  }
+}
+
+const STEPS: Step[] = [
+  { name: "Void Soul of Nulgath", held: () => owns(VOID_SOUL), take: voidSoul },
+  { name: "Blood Ranger", held: () => owns(RANGER), take: bloodRanger },
+  { name: "Envenomed Edge of Nulgath", held: () => owns(EDGE), take: envenomedEdge },
+  { name: "ArchFiend Enchanted Orbs", held: () => owns(ORB), take: enchantedOrbs },
+  { name: "Essence of Nulgath", held: () => bag(ESSENCE) >= ESSENCE_WANT, take: essence },
+];
+
+/// The gbot's `Start` label, as a loop: first step still short, take it, start
+/// again from the top. A step that a previous pass filled is skipped by name.
+const PASSES = STEPS.length * 3;
+
 if (bot.quest(QUEST).completed() === true || bot.quest(QUEST).done()) {
   bot.notify("Fiend Shard 3: 9557 already done");
 } else {
   requireLevel("fiend shard 3", LEVEL);
 
-  // Materials first, then the essence: the essence is the only part that has to
-  // be farmed while the quest is open, so it goes last and directly before the
-  // hand-in.
-  voidSoul();
-  bloodRanger();
-  envenomedEdge();
-  enchantedOrbs();
+  // Step one of the gbot's ladder is the accept itself: every material below can
+  // be held while the quest is open, and the counters only read while it is.
+  const quest = bot.quest(QUEST);
+  if (quest.active() !== true) quest.accept();
+  if (quest.active() !== true) {
+    stopRun("fiend shard 3: quest " + QUEST + " would not open on this character");
+  }
 
-  if (bag(ESSENCE) < ESSENCE_WANT) {
-    bot.notify("Fiend Shard 3: Essence of Nulgath " + bag(ESSENCE) + "/" + ESSENCE_WANT);
-    // The requirement is a permanent item, so holding sixty is already enough —
-    // this is a gap, not a fresh-count run.
-    bot.farm({
-      item: ESSENCE,
-      qty: ESSENCE_WANT,
-      pickup: [ESSENCE],
-      monster: ESSENCE_MONSTER,
-      map: ESSENCE_MAP,
-      cell: ESSENCE_CELL,
-      notify: "essence of nulgath {held}/{qty}",
-    });
+  let passes = 0;
+  let next: Step | null = null;
+  for (const step of STEPS) {
+    if (step.held()) continue;
+    next = step;
+    break;
+  }
+  while (next !== null) {
+    passes += 1;
+    if (passes > PASSES) {
+      stopRun(
+        "fiend shard 3: " + PASSES + " ladder passes and still short — " +
+          nationNames(nationShort([
+            { item: VOID_SOUL, name: "Void Soul of Nulgath", qty: 1 },
+            { item: RANGER, name: "Blood Ranger", qty: 1 },
+            { item: EDGE, name: "Envenomed Edge", qty: 1 },
+            { item: ORB, name: "ArchFiend Enchanted Orbs", qty: 1 },
+            { item: ESSENCE, name: "Essence of Nulgath", qty: ESSENCE_WANT },
+          ]))
+      );
+    }
+    bot.notify("Fiend Shard 3: step " + passes + " — " + next.name);
+    next.take();
+
+    next = null;
+    for (const step of STEPS) {
+      if (step.held()) continue;
+      next = step;
+      break;
+    }
   }
 
   bot.questPlan(QUEST, {});
-  if (!bot.quest(QUEST).done()) {
-    stopRun("fiend shard 3: 9557 turned in but the chain slot did not move");
+  if (bot.quest(QUEST).done() !== true) {
+    stopRun("fiend shard 3: every material is held and 9557 did not move the chain slot");
   }
   bot.notify("Fiend Shard 3: 9557 done");
 }
