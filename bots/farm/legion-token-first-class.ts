@@ -1,5 +1,5 @@
 /// name: Legion Token (First Class Entertainment)
-/// desc: Legion Tokens off the legionarena boss: one Axeros' Brooch a kill and 120 tokens a turn-in, against Dreadrock's six kills for ten.
+/// desc: Legion Tokens off the legionarena boss: Axeros' Brooch is a 4% drop off Legion Fiend Rider and pays 120 tokens a turn-in, so about twenty-five kills per 120.
 
 const TOKEN = 6521;
 const WANT = 40000;
@@ -19,8 +19,12 @@ const CELL = "Boss";
 const PAD = "Left";
 const BOSS = "Legion Fiend Rider";
 
-// Rounds of the boss with no token landing before the run calls it stuck.
-const STALL_ROUNDS = 20;
+// The brooch is a 4% drop (wiki: Legion Fiend Rider, Legion Arena), so about one
+// kill in twenty-five pays and most streaks of twenty kills pay nothing at all —
+// 0.96^20 is 44%. The stall therefore cannot be a round count worth watching; it
+// is set where a dropped connection is likelier than the streak: 300 dry kills is
+// 0.96^300, about five in a million.
+const STALL_ROUNDS = 300;
 
 // Legion progression is slot 31. Rungs 1 to 5 are the Undead Champion Initiation
 // (789-793), which is the joining itself; rung 6 is where every Legion repeatable
@@ -55,6 +59,20 @@ if (tokens() >= WANT) {
   // question this bot has to answer when nothing lands is which of those it is.
   // An explicit accept and an explicit turn-in both come back with the server's
   // own words on a refusal.
+  // One line of arithmetic before the first kill, because the number is not what
+  // the name suggests: a 4% brooch makes this the slowest token method in the
+  // game, and 40000 is around eight thousand kills. Knowing that on the first
+  // screen is better than finding it out two hours in.
+  bot.notify(
+    "Legion Token: " +
+      BOSS +
+      " pays about one brooch in twenty-five for 120 tokens — " +
+      WANT +
+      " is around " +
+      Math.round((WANT / 120) * 25) +
+      " kills"
+  );
+
   const quest = bot.quest(QUEST);
   let before = tokens();
   let stalled = 0;
@@ -98,6 +116,14 @@ if (tokens() >= WANT) {
       if (now % 1200 < 120) bot.notify("Legion Token: " + now + "/" + WANT);
     } else {
       stalled += 1;
+      // A dry streak is normal here, not news, but silence for minutes on end
+      // reads as a hang on the phone. One line every twenty-five kills is the
+      // honest cadence for a 4% drop.
+      if (stalled % 25 === 0) {
+        bot.notify(
+          "Legion Token: " + stalled + " dry kills on " + BOSS + " (4% brooch), " + now + "/" + WANT + " tokens"
+        );
+      }
       if (stalled >= STALL_ROUNDS) {
         stopRun(
           "legion token (first class entertainment): " +
@@ -110,7 +136,9 @@ if (tokens() >= WANT) {
             why +
             " (choice " +
             TOKEN_ROW +
-            "); the brooch has to be banked while the quest is running"
+            "); the brooch drops from about one kill in twenty-five, so " +
+            STALL_ROUNDS +
+            " dry kills is a dead link, not bad luck"
         );
       }
     }
