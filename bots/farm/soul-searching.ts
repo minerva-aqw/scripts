@@ -23,6 +23,16 @@ function held(id: number): number {
   return (bot.itemState(id) as { qty: number }).qty;
 }
 
+// One turn-in per orb is what this used to do, which spends a round trip on a
+// bag that is holding a hundred orbs' worth of materials. `qty` is the client's
+// own quantity argument on `tryQuestComplete`, so a pass hands in as many as the
+// materials cover - 25 essence or 40 dust an orb, capped at what is left to bank.
+function turnInMax(quest: number, item: number, perTurnIn: number): void {
+  const qty = Math.floor(held(item) / perTurnIn);
+  if (qty < 1) return;
+  bot.questPlan(quest, {}, { choice: ROW, qty });
+}
+
 if (held(ORB) >= WANT) {
   bot.notify("Soul Searching: already " + held(ORB) + "/" + WANT + " Spirit Orbs");
 } else {
@@ -79,12 +89,10 @@ if (held(ORB) >= WANT) {
       ],
     }, { choice: ROW });
 
-    if (held(ESSENCE) >= ESSENCE_NEED) {
-      bot.questPlan(ESSENCES, {}, { choice: ROW });
-    }
-    if (held(DUST) >= DUST_NEED) {
-      bot.questPlan(DUST_QUEST, {}, { choice: ROW });
-    }
+    // As many turn-ins as the bag covers, not one: 939 pays 75 essence, which is
+    // three orbs' worth, and bone dust piles up from the same kills.
+    turnInMax(ESSENCES, ESSENCE, ESSENCE_NEED);
+    turnInMax(DUST_QUEST, DUST, DUST_NEED);
 
     // One 939 pays three 2082s' worth of essence, so a cycle that grows no
     // orb is a wrong reward row and not a farm to keep running.
