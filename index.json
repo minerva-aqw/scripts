@@ -701,7 +701,7 @@
     "name": "Legion Token (First Class Entertainment)",
     "desc": "Legion Tokens off the legionarena boss: one Axeros' Brooch a kill and 120 tokens a turn-in, against Dreadrock's six kills for ten.",
     "autoload": null,
-    "sha256": "3d361add77c8dc77ce26d3ba4239f871b1b3a589995601e68dc9ff20d9d882d9"
+    "sha256": "9683c711677e2ec184f4d79774542bd769f43ba3ac1c37a2a2772f131b0c4194"
   },
   {
     "path": "bots/farm/legion-token.ts",

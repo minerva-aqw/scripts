@@ -21,11 +21,13 @@ const BOSS = "Legion Fiend Rider";
 // Rounds of the boss with no token landing before the run calls it stuck.
 const STALL_ROUNDS = 20;
 
-// Legion progression is slot 31, and rung 6 is where its repeatables live: the
-// five rungs under it are the Undead Champion Initiation (789-793), which the
-// Legion hands out once the character has joined.
+// Legion progression is slot 31. Rungs 1 to 5 are the Undead Champion Initiation
+// (789-793), which is the joining itself; rung 6 is where every Legion repeatable
+// sits, this one included. So joined is rung 5 — asking for rung 6 asked for a
+// turn-in this bot has not made yet, and sent a character who had just joined
+// away to finish a chain it had already finished.
 const LEGION_SLOT = 31;
-const LEGION_RUNG = 6;
+const LEGION_JOINED = 5;
 
 function tokens(): number {
   return (bot.itemState(TOKEN) as { qty: number }).qty || 0;
@@ -35,17 +37,15 @@ if (tokens() >= WANT) {
   bot.notify("Legion Token: already " + tokens());
 } else {
   const rung = bot.questValue(LEGION_SLOT) as number;
-  if (!(rung >= LEGION_RUNG)) {
+  if (!(rung >= LEGION_JOINED)) {
     stopRun(
-      "legion token (first class entertainment): quest " +
-        QUEST +
-        " is slot " +
+      "legion token (first class entertainment): this character is not Legion — slot " +
         LEGION_SLOT +
-        " rung " +
-        LEGION_RUNG +
-        " and this character is at rung " +
+        " is at rung " +
         rung +
-        " — finish the Undead Champion Initiation (789-793), or run bots/join-the-legion.ts if it is not Legion yet"
+        " and joining leaves it at " +
+        LEGION_JOINED +
+        " — run bots/join-the-legion.ts (its Undead Champion Initiation is 789-793)"
     );
   }
 
