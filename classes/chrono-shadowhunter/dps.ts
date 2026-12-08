@@ -1,5 +1,5 @@
 /// name: Chrono ShadowHunter DPS
-/// desc: The 5-3-4-3-4-2 chain — Silver Bullet, Tracer, FMJ, Tracer, FMJ, Reload on repeat, with Fire! whenever the bar is spent.
+/// desc: The 3-4-3-4-3-4-5-2 chain — six alternating rounds into Silver Bullet, then Reload, with Fire! whenever the bar is spent.
 /// autoload: Chrono ShadowHunter
 
 // Chrono ShadowHunter (HeroMart merge, Luck Hybrid DPS). Same kit as Chrono
@@ -25,29 +25,33 @@
 // - Passives: Reinforced Chamber (+10% damage), Sharpshooter (+10% crit),
 //   Blessed Ammunition (+20% luck).
 //
-// The rotation is the flat chain, 5-3-4-3-4-2 on repeat:
+// The rotation is the flat chain, 3-4-3-4-3-4-5-2 on repeat:
 //
-//   Silver Bullet -> Tracer -> FMJ -> Tracer -> FMJ -> Reload -> repeat
+//   Tracer -> FMJ -> Tracer -> FMJ -> Tracer -> FMJ -> Silver Bullet -> Reload
 //
-// Silver Bullet is the only press there with a 6s cooldown, so the skip below
-// is what makes it one nuke per loop instead of a stall: when it is not ready
-// the pointer moves on and the other five keep rotating (3-4-3-4-2), and the 5
-// lands again the moment it comes back.
+// Six alternating rounds empty the cylinder and put the rift count at its cap of
+// four, which is what both the nuke and the reload want: Silver Bullet is paid by
+// the damage dealt with a rift up and multiplied by the rift stacks, and four is
+// exactly the count Reload spends to enter Gunslinger Stance. The alternation is
+// the class's own rule - Tracer and FMJ replace each other - so every press is one
+// shot, one Temporal Rift and one stack of its own debuff (Painted, then
+// Shredded).
 //
-// The alternation is the class's own rule: Tracer and FMJ replace each other and
-// each press is one Temporal Rift, so the four presses before Reload stack both
-// Painted and Shredded and put the rift count at exactly the four Reload spends
-// to enter Gunslinger Stance.
+// Silver Bullet's 6s cooldown is the only one in the chain that cannot keep up
+// with the loop; when it is not ready the skip below moves past it and the six
+// rounds keep firing, and the nuke lands again on the next pass.
 //
 // Contract: the engine calls `policy(s)` every tick with the live snapshot and
 // fires the one skill it names (or holds on null). The file is evaluated once,
 // so `next` survives between ticks.
 const CYCLE = [
+  "Tracer Rounds",
+  "FMJ Rounds",
+  "Tracer Rounds",
+  "FMJ Rounds",
+  "Tracer Rounds",
+  "FMJ Rounds",
   "Silver Bullet",
-  "Tracer Rounds",
-  "FMJ Rounds",
-  "Tracer Rounds",
-  "FMJ Rounds",
   "Reload",
 ];
 

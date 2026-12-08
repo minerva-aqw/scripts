@@ -2387,9 +2387,9 @@
     "path": "classes/chrono-shadowhunter/dps.ts",
     "kind": "classes",
     "name": "Chrono ShadowHunter DPS",
-    "desc": "The 5-3-4-3-4-2 chain \u2014 Silver Bullet, Tracer, FMJ, Tracer, FMJ, Reload on repeat, with Fire! whenever the bar is spent.",
+    "desc": "The 3-4-3-4-3-4-5-2 chain \u2014 six alternating rounds into Silver Bullet, then Reload, with Fire! whenever the bar is spent.",
     "autoload": "Chrono ShadowHunter",
-    "sha256": "7677d2a77d3c3ec21b9331cd6f40bd0794e329b66fccab84845d14bdd0f2eb5b"
+    "sha256": "429cee1016559fc9d55905ef1e139efd6ba455d765b789a1b34e33ff59fff457"
   },
   {
     "path": "classes/chrono-shadowhunter/evade.ts",
