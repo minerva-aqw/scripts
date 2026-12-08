@@ -328,13 +328,11 @@ function ensureBright(n: number): void {
     return;
   }
 
-  // Not unlocked yet: unlock it (2136 -> 2162 -> 2163) rather than buying the
-  // aura at merge price. This is the branch that used to cost 10,000 orbs.
-  openKits();
-  if (bot.quest(2163).available() === true) {
-    repeatQuest(2163, ULTIMATE_HANDLERS, AURA_BRIGHT, n, Math.ceil(n / 3) + 2, AURA_BRIGHT);
-    return;
-  }
+  // The kit is unlocked in the run's own order, before any metal is forged, so
+  // this branch should no longer be reachable. It does not walk the kit quests
+  // any more: doing that from inside a metal merge meant the merge row sat half
+  // paid while the bot went off to fight for a weapon kit, which reads exactly
+  // like the merge being skipped.
 
   bot.notify(
     "blod: no Ultimate Weapon Kit route to the auras — paying the light merge, 50 Loyal Spirit Orbs (5,000 Spirit Orbs) a Bright Aura"
@@ -440,9 +438,22 @@ function forgeMetal(weapon: Weapon): void {
       { choice: 0 }
     );
   }
+  // The metal row wants the metal plus five Loyal Spirit Orbs and two Bright
+  // Auras, so those are stocked first and the merge is the very next thing: no
+  // other farm runs between the stock and the row.
   ensureLoyal(5);
   ensureBright(2);
   acquire(METAL_SHOP, weapon.destiny, 1, DWARF);
+  if (!inBag(weapon.destiny)) {
+    stopRun(
+      "blod: the Dwarfhold metal row (shop " +
+        METAL_SHOP +
+        ") did not hand over the " +
+        weapon.label +
+        " of Destiny, item " +
+        weapon.destiny
+    );
+  }
 }
 
 function proveMetal(weapon: Weapon): void {
@@ -509,9 +520,14 @@ if (!owns(BLOD)) {
     unlockChain();
     passLadder();
 
+    // The Ultimate Weapon Kit is unlocked before the first metal is forged: it is
+    // what makes the Bright Auras a quest reward instead of a 10,000-orb light
+    // merge, and unlocking it later meant the first metal merge either paid that
+    // price or wandered into the kit quests with the row half paid.
+    openKits();
+
     forgeMetal(MACE);
     proveMetal(MACE);
-    openKits();
     buildWeapon(MACE);
 
     forgeMetal(BOW);
