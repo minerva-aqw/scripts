@@ -11,7 +11,7 @@ const WANT = 40000;
 // recruits a token). A pet is owned when the bag holds it or the bank reports
 // it — `banked: "unknown"` is an unread bank, not an absence.
 type Leg = { map: string; cell?: string; pad?: string; monster: string };
-type Route = { pets: (number | string)[]; quests: number[]; choice: number; legs: Leg[] };
+type Route = { pets: (number | string)[]; quests: number[]; legs: Leg[] };
 
 function owns(item: number | string): boolean {
   const record = bot.itemState(item) as { qty: number; banked: string };
@@ -22,9 +22,11 @@ function tokens(): number {
   return (bot.itemState(TOKEN) as { qty: number }).qty;
 }
 
-// `choice` is the index of the Legion Token in that quest's reward list, and it
-// is one value for the whole registration: 1 for the Bright pair, 3 for a
-// single hardcore or castle quest whose token sits last.
+// Every route here wants the same reward, so the choice is not a per-route
+// number: `choice` is the reward row's item id, and the Legion Token's id is the
+// same in all fourteen quest lists (some pay a pet row first, some pay nothing
+// else). A row index reads as an id the quest does not have and the hand-in
+// falls back to the first row - a blade, a kite, a pile of tokens.
 // Eight Shogun pets, one quest pair each (the reference's own table). A
 // character owns at most one, so each is its own route; every pair asks the
 // same `fotia` clear.
@@ -43,13 +45,11 @@ const ROUTES: Route[] = [
   {
     pets: ["Bright Paragon Pet"],
     quests: [4704, 4703],
-    choice: 1,
     legs: [{ map: "brightfortress", cell: "r3", pad: "Right", monster: "*" }],
   },
   {
     pets: ["Arcane Paragon Pet"],
     quests: [4896],
-    choice: 0,
     legs: [
       { map: "dragonheart", monster: "Granite Dracolich" },
       { map: "dragonheart", monster: "Tempest Dracolich" },
@@ -60,7 +60,6 @@ const ROUTES: Route[] = [
   ...SHOGUN.map((shogun) => ({
     pets: [shogun.pet],
     quests: [shogun.quest],
-    choice: 0,
     legs: [
       { map: "fotia", cell: "Enter", pad: "Spawn", monster: "*" },
       { map: "fotia", cell: "r5", pad: "Left", monster: "Femme Cult Worshiper" },
@@ -69,31 +68,26 @@ const ROUTES: Route[] = [
   {
     pets: ["Festive Paragon Dracolich Rider"],
     quests: [3968, 3969],
-    choice: 0,
     legs: [{ map: "frozenruins", cell: "r1", pad: "Left", monster: "*" }],
   },
   {
     pets: [11260],
     quests: [1703],
-    choice: 0,
     legs: [{ map: "lair", cell: "End", pad: "Right", monster: "Red Dragon" }],
   },
   {
     pets: ["Mounted Paragon Pet"],
     quests: [5604],
-    choice: 0,
     legs: [{ map: "frozentower", monster: "Ice Wolf" }],
   },
   {
     pets: ["Thanatos Paragon Pet"],
     quests: [4100],
-    choice: 0,
     legs: [{ map: "dragonheart", cell: "r6", pad: "Right", monster: "Zombie Dragon" }],
   },
   {
     pets: ["Ascended Paragon Pet"],
     quests: [2747],
-    choice: 0,
     legs: [
       { map: "tournament", monster: "Lord Brentan" },
       { map: "tournament", monster: "Roderick" },
@@ -105,7 +99,6 @@ const ROUTES: Route[] = [
   {
     pets: ["Paragon Dreadnaught Pet"],
     quests: [5740, 5741],
-    choice: 0,
     legs: [
       { map: "laken", monster: "Augmented Guard" },
       { map: "laken", monster: "Cyborg Dog" },
@@ -115,7 +108,6 @@ const ROUTES: Route[] = [
   {
     pets: ["Holiday Paragon Pet"],
     quests: [3256],
-    choice: 0,
     legs: [
       { map: "prison", monster: "King Alteon's Knight" },
       { map: "battlewedding", monster: "Silver Knight" },
@@ -128,19 +120,16 @@ const ROUTES: Route[] = [
   {
     pets: ["Hardcore Paragon Pet"],
     quests: [3393],
-    choice: 3,
     legs: [{ map: "doomvault", monster: "Binky" }],
   },
   {
     pets: ["UW3017 Pet"],
     quests: [5738],
-    choice: 0,
     legs: [{ map: "underworld", monster: "Bloodfiend" }],
   },
   {
     pets: ["Infernal Caladbolg"],
     quests: [3722],
-    choice: 0,
     legs: [
       { map: "fotia", monster: "Fotia Elemental" },
       { map: "evilwardage", monster: "Dreadfiend of Nulgath" },
@@ -149,7 +138,6 @@ const ROUTES: Route[] = [
   {
     pets: ["Legion Castle"],
     quests: [6822],
-    choice: 3,
     legs: [
       { map: "legionarena", cell: "r2", pad: "Left", monster: "*" },
       { map: "legionarena", cell: "Boss", pad: "Left", monster: "Legion Fiend Rider" },
@@ -161,7 +149,6 @@ const ROUTES: Route[] = [
 const FREE: Route = {
   pets: [],
   quests: [4849],
-  choice: 0,
   legs: [{ map: "dreadrock", cell: "r3", pad: "Bottom", monster: "*" }],
 };
 
@@ -180,7 +167,7 @@ function ownedRoute(): Route {
 const route = ownedRoute();
 
 if (tokens() < WANT) {
-  bot.quest.register(route.quests, { choice: route.choice });
+  bot.quest.register(route.quests, { choice: TOKEN });
   try {
     while (tokens() < WANT) {
       for (const leg of route.legs) {

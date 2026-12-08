@@ -39,8 +39,9 @@ if (owns(CANNON_NAME)) {
       }
     }
 
-    // Two reward rows; the Floozer is the second. It can land on the floor.
-    bot.questPlan(7290, {}, { choice: 1 });
+    // Two reward rows; the Floozer is the second, named by its own id — a row
+    // number is not an id the quest has, and the hand-in would pay row one.
+    bot.questPlan(7290, {}, { choice: FLOOZER });
     bot.pickupNow(FLOOZER);
     if (heldOf(FLOOZER) < 1) {
       stopRun("valoth's cannon: quest 7290 turned in without the Floozer; pick it up off the floor and run again");

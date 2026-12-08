@@ -167,9 +167,9 @@ const STEPS: Step[] = [
   {
     quest: 4491,
     reward: HEART,
-    // Two rows, and the heart is the second: the token it also pays is spent by
-    // the two links this bot leaves alone.
-    choice: 1,
+    // Two rows, and the heart is the second: name it by id, since the token it
+    // also pays is spent by the two links this bot leaves alone.
+    choice: HEART,
     handlers: {
       "30851": [
         { farm: { item: 30851, monster: "Solar Incarnation", map: MAP, source: "temp", timeout: 900 } },

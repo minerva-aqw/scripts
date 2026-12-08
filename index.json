@@ -173,7 +173,7 @@
     "name": "Arcana Invoker - Card 21",
     "desc": "The World's Voyage (85491): ten Darkon materials x22, merged at 2434 in arcana. Needs the Elegy of Madness saga finished.",
     "autoload": null,
-    "sha256": "679ebd17e137d2f9d6f22793981b2ae6f47543034da2a69c31cf0014d3efdc23"
+    "sha256": "dc8f620e52f716cc076eb03abc9ea8595245ebdc1bfb01a088ce8e5f8f99929b"
   },
   {
     "path": "bots/class/arcana-invoker/22-the-class.ts",
@@ -205,7 +205,7 @@
     "name": "ArchMage",
     "desc": "Unlock the ArchMage class: the 8909-8911 setup chains, five Unbound Tomes, the five Books, 250 Elemental Bindings and the Ascension turn-in. Needs level 80, five rank-10 factions and about 20M gold across runestones, quills and insignia merges; boss-rate singletons make this a long run.",
     "autoload": null,
-    "sha256": "c9b8c9ef69c21d74ad042d61e0f96fab63f44091165ca338460a9270918ce2f7"
+    "sha256": "e416f63d1b8559c850e594428df5197c17a1e2162b703b912738fd4acd06457e"
   },
   {
     "path": "bots/class/archpaladin.ts",
@@ -477,7 +477,7 @@
     "name": "Legion Revenant - Fealty 3",
     "desc": "Ten Exalted Crowns: four thousand Legion Tokens and the Dage currencies each, ten times over.",
     "autoload": null,
-    "sha256": "08bedd3ba4769097e88f4327c0a97e0836bd3c8f2dbc38ae4eeb05d1d36c083b"
+    "sha256": "f6490f2dce189db5da4289cc8ad253c9cf634694d1758043e104b08cd7ff32f1"
   },
   {
     "path": "bots/class/legion-revenant/04-legion-revenant.ts",
@@ -709,7 +709,7 @@
     "name": "Legion Token",
     "desc": "Farm Legion Tokens with whichever Paragon pet the character owns, else Dreadrock, up to 40 000.",
     "autoload": null,
-    "sha256": "e3b0b4771e546c8dbcccc64b5b71c23fd011e2d722353e81fdb15f99b9be52f6"
+    "sha256": "bf83ed881b66398089fc36cc9263526754aca8af7f9f2f910c8b06f1d43b69c8"
   },
   {
     "path": "bots/farm/legion/01-indulgence.ts",
@@ -1237,7 +1237,7 @@
     "name": "Valoth's Cannon of Doom",
     "desc": "Trade four earthstorm chips for the Rainbow Moonstone (7291), turn in 7290 for the Floozer, buy the Broken Cannon and Peanut, and turn in Cannon Restoration (8043).",
     "autoload": null,
-    "sha256": "32a59a3e0d280f2c462fba1e0527e3207e46ac46b40f6f004cd0a4c19dceeb7f"
+    "sha256": "ef32f08531fc9b3b9e1adac46fe06868626195ba768671c56f12d45d90ff7f97"
   },
   {
     "path": "bots/join-the-legion.ts",
@@ -2253,7 +2253,7 @@
     "name": "ThirdSpell",
     "desc": "Walk the ThirdSpell chain from Breakfast With... Brains? through Mother Knows The Sun for the Heart of the Sun. The two links after it are not walked: they spend the heart again.",
     "autoload": null,
-    "sha256": "2f02f321ed7cfa5abbb318ccf9b2e331f1db9e8115bfac7a8c80cba042bdfef7"
+    "sha256": "72e4855deeb4ee6e2a1ef5612f958bcaadb008643bc223b12119736f7a09d42f"
   },
   {
     "path": "bots/story/throne-of-darkness/02-shatterglass-maze.ts",

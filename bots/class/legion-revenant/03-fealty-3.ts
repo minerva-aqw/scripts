@@ -99,16 +99,17 @@ function takeDiamonds(need: number): void {
       "33256": [{ farm: { item: 33256, monster: "Red Dragon", map: "lair", source: "temp" } }],
       "33257": [{ farm: { item: 33257, id: 29, monster: "Fluffy", map: "dflesson", cell: "r12", pad: "Right", source: "temp" } }],
       "33258": [{ farm: { item: 33258, monster: "Blood Titan", map: "bloodtitan", source: "temp" } }],
-    }, { choice: 1 });
+    }, { choice: DIAMOND });
   }
 }
 
 // Dark Token: three Seraphic War quests registered at once. All three pay the
-// token at reward index 1, which is what one registration's `choice` needs.
+// token on their second row, and one registration's `choice` serves all three
+// when it names the token's own id.
 function takeDarkTokens(need: number): void {
   if (ready(DARK, need)) return;
   bot.travel("seraphicwardage", "r3", "Left");
-  bot.quest.register([6248, 6249, 6251], { choice: 1 });
+  bot.quest.register([6248, 6249, 6251], { choice: DARK });
   try {
     while (!ready(DARK, need)) {
       bot.kill({ monster: "*", count: 10 });

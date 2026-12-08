@@ -8,21 +8,22 @@ const NEED = 22;
 // Every errand is a repeatable quest paying one material per turn-in, and every
 // requirement is a temp item from one screen. The screens come from the
 // "Endless Beginning, Final Ends" bot by CCC; the ids from the quest data.
-type Errand = { quest: number; reward: number; row: number; leg: Leg };
+type Errand = { quest: number; reward: number; leg: Leg };
 type Leg = { item: number; qty: number; map: string; cell: string; temp: boolean };
 
 const ERRANDS: Errand[] = [
   // Darkon's Receipt sits second in its reward list; the banana leg is a
-  // backpack item, not a temp one.
-  { quest: 7324, reward: 52927, row: 1, leg: { item: 52924, qty: 22, map: "towerofdoom7", cell: "r5", temp: false } },
-  { quest: 7780, reward: 57328, row: 0, leg: { item: 57331, qty: 28, map: "eridani", cell: "r10a", temp: false } },
-  { quest: 8001, reward: 60198, row: 0, leg: { item: 60196, qty: 20, map: "astravia", cell: "r8", temp: true } },
-  { quest: 8257, reward: 63032, row: 0, leg: { item: 63029, qty: 10, map: "astraviacastle", cell: "r3", temp: true } },
-  { quest: 8396, reward: 65373, row: 0, leg: { item: 65370, qty: 10, map: "astraviajudge", cell: "r3", temp: true } },
-  { quest: 8531, reward: 68205, row: 0, leg: { item: 68202, qty: 12, map: "eridanipast", cell: "r2", temp: true } },
-  { quest: 8602, reward: 69244, row: 0, leg: { item: 69243, qty: 8, map: "astraviapast", cell: "r4", temp: true } },
-  { quest: 8641, reward: 69754, row: 0, leg: { item: 69751, qty: 6, map: "firstobservatory", cell: "r7", temp: true } },
-  { quest: 8688, reward: 70412, row: 0, leg: { item: 70409, qty: 7, map: "genesisgarden", cell: "r6", temp: true } },
+  // backpack item, not a temp one, and it comes off the Gorillaphant ledge in
+  // arcangrove — the only place the reference farms it.
+  { quest: 7324, reward: 52927, leg: { item: 52924, qty: 22, map: "arcangrove", cell: "LeftBack", temp: false } },
+  { quest: 7780, reward: 57328, leg: { item: 57331, qty: 28, map: "eridani", cell: "r10a", temp: false } },
+  { quest: 8001, reward: 60198, leg: { item: 60196, qty: 20, map: "astravia", cell: "r8", temp: true } },
+  { quest: 8257, reward: 63032, leg: { item: 63029, qty: 10, map: "astraviacastle", cell: "r3", temp: true } },
+  { quest: 8396, reward: 65373, leg: { item: 65370, qty: 10, map: "astraviajudge", cell: "r3", temp: true } },
+  { quest: 8531, reward: 68205, leg: { item: 68202, qty: 12, map: "eridanipast", cell: "r2", temp: true } },
+  { quest: 8602, reward: 69244, leg: { item: 69243, qty: 8, map: "astraviapast", cell: "r4", temp: true } },
+  { quest: 8641, reward: 69754, leg: { item: 69751, qty: 6, map: "firstobservatory", cell: "r7", temp: true } },
+  { quest: 8688, reward: 70412, leg: { item: 70409, qty: 7, map: "genesisgarden", cell: "r6", temp: true } },
 ];
 
 // The errands above want more than one screen each; these are the rest, walked
@@ -74,7 +75,10 @@ function sweep(leg: Leg): void {
 function errand(spec: Errand): void {
   if (bag(spec.reward) >= NEED) return;
   bot.notify("Arcana Invoker: " + CARD_NAME + " material " + spec.reward);
-  bot.quest.register([spec.quest], { choice: spec.row, interval: 0 });
+  // `choice` is the reward row's item id, never its index: a row number reads as
+  // an id the quest does not have, the server falls back to the first row, and
+  // the material this errand exists for never lands.
+  bot.quest.register([spec.quest], { choice: spec.reward, interval: 0 });
   let rounds = 0;
   while (bag(spec.reward) < NEED) {
     bot.pickupNow(spec.reward);

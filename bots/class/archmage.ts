@@ -228,14 +228,14 @@ function cores(): void {
   }
   while (!bot.ShouldExit && heldOf(QUILLS) < QUILLS_NEED) {
     const before = heldOf(QUILLS);
-    bot.questPlan(CORES_QUEST, hands, { choice: 0 });
+    bot.questPlan(CORES_QUEST, hands, { choice: QUILLS });
     if (heldOf(QUILLS) <= before) {
       stopRun("archmage: quest " + CORES_QUEST + " turned in at " + heldOf(QUILLS) + "/" + QUILLS_NEED + " Mystic Quills");
     }
   }
   while (!bot.ShouldExit && heldOf(SHARDS) < SHARDS_NEED) {
     const before = heldOf(SHARDS);
-    bot.questPlan(CORES_QUEST, hands, { choice: 2 });
+    bot.questPlan(CORES_QUEST, hands, { choice: SHARDS });
     if (heldOf(SHARDS) <= before) {
       stopRun("archmage: quest " + CORES_QUEST + " turned in at " + heldOf(SHARDS) + "/" + SHARDS_NEED + " Mystic Shards");
     }
