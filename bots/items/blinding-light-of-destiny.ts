@@ -491,6 +491,9 @@ function proveMetal(weapon: Weapon): void {
   );
 }
 
+/// The kit ladder, one rung behind the other: 2136 is what the forge key pays,
+/// 2162 opens when 2136 is finished, 2163 when 2162 is. So this is only ever safe
+/// after a forge key has been earned — `proveMetal` is what earns one.
 function openKits(): void {
   if ((bot.questValue(SLOT) as number) >= 11) return;
   ensureKits(2136, BASIC_KIT, BASIC_HANDLERS, 1);
@@ -543,14 +546,19 @@ if (!owns(BLOD)) {
     unlockChain();
     passLadder();
 
-    // The Ultimate Weapon Kit is unlocked before the first metal is forged: it is
-    // what makes the Bright Auras a quest reward instead of a 10,000-orb light
-    // merge, and unlocking it later meant the first metal merge either paid that
-    // price or wandered into the kit quests with the row half paid.
-    openKits();
-
+    // 2136 Basic Weapon Kit does not exist until a forge key is earned, and the
+    // forge key is the proof quest that follows a forged metal — so the mace's
+    // metal and its proof run *before* the kit ladder, not after. Ordering it the
+    // other way asked for a quest the character could not accept yet, which reads
+    // as a refused turn-in and stops the whole run on its first rung.
+    //
+    // The two Bright Auras that metal row spends are the light-merge price, and
+    // that price is exactly what the kit ladder exists to end: every weapon after
+    // this one pays auras off 2163 instead.
     forgeMetal(MACE);
     proveMetal(MACE);
+    openKits();
+
     buildWeapon(MACE);
 
     forgeMetal(BOW);
