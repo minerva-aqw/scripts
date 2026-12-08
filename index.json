@@ -1224,6 +1224,14 @@
     "sha256": "2d8ebd181bedafb91b9ec1aac44e9a7d73d5d51ed498c16caa434c2d664d3d29"
   },
   {
+    "path": "bots/items/ultimate-weapon-kit.ts",
+    "kind": "bots",
+    "name": "Ultimate Weapon Kit",
+    "desc": "Farm Ultimate Weapon Kits (quest 2163, Iwak Temper) and unlock the 2162 and 2136 kit quests first. Refs' UltimateWeaponKit, with a plateau stop instead of a fixed cap.",
+    "autoload": null,
+    "sha256": "53ae565fa57109e23ec264426f8cad15fe51d3bc5d3b9d17f40474d80dc66a5a"
+  },
+  {
     "path": "bots/items/vadens-helm.ts",
     "kind": "bots",
     "name": "Vaden's Helm",
