@@ -1312,6 +1312,14 @@
     "sha256": "58de4bff51a3ed6656c60d3492ae44e6d8db8289be8d7929cb0cccf39fd6b5af"
   },
   {
+    "path": "bots/rep/brightoak.ts",
+    "kind": "bots",
+    "name": "Brightoak reputation",
+    "desc": "Farm quest 4667 Unlocking the Guardian's Mouth in elfhame until Brightoak reputation reaches rank 10.",
+    "autoload": null,
+    "sha256": "602fe6fd00d94a7091316b12e1f662cc22c82df75a162d1a1482cc93a99d6d8f"
+  },
+  {
     "path": "bots/rep/chaos.ts",
     "kind": "bots",
     "name": "Chaos reputation",
