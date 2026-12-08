@@ -35,6 +35,24 @@ function held(item: number): number {
   return (bot.itemState(item) as { qty: number }).qty;
 }
 
+// A crown is accepted out of the bag, so a piece sitting in the bank is not
+// missing: `ensureItemState` withdraws the banked stack first. Reading `held()`
+// alone told a character with 40 000 Legion Tokens banked that it held 80.
+function ready(item: number, qty: number): boolean {
+  return (bot.ensureItemState(item, qty) as { ok: boolean }).ok;
+}
+
+// Every piece has to be in the bag when 6899 is accepted, and 6899 itself gets
+// no handlers - a piece that came up short stopped the run with "quest 6899 is
+// missing a handler for requirement(s) 13033", which names neither the item nor
+// the count. Name it here instead.
+function needPiece(label: string, item: number, qty: number): void {
+  if (ready(item, qty)) return;
+  stopRun(
+    "legion revenant fealty 3: " + label + " is short — " + held(item) + "/" + qty + " in the bag"
+  );
+}
+
 // Quest 4742 is accepted in the Round 4 medal, so the four Shadow Blast rounds
 // come first. Each medal is a requirement of the next quest, so the plan skips
 // the ones already held.
@@ -60,7 +78,7 @@ function takeMedals(): void {
 // Emblem of Dage: twenty-five Legion Seals from the Shadow Blast lane and one
 // Gem of Mastery from Carnage.
 function takeEmblems(need: number): void {
-  while (held(EMBLEM) < need) {
+  while (!ready(EMBLEM, need)) {
     bot.questPlan(4742, {
       "33262": [{ farm: { item: 33262, monster: "*", map: "shadowblast", cell: "r10", pad: "Left" } }],
       "33263": [{ farm: { item: 33263, monster: "Carnage", map: "shadowblast" } }],
@@ -73,7 +91,7 @@ function takeEmblems(need: number): void {
 // `MonMapID` — the reference does the same, and the id lock matches on the id
 // alone, so the name beside it is only what a log reads.
 function takeDiamonds(need: number): void {
-  while (held(DIAMOND) < need) {
+  while (!ready(DIAMOND, need)) {
     bot.questPlan(4743, {
       "1528": [{ farm: { item: 1528, monster: "*", map: "tercessuinotlim", cell: "m2", pad: "Left" } }],
       "33254": [{ farm: { item: 33254, monster: "Carnax", map: "aqlesson", cell: "Frame9", pad: "Right", source: "temp" } }],
@@ -88,11 +106,11 @@ function takeDiamonds(need: number): void {
 // Dark Token: three Seraphic War quests registered at once. All three pay the
 // token at reward index 1, which is what one registration's `choice` needs.
 function takeDarkTokens(need: number): void {
-  if (held(DARK) >= need) return;
+  if (ready(DARK, need)) return;
   bot.travel("seraphicwardage", "r3", "Left");
   bot.quest.register([6248, 6249, 6251], { choice: 1 });
   try {
-    while (held(DARK) < need) {
+    while (!ready(DARK, need)) {
       bot.kill({ monster: "*", count: 10 });
     }
   } finally {
@@ -102,13 +120,16 @@ function takeDarkTokens(need: number): void {
 
 // Dage's Favor is a plain drop from the Underworld lane; no quest pays it.
 function takeFavor(need: number): void {
-  if (held(FAVOR) >= need) return;
+  if (ready(FAVOR, need)) return;
   bot.farm({ item: FAVOR, qty: need, monster: "*", map: UNDERWORLD, cell: "r16", pad: "Left" });
+  if (!ready(FAVOR, need)) {
+    stopRun("legion revenant fealty 3: the Underworld lane paid " + held(FAVOR) + "/" + need + " Dage's Favor");
+  }
 }
 
 function takeCowl(need: number): void {
+  if (ready(COWL, need)) return;
   const missing = need - held(COWL);
-  if (missing <= 0) return;
   bot.travel(UNDERWORLD);
   const trade = bot.buyItemState(COWL_SHOP, "Hooded Legion Cowl", missing) as {
     status: string;
@@ -129,10 +150,12 @@ if ((bot.questValue(SERAPHIC_SLOT) as number) < SERAPHIC_DONE) {
 
 let crowns = held(CROWN);
 while (crowns < WANT) {
-  const tokens = held(TOKEN);
-  if (tokens < TOKENS) {
-    stopRun("legion revenant fealty 3: one Exalted Crown is " + TOKENS + " Legion Tokens and this character holds " +
-      tokens + "; run bots/farm/legion-token.ts first");
+  // The one piece this bot does not farm, and the one most likely to be banked.
+  if (!ready(TOKEN, TOKENS)) {
+    stopRun(
+      "legion revenant fealty 3: one Exalted Crown is " + TOKENS + " Legion Tokens and this character holds " +
+        held(TOKEN) + " in the bag (bank included); run bots/farm/legion-token.ts first"
+    );
   }
   takeMedals();
   takeEmblems(EMBLEMS);
@@ -140,6 +163,12 @@ while (crowns < WANT) {
   takeDarkTokens(DARKS);
   takeFavor(FAVORS);
   takeCowl(COWLS);
+  needPiece("Diamond Token of Dage", DIAMOND, DIAMONDS);
+  needPiece("Hooded Legion Cowl", COWL, COWLS);
+  needPiece("Dark Token", DARK, DARKS);
+  needPiece("Dage's Favor", FAVOR, FAVORS);
+  needPiece("Emblem of Dage", EMBLEM, EMBLEMS);
+  needPiece("Legion Token", TOKEN, TOKENS);
   bot.questPlan(QUEST, {}, { choice: 0 });
   crowns = held(CROWN);
 }

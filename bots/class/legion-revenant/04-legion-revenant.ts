@@ -26,6 +26,13 @@ function held(item: number): number {
   return (bot.itemState(item) as { qty: number }).qty;
 }
 
+// The turn-in takes the three stocks out of the bag, so a stock sitting in the
+// bank is not missing: `ensureItemState` withdraws the banked stack first, and
+// reading `held()` alone would stop a character that has all of them stored.
+function ready(item: number, qty: number): boolean {
+  return (bot.ensureItemState(item, qty) as { ok: boolean }).ok;
+}
+
 // A quest reward lands either in the bag or as a floor drop beside the avatar —
 // the reference waits for both (`ForDrop` and then `ForPickup`), so the class
 // has to be claimed if it fell. Each read is one round trip, so this loop is its
@@ -56,11 +63,9 @@ if (held(CLASS) > 0) {
     stopRun("legion revenant: this character is not Legion; run bots/join-the-legion.ts first");
   }
   for (const stock of STOCKS) {
-    const have = held(stock.id);
-    if (have < stock.need) {
-      stopRun("legion revenant: quest 6900 wants " + stock.need + " " + stock.name + " and this character holds " +
-        have + "; run " + stock.run + " first");
-    }
+    if (ready(stock.id, stock.need)) continue;
+    stopRun("legion revenant: quest 6900 wants " + stock.need + " " + stock.name + " and this character holds " +
+      held(stock.id) + " in the bag (bank included); run " + stock.run + " first");
   }
   // Every requirement is held, so the plan accepts and turns in with no
   // handlers of its own.

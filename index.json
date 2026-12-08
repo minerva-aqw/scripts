@@ -477,7 +477,7 @@
     "name": "Legion Revenant - Fealty 3",
     "desc": "Ten Exalted Crowns: four thousand Legion Tokens and the Dage currencies each, ten times over.",
     "autoload": null,
-    "sha256": "827c180ac3bc909357385a3cbf7b80f78f967fb40c08ff817131ae818812455a"
+    "sha256": "08bedd3ba4769097e88f4327c0a97e0836bd3c8f2dbc38ae4eeb05d1d36c083b"
   },
   {
     "path": "bots/class/legion-revenant/04-legion-revenant.ts",
@@ -485,7 +485,7 @@
     "name": "Legion Revenant - Fealty 4",
     "desc": "Hand in quest 6900 for the class itself: twenty spellscrolls, six wreaths and ten crowns, on reward two.",
     "autoload": null,
-    "sha256": "0bca8e7d1f03fcb27c8ec6014e7c99055e0d19c00ac9ce48f5ed32e09bddd73b"
+    "sha256": "7bf9f3f26610ea84f718c50fbb82ca53f7574da150e28a4a32334f627378758c"
   },
   {
     "path": "bots/class/lord-of-order/01-heart-of-servitude.ts",
