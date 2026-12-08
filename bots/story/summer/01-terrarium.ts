@@ -95,22 +95,19 @@ function finishMapRung(rung: MapRung): void {
   let last = shortfall(rung.quest);
   while (rounds < ROUNDS) {
     if (unsatisfied(rung.quest) === 0) break;
-    // `gatherState` is the click that waits: the client gates `getMapItem` on its
-    // own one-second cooldown and silently drops a click inside it, so twenty bare
-    // clicks in a second land two - which is exactly the rung that "never filled".
-    // A single-item rung asks for every grant it still needs in one call; a
-    // multi-item rung (the five pins, the three litter finds) clicks each
-    // candidate once and lets the quest's own counts decide.
-    if (rung.items.length === 1) {
-      bot.gatherState(rung.items[0], MAP, shortfall(rung.quest), rung.quest);
-    } else {
-      for (const id of rung.items) {
-        bot.gatherState(id, MAP, 1, rung.quest);
-        if (unsatisfied(rung.quest) === 0) break;
-      }
+    // `clickMapItem` waits out the client's one-second `getMapItem` cooldown, so
+    // every call lands a click, and it does not fail when the map item is bound
+    // to some other quest - which half of a candidate list is. The quest's own
+    // shortfall decides when to stop, so one round of clicks per candidate is
+    // enough for a multi-item rung and one per grant for a counted one.
+    for (const id of rung.items) {
+      if (unsatisfied(rung.quest) === 0) break;
+      bot.clickMapItem(id);
     }
     const now = shortfall(rung.quest);
-    if (now === last && rounds >= 4) break;
+    if (now === last) {
+      if (rounds >= 2) break;
+    }
     last = now;
     rounds += 1;
   }

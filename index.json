@@ -2237,7 +2237,7 @@
     "name": "Summer 2015 - Terrarium",
     "desc": "The Terrarium half of the Collector saga: slot 54 rungs 1-10, from the desktop globe to the catapult climb, all in the one map.",
     "autoload": null,
-    "sha256": "58b13f036436ea718d604661fc84312ee1d1dd166dbfff8e507debf069668e61"
+    "sha256": "6fa15e8f01fddbf1b2338c39550ff148ed39e4939c14980929835e4995a1e235"
   },
   {
     "path": "bots/story/summer/02-prehistoric-and-future.ts",
@@ -2245,7 +2245,7 @@
     "name": "Summer 2015 - Prehistoric and Future",
     "desc": "The second half of the Collector saga: slot 54 rungs 11-20, the dinosaurs in prehistoric and the aliens and the Collector in future.",
     "autoload": null,
-    "sha256": "8f84b110026733afa59897397f35da08f0853e6206fd5fb58546c7b1b26eb065"
+    "sha256": "0c9f7fc2b89b7c70aa8b6fbca29fc479c6a5cd0f468613e62cea0e7f1caf9ad5"
   },
   {
     "path": "bots/story/thirdspell.ts",
@@ -2261,7 +2261,7 @@
     "name": "Throne of Darkness - ShatterGlass Maze",
     "desc": "Scarletta's maze half: slot 211 rungs 1-16 in hedgemaze, the reflections, the goblins and the minotaur.",
     "autoload": null,
-    "sha256": "9b5ed28e121df5b76d8d0002dede056918935595413451111b796e0c6d1cac6c"
+    "sha256": "25843106389d83684e1ffe483028e50a0a92b29c7fe16ad0a1c4150f5f657c51"
   },
   {
     "path": "bots/story/throne-of-darkness/03-tower-of-mirrors.ts",
@@ -2269,7 +2269,7 @@
     "name": "Throne of Darkness - Tower of Mirrors",
     "desc": "Scarletta's tower half: slot 211 rungs 17-35 in towerofmirrors, the mirrors, the runway and the Groglurk that drops the Blood Sorceress.",
     "autoload": null,
-    "sha256": "7f109eb69d678f4900b3bf1044d2dbb5a25c0192fb2bf9d44214fff5c607389a"
+    "sha256": "b433525a0683e606b6e4f3bc481518b9776e0e1847ca3f18eeaf5005a9a1e484"
   },
   {
     "path": "bots/story/throne-of-darkness/castle-of-bones.ts",
@@ -2741,7 +2741,7 @@
     "name": null,
     "desc": null,
     "autoload": null,
-    "sha256": "271d52a7158daddead658ae53ef78dac8a256c3278f92ca0e6dbe5a04626eee1"
+    "sha256": "5c3dba309965e07ce5a9d00c8cfa1ecb2c96485971abfbaf936cb5e39fd37ddb"
   },
   {
     "path": "lib/gates.ts",

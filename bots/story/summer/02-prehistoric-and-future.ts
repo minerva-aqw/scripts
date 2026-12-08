@@ -91,21 +91,18 @@ function finishMapRung(rung: MapRung): void {
   let last = shortfall(rung.quest);
   while (rounds < ROUNDS) {
     if (unsatisfied(rung.quest) === 0) break;
-    // `gatherState` is the click that waits for the grant; the client gates
-    // `getMapItem` on its own one-second cooldown and drops a click inside it, so
-    // a round of bare clicks mostly sends nothing (the terrarium rung that "never
-    // filled"). One id means one call asking for every grant still missing; a
-    // multi-id rung clicks each candidate once.
-    if (rung.items.length === 1) {
-      bot.gatherState(rung.items[0], rung.map, shortfall(rung.quest), rung.quest);
-    } else {
-      for (const id of rung.items) {
-        bot.gatherState(id, rung.map, 1, rung.quest);
-        if (unsatisfied(rung.quest) === 0) break;
-      }
+    // `clickMapItem` waits out the client's one-second `getMapItem` cooldown, so
+    // every call lands a click, and it does not fail when the map item is bound
+    // to some other quest - which half of a candidate list is. The quest's own
+    // shortfall decides when to stop.
+    for (const id of rung.items) {
+      if (unsatisfied(rung.quest) === 0) break;
+      bot.clickMapItem(id);
     }
     const now = shortfall(rung.quest);
-    if (now === last && rounds >= 4) break;
+    if (now === last) {
+      if (rounds >= 2) break;
+    }
     last = now;
     rounds += 1;
   }

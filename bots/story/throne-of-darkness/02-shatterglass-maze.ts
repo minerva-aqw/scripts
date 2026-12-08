@@ -100,7 +100,7 @@ function fill(rung: Rung): void {
     if (leg.mapItem !== undefined) {
       // A click fills whichever requirement its map item is bound to, so the
       // quest's own count is what decides when to stop clicking.
-      // `gatherState` clicks through the client's own one-second `getMapItem`
+      // `clickMapItem` waits out the client's own one-second `getMapItem`
       // cooldown; a bare mapItem inside that window is swallowed, so a burst of
       // clicks landed one or two and the counter looked stuck.
       let rounds = 0;
@@ -108,9 +108,9 @@ function fill(rung: Rung): void {
       while (rounds < ROUNDS) {
         const now = requirement(rung.quest, leg.item);
         if (now.have >= now.need) break;
-        bot.gatherState(leg.mapItem, MAP, now.need - now.have, rung.quest);
+        if (leg.mapItem !== undefined) bot.clickMapItem(leg.mapItem);
         const after = requirement(rung.quest, leg.item);
-        if (after.have === last.have && rounds >= 3) break;
+        if (after.have === last.have && rounds >= 2) break;
         last = after;
         rounds += 1;
       }

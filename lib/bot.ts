@@ -594,6 +594,17 @@ const bot = {
   mapItem(id: number): unknown {
     return parkOp({ op: "map_item", id });
   },
+  // `clickMapItem(id)`: the `mapItem` that waits out the client's own one-second
+  // cooldown before returning, so every call lands a click. `mapItem` alone is
+  // the raw gesture - a burst of them inside one window sends one or two - and
+  // `gatherState` waits for a grant, which throws when the map item is bound to
+  // some other quest. On a candidate list this is the click that neither drops
+  // nor fails: click, wait, then let the caller read the quest's own counts.
+  clickMapItem(id: number): unknown {
+    const click = parkOp({ op: "map_item", id });
+    parkOp({ op: "wait", ms: 1200 });
+    return click;
+  },
   // `sendPacket(frame)`: one raw client frame, for the imported `.gbot` steps
   // that have no client gesture. The verb is checked in the engine against a
   // fixed list and the run must carry the player's consent, so a first-party
