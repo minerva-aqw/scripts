@@ -851,9 +851,9 @@
     "path": "bots/farm/soul-searching.ts",
     "kind": "bots",
     "name": "Soul Searching",
-    "desc": "Turn Soul Searching (939) in for Undead Essence and spin Essential Essences (2082) and Bust some Dust (2083) until 100 Spirit Orbs are held.",
+    "desc": "Turn Soul Searching (939) in for Undead Essence and spin Essential Essences (2082) and Bust some Dust (2083) until the Spirit Orb stack is full.",
     "autoload": null,
-    "sha256": "760cd0f96ec45520ba4e20fed8b265ad95f482ba995054e82bcd1fd33223cfd9"
+    "sha256": "f4cf026e7e7254210b82e0aabcf69a9b0458d154b20dce19ea45953b7f57bc5b"
   },
   {
     "path": "bots/farm/void-aura.ts",

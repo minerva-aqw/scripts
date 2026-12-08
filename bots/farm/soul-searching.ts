@@ -1,8 +1,12 @@
 /// name: Soul Searching
-/// desc: Turn Soul Searching (939) in for Undead Essence and spin Essential Essences (2082) and Bust some Dust (2083) until 100 Spirit Orbs are held.
+/// desc: Turn Soul Searching (939) in for Undead Essence and spin Essential Essences (2082) and Bust some Dust (2083) until the Spirit Orb stack is full.
 
 const ORB = 12184;
-const WANT = 100;
+// 65,000 is the orb's own cap, not a target picked here: aqwwiki's Spirit Orb
+// (Misc) page says "Stacks up to 65,000", and the item record carries the same
+// number in `iStk`. Past that the stack cannot hold what the turn-ins pay, so
+// this is the most one run can bank.
+const WANT = 65000;
 
 // 939 pays 75 Undead Essence and 10 Cavern Celestite a turn-in; 2082 eats 25
 // essence and 2083 eats 40 Bone Dust, each for the first Spirit Orb row.
@@ -28,7 +32,7 @@ if (held(ORB) >= WANT) {
     stopRun("soul searching: quest " + SOUL + " is not open, run bots/story/battle-under.ts first");
   }
 
-  while (!bot.ShouldExit && held(ORB) < WANT) {
+  while (held(ORB) < WANT) {
     const before = held(ORB);
 
     // The souls are quest-kill counters, farmed from temp like the Slain in
