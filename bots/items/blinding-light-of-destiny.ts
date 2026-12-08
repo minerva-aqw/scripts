@@ -314,13 +314,31 @@ function ensureBright(n: number): void {
     repeatQuest(BOW.fragment, fragmentsFor(BOW.fragment), AURA_BRIGHT, n, 60, AURA_BRIGHT);
     return;
   }
+  // The reference asks for the aura in this order too: the fragment quests first,
+  // then the Ultimate Weapon Kit quest, and only then the light merge. That order
+  // is the difference between two fights and ten thousand Spirit Orbs, because
+  // the merge rate is one Bright Aura for 50 Loyal Spirit Orbs, and a Loyal orb
+  // is itself 100 Spirit Orbs.
+  //
   // 2163 pays one row of four and the aura row is the second, so it is asked for
   // by id: three auras a turn-in is enough for the mace's two, and asking with 0
   // would buy the kit row instead and never pay an aura at all.
-  if ((bot.questValue(SLOT) as number) >= 10) {
+  if (bot.quest(2163).available() === true) {
     repeatQuest(2163, ULTIMATE_HANDLERS, AURA_BRIGHT, n, Math.ceil(n / 3) + 2, AURA_BRIGHT);
     return;
   }
+
+  // Not unlocked yet: unlock it (2136 -> 2162 -> 2163) rather than buying the
+  // aura at merge price. This is the branch that used to cost 10,000 orbs.
+  openKits();
+  if (bot.quest(2163).available() === true) {
+    repeatQuest(2163, ULTIMATE_HANDLERS, AURA_BRIGHT, n, Math.ceil(n / 3) + 2, AURA_BRIGHT);
+    return;
+  }
+
+  bot.notify(
+    "blod: no Ultimate Weapon Kit route to the auras — paying the light merge, 50 Loyal Spirit Orbs (5,000 Spirit Orbs) a Bright Aura"
+  );
   ensureLoyal(held(LOYAL) + (n - held(AURA_BRIGHT)) * 50);
   acquire(LIGHT_SHOP, AURA_BRIGHT, n, NECRO);
 }
