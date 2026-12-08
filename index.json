@@ -1280,6 +1280,14 @@
     "sha256": "abe7a8492e699e5e5cda8169ddc64dde872d77bbbed9ef525d02e7386b77e94c"
   },
   {
+    "path": "bots/rep/embersea.ts",
+    "kind": "bots",
+    "name": "Embersea reputation",
+    "desc": "Farm the Embersea faction to rank 10 \u2014 Spreading Like Wildfire in Pyrewatch when the story reaches it, Slay the Blazebinders in Fireforge before that.",
+    "autoload": null,
+    "sha256": "9cdce3ef6ac4008083e1c2b8ddb7cc66885bcffbe23236af20be414c8d5a0993"
+  },
+  {
     "path": "bots/rep/evil.ts",
     "kind": "bots",
     "name": "Evil reputation",
@@ -1854,6 +1862,14 @@
     "desc": "Complete The World, the final chapter of the Elegy of Madness saga.",
     "autoload": null,
     "sha256": "d7b66e626940f6839e29d4a2aa059df3c30a06ef9a2054edd4fc16465f620be9"
+  },
+  {
+    "path": "bots/story/fire-island/01-embersea.ts",
+    "kind": "bots",
+    "name": "Embersea",
+    "desc": "The Embersea chapter of the Fire Island saga: Heat of Battle and Light the Flame, plus the member-only Kill It With Fire.",
+    "autoload": null,
+    "sha256": "90f1dd19ddebb439a12e00015fc5586b555123f9a58177e1972012fefed6752d"
   },
   {
     "path": "bots/story/glacera/01-frozen-tower.ts",
