@@ -250,8 +250,28 @@ function repeatQuest(
     }
 
     if (rounds > 0) bot.pickupNow(item);
-    bot.questPlan(quest, handlers, opts);
+    planQuest(quest, handlers, opts);
     rounds += 1;
+  }
+}
+
+/// `questPlan` with the one refusal that means "ask again in a moment".
+///
+/// `Missing Quest Progress` is the server's copy of the quest counters being a
+/// beat behind the client's: the last drop raised the client's own object, the
+/// plan trusted it and turned in, and the server had not counted the gain yet.
+/// Nothing is missing from the bag. Handing the same plan back re-reads the
+/// projection and either turns the quest in or farms the requirement the server
+/// says is short, which is the answer either way.
+function planQuest(quest: number, handlers: QuestPlanHandlers, opts: QuestPlanOpts): void {
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    try {
+      bot.questPlan(quest, handlers, opts);
+      return;
+    } catch (error) {
+      if (String(error).indexOf("Missing Quest Progress") < 0 || attempt === 2) throw error;
+      bot.pickupNow("*");
+    }
   }
 }
 
@@ -356,6 +376,9 @@ function ensureKits(quest: number, item: number, handlers: QuestPlanHandlers, n:
 }
 
 function stock(cost: Cost): void {
+  // The kit ladder is where the refusal actually shows up: seven temp counters
+  // and one permanent hammer, and the last counter reaches the server a beat
+  // after the client. `ensureKits` runs through `repeatQuest`, which retries.
   if (cost.basic) ensureKits(2136, BASIC_KIT, BASIC_HANDLERS, cost.basic);
   if (cost.advanced) ensureKits(2162, ADVANCED_KIT, ADVANCED_HANDLERS, cost.advanced);
   if (cost.ultimate) ensureKits(2163, ULTIMATE_KIT, ULTIMATE_HANDLERS, cost.ultimate);
