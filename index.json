@@ -2392,6 +2392,14 @@
     "sha256": "7a7a7dcc09ddb2501489366c55180f06e9871134f98e955b6f4ca107c31e4051"
   },
   {
+    "path": "classes/eternal-inversionist/solo.ts",
+    "kind": "classes",
+    "name": "Eternal Inversionist solo",
+    "desc": "The 3-2-4-5 chain: Ancient Wrap, Twisted Viper, Stasis, then Caricature whenever its 16s cooldown allows.",
+    "autoload": "Eternal Inversionist",
+    "sha256": "f4885d5baa301e0a3197364286dc66117890c3b53e4337a559e3af693120a1fd"
+  },
+  {
     "path": "classes/evolved-shaman/farm.ts",
     "kind": "classes",
     "name": "Evolved Shaman farm",
