@@ -597,7 +597,7 @@
     "name": "Verus DoomKnight - Of the Same Cloak",
     "desc": "Quest 9412: five one-off drops, the Empress' ShadowCloak being the rare one.",
     "autoload": null,
-    "sha256": "464130484872af7ac33be093b76cbce58b88fe446919ca1918c794f3136f91f4"
+    "sha256": "eba1f67486b9351480f508c337d2f135936aff873f90f82228805526d4ba19a5"
   },
   {
     "path": "bots/class/verus-doomknight/03-refracted-light.ts",
