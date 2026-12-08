@@ -66,6 +66,20 @@ function fail(message: string): never {
   throw new Error(message);
 }
 
+/// A saga counts as finished when either read says so.
+///
+/// `questValue(slot)` is the client's own local slot string (`getQuestValue`),
+/// and a slot the session has not touched reads 0 even for a character that
+/// finished that saga years ago - which is what a player who had done all of
+/// Age of Ruin was told. The quest record carries the same `once` + `done`
+/// flags the client shows in its own quest list, so a one-time quest's
+/// `completed()` is the second opinion. Both negative is a real stop; either
+/// one is enough to walk past the gate.
+function finished(quest: number, slot: number, rung: number): boolean {
+  if (bot.quest(quest).completed() === true) return true;
+  return (bot.questValue(slot) as number) >= rung;
+}
+
 function held(idOrName: number | string): number {
   const item = bot.itemState(idOrName) as { qty: number };
   return item.qty;
@@ -368,9 +382,14 @@ if (owned(CLASS, "King's Echo") < 1) {
   if (shadowfall < 29) {
     fail("Shadowfall's Rise is not finished (slot 283 = " + shadowfall + ")");
   }
-  const aor = bot.questValue(557) as number;
-  if (aor < 33) fail("Age of Ruin is not finished (slot 557 = " + aor + ")");
-  if (!bot.quest(3881).done()) fail("13 Lords of Chaos is not finished");
+  if (!finished(9851, 557, 33)) {
+    fail(
+      "Age of Ruin is not finished (quest 9851 not completed, slot 557 = " +
+        (bot.questValue(557) as number) +
+        ")"
+    );
+  }
+  if (!finished(3881, 182, 7)) fail("13 Lords of Chaos is not finished (quest 3881 and slot 182)");
 
   const finale = bot.quest(10439);
   if (!finale.done()) {

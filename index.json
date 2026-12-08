@@ -453,7 +453,7 @@
     "name": "King's Echo",
     "desc": "Unlock the King's Echo class.",
     "autoload": null,
-    "sha256": "edaca7bfa94e932bc878338fef9d8da5c76e001e5d9599cd580c4779303efe45"
+    "sha256": "cf6f0f0beb729a071a6bcd17e856c967595d32c6fe6d941956f5e4439e8a3c9e"
   },
   {
     "path": "bots/class/legion-revenant/01-fealty-1.ts",
