@@ -1264,6 +1264,14 @@
     "sha256": "7756c9804c56a5dfa7008d610ae8cdc61d56308dba1a6623a280bcefdcb20d33"
   },
   {
+    "path": "bots/rep/dwarfhold.ts",
+    "kind": "bots",
+    "name": "Dwarfhold reputation",
+    "desc": "Farm Warm and Furry and Shell Shock in the Pines until the Dwarfhold faction reaches rank 10.",
+    "autoload": null,
+    "sha256": "abe7a8492e699e5e5cda8169ddc64dde872d77bbbed9ef525d02e7386b77e94c"
+  },
+  {
     "path": "bots/rep/evil.ts",
     "kind": "bots",
     "name": "Evil reputation",
@@ -1315,9 +1323,9 @@
     "path": "bots/rep/lycan.ts",
     "kind": "bots",
     "name": "Lycan reputation",
-    "desc": "Farm the repeatable Sanguine quest until Lycan reputation reaches rank 10.",
+    "desc": "Farm Sanguine in the Lycan map on the repeatable quest 537 until the Lycan faction reaches rank 10.",
     "autoload": null,
-    "sha256": "1c28bfdfb69cf0e6a17a0c83bcf7813b0d24b2e78f2aa56fc215f4b89418f238"
+    "sha256": "f48e1c305ca76d93775b43d9b043454e3e6133c74dad86665b3973474e2d0604"
   },
   {
     "path": "bots/rep/mysterious-dungeon.ts",
@@ -1366,6 +1374,14 @@
     "desc": "Farm the seven Swordhaven castle repeatables until the faction reaches rank 10.",
     "autoload": null,
     "sha256": "fab6b23f9bc7ac463b29cf23ea5e5ed4d36dd77197363b1b20da077c19312559"
+  },
+  {
+    "path": "bots/rep/vampire.ts",
+    "kind": "bots",
+    "name": "Vampire reputation",
+    "desc": "Farm Twisted Paw in Safiria on the repeatable quest 522 until the Vampire faction reaches rank 10.",
+    "autoload": null,
+    "sha256": "51cc0725f94a8395422d5b546c6537d2837e597942a6cb3288ec62e15979e5b3"
   },
   {
     "path": "bots/rep/yokai.ts",
