@@ -2355,9 +2355,9 @@
     "path": "classes/chrono-shadowhunter/dps.ts",
     "kind": "classes",
     "name": "Chrono ShadowHunter DPS",
-    "desc": "FMJ Rounds three times, Reload at three rifts, six more FMJ Rounds into Silver Bullet \u2014 the nine-shot nuke; Fire! spam inside Gunslinger Stance.",
+    "desc": "The 5-3-4-3-4-2 chain \u2014 Silver Bullet, Tracer, FMJ, Tracer, FMJ, Reload on repeat, with Fire! whenever the bar is spent.",
     "autoload": "Chrono ShadowHunter",
-    "sha256": "7a9fedc806a9a6900e6a93d0f59033697b5853d27477938f6b9286898129639a"
+    "sha256": "7677d2a77d3c3ec21b9331cd6f40bd0794e329b66fccab84845d14bdd0f2eb5b"
   },
   {
     "path": "classes/chrono-shadowhunter/evade.ts",

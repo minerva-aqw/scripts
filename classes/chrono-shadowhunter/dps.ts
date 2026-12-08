@@ -1,5 +1,5 @@
 /// name: Chrono ShadowHunter DPS
-/// desc: FMJ Rounds three times, Reload at three rifts, six more FMJ Rounds into Silver Bullet — the nine-shot nuke; Fire! spam inside Gunslinger Stance.
+/// desc: The 5-3-4-3-4-2 chain — Silver Bullet, Tracer, FMJ, Tracer, FMJ, Reload on repeat, with Fire! whenever the bar is spent.
 /// autoload: Chrono ShadowHunter
 
 // Chrono ShadowHunter (HeroMart merge, Luck Hybrid DPS). Same kit as Chrono
@@ -25,26 +25,34 @@
 // - Passives: Reinforced Chamber (+10% damage), Sharpshooter (+10% crit),
 //   Blessed Ammunition (+20% luck).
 //
-// The loop is the nine-shot nuke, shared with Chrono ShadowSlayer: the
-// six-shot combo with a second cylinder spliced into the middle of it.
+// The rotation is the flat chain, 5-3-4-3-4-2 on repeat:
 //
-//   FMJ x3 -> Reload -> FMJ x6 -> Silver Bullet -> Reload (stance) -> repeat
-//   (4 4 4 2 4 4 4 4 4 4 5)
+//   Silver Bullet -> Tracer -> FMJ -> Tracer -> FMJ -> Reload -> repeat
 //
-// Silver Bullet is paid by the damage recorded in the last 10 seconds, so a
-// nuke is worth the number of shots fired inside that window, not how full
-// the cylinder was. Three shots in, the rift is at exactly three — one below
-// the four Reload would spend on Gunslinger Stance — so reloading there is a
-// plain refill: the rifts stay, the mana and the six shots come back, and
-// three more FMJ land before Silver Bullet empties the cylinder: nine shots
-// in the cycle instead of six. It also keeps the tail affordable, since every
-// shot pays its own Fire (5 + 15 mana) out of a bar only Reload refills.
+// Silver Bullet is the only press there with a 6s cooldown, so the skip below
+// is what makes it one nuke per loop instead of a stall: when it is not ready
+// the pointer moves on and the other five keep rotating (3-4-3-4-2), and the 5
+// lands again the moment it comes back.
 //
-// Contract: the engine calls `policy(s)` every tick with the live snapshot
-// and fires the one skill it names (or holds on null). Readiness and mana are
-// the snapshot's own answers (`s.usable`), so this function decides by aura
-// state only: `Bang` counts the shots in the cylinder, `Rounds Empty` is its
-// end, `Temporal Rift` is the multiplier Silver Bullet will read.
+// The alternation is the class's own rule: Tracer and FMJ replace each other and
+// each press is one Temporal Rift, so the four presses before Reload stack both
+// Painted and Shredded and put the rift count at exactly the four Reload spends
+// to enter Gunslinger Stance.
+//
+// Contract: the engine calls `policy(s)` every tick with the live snapshot and
+// fires the one skill it names (or holds on null). The file is evaluated once,
+// so `next` survives between ticks.
+const CYCLE = [
+  "Silver Bullet",
+  "Tracer Rounds",
+  "FMJ Rounds",
+  "Tracer Rounds",
+  "FMJ Rounds",
+  "Reload",
+];
+
+let next = 0;
+
 function policy(s) {
   const me = s.self;
   if (!me || !me.alive) return null;
@@ -52,41 +60,16 @@ function policy(s) {
   const target = s.target;
   if (!target || !target.alive) return null;
 
-  // Gunslinger Stance: 2s of free shots with Bang suppressed, so the cylinder
-  // can be fanned empty for nothing. Fire is the spam; FMJ is the shot that
-  // still carries damage if the default is not up.
-  if (me.aura("Gunslinger Stance")) {
-    if (s.usable("Fire!")) return "Fire!";
-    if (s.usable("FMJ Rounds")) return "FMJ Rounds";
+  // One walk around the chain: the first ready press wins and the pointer moves
+  // past it, so a nuke still on cooldown does not hold the shots behind it.
+  for (let step = 0; step < CYCLE.length; step++) {
+    const skill = CYCLE[next];
+    next = (next + 1) % CYCLE.length;
+    if (s.usable(skill)) return skill;
   }
 
-  const rift = me.aura("Temporal Rift");
-  const rifts = rift ? rift.stacks : 0;
-  const bang = me.aura("Bang");
-  const shots = bang ? bang.stacks : 0;
-  const empty = !!me.aura("Rounds Empty") || shots >= 6;
-
-  // The nuke: a spent cylinder and the four rifts behind it, which is the
-  // 1.5x step. It spends both, so it never fires into rounds still banked.
-  if (empty && rifts >= 4 && s.usable("Silver Bullet")) return "Silver Bullet";
-
-  // The nine-shot reload: three shots in, three rifts banked. `rifts === 3`
-  // is what makes it a refill instead of the stance (that needs four), and
-  // `shots` is what keeps it to once per cylinder — after a reload the count
-  // is zero while the rifts stay at three.
-  if (!empty && shots >= 3 && rifts === 3 && s.usable("Reload")) return "Reload";
-
-  // Spent with nothing to nuke with: Reload, which at 4 rifts opens the
-  // stance rather than a plain refill.
-  if (empty && s.usable("Reload")) return "Reload";
-
-  if (s.usable("FMJ Rounds")) return "FMJ Rounds";
-  if (s.usable("Tracer Rounds")) return "Tracer Rounds";
-
-  // Both rounds skills down means a cooldown or an empty bar; Reload refills
-  // the bar. Ahead of the manual Fire so a starved tick does not spend its
-  // last 15 mana on a shot with no rift behind it.
-  if (s.usable("Reload")) return "Reload";
-
-  return s.usable("Fire!") ? "Fire!" : null;
+  // Nothing in the chain is affordable: Fire! is the cheapest press on the bar
+  // and every shot is one Bang.
+  if (s.usable("Fire!")) return "Fire!";
+  return null;
 }
