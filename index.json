@@ -317,7 +317,7 @@
     "name": "Dragon of Time - Hero's Heartbeat",
     "desc": "Quest 7724: the Mysterious Egg, a Conquered Past, one hundred Slugbutter trophies and Icewing's laurel \u2014 the class reward.",
     "autoload": null,
-    "sha256": "368e06b3c15cb442686ee5cd4a8b734779da8f8507682da9b1769e91bc9cc084"
+    "sha256": "8c7163f3417d2dc91ed0855779ee46c1c1ac15f7bc8b5b6a5a97fcbb2a2f040b"
   },
   {
     "path": "bots/class/dragon-of-time/12-im-loving-it-my-way.ts",
@@ -1168,6 +1168,14 @@
     "sha256": "98c79532d957d5b55843aa61e5a7df3278f8b994c920c439ad292372ef3f5d7a"
   },
   {
+    "path": "bots/items/mysterious-egg.ts",
+    "kind": "bots",
+    "name": "Mysterious Egg",
+    "desc": "Farm the seven Seven Deadly Dragons keys and hand in Mysterious Chest (6171) for the Mysterious Egg, choosing the egg over the Elemental DragonSlayer rows.",
+    "autoload": null,
+    "sha256": "c635ab0843dbe6f617b97409333d799c88f3bc71f8f1126d980e26dc8c8697ab"
+  },
+  {
     "path": "bots/items/necrotic-sword-of-doom.ts",
     "kind": "bots",
     "name": "Necrotic Sword of Doom",
@@ -1406,6 +1414,14 @@
     "desc": "Farm the repeatable Pockey Challenge quest until the faction reaches rank 10.",
     "autoload": null,
     "sha256": "52e178f324c88afb7ce711157d5d5b4dad1fda463d4c5b5b0a9ec3c2609825b7"
+  },
+  {
+    "path": "bots/story/7-deadly-dragons/hatch-the-egg.ts",
+    "kind": "bots",
+    "name": "Hatch the Egg",
+    "desc": "Summer-2015-free Seven Deadly Dragons side story: feed the void larva, cast the spell, and hatch the egg (slot 308, 6901 through 6914) for the Manticore Cub Pet.",
+    "autoload": null,
+    "sha256": "4c4f3e534d739a101b7deb2cfc2856b60234041d788159ba494330605b437260"
   },
   {
     "path": "bots/story/age-of-ruin/01-termina-temple.ts",

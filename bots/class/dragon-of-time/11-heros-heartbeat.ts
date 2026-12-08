@@ -10,8 +10,11 @@ const BLADE_OF_AWE = 17585;
 
 const EGG = 42497;
 const EGG_QUEST = 6171;
-// 6171 offers eleven rows; the egg is the last, so the choice is not the default.
-const EGG_CHOICE = 10;
+// `choice` is the reward row's *item id*, not its row number. 6171 offers eleven
+// rows of Elemental DragonSlayer gear with the egg last, so naming 42497 is the
+// only thing that picks it; a row index reads as an item id the quest does not
+// have and the hand-in quietly pays row one instead.
+const EGG_CHOICE = EGG;
 const PRIDE = 40630;
 const GLUTTONY = 40631;
 const GREED = 40691;
