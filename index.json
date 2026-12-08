@@ -949,7 +949,7 @@
     "name": "Avarice",
     "desc": "Unlock the Avarice Forge cape enhancement: 50 Indulgence and 50 Penance into quest 8745.",
     "autoload": null,
-    "sha256": "0dcd377d89b5bcf7afdf7fed604079a377f58f13f2e9b67c073ee1ef6a31b9bb"
+    "sha256": "b989b957d9ce4a272194da5a6c7b530e7c282c25bac4b1a4dec9b7406fd399df"
   },
   {
     "path": "bots/forge/04-helm-anima.ts",
