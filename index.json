@@ -2149,7 +2149,7 @@
     "name": "Shadows of War - 08 DarkAlly",
     "desc": "Walk the DarkAlly chapter of the Shadows of War saga through the Underfiend, which opens darkally's own quests and Yami's Dark Wisps.",
     "autoload": null,
-    "sha256": "99cd9e9df36aaab7335bd649dce3015e4c9d67dee3a7ff4a252cc59b1cce0f77"
+    "sha256": "9499288bf5e02c4773f5a32b97e753e96d16a6cf6cd2b9f02cb8121bca95f0fc"
   },
   {
     "path": "bots/story/shadows-of-war/09-inner-shadows.ts",
