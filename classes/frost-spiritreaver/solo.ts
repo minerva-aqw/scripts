@@ -4,7 +4,11 @@
 
 // Frost SpiritReaver (Ice See You reward, Offensive Caster, Wizard or Lucky,
 // 35% at 2.0 speed). Bar, costs and cooldowns from
-// aqwwiki.wikidot.com/frost-spiritreaver-class: a1 Spirit Ripper (0/2s), a2
+// aqwwiki.wikidot.com/frost-spiritreaver-class, checked against the live page:
+// the 2022 breakdown post on the same page is the pre-rework bar (Freeze 4s and
+// -15%, Charge at rank 2, Synchronization at 10s, Spirit Blink capping haste,
+// Reckoning at +30%) and those numbers are superseded. Current:
+// a1 Spirit Ripper (0/2s), a2
 // Spirit Freeze (0/3s), a3 Spirit Banishment (30/6s), a4 Spirit Charge (50/14s),
 // a5 Spirit Synchronization (30/6s). Spirit Chill (+10% outgoing), Spirit Blink
 // (+30% haste) and Spirit Reckoning (+50% crit damage) are the passives.
