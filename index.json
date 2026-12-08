@@ -1056,6 +1056,14 @@
     "sha256": "17f5e6261d6ab9c9877b01377668a85f05b08056952dace6f34dfeaf3540ab3c"
   },
   {
+    "path": "bots/items/archfiend-enchanted-orbs.ts",
+    "kind": "bots",
+    "name": "ArchFiend Enchanted Orbs",
+    "desc": "Buy the ArchFiend Enchanted Orbs at Lae's shop: Unidentified 25 and 36, a hundred Fresh Souls, and the wheel's reagents.",
+    "autoload": null,
+    "sha256": "0cfeb02b955fd97d745948e5f37761454c03cea926e4d8eb56fbb92725e099e1"
+  },
+  {
     "path": "bots/items/awe-armor/armor-of-awe.ts",
     "kind": "bots",
     "name": "Armor of Awe",
@@ -1104,6 +1112,14 @@
     "sha256": "de0d25770ce2cb80350b36b5ef52fa66475f08b761c0777519d7165f6f5a55f3"
   },
   {
+    "path": "bots/items/blood-ranger.ts",
+    "kind": "bots",
+    "name": "Blood Ranger",
+    "desc": "Merge Blood Ranger at Dilligas' Nulgath Diamond shop in evilwarnul: four wheel reagents and ten Blood Gems.",
+    "autoload": null,
+    "sha256": "b761dd2dac3940058f057f9b56fb1ea30eb6ff88f559f4885ffb27904d3dc1a6"
+  },
+  {
     "path": "bots/items/burning-blade-of-abezeth.ts",
     "kind": "bots",
     "name": "Burning Blade Of Abezeth",
@@ -1134,6 +1150,14 @@
     "desc": "Turn in Build Drakath's Armor (3882) and buy both Original Drakath Armor and Drakath Armor at shop 994 in confrontation. Consumes one Blade of Awe; needs Chaos rank 10, BLoD, 3 Unidentified 13, Le Chocolat, 100 Treasure Chests, the Face of Chaos and 13 Dage's Scroll Fragments (one a day off quest 3596).",
     "autoload": null,
     "sha256": "4325a8c156cf59b9e6d9e91bbdc50254211842563f0c4cc6150b1b90f15d19ab"
+  },
+  {
+    "path": "bots/items/envenomed-edge.ts",
+    "kind": "bots",
+    "name": "Envenomed Edge of Nulgath",
+    "desc": "Merge the Envenomed Edge in voidrefuge: the Venomous Fang Blade's three intel drops and a museum click, then four wheel reagents.",
+    "autoload": null,
+    "sha256": "12a61df3ed32e56ff48e400230d61b1c704e77927e87acdaf5666639e8995ce6"
   },
   {
     "path": "bots/items/envoy-of-kyanos.ts",
@@ -1246,6 +1270,14 @@
     "desc": "Trade four earthstorm chips for the Rainbow Moonstone (7291), turn in 7290 for the Floozer, buy the Broken Cannon and Peanut, and turn in Cannon Restoration (8043).",
     "autoload": null,
     "sha256": "ef32f08531fc9b3b9e1adac46fe06868626195ba768671c56f12d45d90ff7f97"
+  },
+  {
+    "path": "bots/items/void-soul-of-nulgath.ts",
+    "kind": "bots",
+    "name": "Void Soul of Nulgath",
+    "desc": "Quest 7899 The Swirling Abyss Gathers, turned in for its Void Soul of Nulgath row. Six permanent reagents, all of them wheel rows.",
+    "autoload": null,
+    "sha256": "7292b0a53e09b53bcd5f26fb6bebc23f6a6f4de9ad7b657a92b188b74603f0eb"
   },
   {
     "path": "bots/join-the-legion.ts",
@@ -1997,7 +2029,7 @@
     "name": "Fiend Shard",
     "desc": "Walk the Fiend Shard chain (9555 through 9559) that opens the Prime Fiend Shard's own shop: farms Essence of Nulgath here and stops naming the merge and resource fronts each link still needs.",
     "autoload": null,
-    "sha256": "ff6bfd74ac8f3b6b891d3223c21a264b69d03e04c302ee2820474947474f3f30"
+    "sha256": "3a42fb9ed896006fa475178fa57a86e8cc25294640b62fd4728bcb8f45afc5b5"
   },
   {
     "path": "bots/story/nation/tercessuinotlim.ts",
@@ -2782,5 +2814,13 @@
     "desc": null,
     "autoload": null,
     "sha256": "f8ef991d6d4105971456c4d05a49a47eeff555596218ea86b47f2fff9f8cb98e"
+  },
+  {
+    "path": "lib/nation.ts",
+    "kind": "lib",
+    "name": null,
+    "desc": null,
+    "autoload": null,
+    "sha256": "0729bbd01582a6d53bcb043bd5a864afc88a392459f4f590d4e1508bef40b33d"
   }
 ]

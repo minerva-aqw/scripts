@@ -17,9 +17,10 @@ type Link = { quest: number; level: number; essence: number; needs: Need[] };
 // stay out of the strings because a stop message is read in game, where they
 // name nothing.
 const NATION_SHOP = "it merges in shadowblast at Lucia's Nation shop";
-const DIAMOND_SHOP = "it merges in evilwarnul at Dilligas' Nulgath Diamond shop";
-const ORB_SHOP = "it merges in tercessuinotlim at Lae's shop";
-const REFUGE_SHOP = "it merges in voidrefuge";
+const DIAMOND_SHOP =
+  "bots/items/blood-ranger.ts merges it in evilwarnul at Dilligas' Nulgath Diamond shop";
+const ORB_SHOP = "bots/items/archfiend-enchanted-orbs.ts buys it at Lae's shop in tercessuinotlim";
+const REFUGE_SHOP = "bots/items/envenomed-edge.ts merges it in voidrefuge";
 const DIRTLICKER_SHOP =
   "it merges in archportal, for Favor 20, Approval 40, Gem of Nulgath 10 and a Raw Dreadsaw";
 const TEMPLE_SHOP =
@@ -29,7 +30,7 @@ const DRAGONBONE =
   "quest 629 Combat Style: Dragonbone Axe pays it, on the same nation reagents the other links farm";
 const PALADIN = "quest 5827 Deeper and Deeper into Darkness pays it";
 const SPARTAN = "quest 5982 Void Spartan pays it";
-const SWIRLING = "the Swirling Abyss quest pays it";
+const SWIRLING = "bots/items/void-soul-of-nulgath.ts turns quest 7899 in for it";
 const WRATH = "the Wrath of Nulgath questline drops it, and nothing in the library farms that yet";
 const AVENGER = "quest 5025 Eternal Rest pays it";
 const DEATHLORD = "quests 7899 and 7900 pay it";
