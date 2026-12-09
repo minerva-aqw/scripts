@@ -29,6 +29,13 @@ type Band = {
   quests: number[];
 };
 
+// The arena's screens carry level requirements of their own, and the game does not
+// refuse a jump into one you are too low for: it drops you on the "Insufficient
+// Level" screen instead, which holds no monsters at all. aqwwiki.wikidot.com/
+// icestorm-arena: screens 1-11 open, 12-15 level 35, 16-19 level 55, 20-22 level
+// 75, screen 25 level 50, screen 26 level 75, Icestorm Under 75. So r14 has to run
+// to 55 (not 50) — the old table sent levels 50 to 54 into r16 and then spent three
+// kill windows on a room that could never answer.
 const BANDS: Band[] = [
   { from: 1, to: 5, map: "icestormarena", cell: "r4", pad: "Bottom", monster: "*", quests: [] },
   { from: 5, to: 10, map: "icestormarena", cell: "r5", pad: "Left", monster: "*", quests: [] },
@@ -36,8 +43,8 @@ const BANDS: Band[] = [
   { from: 20, to: 25, map: "icestormarena", cell: "r7", pad: "Left", monster: "*", quests: [6628] },
   { from: 25, to: 30, map: "icestormarena", cell: "r10", pad: "Left", monster: "*", quests: [] },
   { from: 30, to: 35, map: "icestormarena", cell: "r11", pad: "Left", monster: "*", quests: [6629] },
-  { from: 35, to: 50, map: "icestormarena", cell: "r14", pad: "Left", monster: "*", quests: [6629] },
-  { from: 50, to: 61, map: "icestormarena", cell: "r16", pad: "Left", monster: "*", quests: [] },
+  { from: 35, to: 55, map: "icestormarena", cell: "r14", pad: "Left", monster: "*", quests: [6629] },
+  { from: 55, to: 61, map: "icestormarena", cell: "r16", pad: "Left", monster: "*", quests: [] },
   { from: 61, to: 75, map: "icestormarena", cell: "r17", pad: "Left", monster: "*", quests: [3991, 3992] },
   { from: 75, to: 100, map: "icestormunder", cell: "r2", pad: "Top", monster: "*", quests: [] },
 ];
@@ -62,8 +69,37 @@ function farmBand(band: Band, until: number): void {
   try {
     let before = level();
     let stalled = 0;
+    let checked = false;
     while (level() < until) {
       bot.travel(band.map, band.cell, band.pad);
+      // A cell with nothing in it is the whole failure: the kill then hammers an
+      // empty room for three windows and reports "kill * timed out", which names
+      // the symptom and not the cause. Read the room once per band instead and
+      // say what is actually there.
+      if (!checked) {
+        checked = true;
+        const room = bot.locate("*") as {
+          found: boolean;
+          map?: string;
+          cells?: { cell: string; count: number }[];
+        };
+        if (!room.found) {
+          const seen = (room.cells ?? []).map((one) => one.cell + "(" + one.count + ")").join(" ");
+          throw new Error(
+            "leveling: no monsters in " +
+              band.map +
+              " " +
+              band.cell +
+              " at level " +
+              level() +
+              " (map " +
+              (room.map ?? "?") +
+              ", cells: " +
+              (seen === "" ? "none" : seen) +
+              ") — an arena screen above your level drops you on the Insufficient Level screen, which has none"
+          );
+        }
+      }
       bot.kill({ monster: band.monster, count: ROUND });
       const now = level();
       if (now > before) {

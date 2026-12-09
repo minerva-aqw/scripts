@@ -741,7 +741,7 @@
     "name": "Leveling",
     "desc": "The low-level ladder to 100: Bone Berserker in Oaklore to 10, the Undead Giant in Swordhaven Undead to 20, then the Ice Storm Arena cells band by band.",
     "autoload": null,
-    "sha256": "832821d9835249511ffaa65cbdf3d88e0a8b6a0601388384dc1c789af8b53f55"
+    "sha256": "1439891d99aaaae4e7876b908fead6970c4024ea0495b81a411487e6cb460f6a"
   },
   {
     "path": "bots/farm/nation/assisting-crag-and-bamboozle.ts",
