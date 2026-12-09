@@ -25,12 +25,52 @@ let rank = readRep().rank;
 
 if (rank < TARGET) {
   bot.travel(MAP);
+  // The arrival cell of this map is a doorway, not a fighting room, and `kill`
+  // fights where the avatar already stands: a wildcard there matches nothing and
+  // burns its whole window ("kill * timed out", then two retries that fail in a
+  // quarter of a second). The room is read once and the richest live cell is
+  // what the rounds are fought in.
+  function fightingCell(): string {
+    const room = bot.locate("*") as {
+      found: boolean;
+      map?: string;
+      cells?: { cell: string; count: number }[];
+    };
+    let best = "";
+    let most = 0;
+    for (const one of room.cells ?? []) {
+      if (one.count > most) {
+        most = one.count;
+        best = one.cell;
+      }
+    }
+    if (best === "" || !room.found) {
+      const seen = (room.cells ?? []).map((one) => one.cell + "(" + one.count + ")").join(" ");
+      stopRun(
+        "sandsea reputation: no monsters anywhere in " +
+          (room.map || MAP) +
+          " (cells: " +
+          (seen === "" ? "the room has no monsters" : seen) +
+          ")"
+      );
+    }
+    return best;
+  }
+
+  let cell = fightingCell();
   bot.quest.register(QUESTS);
   try {
     let before = readRep();
     let stalled = 0;
     while (rank < TARGET) {
-      bot.kill({ monster: "*", count: ROUND });
+      try {
+        bot.kill({ monster: "*", map: MAP, cell: cell, count: ROUND });
+      } catch (error) {
+        // The room moved under the rounds (a death, a respawn, a screen that
+        // emptied): re-read it and carry on rather than ending the run on a
+        // window that found nothing.
+        cell = fightingCell();
+      }
       const now = readRep();
       stalled = progressed(now, before) ? 0 : stalled + 1;
       if (now.rank > before.rank) bot.notify("Sandsea reputation: rank " + now.rank);

@@ -1453,7 +1453,7 @@
     "name": "Sandsea reputation",
     "desc": "Farm the five Sandsea repeatables until the faction reaches rank 10.",
     "autoload": null,
-    "sha256": "5730c4f5a83b97a6ae65fd62e1942aa717385e2ff753f88d9ff757ef7d791830"
+    "sha256": "8ba9d918bff124a3bc01d1f9f8c4b2fdbb2bba9afd6e19cfd59658c2397e95a4"
   },
   {
     "path": "bots/rep/somnia.ts",
