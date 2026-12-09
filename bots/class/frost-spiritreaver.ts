@@ -121,6 +121,10 @@ function owns(idOrName: number | string): boolean {
 // that is not in the room at all leaves the avatar standing in an empty cell with
 // nothing to hit — and that reads on the phone as "it is not attacking".
 function legFarm(leg: { item: number; monster: string }): void {
+  // Travel first: `locate` is a read of the room the avatar is standing in, and a
+  // run that starts in a house or a shop reads that room instead. The first
+  // version of this check read `house` and reported the icedungeon as empty.
+  bot.travel(ICEDUNGEON);
   const room = bot.locate(leg.monster) as {
     found: boolean;
     map?: string;
