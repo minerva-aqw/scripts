@@ -555,6 +555,9 @@ if (!owns(BLOD)) {
     const METALS: Weapon[] = [MACE, BOW, BLADE];
     const blocked: string[] = [];
     for (const weapon of METALS) {
+      // A weapon whose Blinding row is already in the bag needs no metal at all:
+      // its merge is behind us, so the ore and the daily do not gate it.
+      if (owns(weapon.blindingWeapon)) continue;
       if (!owns(weapon.destiny) && !inBag(weapon.destiny)) {
         if (!forgeMetal(weapon)) {
           blocked.push(weapon.label);
@@ -567,16 +570,20 @@ if (!owns(BLOD)) {
       }
       buildWeapon(weapon);
     }
+
+    // The auras, the fragments and the spirit orbs are what the last merge eats,
+    // and none of them answers to the mine's daily clock — so they are stocked
+    // before the daily gate is allowed to end the run. A day the mine cannot pay
+    // for still moves the merge forward; the next run opens on the metal alone.
+    stock({ brilliant: 75, bright: 125, spirit: 500, loyal: 250, ultimate: 1 });
+    ensureBlinding();
     if (blocked.length > 0) {
       stopRun(
         "blod: Mine Crafting is spent today, so the " +
           blocked.join(" and ") +
-          " metal(s) cannot be forged yet — every weapon the bag could pay for this run is built; run again after the daily reset"
+          " metal(s) cannot be forged yet — the auras, fragments and orbs the last merge wants are stocked; run again after the daily reset"
       );
     }
-
-    stock({ brilliant: 75, bright: 125, spirit: 500, loyal: 250, ultimate: 1 });
-    ensureBlinding();
     takeToken(FINAL);
   }
 

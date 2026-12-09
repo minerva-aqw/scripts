@@ -1117,7 +1117,7 @@
     "name": "Blinding Light of Destiny",
     "desc": "Build the Blinding Light of Destiny through the Doomwood forge chain.",
     "autoload": null,
-    "sha256": "ec92ab20aa23049a98ee5bbb9b1027d90fc597337f450e17bf640d2c8fb21548"
+    "sha256": "7e5a8b4f31093cd5a6769f463d1bbf5525fab6aa929c81af7ce1c0a007a25793"
   },
   {
     "path": "bots/items/blood-ranger.ts",
