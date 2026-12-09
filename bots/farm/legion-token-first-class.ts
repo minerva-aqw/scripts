@@ -38,6 +38,32 @@ function tokens(): number {
   return (bot.itemState(TOKEN) as { qty: number }).qty || 0;
 }
 
+/// The cell the rider is actually standing in, read from the room after the
+/// travel. `kill` fights the cell it is in and never hunts, so the reference's
+/// route is entered first and the census then says where he is: the arena's
+/// screens are the client's, and a mission that starts in a cell he is not in
+/// reports it as "no Legion Fiend Rider in cell <whatever cell I was in>", which
+/// is what the run in the report did from r4.
+function riderCell(): string {
+  const spot = bot.locate(BOSS) as { found: boolean; cell?: string; cells?: string[] };
+  if (spot.found && spot.cell) {
+    if (spot.cell !== CELL) bot.notify("Legion Token: " + BOSS + " stands in " + spot.cell);
+    return spot.cell;
+  }
+  const seen = spot.cells?.length ? " (cells: " + spot.cells.join(", ") + ")" : "";
+  stopRun(
+    "legion token (first class entertainment): no " +
+      BOSS +
+      " anywhere in " +
+      MAP +
+      seen +
+      " — the " +
+      CELL +
+      " screen is the arena's own, so the room did not carry it"
+  );
+  return CELL;
+}
+
 if (tokens() >= WANT) {
   bot.notify("Legion Token: already " + tokens());
 } else {
@@ -84,25 +110,54 @@ if (tokens() >= WANT) {
   let refusals = 0;
   let refusal = "";
 
+  // The room is entered and read once, then kept: a round that fails re-reads it
+  // on the next pass, because a death or a respawn moves the avatar and the cell
+  // it was standing in says nothing about the one it is in now.
+  let room = "";
+  let walkFailures = 0;
+
   while (tokens() < WANT) {
     // Accept first: the brooch the boss grants is a counter only a running quest
     // can bank, and this arm is the reason the first runs kept killing a boss
     // whose drop went nowhere.
     if (quest.active() !== true) quest.accept();
 
+    if (room === "") {
+      // The reference's own route first (Boss from the left pad); if this client
+      // names the screens differently the join alone is enough, because the
+      // census below is what says where the rider is.
+      try {
+        bot.travel(MAP, CELL, PAD);
+      } catch (error) {
+        bot.travel(MAP);
+      }
+      room = riderCell();
+    }
+
     // The boss is solo-scale: one instance, so one kill a round, and the fight
     // names its own ceiling.
-    bot.kill({
-      monster: BOSS,
-      map: MAP,
-      cell: CELL,
-      pad: PAD,
-      count: 1,
-      timeout: 1800,
-      // The brooch is a temp grant and needs no floor claim, but naming it costs
-      // nothing and covers a client that puts it on the floor instead.
-      pickup: BROOCH,
-    });
+    try {
+      bot.kill({
+        monster: BOSS,
+        map: MAP,
+        cell: room,
+        pad: PAD,
+        count: 1,
+        timeout: 1800,
+        // The brooch is a temp grant and needs no floor claim, but naming it
+        // costs nothing and covers a client that puts it on the floor instead.
+        pickup: BROOCH,
+      });
+    } catch (error) {
+      // One dead round is not the run: the arena moves, and the next pass enters
+      // and reads it again. Five in a row is the room saying it is not there.
+      walkFailures += 1;
+      room = "";
+      if (walkFailures >= 5) throw error;
+      bot.notify("Legion Token: round lost — " + String(error) + " (re-reading the room)");
+      continue;
+    }
+    walkFailures = 0;
 
     const info = quest.info() as { active?: boolean; ready?: boolean };
     const brooch = (bot.itemState(BROOCH) as { qty: number }).qty || 0;

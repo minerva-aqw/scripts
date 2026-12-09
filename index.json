@@ -709,7 +709,7 @@
     "name": "Legion Token (First Class Entertainment)",
     "desc": "Legion Tokens off the legionarena boss: Axeros' Brooch is a 4% drop off Legion Fiend Rider and pays 120 tokens a turn-in, so about twenty-five kills per 120.",
     "autoload": null,
-    "sha256": "df88303fee1e770df7c031e6e7f758ad1db4616c2f3c36c99900935d00fb6fa8"
+    "sha256": "94cefa7ca19c788524efbc05a3d09768e4b283f56377fe14bc5011c90b4d7f07"
   },
   {
     "path": "bots/farm/legion-token.ts",
