@@ -1968,6 +1968,46 @@
     "sha256": "90f1dd19ddebb439a12e00015fc5586b555123f9a58177e1972012fefed6752d"
   },
   {
+    "path": "bots/story/frostvale/01-ice-cave.ts",
+    "kind": "bots",
+    "name": "Frostvale - 01 Ice Cave",
+    "desc": "Chapter one: Blizzy, the toy factory, the Frostval book pages and the spirit that is abducted (155-164, 456-461).",
+    "autoload": null,
+    "sha256": "f8b5b2fa3e7c9c047071b4ca338735c53a8935bec9b36f1d35dcac9e277da929"
+  },
+  {
+    "path": "bots/story/frostvale/02-snow-globe.ts",
+    "kind": "bots",
+    "name": "Frostvale - 02 Snow Globe",
+    "desc": "Chapter two: the globes and Garaja in snowglobe, then the traps, the frost lions and Lionfang in the golden ruins (906-913).",
+    "autoload": null,
+    "sha256": "c2db55788d0d5c01dfd424abbd6330b61ddb224f84717449506ada65653d4471"
+  },
+  {
+    "path": "bots/story/frostvale/03-alpine.ts",
+    "kind": "bots",
+    "name": "Frostvale - 03 Alpine",
+    "desc": "Chapter three: the undead army in alpine, then the snow golems and Dead Morice in the ice volcano (1508-1513, 1516, 1519-1521).",
+    "autoload": null,
+    "sha256": "cd2461c5f5b97dcaf078869b4038775a41a3e317340dca4e98695b212b7c90a4"
+  },
+  {
+    "path": "bots/story/frostvale/04-snowy-vale.ts",
+    "kind": "bots",
+    "name": "Frostvale - 04 Snowy Vale",
+    "desc": "Chapter four: the chronoton trail through Snowy Vale and the whole of FrostDeep, Kezeroth included (2522-2547).",
+    "autoload": null,
+    "sha256": "332735069ef500ad934b1b05bda82b558ac9e1afb6063f50d5092495e68eb61e"
+  },
+  {
+    "path": "bots/story/frostvale/05-icerise.ts",
+    "kind": "bots",
+    "name": "Frostvale - 05 Ice Rise",
+    "desc": "Chapter five: the torches and the throne in Ice Rise, the scattered pages, and Kezeroth at the top (2576-2582).",
+    "autoload": null,
+    "sha256": "71db2a7b8413978995bdf41ed1def3dffa28c261c57f429189379f4ac2819286"
+  },
+  {
     "path": "bots/story/glacera/01-frozen-tower.ts",
     "kind": "bots",
     "name": "Glacera - Frozen Tower",
