@@ -24,7 +24,7 @@ function unlock(): void {
       {
         farm: {
           item: 1173,
-          monster: "*",
+          monster: "Escherion", blockers: "Staff of Inversion",
           cell: "Boss",
           map: "escherion",
           notify: "Forge weapon: 1st Lord of Chaos Helm",

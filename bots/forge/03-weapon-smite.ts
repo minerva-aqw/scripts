@@ -66,14 +66,16 @@ if (bot.quest(QUEST).done()) {
   requireRank("smite", "Blacksmithing", REP_RANK);
 
   // Escherion takes no damage until the staff is down, and the staff comes back
-  // twelve seconds after it dies — so a blocker declaration would hand the fight
-  // to a spawn that always returns. The room is the target: the staff dies first
-  // as the weakest thing in it and Escherion is open while it is down.
+  // twelve seconds after it dies. That is exactly what `blockers` models: the
+  // fighter aims at a live blocker before the mission's own target and a blocker
+  // kill never counts, so the staff is put down, Escherion is hit in the window
+  // it leaves, and the staff is put down again when it returns.
   bot.farm({
     item: CHAOTIC,
     qty: CHAOTIC_NEED,
     pickup: [CHAOTIC],
-    monster: "*",
+    monster: "Escherion",
+    blockers: "Staff of Inversion",
     map: ESCHERION,
     cell: ESCHERION_CELL,
     timeout: 1800,

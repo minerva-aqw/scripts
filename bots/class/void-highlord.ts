@@ -180,7 +180,11 @@ function uni10(): void {
   if (heldOf(PICK) < 1) {
     bot.farm({
       item: PICK,
-      monster: "*",
+      // The room is not the target: a wildcard locks onto Escherion, who is
+      // immune while the Staff of Inversion stands. A blocker is aimed at first
+      // and never counts, which is the staff-then-Escherion pair the fight wants.
+      monster: "Escherion",
+      blockers: "Staff of Inversion",
       map: ESCHERION,
       cell: BOSS_CELL,
       pickup: [PICK],

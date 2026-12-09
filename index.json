@@ -669,7 +669,7 @@
     "name": "Void Highlord",
     "desc": "Unlock the Void Highlord class: fifteen Void HighLord's Challenge (5660) turn-ins for Roentgenium of Nulgath, the Void Crystal A/B merges at shop 1355 in tercessuinotlim, and the class itself. Elders' Blood is one per reset so this is a seventeen-reset run; the reagent fronts are preconditions and each stop names the bot that fills them.",
     "autoload": null,
-    "sha256": "cf841ed1ce4b918437e3cecb77f15f18f499b7d24bd54e7725efa5cc55b93f3c"
+    "sha256": "09a41964a599c005e973d8e266ff89e295b7cab556063836bfdfdf072cc4ebbf"
   },
   {
     "path": "bots/farm/01-seven-circles-war-gold-exp.ts",
@@ -901,7 +901,7 @@
     "name": "Forge helmet enhancement",
     "desc": "Unlock the Forge helmet enhancement with the four Chaos Lord weapons.",
     "autoload": null,
-    "sha256": "3913e1d9e35d4b9c405599142be0036e3f59a619cc56eb3673ae2621ac0c1df4"
+    "sha256": "47e2088537d6e3e3e7ef9d5b5ffeba10fb21c9e7fa160335f611b5a9f7bd07c8"
   },
   {
     "path": "bots/forge/01-forge-weapon.ts",
@@ -909,7 +909,7 @@
     "name": "Forge weapon enhancement",
     "desc": "Unlock the Forge weapon enhancement with the four Chaos Lord helms.",
     "autoload": null,
-    "sha256": "78191f2dbecadf8eeb701ff5d0b94a1b6ef478f1eec317b72a6504758b715333"
+    "sha256": "182eeed25f35e4cc05f551f0e3f3bcccbc46ae15cdc0f90177abeeda4fc0422d"
   },
   {
     "path": "bots/forge/02-cape-absolution.ts",
@@ -957,7 +957,7 @@
     "name": "Smite",
     "desc": "Unlock the Smite Forge weapon enhancement (quest 8740): Escherion's Chaotic Power, the Ultra Battle Gem's Gem Power, the Pure Shadowscythes' Empowered Essence, Death's Power and ten Power Tonics.",
     "autoload": null,
-    "sha256": "f7b158bf943a2f48c84a62ec600cc55c96a4ee74cdc9395e7fdd3bb5e4f0611c"
+    "sha256": "6ec11ad55d1d1254ffa90a81a604b28d0a27d54eb3bbcdfbbc7354f9bd70ef20"
   },
   {
     "path": "bots/forge/04-cape-avarice.ts",
@@ -1069,7 +1069,7 @@
     "name": "Arch DoomKnight Helm",
     "desc": "Quest 6798 and the three quests under it, for the helm Verus DoomKnight's 9414 wants.",
     "autoload": null,
-    "sha256": "17f5e6261d6ab9c9877b01377668a85f05b08056952dace6f34dfeaf3540ab3c"
+    "sha256": "89a10048d60c3eeaae6ffc49ea3ea8163000687bae3c659aa4c67ae14064c594"
   },
   {
     "path": "bots/items/archfiend-enchanted-orbs.ts",
@@ -1117,7 +1117,7 @@
     "name": "Blade of Awe",
     "desc": "Find the five Blade pieces, farm the Blade of Awe faction, then buy the Blade from the museum.",
     "autoload": null,
-    "sha256": "df85ed39b421a1ebac0de3b4429dffe6ef8bfc47f5b266d6dadcec26198642b7"
+    "sha256": "471a6803a17e1423200a4cd83ff6c47056516c3322aeb36923b449b20420844d"
   },
   {
     "path": "bots/items/blinding-light-of-destiny.ts",
@@ -1333,7 +1333,7 @@
     "name": "Blade of Awe reputation",
     "desc": "Farm the Blade of Awe faction to rank 10 by re-turning in Find the Hilt! on the Skeletal Vikings in the Castle Undead, after opening the quest chain.",
     "autoload": null,
-    "sha256": "58de4bff51a3ed6656c60d3492ae44e6d8db8289be8d7929cb0cccf39fd6b5af"
+    "sha256": "5613197b0de2012a2c429783e8178b54a537458ef430764b0369fd8ef0e07544"
   },
   {
     "path": "bots/rep/brightoak.ts",
@@ -2893,6 +2893,6 @@
     "name": null,
     "desc": null,
     "autoload": null,
-    "sha256": "0c52c8f01291258243225dfafb10024ad2e14c1fb01fec45443ce10b5dd24975"
+    "sha256": "df9aed46fd371444d6a14034e57133ca5b6ee57205c205190e2e369134dd6143"
   }
 ]

@@ -137,7 +137,7 @@ if (ownsPiece(HELM)) {
           { farm: { item: 25286, monster: "Champion of Chaos", map: "ultradrakath", timeout: 1800 } },
         ],
         "1172": [
-          { farm: { item: 1172, monster: "Escherion", map: "escherion", cell: "Boss", timeout: 900 } },
+          { farm: { item: 1172, monster: "Escherion", blockers: "Staff of Inversion", map: "escherion", cell: "Boss", timeout: 900 } },
         ],
         "6230": [{ farm: { item: 6230, monster: "Ledgermayne", map: "ledgermayne", timeout: 900 } }],
         "4855": [{ farm: { item: 4855, monster: "Wolfwing", map: "wolfwing", timeout: 900 } }],
@@ -145,7 +145,7 @@ if (ownsPiece(HELM)) {
           {
             farm: {
               item: 47832,
-              monster: "Escherion",
+              monster: "Escherion", blockers: "Staff of Inversion",
               map: "escherion",
               cell: "Boss",
               timeout: 900,

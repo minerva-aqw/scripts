@@ -56,30 +56,32 @@ function nationNames(needs: NationNeed[]): string {
 
 /// One round on Escherion, in the order the fight actually works.
 ///
-/// A wildcard kill (`monster: "*"`) is wrong here, and it is wrong in a way that
-/// looks like a hang: the mission locks onto Escherion, who takes **no damage**
-/// while the Staff of Inversion stands, and never turns round to kill the staff
-/// that is making him immune. The pair is explicit instead — put the staff down,
-/// then hit him inside the window it leaves. The staff returns twelve seconds
-/// later, so each round is one staff and one bounded attempt, and the damage on
-/// Escherion carries across rounds.
+/// Escherion takes no damage while the Staff of Inversion stands, and the staff
+/// comes back twelve seconds after it dies. The engine already models that:
+/// `blockers` aim **first** — `fight_snapshot_tick_inner` picks a live blocker
+/// before the mission's own focus (`mission.rs`) — and a blocker kill never
+/// counts toward the mission. So one op does the whole dance: staff down, hit
+/// Escherion in the window, staff again when it returns, and the mission finishes
+/// when Escherion does.
+///
+/// A wildcard kill (`monster: "*"`) is what went wrong before: it hands the
+/// mission one target, that target is Escherion, and nothing ever turns round to
+/// kill the staff making him immune.
 function nationRound(claim: number[]): void {
-  try {
-    bot.attack({ monster: NATION_STAFF, map: NATION_ESCHERION, cell: NATION_BOSS });
-  } catch (error) {
-    // No staff standing: the window is already open.
-  }
   try {
     bot.kill({
       monster: NATION_BOSS_NAME,
+      // A live blocker is aimed at before the boss; a blocker kill is never
+      // counted. This is the pair, in the engine's own hands.
+      blockers: NATION_STAFF,
       map: NATION_ESCHERION,
       cell: NATION_BOSS,
       count: 1,
-      timeout: NATION_WINDOW,
+      timeout: 300,
       pickup: claim,
     });
   } catch (error) {
-    // The staff came back mid-fight; the next round takes it down again.
+    // A window that closes without the boss dying is the next round's job.
   }
 }
 
