@@ -2128,6 +2128,70 @@
     "sha256": "3109e8f4b8f5f59acc41f06c36fabc3f635551325d1a2188810a90cd1573169f"
   },
   {
+    "path": "bots/story/frostvale/21-glacetomb.ts",
+    "kind": "bots",
+    "name": "Frostvale - 21 Glace Tomb",
+    "desc": "Chapter twenty-one: the PTA meeting under the ice, Auberon\u2019s samples, the draugr and Kriomein (9497-9506).",
+    "autoload": null,
+    "sha256": "b419f59d3632a4d76af85c2afae230a76c8dc03b425711eee2f4fb79a940b9ef"
+  },
+  {
+    "path": "bots/story/frostvale/22-fimbultomb.ts",
+    "kind": "bots",
+    "name": "Frostvale - 22 Fimbul Tomb",
+    "desc": "Chapter twenty-two: deeper into the tomb \u2014 the draugr, the sullied Auberon, the ettin golems, Daselm, Peter and the Fimbulventr Witch (9509-9518).",
+    "autoload": null,
+    "sha256": "2754767e77597cdd3f13306288a4761f4a5f06505b38e5da706fa92fb76f4999"
+  },
+  {
+    "path": "bots/story/frostvale/23-mount-otzi.ts",
+    "kind": "bots",
+    "name": "Frostvale - 23 Mount Otzi",
+    "desc": "Chapter twenty-three: the lanterns, the stitched stag, the gauden hounds and the sluagh up Mount Otzi to Mellori (8434-8444).",
+    "autoload": null,
+    "sha256": "15755c6ef8d9901c78c63610ddf238ca5b3953d4dbca6e8f9145561f091584d9"
+  },
+  {
+    "path": "bots/story/frostvale/24-otziwar.ts",
+    "kind": "bots",
+    "name": "Frostvale - 24 Otzi War",
+    "desc": "Chapter twenty-four: the war itself \u2014 the medals, the archaeology, the remains, the crows and Huntress Valais (8446-8451).",
+    "autoload": null,
+    "sha256": "0bc97dd7b6b28d039b92a981efbfe0a53560ff42b17ade9b6d862847a8a35ebc"
+  },
+  {
+    "path": "bots/story/frostvale/25-holiday-hotel.ts",
+    "kind": "bots",
+    "name": "Frostvale - 25 Holiday Hotel",
+    "desc": "Chapter twenty-five: the hotel that is a body \u2014 the acid, the guest rooms, the cold recollections and the memory leech (9993-10003).",
+    "autoload": null,
+    "sha256": "7c94d843d3e6005afa22258800e511bcf89206651f11f651a595413a0b9f16d0"
+  },
+  {
+    "path": "bots/story/frostvale/26-holiday-horror.ts",
+    "kind": "bots",
+    "name": "Frostvale - 26 Holiday Horror",
+    "desc": "Chapter twenty-six: the simulacra of the guests, the acid and the shards, Yaga and the mockingbird at the top of the hotel (10005-10014).",
+    "autoload": null,
+    "sha256": "155e18cf84df5fac93e4e85c4e75283a9dc016e6365aa34ef6b86f05da170357"
+  },
+  {
+    "path": "bots/story/frostvale/27-frostval-gala.ts",
+    "kind": "bots",
+    "name": "Frostvale - 27 Frostval Gala",
+    "desc": "Chapter twenty-seven: the gala \u2014 the ornaments, the crests, the poachers\u2019 trophies, the unsung knights and the queen (10514-10523).",
+    "autoload": null,
+    "sha256": "50112da1bd223f31d76e46730e5ae7d250f2b99a749a085994f3aa02e0bd80a5"
+  },
+  {
+    "path": "bots/story/frostvale/28-unsung-necropolis.ts",
+    "kind": "bots",
+    "name": "Frostvale - 28 Unsung Necropolis",
+    "desc": "Chapter twenty-eight: the last chapter \u2014 the fragments, the dragonlings, the two dracoliches and The Unsung (10526-10535).",
+    "autoload": null,
+    "sha256": "d7a5673efc1589223a29220faea6ede02eaf9944252d978e3d892aa4f85a3da0"
+  },
+  {
     "path": "bots/story/glacera/01-frozen-tower.ts",
     "kind": "bots",
     "name": "Glacera - Frozen Tower",
