@@ -86,13 +86,13 @@ function tempHeld(id: number): number {
 function spinFor(id: number, qty: number, name: string): void {
   bot.quest.register([WHEEL], { interval: 0 });
   let spins = 0;
+  let seen = held(id);
   try {
     while (!bot.ShouldExit && held(id) < qty) {
       if (spins >= MAX_SPINS) {
         stopRun("archfiend: " + name + " " + held(id) + "/" + qty + " after " + spins + " spins of quest " + WHEEL);
       }
       spins += 1;
-      bot.notify("Archfiend: " + name + " " + held(id) + "/" + qty);
       bot.kill({
         monster: "*",
         map: ESCHERION,
@@ -100,6 +100,16 @@ function spinFor(id: number, qty: number, name: string): void {
         pickup: RELIC,
         count: 1,
       });
+      // A line per spin is a phone buzzing through the whole wheel: the wheel
+      // pays one row in six, so the count moving is the only news. One heartbeat
+      // every twenty-five laps keeps a long dry spell from reading as a hang.
+      const now = held(id);
+      if (now > seen) {
+        seen = now;
+        bot.notify("Archfiend: " + name + " " + now + "/" + qty);
+      } else if (spins % 25 === 0) {
+        bot.notify("Archfiend: " + name + " " + now + "/" + qty + " after " + spins + " spins");
+      }
     }
   } finally {
     bot.quest.unregister([WHEEL]);
