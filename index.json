@@ -2064,6 +2064,70 @@
     "sha256": "e385851ff64e8d1d43291f41378a222336b39b392e7ec09192d813550df2543d"
   },
   {
+    "path": "bots/story/frostvale/13-cryostorm.ts",
+    "kind": "bots",
+    "name": "Frostvale - 13 Cryostorm",
+    "desc": "Chapter thirteen: the presents, the tree and the ice starstone in cryostorm, then the war medal and Ultra Karok in cryowar (4705-4716).",
+    "autoload": null,
+    "sha256": "363e0a1b10a25eeef686bcdde4baeb6b139c45864e536c9666fa7d59c887bc68"
+  },
+  {
+    "path": "bots/story/frostvale/14-icewindpass.ts",
+    "kind": "bots",
+    "name": "Frostvale - 14 Icewind Pass",
+    "desc": "Chapter fourteen: the tuning crystals, the cloak over Karok\u2019s trail and the frostspawn that hold it (5587-5596).",
+    "autoload": null,
+    "sha256": "f713f56cf761f262a176d811ec666653014c79071ec5e55aaa508c880cadae54"
+  },
+  {
+    "path": "bots/story/frostvale/15-icepike.ts",
+    "kind": "bots",
+    "name": "Frostvale - 15 Icepike",
+    "desc": "Chapter fifteen: the frostspawn medals and Soricomorpha in icewindwar, then the climb up Icepike to Kezeroth and Karok (5597-5617).",
+    "autoload": null,
+    "sha256": "9b9a6c6dec48316830e98d017f217545a1bbbfb74428e82a0119df1fc13a04be"
+  },
+  {
+    "path": "bots/story/frostvale/16-frostval-past-present-future.ts",
+    "kind": "bots",
+    "name": "Frostvale - 16 Frostval Past, Present and Future",
+    "desc": "Chapter sixteen: the four memories \u2014 past, next, present and future \u2014 and the cheer that closes them (6636-6651).",
+    "autoload": null,
+    "sha256": "9541e055fc7a9141990f0e0d7e5620d1d775c45ae53780f29c125cae62039d40"
+  },
+  {
+    "path": "bots/story/frostvale/17-snowview.ts",
+    "kind": "bots",
+    "name": "Frostvale - 17 Snowview",
+    "desc": "Chapter seventeen: the owls, the foxes and the tundra steeds of Snowview, and the thing that falls out of the sky at the end (9006-9015).",
+    "autoload": null,
+    "sha256": "5a3627bdb322afd0124bb7adfd96222a61b63cbc84ce2ab3b70e548d89f24d54"
+  },
+  {
+    "path": "bots/story/frostvale/18-snowview-race.ts",
+    "kind": "bots",
+    "name": "Frostvale - 18 Snowview Race",
+    "desc": "Chapter eighteen: the mountain, the mirage and the racers, from the juvenile vaderix to the aurora one (9017-9026).",
+    "autoload": null,
+    "sha256": "e8487e36f32cf23a797bf3689a4fc05675e5f5d92a8da56d584175a48322837b"
+  },
+  {
+    "path": "bots/story/frostvale/19-deerhunt.ts",
+    "kind": "bots",
+    "name": "Frostvale - 19 Deer Hunt",
+    "desc": "Chapter nineteen: the thing in the forest that is not a deer, and the Zweinichthirsch behind it (8423-8432).",
+    "autoload": null,
+    "sha256": "c3cd73733e8c1a68d65f12a177b4ab2b7ab2ed2ca19a982271711e9642020aaf"
+  },
+  {
+    "path": "bots/story/frostvale/20-bowjangles.ts",
+    "kind": "bots",
+    "name": "Frostvale - 20 BowJangles",
+    "desc": "Chapter twenty: ten bounties across ten maps \u2014 Scarletta, Ultra Vordred, the Misery Eel, Dakka, the Lich of the Stone, the three fiends, the dead judges, Princess Angler, Naga Baas and Chaos Lord Lionfang (7819-7828).",
+    "autoload": null,
+    "sha256": "3109e8f4b8f5f59acc41f06c36fabc3f635551325d1a2188810a90cd1573169f"
+  },
+  {
     "path": "bots/story/glacera/01-frozen-tower.ts",
     "kind": "bots",
     "name": "Glacera - Frozen Tower",
