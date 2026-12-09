@@ -619,9 +619,9 @@
     "path": "bots/class/verus-doomknight/04-life-carve.ts",
     "kind": "bots",
     "name": "Verus DoomKnight - Life Carve",
-    "desc": "Quest 9417: eight traces, one per element, and the bacon one. Needs Evil rank 10.",
+    "desc": "Quest 9417: eight traces, one per element, and the bacon one. Needs Evil rank 10. Each is a boss spawn, so every leg is re-entered for rather than waited on.",
     "autoload": null,
-    "sha256": "362a30bc08ceacbecf330928859e0fff54252d2f6c799670f25f0684502afc8f"
+    "sha256": "103e1c696ffa3108d1efbff2be6a33b006a1ac9ec801d7a5a47dd1eec3e4207b"
   },
   {
     "path": "bots/class/verus-doomknight/05-soul-fracture.ts",
