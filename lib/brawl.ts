@@ -68,6 +68,23 @@ function brawlDoorsHere(): BrawlDoors {
 // A brawl cell has no walkable doorway: the cell change is a door clip the
 // client crosses with the clip's own pair or by its id. Walking at the doorway
 // does nothing, and in a brawl (PvP) the trigger is stricter still.
+//
+// The last hop — the run into the boss room — is the one that refuses: the
+// passage's centre sits across a gap the walker will not route over ("no way from
+// (185, 347) to (487, 257) in bludrutbrawl|Morale1C"), and a door op that cannot
+// stand on the rectangle cannot trigger it. So the hop escalates: clear the room
+// first (a brawl passage belongs to the room it opens out of), then the passage
+// itself, then the passage point walked to by hand, then its corners, and as a
+// last resort the client's own cell request.
+function brawlTryDoor(cell: string, id: number): boolean {
+  try {
+    bot.door(cell, id);
+  } catch (error) {
+    // A refusal is the next reason to ask, not the end of the crossing.
+  }
+  return brawlDoorsHere().cell.toLowerCase() === cell.toLowerCase();
+}
+
 function brawlCrossTo(cell: string): void {
   const room = brawlDoorsHere();
   if (room.cell.toLowerCase() === cell.toLowerCase()) {
@@ -80,7 +97,58 @@ function brawlCrossTo(cell: string): void {
     const seen = room.doors.map((candidate) => candidate.name + "->" + candidate.cell).join(", ");
     stopRun("combat trophy: " + room.cell + " has no passage to " + cell + " (it has " + seen + ")");
   }
-  bot.door(door.cell, door.id);
+
+  // The enemy team still standing in the room is what a passage waits on.
+  try {
+    bot.clear();
+  } catch (error) {
+    // An empty room clears in no time and is not a reason to stop.
+  }
+
+  if (brawlTryDoor(door.cell, door.id)) return;
+
+  // Walk up to the passage by hand and ask again from there: the door op aims at
+  // the rectangle's centre, and a centre the walker cannot reach is a step it
+  // never takes. Offsets cover a centre behind a prop.
+  const offsets = [
+    [0, 0],
+    [-24, 0],
+    [24, 0],
+    [0, -24],
+    [0, 24],
+  ];
+  for (const offset of offsets) {
+    try {
+      bot.walk(door.x + offset[0], door.y + offset[1]);
+    } catch (error) {
+      continue;
+    }
+    if (brawlTryDoor(door.cell, door.id)) return;
+  }
+
+  // Last resort: the client's own cell request, the same one a `/jointo` takes.
+  try {
+    bot.cell(door.cell, door.pad);
+  } catch (error) {
+    // Fall through to the report below.
+  }
+  if (brawlDoorsHere().cell.toLowerCase() === cell.toLowerCase()) return;
+
+  stopRun(
+    "combat trophy: could not cross " +
+      room.cell +
+      " -> " +
+      cell +
+      " (passage " +
+      door.name +
+      " at " +
+      Math.round(door.x) +
+      "," +
+      Math.round(door.y) +
+      ", still in " +
+      brawlDoorsHere().cell +
+      ")"
+  );
 }
 
 // The part of the route still ahead. Standing in a room of the route skips the
