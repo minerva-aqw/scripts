@@ -2349,7 +2349,7 @@
     "name": "Throne of Darkness - ShatterGlass Maze",
     "desc": "Scarletta's maze half: slot 211 rungs 1-16 in hedgemaze, the reflections, the goblins and the minotaur.",
     "autoload": null,
-    "sha256": "521d23277f733dcd4d59228f8fd6f8b37df603b8a301c9a967da4e68e06ed16f"
+    "sha256": "247a51fe6174878faaff3500ea25408ff03850b3bf461c73ccef0c290d0449d1"
   },
   {
     "path": "bots/story/throne-of-darkness/03-tower-of-mirrors.ts",

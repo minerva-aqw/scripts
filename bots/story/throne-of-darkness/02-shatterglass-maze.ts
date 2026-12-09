@@ -90,6 +90,70 @@ function unsatisfied(quest: number): number {
   return short;
 }
 
+/// One monster leg, with the room re-entered between attempts. `noProgressTimeout:
+/// 0` was the wrong clock for this map: when the leg's monster is a single spawn
+/// that died, the engine waits for a respawn that a fresh room would have given,
+/// and with the no-progress clock off that wait has no end — the avatar stands in
+/// an empty room for the whole fifteen-minute timeout, which is what "stuck, not
+/// attacking" was. Each attempt now has a deadline of its own, and a leg that runs
+/// out is retried from a re-entered room before it is called dead.
+const LEG_TIMEOUT = 420;
+const LEG_ATTEMPTS = 3;
+const LEAVE = "battleon";
+
+function legFarm(leg: Leg, need: number): void {
+  let last = "";
+  for (let attempt = 1; attempt <= LEG_ATTEMPTS; attempt++) {
+    try {
+      bot.farm({
+        item: leg.item,
+        qty: need,
+        monster: leg.monster,
+        id: leg.id,
+        map: MAP,
+        cell: leg.cell,
+        source: "temp",
+        timeout: leg.timeout ?? LEG_TIMEOUT,
+      });
+      return;
+    } catch (error) {
+      last = String(error);
+      // A cell pin that is wrong is a farm that never fights: the room is asked
+      // instead, which is the same farm with the pin dropped.
+      if (leg.cell !== undefined) {
+        try {
+          bot.farm({
+            item: leg.item,
+            qty: need,
+            monster: leg.monster,
+            id: leg.id,
+            map: MAP,
+            source: "temp",
+            timeout: leg.timeout ?? LEG_TIMEOUT,
+          });
+          return;
+        } catch (second) {
+          last = String(second);
+        }
+      }
+      // A unique spawn belongs to the room it was read in: leave and come back
+      // for a fresh one before the leg is called dead.
+      bot.travel(LEAVE);
+      bot.travel(MAP);
+    }
+  }
+  stopRun(
+    "shatterglass maze: " +
+      (leg.monster === undefined ? "#" + leg.id : leg.monster) +
+      " would not pay requirement " +
+      leg.item +
+      " in " +
+      LEG_ATTEMPTS +
+      " room entries — last answer: " +
+      last
+  );
+}
+
 function fill(rung: Rung): void {
   bot.travel(MAP);
   bot.quest(rung.quest).accept();
@@ -116,38 +180,9 @@ function fill(rung: Rung): void {
       }
     } else {
       // `qty` is the *absolute* target the farm counts to, not a gap: the engine
-      // finishes the moment the counter reads at or past it. A rung accepted by
-      // hand leaves the engine nothing to read, so the target has to be named —
-      // and named as the requirement's own total.
+      // finishes the moment the counter reads at or past it.
       const gap = requirement(rung.quest, leg.item);
-      try {
-        bot.farm({
-          item: leg.item,
-          qty: gap.need,
-          monster: leg.monster,
-          id: leg.id,
-          map: MAP,
-          cell: leg.cell,
-          source: "temp",
-          timeout: leg.timeout ?? 900,
-          noProgressTimeout: 0,
-        });
-      } catch (error) {
-        // A cell pin that is wrong is a farm that never fights — the avatar
-        // stands in an empty room while the counter stays at zero. The room is
-        // asked instead, which is the same farm with the pin dropped.
-        if (leg.cell === undefined) throw error;
-        bot.farm({
-          item: leg.item,
-          qty: gap.need,
-          monster: leg.monster,
-          id: leg.id,
-          map: MAP,
-          source: "temp",
-          timeout: leg.timeout ?? 900,
-          noProgressTimeout: 0,
-        });
-      }
+      legFarm(leg, gap.need);
     }
 
     const after = requirement(rung.quest, leg.item);
@@ -161,13 +196,16 @@ function fill(rung: Rung): void {
           after.have +
           "/" +
           after.need +
-          (leg.mapItem !== undefined ? " from map item " + leg.mapItem : " from " + (leg.monster || "#" + leg.id))
+          (leg.mapItem !== undefined
+            ? " from map item " + leg.mapItem
+            : " from " + (leg.monster || "#" + leg.id))
       );
     }
   }
   if (unsatisfied(rung.quest) > 0) {
     stopRun("shatterglass maze: quest " + rung.quest + " is handed in with requirements still short");
   }
+
   bot.quest(rung.quest).turnIn(0);
 }
 
