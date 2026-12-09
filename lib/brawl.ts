@@ -98,15 +98,6 @@ function brawlCrossTo(cell: string): void {
     stopRun("combat trophy: " + room.cell + " has no passage to " + cell + " (it has " + seen + ")");
   }
 
-  // The enemy team still standing in the room is what a passage waits on.
-  try {
-    bot.clear();
-  } catch (error) {
-    // An empty room clears in no time and is not a reason to stop.
-  }
-
-  if (brawlTryDoor(door.cell, door.id)) return;
-
   // Walk up to the passage by hand and ask again from there: the door op aims at
   // the rectangle's centre, and a centre the walker cannot reach is a step it
   // never takes. Offsets cover a centre behind a prop.
@@ -117,13 +108,26 @@ function brawlCrossTo(cell: string): void {
     [0, -24],
     [0, 24],
   ];
-  for (const offset of offsets) {
+
+  // Two rounds. A brawl passage belongs to the room it opens out of, and the war
+  // refills the room after a wave dies — a door that refused the first wave can
+  // open behind the second.
+  for (let round = 0; round < 2; round++) {
     try {
-      bot.walk(door.x + offset[0], door.y + offset[1]);
+      bot.clear();
     } catch (error) {
-      continue;
+      // An empty room clears in no time and is not a reason to stop.
     }
     if (brawlTryDoor(door.cell, door.id)) return;
+
+    for (const offset of offsets) {
+      try {
+        bot.walk(door.x + offset[0], door.y + offset[1]);
+      } catch (error) {
+        continue;
+      }
+      if (brawlTryDoor(door.cell, door.id)) return;
+    }
   }
 
   // Last resort: the client's own cell request, the same one a `/jointo` takes.
