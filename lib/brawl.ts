@@ -40,6 +40,14 @@ const BRAWL_ROUTE = [
   "Captain1",
 ];
 
+/// The pad a room's arrival uses. Skua's `PvPMove` never names one and the
+/// server takes the cell's own default, so this is the name the client falls
+/// back to (`World.moveToCell` sends whatever it is handed).
+const BRAWL_PAD = "Spawn";
+
+/// Which pad a room answers to, when it is not the default.
+const BRAWL_PADS: Record<string, string> = {};
+
 type BrawlDoor = {
   name: string;
   cell: string;
@@ -65,29 +73,46 @@ function brawlDoorsHere(): BrawlDoors {
   return room;
 }
 
-// A brawl cell has no walkable doorway: the cell change is a door clip. The
-// clip's own `enter` event runs `moveToCell(tCell, tPad)`, and in PvP it only
-// fires when the avatar's shadow anchor lands inside the clip's rectangle — so
-// the crossing is the client's walk onto the passage followed by the client's own
-// cell move, which is the pair the server verifies. Nothing in a room gates the
-// next one: the war is one straight line to the captain.
+// A brawl cell has no walkable doorway: the cell change is a door clip whose
+// `enter` runs `moveToCell(tCell, tPad)`, and in PvP it only fires when the
+// avatar's shadow anchor lands inside the clip's rectangle (`AvatarMC.as:2730`).
+// So the crossing is the client's walk onto the passage followed by the client's
+// own cell move — the pair the server verifies. Nothing in a room gates the next
+// one: the war is one straight line to the captain.
 //
-// The passage is asked for by its **cell**, not by its id. A brawl map names its
-// clips `__id61_` and so on, and those numbers are the movie's, not the server's
-// `tID` — asking `moveToCellByIDa(61)` gets a shrug and no walk at all, which is
-// what "still in Morale1C, no kill gate" was. A passage that carries a real
-// server id has no cell to name, so the id form is used only for those.
+// Two things the map's own door list cannot be trusted for, both read from the
+// client (`refs/aqw-game-swf/export/scripts`):
+//
+// - `moveToCellByIDa` is not called anywhere in the client; the id it takes is the
+//   **destination cell's mcID** (`World.as:2947`), the number Skua passes as
+//   `PvPMove(5, "Morale0C")`. A brawl map names its clips `__id11_`, and that 11 is
+//   the movie's own name — asking `mtcid 11` is asking for a cell that does not
+//   exist, which is why the avatar stood still through six tries.
+// - `moveToCell` itself is not PvP-gated (`World.as:2880` sends `zm.moveToCell`),
+//   so the cell request is the same one the clip fires — and it is what the door
+//   op falls back to when its walk cannot reach the rectangle.
 function brawlTryDoor(door: BrawlDoor): boolean {
   try {
     if (door.cell !== "") {
       bot.door(door.cell);
     } else {
+      // No cell to name: the id form is the only one this passage offers.
       bot.door("", door.id);
     }
   } catch (error) {
     // A refusal is the next reason to ask, not the end of the crossing.
   }
   return brawlDoorsHere().cell.toLowerCase() === door.cell.toLowerCase();
+}
+
+function brawlTryCell(cell: string): boolean {
+  const pad = BRAWL_PADS[cell] ?? BRAWL_PAD;
+  try {
+    bot.cell(cell, pad);
+  } catch (error) {
+    // The next strategy is the answer, not the error.
+  }
+  return brawlDoorsHere().cell.toLowerCase() === cell.toLowerCase();
 }
 
 function brawlCrossTo(cell: string): void {
@@ -98,49 +123,46 @@ function brawlCrossTo(cell: string): void {
   const door = room.doors.filter(
     (candidate) => candidate.cell.toLowerCase() === cell.toLowerCase(),
   )[0];
-  if (!door) {
-    const seen = room.doors.map((candidate) => candidate.name + "->" + candidate.cell).join(", ");
-    stopRun("combat trophy: " + room.cell + " has no passage to " + cell + " (it has " + seen + ")");
-  }
 
-  if (brawlTryDoor(door)) return;
+  // The door first: it walks onto the passage and then sends the cell move, which
+  // is the pair the client itself uses when the player walks through.
+  if (door && brawlTryDoor(door)) return;
+  // Then the same cell move on its own — what the door op sends when its walk is
+  // refused, which is the case here: the nav grid has no route to a passage that
+  // sits across the room's gap.
+  if (brawlTryCell(cell)) return;
 
-  // The walk onto the passage is the half that can be refused ("no way from
-  // (185, 347) to (487, 257)"): the door op aims at the rectangle's centre, and a
-  // centre behind a prop is a step it never takes. Walking up to the passage by
-  // hand and then asking again is the same pair, from a spot that routes.
-  const offsets = [
-    [0, 0],
-    [-24, 0],
-    [24, 0],
-    [0, -24],
-    [0, 24],
-  ];
-  for (const offset of offsets) {
-    try {
-      bot.walk(door.x + offset[0], door.y + offset[1]);
-    } catch (error) {
-      continue;
+  // A passage whose name the map does hide: walk up to it by hand and ask again
+  // from a spot the grid does route to.
+  if (door) {
+    const offsets = [
+      [0, 0],
+      [-24, 0],
+      [24, 0],
+      [0, -24],
+      [0, 24],
+    ];
+    for (const offset of offsets) {
+      try {
+        bot.walk(door.x + offset[0], door.y + offset[1]);
+      } catch (error) {
+        continue;
+      }
+      if (brawlTryDoor(door)) return;
     }
-    if (brawlTryDoor(door)) return;
   }
 
+  const seen = room.doors.map((candidate) => candidate.name + "->" + candidate.cell).join(", ");
   stopRun(
     "combat trophy: could not cross " +
       room.cell +
       " -> " +
       cell +
-      " (passage " +
-      door.name +
-      " at " +
-      Math.round(door.x) +
-      "," +
-      Math.round(door.y) +
-      " pad " +
-      door.pad +
+      (door
+        ? " (passage " + door.name + " at " + Math.round(door.x) + "," + Math.round(door.y) + ")"
+        : " (no passage names it; this cell has " + seen + ")") +
       ", still in " +
-      brawlDoorsHere().cell +
-      ")"
+      brawlDoorsHere().cell
   );
 }
 
