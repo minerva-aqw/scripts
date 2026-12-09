@@ -65,11 +65,8 @@ const SWINDLE = 7551;
 const RECEIPT = 57446;
 const RECEIPT_NEED = 16;
 const RUNE = 15395;
-const WHEEL = 2857;
-const MAX_SPINS = 150;
-const RELIC = 67266;
-const ESCHERION = "escherion";
-const BOSS_CELL = "Boss";
+// The wheel and the Escherion room live in lib/nation.ts now: the spin, the
+// relic claim and the floor sweep are shared with the other Nation bots.
 const ESSENCE_NAME = "Unmoulded Fiend Essence";
 const ESSENCE_COST = 15000000;
 
@@ -81,39 +78,14 @@ function tempHeld(id: number): number {
   return (bot.tempState(id) as { qty?: number }).qty || 0;
 }
 
-/// One wheel spin loop until `id` is held `qty` times: the wheel is random, so
-/// a pass that pays something else is the next lap, not a stop.
+/// One wheel row, to `qty`. The wheel is the shared one — Escherion's relic into
+/// quest 2857 — so the spin goes through `lib/nation.ts` rather than a local loop:
+/// the wheel pays some rows onto the **floor** rather than into the bag, and a
+/// kill that only claims the relic leaves those rows lying under the avatar. That
+/// is what "Unidentified 6 0/1 after 150 spins" was: the spins were paid, the
+/// rewards were not picked up.
 function spinFor(id: number, qty: number, name: string): void {
-  bot.quest.register([WHEEL], { interval: 0 });
-  let spins = 0;
-  let seen = held(id);
-  try {
-    while (!bot.ShouldExit && held(id) < qty) {
-      if (spins >= MAX_SPINS) {
-        stopRun("archfiend: " + name + " " + held(id) + "/" + qty + " after " + spins + " spins of quest " + WHEEL);
-      }
-      spins += 1;
-      bot.kill({
-        monster: "*",
-        map: ESCHERION,
-        cell: BOSS_CELL,
-        pickup: RELIC,
-        count: 1,
-      });
-      // A line per spin is a phone buzzing through the whole wheel: the wheel
-      // pays one row in six, so the count moving is the only news. One heartbeat
-      // every twenty-five laps keeps a long dry spell from reading as a hang.
-      const now = held(id);
-      if (now > seen) {
-        seen = now;
-        bot.notify("Archfiend: " + name + " " + now + "/" + qty);
-      } else if (spins % 25 === 0) {
-        bot.notify("Archfiend: " + name + " " + now + "/" + qty + " after " + spins + " spins");
-      }
-    }
-  } finally {
-    bot.quest.unregister([WHEEL]);
-  }
+  nationSpin([{ item: id, name: name, qty: qty }], "archfiend");
 }
 
 function receipts(): void {
