@@ -60,3 +60,24 @@ function requireDaily(who: string, quest: number): void {
   if (bot.quest(quest).available()) return;
   stopRun(who + ": quest " + quest + " is not open yet, the daily continues after the reset");
 }
+
+/// `planQuest(quest, handlers, opts?)`: `bot.questPlan` with the one refusal that
+/// means "ask again in a moment".
+///
+/// `Missing Quest Progress` is the server's copy of the quest counters running a
+/// beat behind the client's: the last drop raised the client's own object, the
+/// plan trusted it and turned in, and the server had not counted the gain yet.
+/// Nothing is missing from the bag — handing the same plan back re-reads the
+/// projection and either turns the quest in or farms the requirement the server
+/// says is short, which is the right answer either way.
+function planQuest(quest: number, handlers: QuestPlanHandlers, opts?: QuestPlanOpts): void {
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    try {
+      bot.questPlan(quest, handlers, opts ?? {});
+      return;
+    } catch (error) {
+      if (String(error).indexOf("Missing Quest Progress") < 0 || attempt === 2) throw error;
+      bot.pickupNow("*");
+    }
+  }
+}

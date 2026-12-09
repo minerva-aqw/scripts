@@ -255,26 +255,6 @@ function repeatQuest(
   }
 }
 
-/// `questPlan` with the one refusal that means "ask again in a moment".
-///
-/// `Missing Quest Progress` is the server's copy of the quest counters being a
-/// beat behind the client's: the last drop raised the client's own object, the
-/// plan trusted it and turned in, and the server had not counted the gain yet.
-/// Nothing is missing from the bag. Handing the same plan back re-reads the
-/// projection and either turns the quest in or farms the requirement the server
-/// says is short, which is the answer either way.
-function planQuest(quest: number, handlers: QuestPlanHandlers, opts: QuestPlanOpts): void {
-  for (let attempt = 0; attempt < 3; attempt += 1) {
-    try {
-      bot.questPlan(quest, handlers, opts);
-      return;
-    } catch (error) {
-      if (String(error).indexOf("Missing Quest Progress") < 0 || attempt === 2) throw error;
-      bot.pickupNow("*");
-    }
-  }
-}
-
 function ensureEnergy(n: number): void {
   if (inBag(ENERGY, n)) return;
   bot.farm({ item: ENERGY, qty: n, monster: "*", cell: "Enter", map: UNDERB });

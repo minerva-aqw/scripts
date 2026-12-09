@@ -49,7 +49,7 @@ if (owned(RUNES) || owned(RUNES_TIME)) {
   ]);
 
   if (!owned(FEATHER)) {
-    bot.questPlan(TERRANE_QUEST, {
+    planQuest(TERRANE_QUEST, {
       [String(TERRANE)]: [
         {
           farm: {
@@ -67,7 +67,7 @@ if (owned(RUNES) || owned(RUNES_TIME)) {
   }
 
   if (!owned(SINGULARITY)) {
-    bot.questPlan(SERPENT_QUEST, {
+    planQuest(SERPENT_QUEST, {
       [String(MEHEN)]: [
         {
           farm: {
@@ -86,7 +86,7 @@ if (owned(RUNES) || owned(RUNES_TIME)) {
     buyStock(COLLECTION, "collection", COLLECTOR, "Collectible Collector", 1);
   }
 
-  bot.questPlan(
+  planQuest(
     QUEST,
     {
       "44720": [{ farm: { item: VOID_SWORD, monster: "Ivoliss", map: "ivoliss", timeout: 1800 } }],

@@ -293,7 +293,7 @@
     "name": "Dragon of Time - Confluence of Fates",
     "desc": "Quest 7721: the void sword, a hundred Darkon receipts, Terrane's feather, the cross-dimensional armory, the star serpent and the collector's shop.",
     "autoload": null,
-    "sha256": "3587b17138ecbd5aa9f463c89d2ef03c5a078fc00c6f11d24ad06a7495e17864"
+    "sha256": "dbe7e253eb575c71a26e21f5fd0a65958b7642660633e91617775a34428663a3"
   },
   {
     "path": "bots/class/dragon-of-time/09-dragons-will.ts",
@@ -1125,7 +1125,7 @@
     "name": "Blinding Light of Destiny",
     "desc": "Build the Blinding Light of Destiny through the Doomwood forge chain.",
     "autoload": null,
-    "sha256": "7e5a8b4f31093cd5a6769f463d1bbf5525fab6aa929c81af7ce1c0a007a25793"
+    "sha256": "2abee77e03c48171542d62976ccea7e7c06fb5ba4136935576b1a45bf91a6604"
   },
   {
     "path": "bots/items/blood-ranger.ts",
@@ -2869,7 +2869,7 @@
     "name": null,
     "desc": null,
     "autoload": null,
-    "sha256": "d8a3924b2d9503581bed2a1c53524bc587296541d770cb1faca8ea63bcdc0ced"
+    "sha256": "42e9c13ac8a38f86cb8e3f7c6cc042b666eedbeec4905ab0ab4b76b0f86885fd"
   },
   {
     "path": "lib/gbot.ts",
