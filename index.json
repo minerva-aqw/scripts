@@ -2296,6 +2296,14 @@
     "sha256": "678c4905cfca7b759eb617d7c3bc41c7e4fe927bd37db4f805d9643dc085bc89"
   },
   {
+    "path": "bots/story/nation/fiend-shard-4.ts",
+    "kind": "bots",
+    "name": "Fiend Shard 4 - The Fiend Shard's Demand",
+    "desc": "Finishes quest 9558 in one run: the Dilligas Crypt tiers into the Ancient Shogun Armor, the Wrath of Nulgath off its own shop, the Void Avenger Scythe with its 150 void auras, and then the two fronts the library already has bots for.",
+    "autoload": null,
+    "sha256": "4305fde1100c90b2a134ffee5a87f1fba16a962c0823ef68986c67f1893074d0"
+  },
+  {
     "path": "bots/story/nation/fiend-shard.ts",
     "kind": "bots",
     "name": "Fiend Shard",
