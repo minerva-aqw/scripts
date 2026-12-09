@@ -65,33 +65,29 @@ function brawlDoorsHere(): BrawlDoors {
   return room;
 }
 
-// A brawl cell has no walkable doorway: the cell change is a door clip, and in a
-// brawl (PvP) the trigger is stricter than a walk. Nothing in a room gates the
-// next one — the war is one straight line to the captain — so the crossing does
-// not wait on a wave.
+// A brawl cell has no walkable doorway: the cell change is a door clip. The
+// clip's own `enter` event runs `moveToCell(tCell, tPad)`, and in PvP it only
+// fires when the avatar's shadow anchor lands inside the clip's rectangle — so
+// the crossing is the client's walk onto the passage followed by the client's own
+// cell move, which is the pair the server verifies. Nothing in a room gates the
+// next one: the war is one straight line to the captain.
 //
-// The move is a plain cell change first. The door op walks onto the passage
-// before it fires, and in this map that walk is what refuses: the passage centre
-// sits where the walker will not route ("no way from (185, 347) to (487, 257) in
-// bludrutbrawl|Morale1C"), which leaves the avatar standing in the middle of the
-// room doing nothing. `cell` is the same request a `/jointo` sends and it does
-// not care where the avatar is standing.
-function brawlTryCell(cell: string, pad: string): boolean {
+// The passage is asked for by its **cell**, not by its id. A brawl map names its
+// clips `__id61_` and so on, and those numbers are the movie's, not the server's
+// `tID` — asking `moveToCellByIDa(61)` gets a shrug and no walk at all, which is
+// what "still in Morale1C, no kill gate" was. A passage that carries a real
+// server id has no cell to name, so the id form is used only for those.
+function brawlTryDoor(door: BrawlDoor): boolean {
   try {
-    bot.cell(cell, pad === "" ? "Spawn" : pad);
-  } catch (error) {
-    // The next strategy is the answer, not the error.
-  }
-  return brawlDoorsHere().cell.toLowerCase() === cell.toLowerCase();
-}
-
-function brawlTryDoor(cell: string, id: number): boolean {
-  try {
-    bot.door(cell, id);
+    if (door.cell !== "") {
+      bot.door(door.cell);
+    } else {
+      bot.door("", door.id);
+    }
   } catch (error) {
     // A refusal is the next reason to ask, not the end of the crossing.
   }
-  return brawlDoorsHere().cell.toLowerCase() === cell.toLowerCase();
+  return brawlDoorsHere().cell.toLowerCase() === door.cell.toLowerCase();
 }
 
 function brawlCrossTo(cell: string): void {
@@ -107,12 +103,12 @@ function brawlCrossTo(cell: string): void {
     stopRun("combat trophy: " + room.cell + " has no passage to " + cell + " (it has " + seen + ")");
   }
 
-  if (brawlTryCell(door.cell, door.pad)) return;
-  if (brawlTryDoor(door.cell, door.id)) return;
+  if (brawlTryDoor(door)) return;
 
-  // Walk up to the passage by hand and ask again from there where the walk does
-  // work: the door op aims at the rectangle's centre, and a centre behind a prop
-  // is a step it never takes.
+  // The walk onto the passage is the half that can be refused ("no way from
+  // (185, 347) to (487, 257)"): the door op aims at the rectangle's centre, and a
+  // centre behind a prop is a step it never takes. Walking up to the passage by
+  // hand and then asking again is the same pair, from a spot that routes.
   const offsets = [
     [0, 0],
     [-24, 0],
@@ -126,7 +122,7 @@ function brawlCrossTo(cell: string): void {
     } catch (error) {
       continue;
     }
-    if (brawlTryDoor(door.cell, door.id)) return;
+    if (brawlTryDoor(door)) return;
   }
 
   stopRun(
