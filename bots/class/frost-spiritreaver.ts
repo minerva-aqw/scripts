@@ -11,6 +11,12 @@ const FALLEN_SCYTHE = 27776;
 const FROST_SLAYER = 39011;
 const ENVOY = 58261;
 const FAVORED = "Favored of Kyanos";
+// The Favored merge is not tokens alone: aqw.wikidot.com/favored-of-kyanos wants
+// one Warrior of Kyanos (the Shade of Kyanos's drop) and 50,000 gold, and the
+// Envoy row wants the Favored plus another 50,000.
+const WARRIOR = 58263;
+const KYANOS_BOSS = "Shade of Kyanos";
+const MERGE_GOLD = 100000;
 const CRYOMANCER = 27525;
 
 // What the two repeatables eat.
@@ -52,7 +58,7 @@ type TokenQuest = {
   quest: number;
   token: number;
   need: number;
-  legs: Array<{ item: number; monster: string }>;
+  legs: Array<{ item: number; monster: string; count: number }>;
 };
 
 const TOKENS: TokenQuest[] = [
@@ -61,9 +67,9 @@ const TOKENS: TokenQuest[] = [
     token: 58238,
     need: 75,
     legs: [
-      { item: 58226, monster: "Frosted Banshee" },
-      { item: 58227, monster: "Frozen Undead" },
-      { item: 58228, monster: "Ice Symbiote" },
+      { item: 58226, monster: "Frosted Banshee", count: 10 },
+      { item: 58227, monster: "Frozen Undead", count: 10 },
+      { item: 58228, monster: "Ice Symbiote", count: 10 },
     ],
   },
   {
@@ -71,9 +77,9 @@ const TOKENS: TokenQuest[] = [
     token: 58239,
     need: 45,
     legs: [
-      { item: 58229, monster: "Spirit of Ice" },
-      { item: 58230, monster: "Ice Crystal" },
-      { item: 58231, monster: "Frigid Spirit" },
+      { item: 58229, monster: "Spirit of Ice", count: 10 },
+      { item: 58230, monster: "Ice Crystal", count: 10 },
+      { item: 58231, monster: "Frigid Spirit", count: 10 },
     ],
   },
   {
@@ -81,9 +87,9 @@ const TOKENS: TokenQuest[] = [
     token: 58240,
     need: 30,
     legs: [
-      { item: 58232, monster: "Living Ice" },
-      { item: 58233, monster: "Crystallized Elemental" },
-      { item: 58234, monster: "Frozen Demon" },
+      { item: 58232, monster: "Living Ice", count: 5 },
+      { item: 58233, monster: "Crystallized Elemental", count: 5 },
+      { item: 58234, monster: "Frozen Demon", count: 5 },
     ],
   },
   {
@@ -91,9 +97,9 @@ const TOKENS: TokenQuest[] = [
     token: 58241,
     need: 15,
     legs: [
-      { item: 58235, monster: "Image of Glace" },
-      { item: 58236, monster: "Abel" },
-      { item: 58237, monster: "Shade of Kyanos" },
+      { item: 58235, monster: "Image of Glace", count: 1 },
+      { item: 58236, monster: "Abel", count: 1 },
+      { item: 58237, monster: "Shade of Kyanos", count: 1 },
     ],
   },
 ];
@@ -101,9 +107,6 @@ const TOKENS: TokenQuest[] = [
 const WANT_NINTH = 9;
 const WANT_ATTUNEMENT = 15;
 const LEVEL = 60;
-
-// Rounds of fighting with nothing gained before the run calls it stuck.
-const STALL_ROUNDS = 40;
 
 function count(id: number): number {
   return (bot.itemState(id) as { qty?: number }).qty || 0;
@@ -114,53 +117,6 @@ function count(id: number): number {
 function owns(idOrName: number | string): boolean {
   const record = bot.itemState(idOrName) as { qty?: number; banked?: string };
   return (record.qty || 0) > 0 || record.banked === "present";
-}
-
-// One token leg: the counter is a temp the quest banks on the kill, so a leg is
-// only working if that counter moves. The room is read first, because a monster
-// that is not in the room at all leaves the avatar standing in an empty cell with
-// nothing to hit — and that reads on the phone as "it is not attacking".
-function legFarm(leg: { item: number; monster: string }): void {
-  // Travel first: `locate` is a read of the room the avatar is standing in, and a
-  // run that starts in a house or a shop reads that room instead. The first
-  // version of this check read `house` and reported the icedungeon as empty.
-  bot.travel(ICEDUNGEON);
-  const room = bot.locate(leg.monster) as {
-    found: boolean;
-    map?: string;
-    cells?: { cell: string; count: number }[];
-  };
-  if (!room.found) {
-    const seen = (room.cells ?? [])
-      .map((one) => one.cell + "(" + one.count + ")")
-      .join(" ");
-    stopRun(
-      "frost spiritreaver: no " +
-        leg.monster +
-        " anywhere in " +
-        (room.map || ICEDUNGEON) +
-        " (cells: " +
-        (seen === "" ? "the room has no monsters" : seen) +
-        ") — the screen behind it is gated, or the name is not the client's"
-    );
-  }
-  const before = count(leg.item);
-  bot.farm({
-    item: leg.item,
-    monster: leg.monster,
-    map: ICEDUNGEON,
-    source: "temp",
-    timeout: 900,
-  });
-  if (count(leg.item) <= before) {
-    stopRun(
-      "frost spiritreaver: the " +
-        leg.monster +
-        " kill paid no " +
-        leg.item +
-        " counter — the token quest that banks it is not the one running"
-    );
-  }
 }
 
 function one(req: number, steps: PlanStep[]): QuestPlanHandlers {
@@ -228,53 +184,120 @@ if (owns(CLASS)) {
     bot.notify("Frost SpiritReaver: Fallen Scythe of Vengeance in the bag");
   }
 
-  // The Kyanos tokens. Four repeatable tables in the icedungeon, one per pair of
-  // Kyanos rows; registered so the sweep hands each in as its counters fill.
+  // The Kyanos tokens. Four tables in the icedungeon, one per pair of Kyanos rows,
+  // and each is a job of its own: the reference registers one at a time
+  // (`Core.RegisterQuests(7840, 7838)` then `7839` alone), and these four all sit
+  // in slot 381 at the same value, so a sweep asked to run all of them at once
+  // banks nothing — the counters only accrue for the quest the game has open, and
+  // a kill that pays no counter looks exactly like a kill that missed.
   if (!owns(ENVOY)) {
-    // Tables still short, walked by hand: `bot.*` inside a native
-    // filter/some/reduce callback cannot be suspended, so no callbacks here.
-    const short: typeof TOKENS = [];
     for (const token of TOKENS) {
-      if (count(token.token) < token.need) short.push(token);
-    }
-    if (short.length > 0) {
-      const quests: number[] = [];
-      for (const token of short) quests.push(token.quest);
-      bot.quest.register(quests, { choice: 0, interval: 0 });
-      let before = 0;
-      for (const token of short) before += count(token.token);
-      let stalled = 0;
-      try {
-        let filled = false;
-        while (!filled) {
-          filled = true;
-          for (const token of short) {
-            if (count(token.token) >= token.need) continue;
-            filled = false;
-            for (const leg of token.legs) {
-              legFarm(leg);
-            }
-          }
-          let total = 0;
-          for (const token of short) total += count(token.token);
-          if (total > before) {
-            stalled = 0;
-            before = total;
-          } else {
-            stalled += 1;
-            if (stalled >= STALL_ROUNDS) {
-              stopRun(
-                "frost spiritreaver: the icedungeon token tables gained nothing in " + STALL_ROUNDS + " rounds"
-              );
-            }
+      let rounds = 0;
+      while (!bot.ShouldExit && count(token.token) < token.need) {
+        rounds += 1;
+        if (rounds > token.need + 4) {
+          stopRun(
+            "frost spiritreaver: quest " +
+              token.quest +
+              " ran " +
+              rounds +
+              " turn-ins for " +
+              count(token.token) +
+              "/" +
+              token.need +
+              " of token " +
+              token.token
+          );
+        }
+        bot.travel(ICEDUNGEON);
+        // Read the room for each leg before the plan farms it: a monster that is
+        // not in the map at all leaves the avatar standing in an empty cell with
+        // nothing to hit, which reads on the phone as "it is not attacking".
+        for (const leg of token.legs) {
+          const room = bot.locate(leg.monster) as {
+            found: boolean;
+            map?: string;
+            cells?: { cell: string; count: number }[];
+          };
+          if (!room.found) {
+            const seen = (room.cells ?? [])
+              .map((one) => one.cell + "(" + one.count + ")")
+              .join(" ");
+            stopRun(
+              "frost spiritreaver: no " +
+                leg.monster +
+                " anywhere in " +
+                (room.map || ICEDUNGEON) +
+                " (cells: " +
+                (seen === "" ? "the room has no monsters" : seen) +
+                ") — the screen behind it is gated, or the name is not the client's"
+            );
           }
         }
-      } finally {
-        bot.quest.unregister(quests);
+        const handlers: QuestPlanHandlers = {};
+        for (const leg of token.legs) {
+          handlers[String(leg.item)] = [
+            {
+              farm: {
+                item: leg.item,
+                monster: leg.monster,
+                map: ICEDUNGEON,
+                source: "temp",
+                qty: leg.count,
+                timeout: 900,
+              },
+            },
+          ];
+        }
+        const before = count(token.token);
+        bot.questPlan(token.quest, handlers, { choice: 0 });
+        const after = count(token.token);
+        if (after <= before) {
+          stopRun(
+            "frost spiritreaver: quest " +
+              token.quest +
+              " turned in and paid no Icy Token " +
+              token.token +
+              " (held " +
+              before +
+              "/" +
+              token.need +
+              ")"
+          );
+        }
+        bot.notify(
+          "Frost SpiritReaver: Icy Token " + token.token + " " + after + "/" + token.need
+        );
       }
     }
 
-    if (!owns(FAVORED)) buyNamed(KYANOS_SHOP, ICEDUNGEON, FAVORED);
+    if (!owns(FAVORED)) {
+      // Warrior of Kyanos first: the merge row asks for one and it is a drop, so
+      // a buy without it fails with the shop's own shrug.
+      if (!owns(WARRIOR)) {
+        bot.farm({
+          item: WARRIOR,
+          qty: 1,
+          monster: KYANOS_BOSS,
+          map: ICEDUNGEON,
+          timeout: 900,
+          noProgressTimeout: 0,
+        });
+        if (!owns(WARRIOR)) {
+          stopRun("frost spiritreaver: the " + KYANOS_BOSS + " paid no Warrior of Kyanos for the Favored merge");
+        }
+      }
+      const gold = (bot.me() as { gold: number }).gold;
+      if (gold < MERGE_GOLD) {
+        stopRun(
+          "frost spiritreaver: the Favored and Envoy merges want " +
+            MERGE_GOLD +
+            " gold and this character has " +
+            gold
+        );
+      }
+      buyNamed(KYANOS_SHOP, ICEDUNGEON, FAVORED);
+    }
     buyNamed(KYANOS_SHOP, ICEDUNGEON, "Envoy of Kyanos");
     if (!owns(ENVOY)) stopRun("frost spiritreaver: the Envoy of Kyanos did not land");
     bot.notify("Frost SpiritReaver: Envoy of Kyanos in the bag");

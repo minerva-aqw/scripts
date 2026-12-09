@@ -349,7 +349,7 @@
     "name": "Frost SpiritReaver",
     "desc": "The Glaceran class end to end: the Frost Sigil, the Fallen Scythe, the Kyanos tokens, then Ice-Ninth x9 and Glaceran Attunement x15 into Ice See You.",
     "autoload": null,
-    "sha256": "1bed7a346c8a14773ed4f509b6a0d8d2e5e71cec12fe7e6437fb555a409f86bb"
+    "sha256": "af39b3da7f48f9beb15d99769700c42de11e216f55be3fa215fbac526c6d0fb7"
   },
   {
     "path": "bots/class/frostval-barbarian.ts",
