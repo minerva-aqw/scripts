@@ -1085,7 +1085,7 @@
     "name": "Armor of Awe",
     "desc": "Farm the five Awe relics off their fragment quests, then buy the Armor of Awe at shop 1129 in museum. Members take the Legendary tier, others the Armor of Awe tier; both need Blade of Awe rank 10.",
     "autoload": null,
-    "sha256": "154af55cc71730211e11db1f4e8deb0bddc7a90c818496ade05b3275161a6c34"
+    "sha256": "4c1eb3f25a0ee425e675bcb6ccec36bc965ea70c48763030d11d95029df0b36c"
   },
   {
     "path": "bots/items/awe-armor/cape-of-awe.ts",

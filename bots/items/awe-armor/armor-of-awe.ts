@@ -29,6 +29,9 @@ type Relic = {
   fragments: number;
   monster: string;
   map: string;
+  // A map whose boss stands on a screen of its own: the census finds him from
+  // anywhere in the room, and this is the cell to walk to when it does not.
+  fallback?: string;
 };
 
 const RELICS: Relic[] = [
@@ -64,6 +67,11 @@ const RELICS: Relic[] = [
     fragments: 15,
     monster: "Ultra Blood Titan",
     map: "bloodtitan",
+    // bloodtitan is two fights: the normal Titan on the way up and the ultra one
+    // on the Ultra screen. The reference never names a cell because its hunt walks
+    // the screens; ours reads the room, so this is where it walks if the census
+    // misses him.
+    fallback: "Ultra",
   },
   {
     name: "Gauntlet",
@@ -182,7 +190,23 @@ function takeRelic(relic: Relic): void {
       // hunts the room — so the relic's own room is established first, the way
       // the rep bots do it. Without this the round dies on "no <monster> in cell
       // Enter", which is how the Frost SpiritReaver run stopped.
-      const room = findMonsterCell(relic.monster, relic.map);
+      //
+      // The read is of the room the avatar is standing in, not of the map named in
+      // the call, so the travel comes first: without it the census answered for
+      // whatever room the last relic left behind and the run stopped on "Ultra
+      // Blood Titan not found in bloodtitan" with the wrong room's cells in the
+      // message.
+      bot.travel(relic.map);
+      let room = "";
+      try {
+        room = findMonsterCell(relic.monster, relic.map);
+      } catch (error) {
+        if (!relic.fallback) throw error;
+        room = relic.fallback;
+        bot.notify(
+          "Armor of Awe: " + relic.name + " — the census missed it, walking the " + room + " room by name"
+        );
+      }
       bot.cell(room, "Left");
       bot.kill({
         monster: relic.monster,
