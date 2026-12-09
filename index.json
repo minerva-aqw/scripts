@@ -349,7 +349,7 @@
     "name": "Frost SpiritReaver",
     "desc": "The Glaceran class end to end: the Frost Sigil, the Fallen Scythe, the Kyanos tokens, then Ice-Ninth x9 and Glaceran Attunement x15 into Ice See You.",
     "autoload": null,
-    "sha256": "8c72bdc2d300fe14418f8bb135e63916666a823c6721e33c50b8e51f41ad0606"
+    "sha256": "556f960fc05f5e67d503900a2dffe08ba126c9acffc02660020a55afefd4437e"
   },
   {
     "path": "bots/class/frostval-barbarian.ts",
@@ -701,7 +701,7 @@
     "name": "Legion Token (First Class Entertainment)",
     "desc": "Legion Tokens off the legionarena boss: Axeros' Brooch is a 4% drop off Legion Fiend Rider and pays 120 tokens a turn-in, so about twenty-five kills per 120.",
     "autoload": null,
-    "sha256": "fdc2c338e80d67cd79addd07db85682d63861487610d826e6183a97349ccd33c"
+    "sha256": "df88303fee1e770df7c031e6e7f758ad1db4616c2f3c36c99900935d00fb6fa8"
   },
   {
     "path": "bots/farm/legion-token.ts",

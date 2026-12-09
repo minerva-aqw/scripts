@@ -23,6 +23,12 @@ const ICE_SPLINTER = 46054;
 const NECROTIC_ORB = 46055;
 const FROZEN_COAL = 52570;
 
+// The reward rows are choose-one groups with cosmetics beside the counter, so the
+// choice has to name the counter by id. Cold Hearted pays Ice-Ninth as row four;
+// Cold Blooded pays Glaceran Attunement as row three.
+const NINTH_ROW = 59215;
+const ATTUNEMENT_ROW = 59216;
+
 const COLD_HEARTED = 7920; // 3 Ice Diamond + 1 Northern Crown + 30 Ice Needle -> Ice-Ninth
 const COLD_BLOODED = 7921; // 100 Glacial Crystal + 20 Ice Spike + 20 Ice Splinter + 2 Necrotic Orb
 const ICE_SEE_YOU = 7922; // 9 Ice-Ninth + 15 Glaceran Attunement -> the class
@@ -108,6 +114,49 @@ function count(id: number): number {
 function owns(idOrName: number | string): boolean {
   const record = bot.itemState(idOrName) as { qty?: number; banked?: string };
   return (record.qty || 0) > 0 || record.banked === "present";
+}
+
+// One token leg: the counter is a temp the quest banks on the kill, so a leg is
+// only working if that counter moves. The room is read first, because a monster
+// that is not in the room at all leaves the avatar standing in an empty cell with
+// nothing to hit — and that reads on the phone as "it is not attacking".
+function legFarm(leg: { item: number; monster: string }): void {
+  const room = bot.locate(leg.monster) as {
+    found: boolean;
+    map?: string;
+    cells?: { cell: string; count: number }[];
+  };
+  if (!room.found) {
+    const seen = (room.cells ?? [])
+      .map((one) => one.cell + "(" + one.count + ")")
+      .join(" ");
+    stopRun(
+      "frost spiritreaver: no " +
+        leg.monster +
+        " anywhere in " +
+        (room.map || ICEDUNGEON) +
+        " (cells: " +
+        (seen === "" ? "the room has no monsters" : seen) +
+        ") — the screen behind it is gated, or the name is not the client's"
+    );
+  }
+  const before = count(leg.item);
+  bot.farm({
+    item: leg.item,
+    monster: leg.monster,
+    map: ICEDUNGEON,
+    source: "temp",
+    timeout: 900,
+  });
+  if (count(leg.item) <= before) {
+    stopRun(
+      "frost spiritreaver: the " +
+        leg.monster +
+        " kill paid no " +
+        leg.item +
+        " counter — the token quest that banks it is not the one running"
+    );
+  }
 }
 
 function one(req: number, steps: PlanStep[]): QuestPlanHandlers {
@@ -199,13 +248,7 @@ if (owns(CLASS)) {
             if (count(token.token) >= token.need) continue;
             filled = false;
             for (const leg of token.legs) {
-              bot.farm({
-                item: leg.item,
-                monster: leg.monster,
-                map: ICEDUNGEON,
-                source: "temp",
-                timeout: 900,
-              });
+              legFarm(leg);
             }
           }
           let total = 0;

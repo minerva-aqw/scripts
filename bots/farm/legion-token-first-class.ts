@@ -77,6 +77,12 @@ if (tokens() >= WANT) {
   let before = tokens();
   let stalled = 0;
   let why = "";
+  // A turn-in the server refuses is the one thing this bot has to report in the
+  // game's own words: `ready` is the client's arm flag, and a flag that never
+  // arms is exactly the "it kills and kills but never hands the quest in" the
+  // first arena runs showed.
+  let refusals = 0;
+  let refusal = "";
 
   while (tokens() < WANT) {
     // Accept first: the brooch the boss grants is a counter only a running quest
@@ -99,10 +105,30 @@ if (tokens() >= WANT) {
     });
 
     const info = quest.info() as { active?: boolean; ready?: boolean };
+    const brooch = (bot.itemState(BROOCH) as { qty: number }).qty || 0;
     why =
-      "active=" + String(info.active) + " ready=" + String(info.ready) + " brooch=" + ((bot.itemState(BROOCH) as { qty: number }).qty || 0);
-    if (info.ready === true) {
-      quest.turnIn(TOKEN_ROW);
+      "active=" + String(info.active) + " ready=" + String(info.ready) + " brooch=" + brooch;
+    // Hand it in on the brooch, not only on the client's arm flag: the counter the
+    // kill paid is the game's own answer, and the arm flag is the client's copy of
+    // it — the copy is the part that goes stale.
+    if (info.ready === true || brooch >= 1) {
+      try {
+        quest.turnIn(TOKEN_ROW);
+        refusals = 0;
+      } catch (error) {
+        refusals += 1;
+        refusal = String(error);
+        if (refusals >= 3) {
+          stopRun(
+            "legion token (first class entertainment): the game refused quest " +
+              QUEST +
+              " three times with " +
+              brooch +
+              " Axeros' Brooch held — " +
+              refusal
+          );
+        }
+      }
     } else if (quest.active() !== true) {
       // Accept it again on the next pass; a refusal here is the server's answer
       // and the stall below will name it.
@@ -136,6 +162,7 @@ if (tokens() >= WANT) {
             why +
             " (choice " +
             TOKEN_ROW +
+            (refusal === "" ? "" : ", last refusal: " + refusal) +
             "); the brooch drops from about one kill in twenty-five, so " +
             STALL_ROUNDS +
             " dry kills is a dead link, not bad luck"
