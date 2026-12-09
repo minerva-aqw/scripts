@@ -120,17 +120,34 @@ function fill(rung: Rung): void {
       // hand leaves the engine nothing to read, so the target has to be named —
       // and named as the requirement's own total.
       const gap = requirement(rung.quest, leg.item);
-      bot.farm({
-        item: leg.item,
-        qty: gap.need,
-        monster: leg.monster,
-        id: leg.id,
-        map: MAP,
-        cell: leg.cell,
-        source: "temp",
-        timeout: leg.timeout ?? 900,
-        noProgressTimeout: 0,
-      });
+      try {
+        bot.farm({
+          item: leg.item,
+          qty: gap.need,
+          monster: leg.monster,
+          id: leg.id,
+          map: MAP,
+          cell: leg.cell,
+          source: "temp",
+          timeout: leg.timeout ?? 900,
+          noProgressTimeout: 0,
+        });
+      } catch (error) {
+        // A cell pin that is wrong is a farm that never fights — the avatar
+        // stands in an empty room while the counter stays at zero. The room is
+        // asked instead, which is the same farm with the pin dropped.
+        if (leg.cell === undefined) throw error;
+        bot.farm({
+          item: leg.item,
+          qty: gap.need,
+          monster: leg.monster,
+          id: leg.id,
+          map: MAP,
+          source: "temp",
+          timeout: leg.timeout ?? 900,
+          noProgressTimeout: 0,
+        });
+      }
     }
 
     const after = requirement(rung.quest, leg.item);
