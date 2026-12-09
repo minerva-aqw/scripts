@@ -1205,7 +1205,7 @@
     "name": "Necrotic Sword of Doom",
     "desc": "Farm the Necrotic Sword of Doom through the shadowfall merge chain.",
     "autoload": null,
-    "sha256": "1d858b79e5a38d293b25a926102a8fc65c387fb8d9adffc4b747b1e38ff38c08"
+    "sha256": "b87b8819d364d71bf62bd6d3b7f9f37a2496b7d763bee8d873ad902897da1588"
   },
   {
     "path": "bots/items/radiant-goddess-of-war.ts",

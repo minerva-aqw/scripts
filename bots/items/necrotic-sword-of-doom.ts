@@ -352,19 +352,52 @@ function unlockUndeadEnergy(): void {
 
 function doFindBlade(): void {
   if (heldQty(UNENHANCED_BLADE) > 0) return;
+  // The essence only rolls while 4433 is open: it is that quest's requirement, and
+  // the drop is gated on it. The accept therefore comes before the farm — the run
+  // spent its whole window on a monster that could not pay.
+  const bladeQuest = bot.quest(FIND_BLADE);
+  if (bladeQuest.active() !== true) bladeQuest.accept();
+
   if (heldQty(BLADE_ESSENCE) < 1) {
-    bot.farm({
-      item: BLADE_ESSENCE,
-      qty: 1,
-      monster: "Chaorrupted Armor",
-      map: "chaoscrypt",
-      timeout: 900,
-    });
+    // Blade Essence is the Chaorrupted Armor's drop in chaoscrypt and one of the
+    // NSoD's slow pieces: a 600s no-progress window is the wrong clock for it, and
+    // that window — not the farm — is what ended the run at fifteen minutes. Bites:
+    // each carries its own deadline and `noProgressTimeout: 0`, so a dry half hour
+    // is a bite that ended, not a run that died.
+    let bites = 0;
+    while (heldQty(BLADE_ESSENCE) < 1) {
+      bites += 1;
+      try {
+        bot.farm({
+          item: BLADE_ESSENCE,
+          qty: 1,
+          monster: "Chaorrupted Armor",
+          map: "chaoscrypt",
+          noProgressTimeout: 0,
+          timeout: 900,
+          notify: "blade essence {held}/{qty} (bite " + bites + ")",
+        });
+      } catch (error) {
+        // A bite that ends on its own deadline is the plan, not the end.
+      }
+    }
+    bot.notify("nsod: blade essence after " + bites + " bites");
   }
   ensureBariumDoom((bot.itemState(BARIUM_DOOM) as { qty: number }).qty + 1);
   farmVoidAuras(heldQty(AURA) + 10 > AURA_WANT ? AURA_WANT : heldQty(AURA) + 10);
   bot.questPlan(FIND_BLADE, {
-    "30612": [{ farm: { item: BLADE_ESSENCE, monster: "Chaorrupted Armor", map: "chaoscrypt", timeout: 900 } }],
+    // Reached only if the bite loop above left the requirement short.
+    "30612": [
+      {
+        farm: {
+          item: BLADE_ESSENCE,
+          monster: "Chaorrupted Armor",
+          map: "chaoscrypt",
+          noProgressTimeout: 0,
+          timeout: 900,
+        },
+      },
+    ],
     "30613": [{ farm: { item: AURA, monster: "*", map: "shadowrealmpast" } }],
     "30614": [{ farm: { item: BARIUM, monster: "Balboa", map: "stalagbite" } }],
   });
