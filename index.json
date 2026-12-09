@@ -2520,6 +2520,14 @@
     "sha256": "7a7a7dcc09ddb2501489366c55180f06e9871134f98e955b6f4ca107c31e4051"
   },
   {
+    "path": "classes/enforcer/farm.ts",
+    "kind": "classes",
+    "name": "Enforcer farm",
+    "desc": "Event Horizon kept up for the heal and the Supercharge, Arc Lightning spent on its four targets, Jackhammer as the steady two-target stomp, Plasma Bolt to cash the charge.",
+    "autoload": "Enforcer",
+    "sha256": "68ecffbb4e1cfbb27aa86d4450fced564a33d17c9a5758a733c80f46457011db"
+  },
+  {
     "path": "classes/eternal-inversionist/solo.ts",
     "kind": "classes",
     "name": "Eternal Inversionist solo",
