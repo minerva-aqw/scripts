@@ -17,6 +17,11 @@ const NATION_WHEEL = 2857;
 const NATION_RELIC = 67266;
 const NATION_ESCHERION = "escherion";
 const NATION_BOSS = "Boss";
+const NATION_BOSS_NAME = "Escherion";
+const NATION_STAFF = "Staff of Inversion";
+// The staff's own clock: it comes back twelve seconds after it dies, so one
+// window of Escherion is about that long.
+const NATION_WINDOW = 45;
 // Rounds of spinning with no need moving before the run calls it stuck.
 const NATION_STALL_ROUNDS = 60;
 
@@ -49,6 +54,35 @@ function nationNames(needs: NationNeed[]): string {
   return names.join(", ");
 }
 
+/// One round on Escherion, in the order the fight actually works.
+///
+/// A wildcard kill (`monster: "*"`) is wrong here, and it is wrong in a way that
+/// looks like a hang: the mission locks onto Escherion, who takes **no damage**
+/// while the Staff of Inversion stands, and never turns round to kill the staff
+/// that is making him immune. The pair is explicit instead — put the staff down,
+/// then hit him inside the window it leaves. The staff returns twelve seconds
+/// later, so each round is one staff and one bounded attempt, and the damage on
+/// Escherion carries across rounds.
+function nationRound(claim: number[]): void {
+  try {
+    bot.attack({ monster: NATION_STAFF, map: NATION_ESCHERION, cell: NATION_BOSS });
+  } catch (error) {
+    // No staff standing: the window is already open.
+  }
+  try {
+    bot.kill({
+      monster: NATION_BOSS_NAME,
+      map: NATION_ESCHERION,
+      cell: NATION_BOSS,
+      count: 1,
+      timeout: NATION_WINDOW,
+      pickup: claim,
+    });
+  } catch (error) {
+    // The staff came back mid-fight; the next round takes it down again.
+  }
+}
+
 /// Spin the Wheel of Chance until every need is met.
 ///
 /// The turn-in runs under a registered sweep rather than one call per spin: a
@@ -79,15 +113,8 @@ function nationSpin(needs: NationNeed[], who: string): void {
   let stalled = 0;
   try {
     while (short.length > 0) {
-      bot.kill({
-        monster: "*",
-        map: NATION_ESCHERION,
-        cell: NATION_BOSS,
-        count: 5,
-        timeout: 1800,
-        // The relic is a floor drop and a bare kill does not loot it.
-        pickup: claim,
-      });
+      // The staff first, then Escherion: see `nationRound`.
+      nationRound(claim);
       // A turn-in can pay its row onto the floor instead of into the bag, and this
       // loop counts the bag: claim before reading, or the run spins while the
       // reagents it wants sit under the avatar.

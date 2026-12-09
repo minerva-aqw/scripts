@@ -3,8 +3,7 @@
 
 const SUPPLIES = 2857;
 const RELIC = 67266;
-const ESCHERION = "escherion";
-const BOSS_CELL = "Boss";
+// Escherion's room is lib/nation.ts now: `nationRound` owns the fight.
 
 type Drop = { item: number; name: string; qty: number };
 
@@ -122,18 +121,10 @@ if (missing.length === 0) {
   let stalled = 0;
   try {
     while (missing.length > 0) {
-      bot.kill({
-        monster: "*",
-        map: ESCHERION,
-        cell: BOSS_CELL,
-        count: 5,
-        timeout: 1800,
-        // The relic is a floor drop and nothing claims it for you: without this
-        // the fights pass, the bag stays empty and the sweep has no requirement
-        // to hand in. A bare kill() kills, it does not loot. The wheel's own rows
-        // are named too, because several of them land on the floor as well.
-        pickup: CLAIM,
-      });
+      // The staff first, then Escherion: a wildcard kill locks onto Eskerion, who
+      // is immune while the Staff of Inversion stands, and never turns round to
+      // kill it. `nationRound` (lib/nation.ts) is that pair.
+      nationRound(CLAIM);
       // A turn-in can pay its row onto the floor instead of into the bag, and this
       // loop counts the bag: claim before reading.
       bot.pickupNow("*");

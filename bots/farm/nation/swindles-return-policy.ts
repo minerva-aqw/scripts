@@ -15,8 +15,7 @@ const BATCH = 5;
 const RELIC = 67266;
 const CLAIM: number[] = [RELIC, 4700, 4715, 4718, 4749, 4767];
 
-const ESCHERION = "escherion";
-const BOSS_CELL = "Boss";
+// Escherion's room is lib/nation.ts now: `nationRound` owns the fight.
 const TERCESS = "tercessuinotlim";
 const MAKAI_CELL = "m1";
 
@@ -94,20 +93,11 @@ function spin(): void {
     let stalled = 0;
     while (short > 0) {
       // Escherion takes no damage while the Staff of Inversion stands, and that
-      // staff respawns twelve seconds after it dies — so a blocker declaration
-      // hands the fight to a spawn that always comes back and Escherion is never
-      // hit. The room is the target instead: the staff dies as the weakest thing
-      // in it, Escherion takes the window, repeat.
-      bot.kill({
-        monster: "*",
-        map: ESCHERION,
-        cell: BOSS_CELL,
-        count: ROUND,
-        timeout: 1800,
-        // A bare kill loots nothing. The relic that pays for the spin is a floor
-        // drop, and so are several of the rows the wheel can pay back.
-        pickup: CLAIM,
-      });
+      // staff comes back twelve seconds after it dies — so the round is the pair,
+      // in that order: staff down, Escherion hit inside the window it leaves
+      // (`nationRound`, lib/nation.ts). A wildcard kill locks onto Escherion and
+      // hits an immune target forever; the staff is the whole reason.
+      nationRound(CLAIM);
       // A turn-in can pay its row onto the floor instead of into the bag, and this
       // loop counts the bag: claim before reading, or it spins while the stones it
       // wants sit under the avatar.
