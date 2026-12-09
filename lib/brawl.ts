@@ -65,17 +65,26 @@ function brawlDoorsHere(): BrawlDoors {
   return room;
 }
 
-// A brawl cell has no walkable doorway: the cell change is a door clip the
-// client crosses with the clip's own pair or by its id. Walking at the doorway
-// does nothing, and in a brawl (PvP) the trigger is stricter still.
+// A brawl cell has no walkable doorway: the cell change is a door clip, and in a
+// brawl (PvP) the trigger is stricter than a walk. Nothing in a room gates the
+// next one — the war is one straight line to the captain — so the crossing does
+// not wait on a wave.
 //
-// The last hop — the run into the boss room — is the one that refuses: the
-// passage's centre sits across a gap the walker will not route over ("no way from
-// (185, 347) to (487, 257) in bludrutbrawl|Morale1C"), and a door op that cannot
-// stand on the rectangle cannot trigger it. So the hop escalates: clear the room
-// first (a brawl passage belongs to the room it opens out of), then the passage
-// itself, then the passage point walked to by hand, then its corners, and as a
-// last resort the client's own cell request.
+// The move is a plain cell change first. The door op walks onto the passage
+// before it fires, and in this map that walk is what refuses: the passage centre
+// sits where the walker will not route ("no way from (185, 347) to (487, 257) in
+// bludrutbrawl|Morale1C"), which leaves the avatar standing in the middle of the
+// room doing nothing. `cell` is the same request a `/jointo` sends and it does
+// not care where the avatar is standing.
+function brawlTryCell(cell: string, pad: string): boolean {
+  try {
+    bot.cell(cell, pad === "" ? "Spawn" : pad);
+  } catch (error) {
+    // The next strategy is the answer, not the error.
+  }
+  return brawlDoorsHere().cell.toLowerCase() === cell.toLowerCase();
+}
+
 function brawlTryDoor(cell: string, id: number): boolean {
   try {
     bot.door(cell, id);
@@ -98,9 +107,12 @@ function brawlCrossTo(cell: string): void {
     stopRun("combat trophy: " + room.cell + " has no passage to " + cell + " (it has " + seen + ")");
   }
 
-  // Walk up to the passage by hand and ask again from there: the door op aims at
-  // the rectangle's centre, and a centre the walker cannot reach is a step it
-  // never takes. Offsets cover a centre behind a prop.
+  if (brawlTryCell(door.cell, door.pad)) return;
+  if (brawlTryDoor(door.cell, door.id)) return;
+
+  // Walk up to the passage by hand and ask again from there where the walk does
+  // work: the door op aims at the rectangle's centre, and a centre behind a prop
+  // is a step it never takes.
   const offsets = [
     [0, 0],
     [-24, 0],
@@ -108,35 +120,14 @@ function brawlCrossTo(cell: string): void {
     [0, -24],
     [0, 24],
   ];
-
-  // Two rounds. A brawl passage belongs to the room it opens out of, and the war
-  // refills the room after a wave dies — a door that refused the first wave can
-  // open behind the second.
-  for (let round = 0; round < 2; round++) {
+  for (const offset of offsets) {
     try {
-      bot.clear();
+      bot.walk(door.x + offset[0], door.y + offset[1]);
     } catch (error) {
-      // An empty room clears in no time and is not a reason to stop.
+      continue;
     }
     if (brawlTryDoor(door.cell, door.id)) return;
-
-    for (const offset of offsets) {
-      try {
-        bot.walk(door.x + offset[0], door.y + offset[1]);
-      } catch (error) {
-        continue;
-      }
-      if (brawlTryDoor(door.cell, door.id)) return;
-    }
   }
-
-  // Last resort: the client's own cell request, the same one a `/jointo` takes.
-  try {
-    bot.cell(door.cell, door.pad);
-  } catch (error) {
-    // Fall through to the report below.
-  }
-  if (brawlDoorsHere().cell.toLowerCase() === cell.toLowerCase()) return;
 
   stopRun(
     "combat trophy: could not cross " +
@@ -149,6 +140,8 @@ function brawlCrossTo(cell: string): void {
       Math.round(door.x) +
       "," +
       Math.round(door.y) +
+      " pad " +
+      door.pad +
       ", still in " +
       brawlDoorsHere().cell +
       ")"
