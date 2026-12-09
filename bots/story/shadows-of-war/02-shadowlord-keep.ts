@@ -16,6 +16,9 @@ const GUARD = 48354;
 
 // Slot 304 8-16. The chapter's map objects are its own gates (the cave-in, the
 // fuse, the field, the portal), so each is a gather step on this chapter's map.
+// A chapter that is already walked is not a failure, and a run that exits in a
+// second without printing anything reads like one: say which last quest closed it.
+if (bot.quest(LAST).done()) bot.notify("Shadowlord Keep: already complete (quest " + LAST + ")");
 if (!bot.quest(LAST).done()) {
   if (!bot.quest(6856).done()) bot.questPlan(6856, {
     "48344": [

@@ -15,6 +15,9 @@ const TEJA = 48528;
 
 // Slot 304 20-30. Every quest but the disguise is a named drop on this one map;
 // 6875 and 6880 read three and ten map objects.
+// A chapter that is already walked is not a failure, and a run that exits in a
+// second without printing anything reads like one: say which last quest closed it.
+if (bot.quest(LAST).done()) bot.notify("Granite Cove: already complete (quest " + LAST + ")");
 if (!bot.quest(LAST).done()) {
   if (!bot.quest(6873).done()) bot.questPlan(6873, {
     "48508": [

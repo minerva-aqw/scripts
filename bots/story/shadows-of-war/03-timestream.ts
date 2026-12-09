@@ -8,6 +8,9 @@ const ENERGY = 48356;
 const GAR = 48358;
 
 // Slot 304 17-19.
+// A chapter that is already walked is not a failure, and a run that exits in a
+// second without printing anything reads like one: say which last quest closed it.
+if (bot.quest(LAST).done()) bot.notify("Timestream: already complete (quest " + LAST + ")");
 if (!bot.quest(LAST).done()) {
   bot.questPlan(6865, {
     "48356": [

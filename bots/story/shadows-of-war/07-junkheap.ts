@@ -20,6 +20,9 @@ const YULGAR = 48978;
 
 // Slot 304 54-67. The last step is a map object back in Junkhoard, so the
 // chapter does not end on its own map.
+// A chapter that is already walked is not a failure, and a run that exits in a
+// second without printing anything reads like one: say which last quest closed it.
+if (bot.quest(LAST).done()) bot.notify("Junkheap: already complete (quest " + LAST + ")");
 if (!bot.quest(LAST).done()) {
   if (!bot.quest(6961).done()) bot.questPlan(6961, {
     "48962": [{ gather: { id: 6500, qty: 5, map: HEAP } }],

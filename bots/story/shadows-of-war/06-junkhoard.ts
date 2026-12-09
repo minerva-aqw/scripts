@@ -17,6 +17,9 @@ const CHAKRAM = 48895;
 
 // Slot 304 42-53. Two map objects (the forge and the chakram) and the rest are
 // two-monster drops: the junk golems and the magpies carry every row.
+// A chapter that is already walked is not a failure, and a run that exits in a
+// second without printing anything reads like one: say which last quest closed it.
+if (bot.quest(LAST).done()) bot.notify("Junkhoard: already complete (quest " + LAST + ")");
 if (!bot.quest(LAST).done()) {
   if (!bot.quest(6949).done()) bot.questPlan(6949, {
     "48884": [{ farm: { item: MAGPIE, monster: "Magpie", map: HOARD, source: "temp", pickup: MAGPIE } }],

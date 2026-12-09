@@ -135,6 +135,10 @@ function shredShadows(): void {
   quest.turnIn();
 }
 
+// A chapter that is already walked is not a failure, and a run that exits in a
+// second without printing anything reads like one: say which last quest closed it.
+if (bot.quest(LAST).done()) bot.notify("Shadows of War - 08 DarkAlly: already complete (quest " + LAST + ")");
+
 if (!bot.quest(LAST).done()) {
   for (const step of STEPS) {
     if (bot.quest(step.quest).done()) continue;

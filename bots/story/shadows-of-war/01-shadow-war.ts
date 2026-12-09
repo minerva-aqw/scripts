@@ -13,6 +13,9 @@ const MALGOR = 48274;
 
 // Slot 304 1-7. Three of the quests pay equipment rows rather than a fixed
 // reward, so the turn-in names the first one.
+// A chapter that is already walked is not a failure, and a run that exits in a
+// second without printing anything reads like one: say which last quest closed it.
+if (bot.quest(LAST).done()) bot.notify("Shadow War: already complete (quest " + LAST + ")");
 if (!bot.quest(LAST).done()) {
   if (!bot.quest(6846).done()) bot.questPlan(6846,
     {

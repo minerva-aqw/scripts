@@ -16,6 +16,9 @@ const EYE = 48553;
 
 // Slot 304 31-41. Four map objects (the chests, the door, the lamps, the
 // bonfire) mixed with the keep's drops.
+// A chapter that is already walked is not a failure, and a run that exits in a
+// second without printing anything reads like one: say which last quest closed it.
+if (bot.quest(LAST).done()) bot.notify("Blacksea Keep: already complete (quest " + LAST + ")");
 if (!bot.quest(LAST).done()) {
   if (!bot.quest(6886).done()) bot.questPlan(6886, {
     "48541": [

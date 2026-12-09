@@ -2229,7 +2229,7 @@
     "name": "Shadow War",
     "desc": "Complete Shadow War, the opening chapter of the Shadows of War saga: seven quests from the village defence to Malgor.",
     "autoload": null,
-    "sha256": "f0d9a15ed2a3ce4565935fcbaffd5ada30be1d1cc6b6ff88e154435fc476473a"
+    "sha256": "aedc80757b5bfc7656b679f4486aaecd4ea1c4fe24438222a36e9830dc542007"
   },
   {
     "path": "bots/story/shadows-of-war/02-shadowlord-keep.ts",
@@ -2237,7 +2237,7 @@
     "name": "Shadowlord Keep",
     "desc": "Complete Shadowlord Keep, the second chapter of the Shadows of War saga: nine quests through the keep and out the portal.",
     "autoload": null,
-    "sha256": "6fd4f0bb686fce1cd963c298945d407751ce66c8f0f2f6044863f9da5ace26a9"
+    "sha256": "e9e5aea57cd6fed4748cc903df695c89c0e509c1884de6374ddf23ebf1b35621"
   },
   {
     "path": "bots/story/shadows-of-war/03-timestream.ts",
@@ -2245,7 +2245,7 @@
     "name": "Timestream",
     "desc": "Complete Timestream, the third chapter of the Shadows of War saga: nine spacetime energies, the rift, and ShadowKnight Gar.",
     "autoload": null,
-    "sha256": "a9d6de1d37fb8398978e724146cc238415d2987d97ef153c293773ccfafb465c"
+    "sha256": "b1c96141d19350b7fb360011cefcb99992a51edfe863ff7f3c67214892bf04ef"
   },
   {
     "path": "bots/story/shadows-of-war/04-granite-cove.ts",
@@ -2253,7 +2253,7 @@
     "name": "Granite Cove",
     "desc": "Complete Granite Cove, the fourth chapter of the Shadows of War saga: the disguise, the scavenger hunt and Pirate Queen Teja.",
     "autoload": null,
-    "sha256": "420ba699242529e52ab797c6f5fafa2651676a93ec93d9b49733e44864dc497d"
+    "sha256": "8683e4177736a2dddc55ea067ff3e2746e7df0e48127a55bac23ed816209241a"
   },
   {
     "path": "bots/story/shadows-of-war/05-blacksea-keep.ts",
@@ -2261,7 +2261,7 @@
     "name": "Blacksea Keep",
     "desc": "Complete Blacksea Keep, the fifth chapter of the Shadows of War saga: keys, chests, the spell and First Mate Bloodbone.",
     "autoload": null,
-    "sha256": "1718ff0105e0c65591db841495acd097ecc550b7b9711ece69be206e69274d89"
+    "sha256": "188bdd328c4872eabd1f8939c6980f2ab2ac8b2eec8096789ad5eef4282dc013"
   },
   {
     "path": "bots/story/shadows-of-war/06-junkhoard.ts",
@@ -2269,7 +2269,7 @@
     "name": "Junkhoard",
     "desc": "Complete Junkhoard, the sixth chapter of the Shadows of War saga: magpies, junk golems, the forge and Magpie Junk Heap.",
     "autoload": null,
-    "sha256": "196f56ca244ca131a77a741529aaf40bc36684d033383ec14caae9e07672e550"
+    "sha256": "b501f1e30c1ecdfcf57f89ce370f390f149547584e5390bb5376a6d708e13d4a"
   },
   {
     "path": "bots/story/shadows-of-war/07-junkheap.ts",
@@ -2277,7 +2277,7 @@
     "name": "Junkheap",
     "desc": "Complete Junkheap, the seventh chapter of the Shadows of War saga: the rifts, Niknak's rescue, the wounded and the portal home.",
     "autoload": null,
-    "sha256": "a715d46e6331eac3bf8f44a7128eef265fb1370e2b22d066952bf7795ce13e28"
+    "sha256": "d92064c8bc44f8d2d7d687754423adf0b8307ceed387009ccc83377118eb6b10"
   },
   {
     "path": "bots/story/shadows-of-war/08-dark-ally.ts",
@@ -2285,7 +2285,7 @@
     "name": "Shadows of War - 08 DarkAlly",
     "desc": "Walk the DarkAlly chapter of the Shadows of War saga through the Underfiend, which opens darkally's own quests and Yami's Dark Wisps.",
     "autoload": null,
-    "sha256": "9499288bf5e02c4773f5a32b97e753e96d16a6cf6cd2b9f02cb8121bca95f0fc"
+    "sha256": "55e6189db2f725f1d749134716b78d9f0c1d25800f784105bdfc966d83f295ca"
   },
   {
     "path": "bots/story/shadows-of-war/09-inner-shadows.ts",
@@ -2293,7 +2293,7 @@
     "name": "Shadows of War - 09 InnerShadows",
     "desc": "Walk the InnerShadows chapter of the Shadows of War saga through Krahen, the chain the Tyndarius front sits on top of.",
     "autoload": null,
-    "sha256": "a10c8fb21f6baae87a3e7ac7ef11ae478a124331600c5a0e48f1b8c2e06a6b91"
+    "sha256": "be20faf0136f5a91020d0e2619eb280d98c7a01716f218805b9d2781af03604f"
   },
   {
     "path": "bots/story/shadows-of-war/10-fireplane.ts",
@@ -2301,7 +2301,7 @@
     "name": "Shadows of War - 10 Fireplane",
     "desc": "Walk the fireplanewar and shadowfireplane chapters of the Shadows of War saga up to Elius, the first half of the Tyndarius front.",
     "autoload": null,
-    "sha256": "96d5706529eeb6a1f972a51343c5416cddf330470575291e9719d42c0edf7a92"
+    "sha256": "16fdeed7b851fcc8b647acd39d1f8fd88473ae0dedfbed81b4ea3367ff58025c"
   },
   {
     "path": "bots/story/shadows-of-war/11-fire-invasion.ts",
@@ -2309,7 +2309,7 @@
     "name": "Shadows of War - 11 FireInvasion",
     "desc": "Walk the fireinvasion chapter of the Shadows of War saga from Elementary Defense to Fire Fighting, the middle of the Tyndarius front.",
     "autoload": null,
-    "sha256": "c6e31ef3ec9011bea925cf195c10d127882f1cd5d2247b5c2782d54c29f9e3c3"
+    "sha256": "8ed20c05b4d309880b269c761a0dc9bf06622cc9877faa8d4970537c25331d42"
   },
   {
     "path": "bots/story/shadows-of-war/12-tyndarius.ts",
@@ -2317,7 +2317,7 @@
     "name": "Shadows of War - 12 Tyndarius",
     "desc": "Walk the wartraining and fireavatar chapters of the Shadows of War saga through Avatar Tyndarius, the bot that opens the fireavatar shop and the Tyndarius insignia.",
     "autoload": null,
-    "sha256": "a8a2cc8b7a54260c937f9ef5ce267441f25aee4e5353bc515ebd68b3cd9a30e2"
+    "sha256": "27d8224ec0ab74f12465a8145c21a3a9940381050c9291c5734596ff28d9076a"
   },
   {
     "path": "bots/story/summer/01-terrarium.ts",
