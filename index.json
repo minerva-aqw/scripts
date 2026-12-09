@@ -1973,7 +1973,7 @@
     "name": "Frostvale - 01 Ice Cave",
     "desc": "Chapter one: Blizzy, the toy factory, the Frostval book pages and the spirit that is abducted (155-164, 456-461).",
     "autoload": null,
-    "sha256": "f8b5b2fa3e7c9c047071b4ca338735c53a8935bec9b36f1d35dcac9e277da929"
+    "sha256": "1487334cc425216868a24acb1ce83a9b1717be0f79109fe6f93ad7cfa45cc498"
   },
   {
     "path": "bots/story/frostvale/02-snow-globe.ts",
@@ -1981,7 +1981,7 @@
     "name": "Frostvale - 02 Snow Globe",
     "desc": "Chapter two: the globes and Garaja in snowglobe, then the traps, the frost lions and Lionfang in the golden ruins (906-913).",
     "autoload": null,
-    "sha256": "c2db55788d0d5c01dfd424abbd6330b61ddb224f84717449506ada65653d4471"
+    "sha256": "23c4c6f0a8609174f36c664e7b2a8aac650ed8c53b05222d2abe14c1e5d3867e"
   },
   {
     "path": "bots/story/frostvale/03-alpine.ts",
@@ -1989,7 +1989,7 @@
     "name": "Frostvale - 03 Alpine",
     "desc": "Chapter three: the undead army in alpine, then the snow golems and Dead Morice in the ice volcano (1508-1513, 1516, 1519-1521).",
     "autoload": null,
-    "sha256": "cd2461c5f5b97dcaf078869b4038775a41a3e317340dca4e98695b212b7c90a4"
+    "sha256": "5ea2d7a14e48019fd2153bf9c8e81b34ed51b6919ad6de4fb2a1ed122237833e"
   },
   {
     "path": "bots/story/frostvale/04-snowy-vale.ts",
@@ -1997,7 +1997,7 @@
     "name": "Frostvale - 04 Snowy Vale",
     "desc": "Chapter four: the chronoton trail through Snowy Vale and the whole of FrostDeep, Kezeroth included (2522-2547).",
     "autoload": null,
-    "sha256": "332735069ef500ad934b1b05bda82b558ac9e1afb6063f50d5092495e68eb61e"
+    "sha256": "b1144d0794dfe75e1f7359f2db33ee3262c293424111aebd513a8626f97063cd"
   },
   {
     "path": "bots/story/frostvale/05-icerise.ts",
@@ -2005,7 +2005,63 @@
     "name": "Frostvale - 05 Ice Rise",
     "desc": "Chapter five: the torches and the throne in Ice Rise, the scattered pages, and Kezeroth at the top (2576-2582).",
     "autoload": null,
-    "sha256": "71db2a7b8413978995bdf41ed1def3dffa28c261c57f429189379f4ac2819286"
+    "sha256": "ecb364bf0e438d9beb2f01f17248387a1eca54b714741d33c6950bceece7a488"
+  },
+  {
+    "path": "bots/story/frostvale/06-coldwind-valley.ts",
+    "kind": "bots",
+    "name": "Frostvale - 06 Cold Wind Valley",
+    "desc": "Chapter six: Blizzy's four neighbours, the mob armed out of a farm, the snowmen, the goblin garb and Arctusk (6122-6132).",
+    "autoload": null,
+    "sha256": "f0d7925f36d91544391730cd83fad2b6b7972620f9cb0c3802c5f000d3b6116c"
+  },
+  {
+    "path": "bots/story/frostvale/07-battlefield.ts",
+    "kind": "bots",
+    "name": "Frostvale - 07 Battlefield",
+    "desc": "Chapter seven: the six supply runs for the Frostval battle \u2014 slimes, fire imps, treeants, horcs, kappa and red birds (2570-2575).",
+    "autoload": null,
+    "sha256": "614fdf3d3b8f6d6c13eca947b99c5d9608333d86d6ecc4af545961bfa1acdac4"
+  },
+  {
+    "path": "bots/story/frostvale/08-darkwinter.ts",
+    "kind": "bots",
+    "name": "Frostvale - 08 Darkwinter",
+    "desc": "Chapter eight: the good half of the Darkwinter front \u2014 the blighted village, the legion, the barrier and Frostfang (3217-3260).",
+    "autoload": null,
+    "sha256": "69ec4beafc6869a3efab68dbb56fc451c7eb4f372509b46837d1599b9c09e929"
+  },
+  {
+    "path": "bots/story/frostvale/09-frozensoul.ts",
+    "kind": "bots",
+    "name": "Frostvale - 09 FrozenSoul",
+    "desc": "Chapter nine: three kills \u2014 the frozen minions, Jack Frost and the FrozenSoul Queen herself (7262-7264).",
+    "autoload": null,
+    "sha256": "796666d7b320552d46df69d0575f42aa4df296285f0f4c55907735ebf24eb5a0"
+  },
+  {
+    "path": "bots/story/frostvale/10-howardshill.ts",
+    "kind": "bots",
+    "name": "Frostvale - 10 Howardshill",
+    "desc": "Chapter ten: Blizzy's errand and Howard's grief up the hill \u2014 the wisps, the treeants, the biting cold and Howard's own sorrow (7843-7854).",
+    "autoload": null,
+    "sha256": "7625aea02a6c83681ab4d6ef3a23cd64b6e51192ea94a4a085183aab485dd878"
+  },
+  {
+    "path": "bots/story/frostvale/11-icerisepast.ts",
+    "kind": "bots",
+    "name": "Frostvale - 11 Ice Rise Past",
+    "desc": "Chapter eleven: the pass behind the rise \u2014 wolves, three bears\u2019 worth of parts, the den, the camp and the Drumlinster (3899-3904).",
+    "autoload": null,
+    "sha256": "c20ecc44834f0da5e71cc85d6df7a61b40acbb3d4825838fbaa1e0d7a50ca1ef"
+  },
+  {
+    "path": "bots/story/frostvale/12-winterhorror.ts",
+    "kind": "bots",
+    "name": "Frostvale - 12 Winter Horror",
+    "desc": "Chapter twelve: the gems off whatever is standing in the room, then Arthur and Elise and the rage that follows (7856-7859).",
+    "autoload": null,
+    "sha256": "e385851ff64e8d1d43291f41378a222336b39b392e7ec09192d813550df2543d"
   },
   {
     "path": "bots/story/glacera/01-frozen-tower.ts",

@@ -23,8 +23,11 @@ const STEPS: Step[] = [
   { quest: 913, legs: [{ req: 6551, monster: "Maximillian Lionfang", map: "goldenruins" }] },
 ];
 
-// The rows of a choose-one group; the walk takes the first.
-const CHOICE: Record<number, boolean> = {};
+// A choose-one reward group is answered with a real row, not with 0:
+// `choice` is matched against the reward item's id, so the first row of
+// the group is the one this walk takes. Upload groups keep every row
+// whatever is named here.
+const CHOICE: Record<number, number> = {};
 
 // A requirement is keyed by the id the server asks for, so a leg can never fill
 // the wrong row: the quantity is the quest's own, and a temp drop is farmed
@@ -49,7 +52,7 @@ for (const step of STEPS) {
   }
   // A quest with a choose-one group takes its first row; the rest take whatever
   // the hand-in pays.
-  if (CHOICE[step.quest]) planQuest(step.quest, handlers, { choice: 0 });
+  if (CHOICE[step.quest]) planQuest(step.quest, handlers, { choice: CHOICE[step.quest] });
   else planQuest(step.quest, handlers);
 }
 
