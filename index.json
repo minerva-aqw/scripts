@@ -2760,6 +2760,14 @@
     "sha256": "c165f9dc195f86b417eb99cb19588065616c0aa63ada1f23109762c3a8745085"
   },
   {
+    "path": "classes/scarlet-sorceress/farm.ts",
+    "kind": "classes",
+    "name": "Scarlet Sorceress farm",
+    "desc": "Crimson Ritual stacked to five, Malevolence and Sanguine Pulse paid out of a pool with room in it, Mirroring Arcane on its clock, Blood Lust as the auto that pays it back.",
+    "autoload": "Scarlet Sorceress",
+    "sha256": "019d3267f1def1e6c56069a52d04d902f2c94afd2a183902eaaca3008e5b09f5"
+  },
+  {
     "path": "classes/shadow-dragon-shinobi/dodge-dps.ts",
     "kind": "classes",
     "name": "Shadow Dragon Shinobi dodge DPS",
