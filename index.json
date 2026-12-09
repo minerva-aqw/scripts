@@ -2309,7 +2309,7 @@
     "name": "ThirdSpell",
     "desc": "Walk the ThirdSpell chain from Breakfast With... Brains? through Mother Knows The Sun for the Heart of the Sun. The two links after it are not walked: they spend the heart again.",
     "autoload": null,
-    "sha256": "72e4855deeb4ee6e2a1ef5612f958bcaadb008643bc223b12119736f7a09d42f"
+    "sha256": "a74c11445713d1a233806a68257286fdd7887e7aef58bedf9c1e74130447852c"
   },
   {
     "path": "bots/story/throne-of-darkness/02-shatterglass-maze.ts",

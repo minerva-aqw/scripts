@@ -9,6 +9,14 @@ const LEVEL = 60;
 // The chain has no quest slot, so progress is read from the tokens it passes
 // forward: each link eats the previous token and pays the next one, so holding
 // a reward means every link before it is done.
+//
+// Every link but the first therefore has one requirement that is the previous
+// link's reward — a permanent item the run already holds, with nothing to farm
+// for it. The plan's pre-flight check still wants a handler for it, and it reads
+// the requirement's `have` from quest data the client loaded before that item
+// landed, so the check fires on a bag that is already holding the token. Accept
+// the link first: the accept is what makes the client reload the requirement
+// list, and only then can the plan see the token it has.
 type Step = { quest: number; reward: number; choice: number; handlers: QuestPlanHandlers };
 
 const PHOENIX = "Mana Phoenix";
@@ -195,6 +203,21 @@ if (owned(HEART)) {
 
   for (let i = from; i < STEPS.length; i++) {
     const step = STEPS[i];
+    // The pass-through token is the link before this one's reward: make sure it
+    // is in the backpack (a banked copy is withdrawn) and get the quest open, so
+    // the plan is validated against a live requirement list rather than the
+    // snapshot the client took when the bag was empty.
+    if (i > 0) {
+      try {
+        bot.ensureItemState(STEPS[i - 1].reward, 1);
+      } catch (error) {
+        // A withdrawal that cannot happen (a full bag, an unloaded bank) is not
+        // the run's verdict — the plan's own check names the token if it is
+        // really missing.
+      }
+    }
+    const link = bot.quest(step.quest);
+    if (link.active() !== true) link.accept();
     bot.questPlan(step.quest, step.handlers, { choice: step.choice });
   }
 
