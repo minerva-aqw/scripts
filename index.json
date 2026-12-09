@@ -603,9 +603,9 @@
     "path": "bots/class/verus-doomknight/03-refracted-light.ts",
     "kind": "bots",
     "name": "Verus DoomKnight - Refracted Light",
-    "desc": "Quest 9413: two 150-drop farm maps, then three boss drops.",
+    "desc": "Quest 9413: two 150-drop farm maps and the Dark Legion Paladin, then the Gold Hammer Chip off a tower boss that has to be re-entered for, then Chaos Artix.",
     "autoload": null,
-    "sha256": "a00973b9d42adfd2a72c0188b1862da915ecb8e97f96e842cbc41a824385e8f5"
+    "sha256": "8e24835e4844b01e10c3b5eeb1dcd8a0e28a4f437a4db1c2ef6ea1ee9143ecaa"
   },
   {
     "path": "bots/class/verus-doomknight/04-life-carve.ts",
