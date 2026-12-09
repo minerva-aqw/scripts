@@ -856,6 +856,14 @@
     "sha256": "9e22b9a7f512ab1096d76fcbe082622e9ddf0d1c3f236876a78d9bf6dbf03766"
   },
   {
+    "path": "bots/farm/shadowbattleon-leveling.ts",
+    "kind": "bots",
+    "name": "Shadow Battleon leveling",
+    "desc": "The Triad of Doom medal quests in shadowbattleon: 9421, 9422 and 9426 registered, the r11 room cleared, and the XP turn-ins riding along to level 100.",
+    "autoload": null,
+    "sha256": "d6d866305e2dd3c5ff4f8eec7fcef4e0296873106746eb9036894d93fed3d4d4"
+  },
+  {
     "path": "bots/farm/soul-searching.ts",
     "kind": "bots",
     "name": "Soul Searching",
