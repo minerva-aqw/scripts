@@ -344,6 +344,14 @@
     "sha256": "0ad446f9fd0c7cfb4e732fc74ab97bf3c99827ff8858e8e96ca2b1b06d343d91"
   },
   {
+    "path": "bots/class/eternal-inversionist.ts",
+    "kind": "bots",
+    "name": "Eternal Inversionist",
+    "desc": "The 4D Pyramid Rep class: Sekt's chain for the shop, Eternal rank 10 for the row, then the buy at fourdpyramid shop 1275.",
+    "autoload": null,
+    "sha256": "6d7206137d817a487f08409e71a104656719cb45c1f8a6a309327a56892b2bce"
+  },
+  {
     "path": "bots/class/frost-spiritreaver.ts",
     "kind": "bots",
     "name": "Frost SpiritReaver",
@@ -1352,6 +1360,14 @@
     "sha256": "9cdce3ef6ac4008083e1c2b8ddb7cc66885bcffbe23236af20be414c8d5a0993"
   },
   {
+    "path": "bots/rep/eternal.ts",
+    "kind": "bots",
+    "name": "Eternal reputation",
+    "desc": "Farm quest 5198 Sphynxes are Riddled With Gems in fourdpyramid until Eternal reputation reaches rank 10 \u2014 the rank the Eternal Inversionist row wants.",
+    "autoload": null,
+    "sha256": "a25745401a966fc4f0fca58503a6ca35568685462ed29a12794d3b905e9a367c"
+  },
+  {
     "path": "bots/rep/evil.ts",
     "kind": "bots",
     "name": "Evil reputation",
@@ -2342,6 +2358,14 @@
     "desc": "Complete the Castle of Bones chapter of the Throne of Darkness saga.",
     "autoload": null,
     "sha256": "4d296d79f0ad926fdcf60528df5d662ce77282c920ff295a71e269980b3d9c7a"
+  },
+  {
+    "path": "bots/story/throne-of-darkness/fourth-dimensional-pyramid.ts",
+    "kind": "bots",
+    "name": "Throne of Darkness - Fourth Dimensional Pyramid",
+    "desc": "Sekt's chain (slot 206, 5189-5212) in fourdpyramid: the levers, the mummies, the sphynx gems and Sekt himself.",
+    "autoload": null,
+    "sha256": "b79bee4d015ea0ee8a1a8fda2534a2e1a4126a169b6062368685494e7be00892"
   },
   {
     "path": "bots/story/tower-of-doom.ts",
