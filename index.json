@@ -693,7 +693,7 @@
     "name": "Combat Trophy farm",
     "desc": "Bludrut Brawl \u2014 walk to the captain room, clear it, claim the trophy, leave and re-enter.",
     "autoload": null,
-    "sha256": "afb9ada70a0a1f8af067ab08714fb3e76528351cda991683b5ae60c9a9f9c603"
+    "sha256": "78594e966a400e5aa7b18dde283d92ba31a92fb6192dba1609c345647ca8cb03"
   },
   {
     "path": "bots/farm/legion-token-first-class.ts",
@@ -1134,6 +1134,14 @@
     "desc": "Merge 79599 at 2330 in doompirate from eight Gallaeon's Pieces of Eight.",
     "autoload": null,
     "sha256": "f1b8d3bba84b1d93393ecba9fdf81082b7c1547579226681601a0ffe936c533e"
+  },
+  {
+    "path": "bots/items/dragonblade-of-nulgath.ts",
+    "kind": "bots",
+    "name": "DragonBlade of Nulgath",
+    "desc": "The member-only Nulgath blade: the two Behemoth blades off Bludrut Brawl trophies, the three twisted rows from 765, and the Legion Fenrir rune for 766.",
+    "autoload": null,
+    "sha256": "5e6b5c6cb6853ea6817ad9f3c6ecd78b49d47541a330f95d67a54b6550677e3d"
   },
   {
     "path": "bots/items/dragonlord-of-evil.ts",
@@ -2806,6 +2814,14 @@
     "desc": null,
     "autoload": null,
     "sha256": "5c3dba309965e07ce5a9d00c8cfa1ecb2c96485971abfbaf936cb5e39fd37ddb"
+  },
+  {
+    "path": "lib/brawl.ts",
+    "kind": "lib",
+    "name": null,
+    "desc": null,
+    "autoload": null,
+    "sha256": "dc8de834f81770d494253738d721e2dc685a002ed046e241e98225201ec61d58"
   },
   {
     "path": "lib/gates.ts",
