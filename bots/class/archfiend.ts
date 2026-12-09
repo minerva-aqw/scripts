@@ -107,9 +107,28 @@ function spinFor(id: number, qty: number, name: string): void {
 }
 
 function receipts(): void {
+  const swindle = bot.quest(SWINDLE);
   while (!bot.ShouldExit && held(RECEIPT) < RECEIPT_NEED) {
+    // The Dark Makai Rune is quest 7551's own temp requirement, so the drop only
+    // rolls while that quest is open. Farming it first — which is what this loop
+    // did — spends the whole window on a monster that cannot pay, and reports it
+    // as "no progress" on an item that was never eligible.
+    if (swindle.active() !== true) swindle.accept();
     if (tempHeld(RUNE) < 1) {
-      bot.farm({ item: RUNE, monster: "Dark Makai", map: HUB, cell: "m1", source: "temp", pickup: [RUNE] });
+      // A temp drop off a farm-room monster, with the no-progress window off: the
+      // rune is one kill or twenty, and ten minutes is not a verdict on either.
+      bot.farm({
+        item: RUNE,
+        qty: 1,
+        monster: "Dark Makai",
+        map: HUB,
+        cell: "m1",
+        source: "temp",
+        pickup: [RUNE],
+        noProgressTimeout: 0,
+        timeout: 900,
+        notify: "dark makai rune {held}/{qty}",
+      });
     }
     spinFor(4715, 1, "Unidentified 6");
     spinFor(4700, 1, "Unidentified 1");

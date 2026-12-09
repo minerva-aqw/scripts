@@ -177,8 +177,11 @@ while (row) {
             item: RUNE,
             monster: "Dark Makai",
             map: TERCESS,
-            cell: MAKAI_CELL,
+            // No cell pin: the census finds the room Dark Makai is actually in.
             source: "temp",
+            // The window is off: a rune that takes twenty kills is not a dead run.
+            noProgressTimeout: 0,
+            timeout: 900,
           },
         },
       ]),
