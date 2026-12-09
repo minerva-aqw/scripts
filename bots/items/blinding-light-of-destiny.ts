@@ -413,17 +413,12 @@ function passLadder(): void {
   );
 }
 
-function mineOre(weapon: Weapon): void {
-  if (inBag(weapon.ore)) return;
-  if (bot.quest(MINE).dailyComplete()) {
-    stopRun(
-      "blod: Mine Crafting is spent today and the " +
-        weapon.oreLabel +
-        " ore for the " +
-        weapon.label +
-        " is still missing; run again after the daily reset"
-    );
-  }
+/// False when the daily cannot pay this metal's ore today. A spent daily is not
+/// the end of the run: the ladder holds three metals, one ore a day, and a bag
+/// that already carries another one's ore can still forge that.
+function mineOre(weapon: Weapon): boolean {
+  if (inBag(weapon.ore)) return true;
+  if (bot.quest(MINE).dailyComplete()) return false;
   bot.questPlan(
     MINE,
     {
@@ -432,24 +427,20 @@ function mineOre(weapon: Weapon): void {
     },
     { choice: weapon.ore }
   );
-  if (!inBag(weapon.ore)) {
-    stopRun(
-      "blod: Mine Crafting answered with no " + weapon.oreLabel + " ore (choice " + weapon.ore + ")"
-    );
-  }
+  return inBag(weapon.ore);
 }
 
-function forgeMetal(weapon: Weapon): void {
+function forgeMetal(weapon: Weapon): boolean {
   // The metal is spent forging the base weapon, so an owned base is a row that
   // is already forged and whose daily ore is already gone.
-  if (owns(weapon.base)) return;
-  if (inBag(weapon.destiny)) return;
+  if (owns(weapon.base)) return true;
+  if (inBag(weapon.destiny)) return true;
   // The enchantment metal is the daily quest's *output*: the ore is its input.
   // Holding the metal already means that quest is behind us, so neither the ore
   // nor the spent daily is a gate - a character carrying three Celestial Copper
   // was told the ore was missing and sent away until the reset.
   if (!inBag(weapon.metal)) {
-    mineOre(weapon);
+    if (!mineOre(weapon)) return false;
     ensureSpirit(5);
     bot.questPlan(
       weapon.enchant,
@@ -477,6 +468,7 @@ function forgeMetal(weapon: Weapon): void {
         weapon.destiny
     );
   }
+  return true;
 }
 
 function proveMetal(weapon: Weapon): void {
@@ -555,17 +547,33 @@ if (!owns(BLOD)) {
     // The two Bright Auras that metal row spends are the light-merge price, and
     // that price is exactly what the kit ladder exists to end: every weapon after
     // this one pays auras off 2163 instead.
-    forgeMetal(MACE);
-    proveMetal(MACE);
-    openKits();
-
-    buildWeapon(MACE);
-
-    forgeMetal(BOW);
-    buildWeapon(BOW);
-
-    forgeMetal(BLADE);
-    buildWeapon(BLADE);
+    // The metals are walked in forge order, but a metal the daily has already
+    // spent its ore on is skipped rather than fatal: the daily pays one ore a
+    // day, and a bag that still carries the next metal's ore is a row that can
+    // be forged right now. Only when every remaining metal is blocked does the
+    // run stop, and then it names them.
+    const METALS: Weapon[] = [MACE, BOW, BLADE];
+    const blocked: string[] = [];
+    for (const weapon of METALS) {
+      if (!owns(weapon.destiny) && !inBag(weapon.destiny)) {
+        if (!forgeMetal(weapon)) {
+          blocked.push(weapon.label);
+          continue;
+        }
+        // A forge key comes off a proved metal and opens the kit ladder, so each
+        // forged metal is proved before the kits are asked for again.
+        proveMetal(weapon);
+        openKits();
+      }
+      buildWeapon(weapon);
+    }
+    if (blocked.length > 0) {
+      stopRun(
+        "blod: Mine Crafting is spent today, so the " +
+          blocked.join(" and ") +
+          " metal(s) cannot be forged yet — every weapon the bag could pay for this run is built; run again after the daily reset"
+      );
+    }
 
     stock({ brilliant: 75, bright: 125, spirit: 500, loyal: 250, ultimate: 1 });
     ensureBlinding();
